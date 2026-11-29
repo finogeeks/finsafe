@@ -52,7 +52,7 @@ function sections(language: 'en' | 'zh-CN') {
     { ...item('Technical blog', '技术博客', 'blog/'),
       activeMatch: `^${prefix}blog/`, items: [
       item('All articles', '全部文章', 'blog/'),
-      item('AppContainer toolchains', 'AppContainer 工具链兼容', 'blog/appcontainer-child-processes'),
+      item('AppContainer agent toolchains', 'AppContainer中的Agent工具链', 'blog/appcontainer-child-processes'),
     ] },
     { ...item('Enterprise', '企业方案', 'enterprise/'),
       activeMatch: `^${prefix}enterprise/`, items: [
