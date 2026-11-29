@@ -6,7 +6,7 @@ export function nativeAdapter(root,{require=createRequire(join(root,'package.jso
   sdk=packageSdk(root).load()}={}) {
   const native=sdk.createClient();
   const call=request=>native({
-    module:'app_seam.opencode',
+    module:request.action==='diagnostic'?'prepare':'app_seam.opencode',
     request:request.action==='stage_configuration'
       ?{...request,candidate:join(root,'policy','candidate.yaml')}:request,
   });

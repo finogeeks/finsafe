@@ -444,11 +444,10 @@ async function handleRequest(message, { dispatch: dispatch2, reply }) {
 }
 
 // updater/common/index.js
-import { appendFile } from "node:fs/promises";
-function createDiagnostics(destination, { append = appendFile } = {}) {
+function createDiagnostics(call2, component) {
   return (fields) => {
     try {
-      if (destination) void append(destination, JSON.stringify(fields) + "\n").catch(() => {
+      void Promise.resolve(call2({ action: "diagnostic", component, fields })).catch(() => {
       });
     } catch {
     }
@@ -488,7 +487,7 @@ function nativeAdapter(root2, {
 } = {}) {
   const native2 = sdk2.createClient();
   const call2 = (request) => native2({
-    module: "app_seam.opencode",
+    module: request.action === "diagnostic" ? "prepare" : "app_seam.opencode",
     request: request.action === "stage_configuration" ? { ...request, candidate: join2(root2, "policy", "candidate.yaml") } : request
   });
   call2.watchMain = (request, onExit) => native2.watchMain({ module: "app_seam.opencode", request }, onExit);
@@ -877,13 +876,13 @@ function createConnectionConfirmation({ timeout = 45e3 } = {}) {
 // updater/server.js
 delete process.env.BUN_BE_BUN;
 var root = fileURLToPath(new URL("../", import.meta.url));
-var diagnostic = createDiagnostics(process.argv[7]);
+var call = nativeAdapter(root);
+var diagnostic = createDiagnostics(call, "opencode-plugin");
 var record = (event, fields = {}) => diagnostic({ at: (/* @__PURE__ */ new Date()).toISOString(), event, ...fields });
 var report = (error) => record("error", { error: error.message, stack: error.stack });
 process.on("uncaughtExceptionMonitor", report);
 var version = JSON.parse(readFileSync3(join4(root, "package.json"), "utf8")).version;
 record("runtime", { executable: process.execPath, bunVersion: process.versions.bun ?? null, version });
-var call = nativeAdapter(root);
 var folders = readKnownFolders(root);
 var build = { version };
 await call({ action: "select_slot", installation: process.argv[2], configuration: process.argv[3] });

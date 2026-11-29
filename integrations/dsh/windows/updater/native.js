@@ -16,7 +16,7 @@ export const loadKoffi=sdk.loadKoffi;
 export function nativeAdapter(root,{require,
   sdk:clientSdk=sdk,libraryRoot}={}) {
   const native=clientSdk.createClient({require,libraryRoot});
-  const call=request=>native({module:request.action==='identity'?'prepare':'app_seam.dsh',
+  const call=request=>native({module:['identity','diagnostic'].includes(request.action)?'prepare':'app_seam.dsh',
     request:['select_slot','stage_configuration'].includes(request.action)?
       {candidate:join(root,'policy','candidate.yaml'),...request}:request});
   call.watchMain=(request,onExit)=>native.watchMain({module:'app_seam.dsh',request},onExit);

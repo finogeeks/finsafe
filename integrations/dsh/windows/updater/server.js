@@ -15,10 +15,10 @@ import {submitDesktopAuthorization,nativeDesktopChild} from '../src/connector.js
 import {installRuntime,stageRuntime} from '../install/runtime.js';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const diagnostic=createDiagnostics(process.env.FINSHIELD_UPDATER_LOG);
 process.stderr.on('error',()=>{});
 const version=JSON.parse(readFileSync(join(root,'package.json'),'utf8')).version;
 const call=nativeAdapter(root);
+const diagnostic=createDiagnostics(call,'dsh-plugin');
 const build={version};
 const launchProtected=createWindowsLauncher();
 if((await call({action:'identity'})).protected) throw Error('Protected Host cannot start updater');
