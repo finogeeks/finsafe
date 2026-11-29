@@ -1,0 +1,203 @@
+[
+  {
+    "id": "agentscope-command",
+    "source": "https://github.com/agentscope-ai/agentscope/blob/b76f2726751e774541ece42256def65c247d4131/src/agentscope/tool/_builtin/_backend.py#L991-L1040",
+    "mechanism_cases": [
+      "python.asyncio-exec"
+    ],
+    "actual_agent_status": "component-tested; full-task-not-tested",
+    "tested_release": "AgentScope 2.0.12 / Python 3.12.10",
+    "observations_2026_11_28": {
+      "ordinary": "pass",
+      "native-ac": "timeout-before-entry",
+      "mxc-1.0.1": "timeout-before-entry",
+      "finshield-0.11.65": "blocked-authorization-preflight"
+    },
+    "observations_2026_11_29": {
+      "ordinary": "pass",
+      "finshield-0.11.72": "timeout",
+      "identity_status": "matched",
+      "security_domain_id": "finsafe.shared"
+    }
+  },
+  {
+    "id": "agentscope-mcp",
+    "source": "https://github.com/agentscope-ai/agentscope/blob/b76f2726751e774541ece42256def65c247d4131/src/agentscope/mcp/_mcp_client.py#L221-L231",
+    "mechanism_cases": [
+      "python.asyncio-exec",
+      "python.duplex"
+    ],
+    "actual_agent_status": "component-tested; full-task-not-tested",
+    "tested_release": "AgentScope 2.0.12 / Python 3.12.10",
+    "tested_scope": "actual MCP initialize, tool discovery and close; no tool call",
+    "observations_2026_11_28": {
+      "ordinary": "pass",
+      "native-ac": "timeout-before-entry",
+      "mxc-1.0.1": "timeout-before-entry",
+      "finshield-0.11.65": "blocked-authorization-preflight"
+    },
+    "observations_2026_11_29": {
+      "ordinary": "pass",
+      "finshield-0.11.72": "timeout",
+      "identity_status": "matched",
+      "security_domain_id": "finsafe.shared"
+    }
+  },
+  {
+    "id": "hermes-terminal",
+    "source": "https://github.com/NousResearch/hermes-agent/blob/a428f5344f777ccafe389c79d5b09384abef1437/tools/environments/local.py#L1268-L1306",
+    "mechanism_cases": [
+      "python.popen-merged",
+      "python.nested-bash"
+    ],
+    "actual_agent_status": "component-tested; full-task-not-tested",
+    "tested_release": "Hermes v0.23.5 / Python 3.14.7",
+    "observations_2026_11_28": {
+      "ordinary": "pass",
+      "native-ac": "timeout-before-entry",
+      "mxc-1.0.1": "fail-bash-startup",
+      "finshield-0.11.65": "blocked-authorization-preflight"
+    },
+    "observations_2026_11_29": {
+      "ordinary": "pass",
+      "finshield-0.11.72": "fail",
+      "identity_status": "matched",
+      "security_domain_id": "finsafe.shared"
+    }
+  },
+  {
+    "id": "hermes-long-lived",
+    "source": "https://github.com/NousResearch/hermes-agent/blob/a428f5344f777ccafe389c79d5b09384abef1437/tools/environments/local.py#L1344-L1359",
+    "mechanism_cases": [
+      "python.duplex",
+      "python.cancel"
+    ],
+    "actual_agent_status": "component-tested; full-task-not-tested",
+    "tested_release": "Hermes v0.23.5 / Python 3.14.7",
+    "observations_2026_11_28": {
+      "ordinary": "pass",
+      "native-ac": "timeout-before-entry",
+      "mxc-1.0.1": "pass",
+      "finshield-0.11.65": "blocked-authorization-preflight"
+    },
+    "observations_2026_11_29": {
+      "ordinary": "pass",
+      "finshield-0.11.72": "pass",
+      "identity_status": "matched",
+      "security_domain_id": "finsafe.shared"
+    }
+  },
+  {
+    "id": "dsh-host",
+    "source": "https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/apps/desktop/src/host-process.ts#L223-L245",
+    "mechanism_cases": [
+      "node.spawn-pipe",
+      "node.fork-ipc"
+    ],
+    "actual_agent_status": "component-tested; full-task-not-tested",
+    "tested_release": "DSH Desktop 0.2.2-rc.5 / Electron 44.7.0 / Node 24.21.0",
+    "tested_scope": "released DesktopHostProcess class and packaged Host, headless; parent and Host inherit backend; desktop Main-outside-sandbox integration not tested",
+    "observations_2026_11_28": {
+      "ordinary": "pass",
+      "native-ac": "root-failed-nul-init",
+      "mxc-1.0.1": "root-failed-drive-metadata",
+      "finshield-0.11.65": "blocked-authorization-preflight"
+    },
+    "observations_2026_11_29": {
+      "ordinary": "pass",
+      "finshield-0.11.72": "pass",
+      "identity_status": "matched",
+      "security_domain_id": "finsafe.shared"
+    }
+  },
+  {
+    "id": "dsh-powershell",
+    "source": "https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/packages/shell/pwsh-local/src/index.ts#L198-L214",
+    "mechanism_cases": [
+      "node.spawn-pipe",
+      "python.nested-pwsh"
+    ],
+    "actual_agent_status": "component-tested; full-task-not-tested",
+    "tested_release": "DSH 0.2.2-rc.5 / Node 24.22.1",
+    "observations_2026_11_28": {
+      "ordinary": "pass",
+      "native-ac": "root-failed-drive-metadata",
+      "mxc-1.0.1": "root-failed-drive-metadata",
+      "finshield-0.11.65": "blocked-authorization-preflight"
+    },
+    "observations_2026_11_29": {
+      "ordinary": "pass",
+      "finshield-0.11.72": "pass",
+      "identity_status": "matched",
+      "security_domain_id": "finsafe.shared"
+    }
+  },
+  {
+    "id": "dsh-bash",
+    "source": "https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/packages/shell/bash-local/src/index.ts#L149-L172",
+    "mechanism_cases": [
+      "node.spawn-pipe",
+      "python.nested-bash"
+    ],
+    "actual_agent_status": "component-tested; full-task-not-tested",
+    "tested_release": "DSH 0.2.2-rc.5 / Node 24.22.1",
+    "observations_2026_11_28": {
+      "ordinary": "pass",
+      "native-ac": "root-failed-drive-metadata",
+      "mxc-1.0.1": "root-failed-drive-metadata",
+      "finshield-0.11.65": "blocked-authorization-preflight"
+    },
+    "observations_2026_11_29": {
+      "ordinary": "pass",
+      "finshield-0.11.72": "fail",
+      "identity_status": "matched",
+      "security_domain_id": "finsafe.shared"
+    }
+  },
+  {
+    "id": "opencode-shell",
+    "source": "https://github.com/anomalyco/opencode/blob/59af60fbf44b6144e1c2e1051e7f8fd576c8d8d9/packages/core/src/shell.ts#L1045-L1057",
+    "mechanism_cases": [
+      "node.spawn-pipe",
+      "python.nested-cmd",
+      "python.nested-pwsh"
+    ],
+    "actual_agent_status": "component-tested; full-task-not-tested",
+    "tested_release": "OpenCode 1.19.6 Windows executable",
+    "tested_scope": "actual debug agent build --pure --tool bash; synthetic local command; no model call",
+    "observations_2026_11_28": {
+      "ordinary": "pass",
+      "native-ac": "root-failed-drive-metadata",
+      "mxc-1.0.1": "root-failed-drive-metadata",
+      "finshield-0.11.65": "blocked-authorization-preflight"
+    },
+    "observations_2026_11_29": {
+      "ordinary": "pass",
+      "finshield-0.11.72": "fail",
+      "identity_status": "matched",
+      "security_domain_id": "finsafe.shared"
+    }
+  },
+  {
+    "id": "opencode-mcp",
+    "source": "https://github.com/anomalyco/opencode/blob/59af60fbf44b6144e1c2e1051e7f8fd576c8d8d9/packages/core/src/mcp/stdio.ts#L100-L113",
+    "mechanism_cases": [
+      "node.duplex"
+    ],
+    "actual_agent_status": "component-tested; full-task-not-tested",
+    "tested_release": "OpenCode 1.19.6 Windows executable",
+    "tested_scope": "actual mcp list initializes synthetic stdio server; no tool call",
+    "observations_2026_11_28": {
+      "ordinary": "pass",
+      "native-ac": "root-failed-drive-metadata",
+      "mxc-1.0.1": "root-failed-drive-metadata",
+      "finshield-0.11.65": "blocked-authorization-preflight"
+    },
+    "observations_2026_11_29": {
+      "ordinary": "pass",
+      "finshield-0.11.72": "pass",
+      "identity_status": "matched",
+      "security_domain_id": "finsafe.shared"
+    }
+  }
+]

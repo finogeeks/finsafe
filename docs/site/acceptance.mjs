@@ -67,9 +67,9 @@ for (const locale of locales) {
     assert.ok(blogIndex.includes(`href="/${locale}/blog/${slug}.html"`), 'The blog index must link to every article outline')
     assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`), 'Blog outlines must appear in the machine-readable topic')
     const outline = await read(`${locale}/blog/${slug}.html`)
-    assert.ok(outline.includes(locale === 'zh-CN' ? '文章大纲' : 'Article outline'), 'Blog pages must identify their outline status')
-    assert.ok(metadata[`${locale}/blog/${slug}.html`].description.includes(locale === 'zh-CN' ? '大纲' : 'outline'),
-      'Discovery summaries must preserve outline status')
+    assert.ok(outline.includes(locale === 'zh-CN' ? '实测文章' : 'Recorded experiments'), 'Blog pages must identify their recorded-experiment status')
+    assert.ok(metadata[`${locale}/blog/${slug}.html`].description.includes(locale === 'zh-CN' ? '实测' : 'Recorded experiments'),
+      'Discovery summaries must preserve recorded-experiment status')
   }
   const childOutline = await read(`${locale}/blog/appcontainer-child-processes.html`)
   for (const name of ['AgentScope', 'Hermes', 'DSH', 'OpenCode', 'MXC']) {

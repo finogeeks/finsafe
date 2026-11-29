@@ -1,0 +1,10 @@
+{
+  "backend": "mxc",
+  "declared_version": "REPLACE_WITH_MEASURED_VERSION",
+  "isolation_tier": "appcontainer",
+  "argv": [
+    "REPLACE_WITH_PREPARED_LAUNCHER_EXECUTABLE",
+    "REPLACE_WITH_VERIFIED_ARGUMENTS",
+    "{command}"
+  ]
+}

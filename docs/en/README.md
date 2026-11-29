@@ -24,11 +24,11 @@ Choose your [Agent integration](agents/README.md), then check [what FinShield pr
 
 ## Technical blog
 
-<div class="blog-section-lead"><p>An outline on Python and Node.js child-process compatibility in AppContainer.</p><a href="/en/blog/">Blog index</a></div>
+<div class="blog-section-lead"><p>Recorded Python and Node.js child-process experiments in AppContainer, with code explanations.</p><a href="/en/blog/">Blog index</a></div>
 
 <div class="blog-feature-wrap">
 <a class="blog-feature" href="/en/blog/appcontainer-child-processes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Article outline · Execution isolation</p><h3>How FinShield addresses Python and Node.js child-process compatibility in AppContainer</h3><p>AgentScope, Hermes, DSH and OpenCode examples, with a plan for native AC, MXC and FinShield comparisons.</p><span class="blog-read">View outline</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Execution isolation</p><h3>How FinShield makes Agent tool chains work inside AppContainer</h3><p>From a presentation tool chain to real Agent code: where native AC and MXC stall, and how FinShield keeps Python and Node.js execution working.</p><span class="blog-read">Read article</span></div>
   <div class="blog-path" aria-hidden="true"><span class="blog-path-label">PROCESS &amp; CHANNELS</span><span class="blog-path-node">Protected Agent</span><span>↓</span><span class="blog-path-node blog-path-boundary">Python / Node.js</span><span>↓</span><span class="blog-path-node">Tool children</span><span class="blog-path-caption">PIPE / IPC / stdio</span></div>
 </a>
 </div>
