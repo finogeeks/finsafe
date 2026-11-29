@@ -1,6 +1,6 @@
 {
-  "en/blog/index.html": "FinShield technical blog index, currently containing one outline on AppContainer child-process compatibility for Python and Node.js, with Agent examples and a comparison plan.",
-  "zh-CN/blog/index.html": "FinShield 技术博客目录，当前仅收录 AppContainer 中 Python 和 Node.js 子进程兼容的一篇文章大纲，附实际 Agent 调用案例与对照验证规划。",
+  "en/blog/index.html": "FinShield technical blog: how existing Agent tool chains work inside AppContainer, with Python and Node.js code, MXC comparisons and recorded experiments.",
+  "zh-CN/blog/index.html": "FinShield 技术博客：从 Agent 工具链的执行需求出发，结合 Python、Node.js 代码与原生 AC、MXC 对照，解释 AppContainer 兼容实测。",
   "index.html": "Choose English or Simplified Chinese FinShield documentation for Agent installation, protection defaults, integration guides and verification of effective permissions.",
   "en/index.html": "FinShield (智安盾) sandbox documentation: Windows setup for OpenCode and WorkBuddy, macOS and Linux integration routes, file protection, CLI and PII scope.",
   "en/agents/index.html": "Choose a FinShield Agent entry: Windows desktop plugins, protected launchers or CLI guides. Check platform, delivery status and verification scope for each route.",
@@ -104,6 +104,8 @@
   "zh-CN/resources/agent-security-governance-full.html": "《Agent时代 企业信息安全治理白皮书》2026年11月版HTML全文，保留六章正文、图表和29条参考资料；产品与自测结论限于书中所列平台、版本和场景。",
   "en/resources/agent-security-governance.html": "View or download the English translation of Finogeeks’ November 2026 enterprise AI security governance whitepaper, with chapter links covering risks, layered architecture, implementation planning and FinShield practice.",
   "en/resources/agent-security-governance-full.html": "English full-text translation of the November 2026 Agent-era enterprise information security governance whitepaper, preserving six chapters, tables, diagram labels, 29 references and stated test boundaries.",
-  "en/blog/appcontainer-child-processes.html": "Article outline: How FinShield addresses Python and Node.js child-process compatibility in AppContainer. AgentScope, Hermes, DSH and OpenCode examples, with a plan for native AC, MXC and FinShield comparisons.",
-  "zh-CN/blog/appcontainer-child-processes.html": "文章大纲：FinShield 如何解决 AppContainer 中 Python 和 Node.js 的子进程兼容性问题。AgentScope、Hermes、DSH、OpenCode 调用案例，以及原生 AC、MXC 与 FinShield 的对照验证规划。"
+  "en/blog/appcontainer-child-processes.html": "Recorded experiments show where Python and Node.js tool chains stall in native AppContainer and MXC, and how FinShield completes 29 mechanism cases and six real Agent execution entries.",
+  "zh-CN/blog/appcontainer-child-processes.html": "从制作 PPT 的工具链出发，解释 Python、Node.js 在原生 AppContainer 与 MXC 中的兼容难点，以及 FinShield 完成 29 项基础案例、六个真实 Agent 执行入口的实测结果。",
+  "en/reference/appcontainer-child-process-experiments.html": "Review the complete native AppContainer, MXC 1.0.1 and FinShield 0.11.72 child-process results, with fixed environments, public implementation sources, collection methods and verification scope.",
+  "zh-CN/reference/appcontainer-child-process-experiments.html": "核对原生AppContainer、MXC 1.0.1与FinShield 0.11.72子进程实验的29项基础案例、六个执行入口、环境条件、公开源码及采集范围。"
 }

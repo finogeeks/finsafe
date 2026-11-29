@@ -16,6 +16,10 @@ The [public release history snapshot](changelog.md) preserves historical entries
 
 [Advanced configuration and CLI reference](cli-configuration.md) explains supported, experimental and internal parameters, their applicable routes, defaults and activation rules. If the interface has no setting, first confirm that your release offers a supported CLI operation. A field name or accepted argument alone does not prove that a feature is active.
 
+## Child-process compatibility experiments
+
+The [AppContainer child-process experiment record](appcontainer-child-process-experiments.md) contains complete native AC, MXC and FinShield comparisons, environment details, public sources and verification scope. Read the [companion article](../blog/appcontainer-child-processes.md) for the narrative and code explanations.
+
 ## AI-readable documentation
 
 The [documentation index](https://finshield.finogeeks.club/en/llms.txt) links to each page's Markdown by topic. Content uses the same public sources as the website, without separate capability claims. Start from [llms.txt](https://finshield.finogeeks.club/llms.txt) to select a language. These files support on-demand reading, not guaranteed indexing or answers from a particular model.

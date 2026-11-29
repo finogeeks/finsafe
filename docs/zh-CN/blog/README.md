@@ -8,11 +8,11 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-当前仅收录一篇文章大纲：FinShield 如何解决 AppContainer 中 Python 和 Node.js 的子进程兼容性问题。正文、复现脚本与实测结果将后续补齐。
+从 Agent 的程序执行链出发，阅读 AppContainer 子进程兼容实验、运行时代码讲解及实际 Agent 执行入口的验证结果。
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">文章大纲 · 执行隔离</p><h3>FinShield 如何解决 AppContainer 中 Python 和 Node.js 的子进程兼容性问题</h3><p>AgentScope、Hermes、DSH、OpenCode 调用案例，以及原生 AC、MXC 与 FinShield 的对照验证规划。</p><span class="blog-read">查看大纲</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · 执行隔离</p><h3>FinShield 如何让 Agent 的工具链在 AppContainer 中正常工作</h3><p>从制作 PPT 的工具链讲起：原生 AC 与 MXC 卡在哪里，FinShield 怎样让 Python、Node.js 和实际 Agent 执行代码继续工作。</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
