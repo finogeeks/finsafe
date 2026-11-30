@@ -53,6 +53,7 @@ function sections(language: 'en' | 'zh-CN') {
       activeMatch: `^${prefix}blog/`, items: [
       item('All articles', '全部文章', 'blog/'),
       item('AppContainer agent toolchains', 'AppContainer中的Agent工具链', 'blog/appcontainer-child-processes'),
+      item('Git Bash compatibility', 'GitBash兼容实测', 'blog/msys-git-bash-compatibility'),
     ] },
     { ...item('Enterprise', '企业方案', 'enterprise/'),
       activeMatch: `^${prefix}enterprise/`, items: [

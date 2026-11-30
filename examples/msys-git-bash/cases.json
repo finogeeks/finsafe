@@ -1,0 +1,23 @@
+[
+  {"id":"agent.codebuddy-shell","kind":"codebuddy","stdout":["MSYS_AGENT_OK"],"timeout":120},
+  {"id":"agent.hermes-shell","kind":"hermes","stdout":["MSYS_AGENT_OK"],"timeout":35},
+  {"id":"bash.version","kind":"bash-version","stdout":["GNU bash"],"timeout":15},
+  {"id":"bash.builtin","kind":"bash","command":"printf 'BUILTIN_OK\\n'","stdout":["BUILTIN_OK"]},
+  {"id":"bash.external","kind":"bash","command":"/usr/bin/true && /usr/bin/printf 'EXTERNAL_OK\\n'","stdout":["EXTERNAL_OK"]},
+  {"id":"bash.subshell","kind":"bash","command":"(printf 'SUBSHELL_OK\\n'); printf 'PARENT_OK\\n'","stdout":["SUBSHELL_OK","PARENT_OK"]},
+  {"id":"bash.command-substitution","kind":"bash","command":"value=$(printf 'SUBSTITUTION_OK'); test \"$value\" = SUBSTITUTION_OK && printf '%s\\n' \"$value\"","stdout":["SUBSTITUTION_OK"]},
+  {"id":"bash.pipeline","kind":"bash","command":"printf 'pipeline_ok\\n' | /usr/bin/tr a-z A-Z","stdout":["PIPELINE_OK"]},
+  {"id":"bash.redirect-eof","kind":"bash","command":"printf 'REDIRECT_OK\\n' > redirected.txt; /usr/bin/cat < redirected.txt; printf 'STDERR_OK\\n' >&2","stdout":["REDIRECT_OK"],"stderr":["STDERR_OK"],"files":{"redirected.txt":"REDIRECT_OK"}},
+  {"id":"bash.background-wait","kind":"bash","command":"/usr/bin/sleep 0.1 & child=$!; wait \"$child\"; printf 'BACKGROUND_OK\\n'","stdout":["BACKGROUND_OK"]},
+  {"id":"bash.nested-shell","kind":"bash","command":"\"$MSYS_LAB_BASH\" --noprofile --norc -c 'printf \"NESTED_OK\\n\"'","stdout":["NESTED_OK"]},
+  {"id":"bash.environment","kind":"bash","command":"export MSYS_LAB_VALUE=ENVIRONMENT_OK; \"$MSYS_LAB_BASH\" --noprofile --norc -c 'printf \"%s\\n\" \"$MSYS_LAB_VALUE\"'","stdout":["ENVIRONMENT_OK"]},
+  {"id":"bash.nonzero","kind":"bash","command":"printf 'EXPECTED_ERROR\\n' >&2; exit 7","stderr":["EXPECTED_ERROR"],"exit":7},
+  {"id":"bash.logic","kind":"bash","command":"false && printf 'MUST_NOT_APPEAR'; false || printf 'LOGIC_OK\\n'","stdout":["LOGIC_OK"],"absent_stdout":["MUST_NOT_APPEAR"]},
+  {"id":"bash.space-unicode-path","kind":"bash","command":"/usr/bin/mkdir -p 'space 中文'; printf 'PATH_OK\\n' > 'space 中文/file.txt'; /usr/bin/cat 'space 中文/file.txt'","stdout":["PATH_OK"],"files":{"space 中文/file.txt":"PATH_OK"}},
+  {"id":"bash.cwd","kind":"bash-cwd","command":"pwd -W","timeout":15},
+  {"id":"bash.python","kind":"bash","command":"\"$MSYS_LAB_PYTHON\" -c \"print('PYTHON_OK')\"","stdout":["PYTHON_OK"]},
+  {"id":"bash.node","kind":"bash","command":"\"$MSYS_LAB_NODE\" -e \"console.log('NODE_OK')\"","stdout":["NODE_OK"]},
+  {"id":"python.bash","kind":"python-bash","stdout":["INTEROP_OK"]},
+  {"id":"node.bash","kind":"node-bash","stdout":["INTEROP_OK"]},
+  {"id":"git.local-workflow","kind":"bash","command":"\"$MSYS_LAB_GIT\" init -q source && \"$MSYS_LAB_GIT\" -C source -c user.name=MSYS-Lab -c user.email=msys-lab@example.invalid -c commit.gpgsign=false commit --allow-empty -qm fixture && \"$MSYS_LAB_GIT\" clone -q source destination && \"$MSYS_LAB_GIT\" -C destination fetch -q origin && printf 'GIT_OK\\n'","stdout":["GIT_OK"],"timeout":35}
+]
