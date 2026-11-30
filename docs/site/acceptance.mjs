@@ -48,7 +48,7 @@ for (const locale of locales) {
   for (const route of ['resources/agent-security-governance', 'reference/whitepaper',
     'resources/agent-security-governance-full', 'reference/index', 'enterprise/index',
     'development/index', 'architecture/index', 'overview/windows', 'getting-started/install', 'reference/faq',
-    'blog/index', 'blog/appcontainer-child-processes']) {
+    'blog/index', 'blog/appcontainer-child-processes', 'blog/msys-git-bash-compatibility']) {
     assert.deepEqual(sidebarStructure(await read(`${locale}/${route}.html`)), sidebarStructure(home),
       `Sidebar navigation must keep its structure: ${locale}/${route}.html`)
   }
@@ -61,9 +61,9 @@ for (const locale of locales) {
   assert.ok(sidebar.includes(`href="/${locale}/blog/"`), 'The blog has an independent sidebar entry')
   const blogIndex = await read(`${locale}/blog/index.html`)
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
-    [`${locale}/blog/appcontainer-child-processes.html`, `${locale}/blog/index.html`],
-    'Keep exactly the approved child-process outline and its blog index in each language')
-  for (const slug of ['appcontainer-child-processes']) {
+    [`${locale}/blog/appcontainer-child-processes.html`, `${locale}/blog/index.html`, `${locale}/blog/msys-git-bash-compatibility.html`],
+    'Keep the approved compatibility articles and blog index in each language')
+  for (const slug of ['appcontainer-child-processes', 'msys-git-bash-compatibility']) {
     assert.ok(blogIndex.includes(`href="/${locale}/blog/${slug}.html"`), 'The blog index must link to every article outline')
     assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`), 'Blog outlines must appear in the machine-readable topic')
     const outline = await read(`${locale}/blog/${slug}.html`)
