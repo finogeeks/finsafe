@@ -103,6 +103,21 @@
       "icon": "./windows/assets/finshield.png",
       "versions": [
         {
+          "version": "0.11.75",
+          "publishTimestamp": 1796038987,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/finogeeks/finsafe.git",
+            "commit": "7167fe6bddb16b3e0926bf6a08a3bfb521c3a49d",
+            "path": "integrations/dsh/windows"
+          },
+          "engines": {
+            "node": ">=24.9.0",
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          },
+          "finsafeSourceCommit": "3e1b806e1d4c4535df65dfbe0a589d0291fb6647"
+        },
+        {
           "version": "0.11.72",
           "publishTimestamp": 1795939320,
           "source": {
