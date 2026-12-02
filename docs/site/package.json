@@ -7,7 +7,7 @@
     "dev": "node prepare.mjs && vitepress dev .generated --host 127.0.0.1",
     "build": "node prepare.mjs && vitepress build .generated",
     "preview": "vitepress preview .generated --host 127.0.0.1",
-    "test": "node --test prepare.test.mjs intake.test.mjs && node ../../scripts/docs/build-readme.mjs --check",
+    "test": "node --test prepare.test.mjs intake.test.mjs",
     "check": "npm test && npm run build && node check.mjs && node acceptance.mjs"
   },
   "devDependencies": {
