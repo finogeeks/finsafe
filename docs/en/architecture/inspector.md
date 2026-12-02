@@ -6,6 +6,10 @@
 
 Scope: delivered Windows product configurations that support proxying, TLS inspection, and content inspection. Before integrating, check the [compatibility matrix](../agents/compatibility.md), release notes for your version, and the selected entry point. The public DSH and OpenCode Windows plugins use `host` networking by default. This page does not establish that those plugins enable Inspector, website allowlisting, or PII by default. It explains existing configuration and the public PII integration workflow; it adds no plugin settings entry point.
 
+## Try the content path locally
+
+Windows builds with the **v0.11.85+** demo support `finsafe demo inspector`. It opens a bilingual page where ordinary text and a synthetic resident ID pass through the existing Inspector content path to a local mock receiver. Compare Warn, Ask and Block without an Agent, API key, YAML or certificate installation. See [the walkthrough](../getting-started/demos.md#catch-sensitive-text-before-it-is-sent). This demonstrates content processing, not HTTPS decryption or real-Agent traffic interception, and does not change installed policy.
+
 ## What conditions must a request meet?
 
 Suppose you ask an agent to read a sample customer file and send it to a model. File permissions determine whether it can read the sample. Network policy determines whether it can connect to the destination. Content inspection determines what happens when selected text matches a rule. This is a hypothetical example of responsibilities, not a new evaluation result.

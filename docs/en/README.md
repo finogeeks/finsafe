@@ -10,6 +10,22 @@ FinShield (智安盾) is an operating-system sandbox for AI agent execution proc
 
 Choose your [Agent integration](agents/README.md), then check [what FinShield protects by default](protection/README.md). PII detection and redaction require a supported content-inspection configuration.
 
+## Use the agents you already know
+
+![Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot, Kilo, Hermes, OpenCode, DeepSeek Harness, WorkBuddy, Qwen, Doubao and more Python / Node.js agent CLIs](../assets/agent-logos/finshield-agent-icons-light.png)
+
+Python / Node.js agent CLIs and the labeled desktop routes. Choose your [integration guide](agents/README.md).
+
+## Try the protection
+
+Start with [two short Windows examples](getting-started/demos.md): normal cache cleanup versus a protected test file, and sensitive-text detection before sending.
+
+```powershell
+finsafe demo inspector
+```
+
+Windows **v0.11.85+** builds with this command open a local Inspector + PII walkthrough. Send an ordinary message, then the synthetic resident-ID preset with **Block**. Compare **Warn**, **Ask** and **Block**, with actual inspection and local receiver results. No Agent, API key or YAML is needed; press **Ctrl+C** to stop. This local demo does not enable inspection in other applications.
+
 ## Enterprise AI security governance whitepaper
 
 [Read the enterprise governance whitepaper](resources/agent-security-governance.md) on enterprise AI risks, layered security architecture, implementation planning and FinShield practice. The November 2026 edition includes English and Chinese PDF viewing, download and HTML full text.

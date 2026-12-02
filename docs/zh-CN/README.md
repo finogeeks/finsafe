@@ -10,6 +10,22 @@ FinShield（智安盾）是面向 AI 智能体执行进程的操作系统级沙�
 
 先选择对应的 [Agent 接入指南](agents/README.md)，再查看[默认保护范围](protection/README.md)。PII 检测与脱敏需要支持内容检查的配置。
 
+## 继续使用你熟悉的 Agent
+
+![Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot、Kilo、Hermes、OpenCode、DeepSeek Harness、WorkBuddy、千问、豆包及更多 Python／Node.js Agent CLI](../assets/agent-logos/finshield-agent-icons-light.png)
+
+支持 Python／Node.js Agent CLI 及图中标注的桌面接入方式，按实际形态选择 [Agent 指南](agents/README.md)。
+
+## 动手体验防护
+
+先试试[两个简短的 Windows 案例](getting-started/demos.md)：正常清理缓存、保护测试文件，再看敏感信息怎样在发送前被发现。
+
+```powershell
+finsafe demo inspector
+```
+
+包含该命令的 Windows **v0.11.85+** 版本会打开 Inspector＋PII 本机演示页。先发送普通消息，再用“**阻止**”发送合成身份证号预设；还可以对比“**告警**”“**询问**”“**阻止**”，查看实际检查与接收结果。无需 Agent、API Key 或 YAML，按 **Ctrl+C** 结束。本机演示不会为其他应用开启内容检查。
+
 ## 企业 AI 安全治理白皮书
 
 [阅读《Agent时代 企业信息安全治理白皮书》](resources/agent-security-governance.md)：从企业 AI 风险、分层安全架构到建设路径与 FinShield 实践。2026年11月版，提供原版 PDF 在线浏览、下载和 HTML 全文。
