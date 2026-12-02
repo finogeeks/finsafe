@@ -1,0 +1,80 @@
+{
+  "description": "Previously reviewed FinShield Agent icon grids. Logos identify their respective products; inclusion does not imply endorsement.",
+  "support_basis": "Product developer confirmed testing Python/Node.js agent CLIs on 2026-12-01 and requested Qwen and Doubao. Existing desktop routes follow public FinShield guides. This artwork build did not run new agent compatibility tests.",
+  "images": [
+    {
+      "file": "finshield-agent-icons-light.png",
+      "sha256": "9ca37de067adbdb2152a4475ba344814e0124cb7740b9e3bf3d07426fa1d5943"
+    },
+    {
+      "file": "finshield-agent-icons-dark.png",
+      "sha256": "203131565dd3510fc6c11bfdc2f2fcce08541864239e32cec79298e4261a6058"
+    }
+  ],
+  "artwork_sources": {
+    "claude": {
+      "url": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/.github/assets/claude-code.svg",
+      "sha256": "059e22f525d67c6258c4f64514f0b0e717c914df8a706936d0299d5e6b8082d9"
+    },
+    "codex": {
+      "url": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/.github/assets/codex.svg",
+      "sha256": "ad49132dd16d0dcf531856cf37990339e52c2b199e8204a5b34e0bcaf55d86e3"
+    },
+    "pi": {
+      "url": "https://pi.dev/favicon.svg",
+      "sha256": "d266b2c1d2c7bf169ca30d438963b176fba16fea6263b9ac30c8302f34ad7ce7"
+    },
+    "gemini": {
+      "url": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/.github/assets/gemini-cli.svg",
+      "sha256": "9b197b1abfaf88ab5c0df63e837266cd9ff7ee96152723cbc3a23fd36374e191"
+    },
+    "kimi": {
+      "url": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/.github/assets/kimi-cli.png",
+      "sha256": "2227b7e0057e82d1073a7ced0043b7f4b46a883b5b849a4936c8297343e6f89c"
+    },
+    "copilot": {
+      "url": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/.github/assets/copilot-cli-light.svg",
+      "sha256": "bfbbf0f8809c2e6c787980bc87db9a6ee7ac1c8207fdad2d139b2c56260a9237"
+    },
+    "copilot_dark": {
+      "url": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/.github/assets/copilot-cli-dark.svg",
+      "sha256": "bd5009a8c15da7aae597ae7c6218b58cb6c945a45d011a71bc1f9646aba940ba"
+    },
+    "kilo": {
+      "url": "https://kilo.ai/favicon/favicon.svg?v=3",
+      "sha256": "729bf088d9a114d567f133acf36f613cabd83662e4616afcea5ea403e87be8d2"
+    },
+    "hermes": {
+      "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/assets/icon-master.svg",
+      "sha256": "6c4968c1a46f104559684826ed8061fad6052711ff0af9c6b36a6ce674536684"
+    },
+    "opencode": {
+      "url": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/.github/assets/opencode-light.svg",
+      "sha256": "5eeb3a5f14dbbccc03111296ecfd3cd05cc98844150d4f9d77ba921847953380"
+    },
+    "opencode_dark": {
+      "url": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/.github/assets/opencode-dark.svg",
+      "sha256": "4e84f87aa7bc2a5f8a72eeb08d3d4f1836b422189256d0bd5e7bfabc830d7ed0"
+    },
+    "dsh": {
+      "url": "https://raw.githubusercontent.com/kenryu42/cc-safety-net/main/.github/assets/deepseek.svg",
+      "sha256": "8482d99dee200632c401bcd572e76d34bfbbf795ba868888c732530e2b816c70"
+    },
+    "workbuddy-green": {
+      "url": "https://assets.workbuddy.cn/web/workbuddy/3d6b22cd3935cfc5583db033149d738678480392/assets/workbuddy-logo-WhgOvEF7.png",
+      "sha256": "8458707673cda7528abac36908e6ac0c82d2b1f7558ba6344a676a68db83f44f"
+    },
+    "qwen": {
+      "url": "https://img.alicdn.com/imgextra/i2/O1CN01taBbMS1CfyJoOt0lB_!!6000000000109-2-tps-80-80.png",
+      "sha256": "cd9390bc4209c319121d111f3a1f535b3c7dd909b8f860d41acc9744138d58df"
+    },
+    "doubao": {
+      "url": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/favicon/192x192.png",
+      "sha256": "294018352651acadf0a9a189e253ababdd0902381494d7c37398ac4e503c8c10"
+    },
+    "finshield": {
+      "url": "https://raw.githubusercontent.com/finogeeks/finsafe/main/docs/site/public/finshield-logo.webp",
+      "sha256": "0a3bca056471262ec023426890640b706df0dccb02ec0f725e1f33eff8a62c21"
+    }
+  }
+}

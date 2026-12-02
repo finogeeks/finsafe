@@ -24,6 +24,7 @@ function sections(language: 'en' | 'zh-CN') {
     { ...item('User guides', '使用指南', 'getting-started/install'),
       activeMatch: `^${prefix}(?:getting-started/|agents/|protection/)`, items: [
       item('Install & verify', '安装与验证', 'getting-started/install'),
+      item('Try the protection', '动手体验防护', 'getting-started/demos'),
       item('Agent integration', 'Agent 接入', 'agents/'),
       item('Compatibility', '兼容范围', 'agents/compatibility'),
       { text: zh ? '防护与配置' : 'Protection settings', collapsed: true, items: [

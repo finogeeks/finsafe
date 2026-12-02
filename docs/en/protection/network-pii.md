@@ -4,6 +4,18 @@
 
 Exfiltration controls address three questions: **what the Agent can read, where it can connect, and how outbound content is handled**. File protection does not establish blocking of sensitive text entered by the user. Destination restrictions do not establish redaction of content sent to an approved model.
 
+## Try Inspector and PII locally
+
+On a Windows build with the demo (**v0.11.85+**), run:
+
+```powershell
+finsafe demo inspector
+```
+
+Send the ordinary-message preset, then the synthetic resident-ID preset. **Warn** permits the original request, **Ask** opens the native send-confirmation window, and **Block** stops the sensitive request. The page shows actual detection and local receiver results, with expandable request JSON and English / Chinese language selection.
+
+No model account, API key, user YAML or certificate installation is needed. This uses the existing Inspector content path with a local mock model; it does not change your installed policy, redact the sample, demonstrate HTTPS decryption or establish real-Agent interception. See the [step-by-step walkthrough](../getting-started/demos.md#catch-sensitive-text-before-it-is-sent).
+
 ## Do plugin defaults restrict websites or inspect PII?
 
 The public DSH and OpenCode Windows plugins use `host` networking. DSH operations explicitly exclude proxying, TLS inspection, PII and outbound-content filtering. OpenCode's public documentation likewise does not establish complete network isolation.

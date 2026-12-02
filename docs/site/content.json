@@ -198,6 +198,8 @@
     "integrations/opencode/windows/LICENSE.rtf",
     "pii-plugins/examples/redactor/network-policy.example.yaml",
     "integrations/dsh/windows/policy/candidate.yaml",
-    "integrations/opencode/windows/policy/candidate.yaml"
+    "integrations/opencode/windows/policy/candidate.yaml",
+    "docs/assets/agent-logos/finshield-agent-icons-light.png",
+    "docs/assets/agent-logos/finshield-agent-icons-dark.png"
   ]
 }
