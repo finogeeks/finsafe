@@ -1,12 +1,12 @@
-<img src="docs/site/public/finshield-logo.webp" width="64" alt="FinShield 智安盾标志">
+# <img src="docs/site/public/finshield-logo.webp" width="36" alt=""> FinShield · 智安盾
 
-# FinShield · 智安盾
+[English](README.md) · **简体中文** · [Español](README-es.md) · [العربية](README-ar.md) · [Français](README-fr.md) · [Português (Brasil)](README-pt-BR.md) · [日本語](README-ja.md) · [한국어](README-ko.md)
 
 **为主流 AI Agent 提供操作系统级沙箱。**
 
-继续用 Agent 写代码、运行工具、完成任务。FinShield 通过操作系统原生机制为这些进程划定边界，保护指定文件，约束系统和桌面操作。Inspector 与 PII 还可以对受支持的模型外发请求执行敏感文本检查。
+继续用 Agent 写代码、运行工具、完成任务。FinShield 通过操作系统原生机制为这些进程划定边界，保护指定文件，约束系统和桌面操作。信息检查器（Inspector）可按配置留存受支持的模型交互，并在发送前检查敏感内容。
 
-[English](README.md) · [文档中心](https://finshield.finogeeks.club/zh-CN/) · [下载](https://github.com/finogeeks/finsafe/releases/latest) · [Safety Arena](https://safety.finaios.ai/)
+[快速开始](#安装并接入自己的-agent) · [文档中心](https://finshield.finogeeks.club/zh-CN/) · [Safety Arena](https://safety.finaios.ai/) · [下载](https://github.com/finogeeks/finsafe/releases/latest)
 
 ## 继续使用你熟悉的 Agent
 
@@ -37,7 +37,7 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # 提示拒绝访问，受保护的测试文件保留下来。
 ```
 
-### 敏感信息发送前，先过 Inspector
+### 敏感信息发送前，先过信息检查器
 
 使用包含演示入口的 Windows 版本（**v0.11.85+**）：
 
@@ -47,18 +47,16 @@ finsafe demo inspector
 
 命令会打开本机页面。先发送普通消息预设，再用“**阻止**”发送合成身份证号预设：普通消息正常送达，敏感请求被检测并拦截。还可以切换“**告警**”“**询问**”，展开查看实际请求与接收结果。无需 Agent、模型账号、API Key 或 YAML，按 **Ctrl+C** 结束。
 
-演示复用真实 Inspector 内容检查链路和本机模拟模型，不修改已安装设置，也不演示 HTTPS 解密或真实 Agent 的流量接入。[完整操作、版本检查与测试文件清理](https://finshield.finogeeks.club/zh-CN/getting-started/demos.html)。
+演示复用真实的信息检查链路和本机模拟模型，不修改已安装设置，也不演示 HTTPS 解密或真实 Agent 的流量接入。[完整操作、版本检查与测试文件清理](https://finshield.finogeeks.club/zh-CN/getting-started/demos.html)。
 
-## 具体提供什么防护
+## 核心能力
 
 | 能力 | 作用 |
 | --- | --- |
-| **文件防护** | Agent 可以修改可写工作区，指定路径保持只读或禁止访问。 |
-| **系统防护** | 限制 Agent 及其工具的进程访问和系统修改。 |
-| **桌面与设备（Windows）** | 约束受支持的屏幕、摄像头、麦克风及桌面操作。 |
-| **Inspector** | 检查受支持的模型请求，执行配置中的目标与内容策略。 |
-| **PII** | 发送前检测敏感文本，对命中请求告警、询问或阻止。 |
-| **执行记录** | 在开启记录时，保留受支持的对话、工具调用与执行结果。 |
+| **文件权限** | 按路径设置只读、可写或禁止访问规则。 |
+| **系统与进程** | 限制对其他进程的访问和系统设置的修改。 |
+| **Windows 桌面与设备** | 按配置约束受支持的屏幕、摄像头、麦克风及桌面操作。 |
+| **信息检查器** | 开启留存时保存受支持的对话和工具交互；检查模型请求中的敏感文本，按策略告警、询问或阻止。 |
 
 防护按实际配置和启动入口生效。DSH、OpenCode Windows 插件默认使用主机网络，内容检查需要通过支持的配置另行启用。详见[默认规则](https://finshield.finogeeks.club/zh-CN/protection/defaults.html)与 [PII 范围](https://finshield.finogeeks.club/zh-CN/protection/network-pii.html)。
 
@@ -90,19 +88,19 @@ finsafe demo inspector
 平台能力取决于宿主与接入配置。详见 [Linux/macOS 指南](https://finshield.finogeeks.club/zh-CN/overview/linux-macos.html)与[兼容矩阵](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)。
 
 <details>
-<summary>展开查看操作系统边界、Inspector 与权限范围</summary>
+<summary>展开查看操作系统边界、信息检查器与权限范围</summary>
 
 ```mermaid
 flowchart LR
     A[Agent 执行进程] --> B[操作系统原生沙箱]
     B --> C[文件、系统与桌面]
-    A --> D[已接入请求路径上的 Inspector]
+    A --> D[已接入请求路径上的信息检查器]
     D --> E[目标与 PII 策略]
     E -->|允许| F[模型服务]
     E -->|阻止| G[请求被拦截]
 ```
 
-Windows 默认允许较广的文件写入，再对特定路径设置拒绝或只读规则；允许写入的文件仍然可写。Inspector 处理进入其检查链路的受支持请求，HTTPS 检查还需要相应的信任与配置。[配置说明](https://finshield.finogeeks.club/zh-CN/protection/configuration.html) · [Inspector](https://finshield.finogeeks.club/zh-CN/architecture/inspector.html) · [安全原理](https://finshield.finogeeks.club/zh-CN/architecture/)。
+Windows 默认允许较广的文件写入，再对特定路径设置拒绝或只读规则；允许写入的文件仍然可写。信息检查器处理进入其检查链路的受支持请求，HTTPS 检查还需要相应的信任与配置。[配置说明](https://finshield.finogeeks.club/zh-CN/protection/configuration.html) · [信息检查器](https://finshield.finogeeks.club/zh-CN/architecture/inspector.html) · [安全原理](https://finshield.finogeeks.club/zh-CN/architecture/)。
 
 </details>
 
