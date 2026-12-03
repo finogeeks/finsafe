@@ -4,7 +4,7 @@
 
 Start by identifying the process that executes the task. Installing a desktop plugin, launching a protected service and extending content detection solve different problems. This page helps you choose an existing public entry and verify a command process before adapting your application.
 
-**Scope:** existing Agent entries, Windows CLI and the public PII kit. The Windows example requires an effective configuration that has already been prepared and authorized. It does not automatically adapt arbitrary applications or add new installed-product test results. See [compatibility](../agents/compatibility.md) for product and Agent version evidence.
+**Scope:** existing Agent entries, Windows CLI and the public PII kit. The Windows example requires an effective configuration that has already been prepared and authorized. It does not automatically adapt arbitrary applications or add new installed-product test results. Check the installed product version and its [configuration interfaces](../reference/cli-configuration.md); [compatibility](../agents/compatibility.md) records Agent-specific version evidence.
 
 ## Choose an entry for your task
 
@@ -17,7 +17,7 @@ Start by identifying the process that executes the task. Installing a desktop pl
 | Add sensitive-data detection or redaction | [Windows PII kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md) | Real request coverage, the effect of findings on forwarding, and plugin licensing |
 | Obtain organizational management and delivery | [Enterprise solutions](../enterprise/README.md) | Contact the team to confirm environment, pilot scope, licensing and delivery requirements |
 
-Linux/macOS wrapper examples and the Windows effective-configuration entry differ. Select by [platform and Agent scope](../agents/compatibility.md); do not exchange their policy files or apply the Windows command unchanged.
+Linux/macOS wrapper examples and the Windows effective-configuration entry differ. Check [platform conditions](../overview/linux-macos.md) and the matching [installation route](../getting-started/install.md); do not exchange their policy files or apply the Windows command unchanged.
 
 ## Identify the process boundary
 

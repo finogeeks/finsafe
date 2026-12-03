@@ -8,7 +8,7 @@ aside: false
 
 FinShield (智安盾) is an operating-system sandbox for AI agent execution processes. Its Windows integrations add file, system and desktop controls to supported Agents such as OpenCode Desktop and WorkBuddy. macOS and Linux use their own integration routes; `finsafe` is the command-line tool.
 
-Choose your [Agent integration](agents/README.md), then check [what FinShield protects by default](protection/README.md). PII detection and redaction require a supported content-inspection configuration.
+Read [FinShield capabilities and configuration](protection/README.md) to choose the controls you need. Use [Agent integration](agents/README.md) to select a supported application and connect its execution or requests to those controls. PII detection and redaction require a supported content-inspection configuration.
 
 ## Use the agents you already know
 
@@ -96,7 +96,7 @@ New to FinShield? Read [common questions](reference/faq.md): 32 questions about 
 - [Overall illustrated introduction](overview/finshield.html): security controls, records, enterprise management, and scoped evaluations.
 - [Windows introduction](overview/windows.md) and [illustrated overview](overview/windows.html): permissions, system and desktop restrictions, and sensitive-information inspection.
 - [Linux/macOS introduction](overview/linux-macos.md) and [illustrated overview](overview/linux-macos.html): platform capabilities, integration routes, and limits.
-- [Protection capabilities and platform conditions](agents/compatibility.md#protection-and-platforms): check effective configuration and actual request coverage.
+- [Protection capabilities and platform conditions](protection/README.md#product-capabilities): check product controls by platform and execution mode. Use [Agent compatibility](agents/compatibility.md) for application integration and coverage.
 
 ## PII plugin development
 

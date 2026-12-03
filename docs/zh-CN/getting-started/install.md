@@ -171,6 +171,6 @@ macOS 和 Linux 更新时，先结束受保护任务，再用同一版本的整�
 
 ## 获取帮助
 
-在 [GitHub Issues](https://github.com/finogeeks/finsafe/issues/new/choose) 反馈问题时，请提供产品版本、操作系统与 CPU 架构、Agent 名称与版本、启动入口、复现步骤、预期与实际结果，以及经过脱敏的错误文字或日志。
+在 [GitHub Issues](https://github.com/finogeeks/finsafe/issues/new/choose) 反馈问题时，请提供产品版本、操作系统与 CPU 架构、测试程序版本（接入问题另记 Agent 名称与版本）、执行入口、复现步骤、预期与实际结果，以及经过脱敏的错误文字或日志。
 
 请勿提交真实客户资料、密钥、会话令牌或完整敏感对话。敏感安全问题请通过已有 Finogeeks 支持渠道私下反馈。

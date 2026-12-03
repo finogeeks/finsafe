@@ -8,7 +8,7 @@ aside: false
 
 FinShield（智安盾）是面向 AI 智能体执行进程的操作系统级沙箱。Windows 接入可为 OpenCode Desktop、WorkBuddy 等受支持的 Agent 增加文件、系统与桌面操作控制；macOS 和 Linux 使用各自的接入方式。`finsafe` 是命令行工具的名称。
 
-先选择对应的 [Agent 接入指南](agents/README.md)，再查看[默认保护范围](protection/README.md)。PII 检测与脱敏需要支持内容检查的配置。
+先按[FinShield 能力与配置](protection/README.md)选择所需控制，再用 [Agent 接入指南](agents/README.md)确认受支持的应用，以及怎样将其执行进程或请求接入这些控制。PII 检测与脱敏需要支持内容检查的配置。
 
 ## 继续使用你熟悉的 Agent
 
@@ -96,7 +96,7 @@ finsafe demo inspector
 - [整体图解介绍](overview/finshield.html)：安全管控、运行记录、企业管理与实测对照。
 - [Windows 产品介绍](overview/windows.md)与[图解介绍](overview/windows.html)：权限、系统与桌面限制，以及敏感信息检查。
 - [Linux/macOS 产品介绍](overview/linux-macos.md)与[图解介绍](overview/linux-macos.html)：平台能力、接入方式与限制。
-- [防护能力与平台条件](agents/compatibility.md#防护能力与平台)：确认有效配置和实际请求覆盖范围。
+- [防护能力与平台条件](protection/README.md#产品能力)：按平台和执行模式查阅产品控制；应用接入与覆盖范围另见 [Agent 兼容矩阵](agents/compatibility.md)。
 
 ## PII 插件开发
 

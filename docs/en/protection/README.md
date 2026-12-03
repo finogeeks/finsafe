@@ -2,11 +2,22 @@
 
 [中文](../../zh-CN/protection/README.md) · [Documentation](../README.md)
 
-Start with your operating system, Agent form and FinShield integration. Find its default protection below, then follow the guide for the setting you want to change. Installation is covered by each [Agent integration guide](../agents/README.md).
+FinShield provides file-access, system, network/content-inspection and resource controls for protected execution. Availability depends on the operating system, product version, execution mode and host prerequisites. This guide explains those capabilities; [Agent compatibility](../agents/compatibility.md) explains which applications can connect to them and which processes or requests an integration covers.
 
-> **Check your integration first.** The public DSH and OpenCode Windows plugins default to `network.mode: host`. A “protected” plugin status does not establish website restrictions, HTTPS content inspection or PII redaction. See [Network access, exfiltration and PII](network-pii.md) for their separate configuration requirements.
+## Product capabilities
 
-## Start with your product entry
+| What you want to control | Capability guide | Conditions to check |
+| --- | --- | --- |
+| File reads and changes | [Configuration](configuration.md#file-permission-fields) | Effective path rules, preparation and platform enforcement |
+| System and desktop operations | [Windows system and desktop protection](windows-security.md) | Windows version, execution mode and effective Job/UI permissions |
+| Destinations and sensitive outgoing content | [Network access, exfiltration and PII](network-pii.md) | Network mode, supported protocol, TLS trust and actual inspection path |
+| Runtime, memory, process count and CPU | [Resource fields](configuration.md#resource-fields) | Platform, product version, execution mode and host prerequisites; these are FinSAFE controls |
+
+Test a product capability with a small program or synthetic workload in the selected protected execution mode. Agent login or a model-driven task is not required for that test. Separately, an integration test checks that the Agent's work actually reaches the protected processes or inspection path.
+
+## Integration defaults
+
+An integration selects configuration and a launch route. Its defaults describe that integration, rather than every capability of FinSAFE. The public DSH and OpenCode Windows plugins use `network.mode: host` by default; a protected status does not establish website restrictions, HTTPS inspection or PII redaction. Their bundled file rules are described below and in [Plugin defaults](defaults.md).
 
 | Integration | How this guide describes protection |
 | --- | --- |
@@ -17,7 +28,9 @@ Start with your operating system, Agent form and FinShield integration. Find its
 | Linux personal CLI | Check the selected policy and [Linux host prerequisites](../getting-started/install.md#linux). Personal CLI `run` was measured on 2026-12-03 in Docker; keep helper/shim from the same archive. Agent CLIs were not tested. Limits: [Linux record](../reference/linux-verification-2026-12-03.md) |
 | Managed / SaaS deployment, on any platform | Confirm the delivered entry, policy ownership and recording scope through [enterprise solutions](../enterprise/README.md); personal defaults do not establish tenant isolation or service behavior |
 
-## Compare protection by platform
+## Recorded configurations and results by platform {#compare-protection-by-platform}
+
+The following snapshots preserve integration defaults and observed product tests. They are evidence for the named configurations, not a product-support matrix or a requirement to test every capability through an Agent. See the capability guides above for settings and platform conditions; Agent-specific observations establish only the named integration coverage.
 
 Windows defaults below refer only to **DSH and OpenCode 0.11.85 bundled configurations**, reviewed on 2026-12-03. macOS personal-CLI cells were measured the same day against the public v0.11.85 archive (executable **finsafe 0.11.48**). Linux personal-CLI `run` cells were measured the same day in privileged Docker Desktop against the matching linux-x64 archive (also **finsafe 0.11.48**). There is still no shared default policy for every Agent. **Unverified** means a check is missing, not that a feature is known to be unsupported. Each row links to its detailed guide.
 
@@ -29,7 +42,7 @@ Windows defaults below refer only to **DSH and OpenCode 0.11.85 bundled configur
 | [Processes and tools](../agents/compatibility.md) | Protected Host and controlled tools; Desktop Main and independent services excluded. | `run` confines the launched program; `self-confine` execs the broker. Codex 0.152.0 completed file tools through host-network `run`. `finsafe hermes` launched Hermes 0.21.0 under Seatbelt. Host UI, browsers and MCP services stay outside. | `run` used `linux-desktop-isolated` / bubblewrap. `self-confine` fail-closed (`landlock policy was only partially enforced`). Agent CLIs were not tested. |
 | [Desktop and devices](windows-security.md) | AppContainer and effective Job/UI settings; same-desktop capture limits remain. | Windows Job/UI unsupported. `finsafe --visual` is a local loopback web UI, not desktop-capture control. Camera/microphone not tested. | Windows Job/UI unsupported. Camera/microphone not tested. |
 | [Records](../architecture/inspector.md) | Inspector path and retention settings required; protected status alone establishes no content recording. | `run --json` records Seatbelt backend, digest, timeout and inner errors. `--audit` / `explain` did not classify an observed filesystem EPERM. Complete conversation recording and Windows Inspector UI unverified. | `run --json` records bubblewrap backend and digest. `explain` found no classified denials. Complete conversation recording and Windows Inspector UI unverified. |
-| [Resource limits](configuration.md#resource-fields) | Timeout, memory and process fields default to `max`; CPU enforcement needs verification. | `timeout_ms` killed a short `run`. `memory_max`, `pids_max` and `cpu_max` were accepted in YAML and not enforced. Linux cgroup quotas do not apply. | `timeout_ms` killed a short `run`. `memory_max: 32M` exited 137; `pids_max: 2` could not fork; `cpu_max` ~10% throttled a 2 s busy loop. OverlayFS helper probe failed on this host. |
+| [Resource limits](configuration.md#resource-fields) | Timeout, memory and process fields default to `max`; CPU enforcement needs verification. | `timeout_ms` killed a short `run`. Memory and process-count probes exceeded the configured values. The demo health interface reported CPU as unenforced; CPU quota was not measured. Linux cgroup quotas do not apply. | `timeout_ms` killed a short `run`. `memory_max: 32M` exited 137; `pids_max: 2` could not fork; `cpu_max` ~10% throttled a 2 s busy loop. OverlayFS helper probe failed on this host. |
 | [Stopping and cleanup](../getting-started/install.md) | Follow integration procedures; no file undo or third-party credential revocation. | `timeout_ms` stops that `run`. SIGTERM to the wrapper left the child running (reparented to PID 1). End tasks before package removal. | `timeout_ms` stops that `run`. SIGTERM to the wrapper left the child running. End tasks before package removal. |
 
 ### What the evidence establishes
@@ -77,15 +90,15 @@ Content inspection must first cover the actual request. After a finding, `warnin
 - [Windows system and desktop protection](windows-security.md): Job/UI groups, low-level APIs, process and registry access, compatibility tradeoffs and verification limits.
 - [Network access, exfiltration and PII](network-pii.md): permitted destinations, inspection, warnings, blocking, approval and redaction.
 
-A field in a file, an editable control, and an effective setting are different facts. Configuration entry points that are not available are not presented as current user features.
+A product capability, the interface used to configure it, and an effective setting are separate facts. A plugin without a UI control can still use a product capability through another supported configuration interface; check the documented version and execution mode.
 
 ## Verify your protection
 
-Scope: user verification of current protection. Input: the current Agent, version and test configuration. Output: actual allowed and denied results, preserving original errors. This flow does not change product authorization.
+Scope: user verification of current protection. Input: the product/platform versions, execution mode, test program and effective configuration. For integration tests, also record the Agent and launch route. Output: actual allowed and denied results, preserving original errors. This flow does not change product authorization.
 
 ```mermaid
 flowchart TD
-    A[Identify Agent and integration] --> B[Check actual protection and effective configuration]
+    A[Identify capability and execution mode] --> B[Check actual protection and effective configuration]
     B --> C[Test allowed and denied operations with owned fixtures]
     C --> D[Check actual file results and forwarded content]
     D --> E[Record versions, configuration and results]

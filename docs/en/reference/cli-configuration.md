@@ -4,7 +4,7 @@
 
 A setting absent from the interface may still have a supported CLI entry. An accepted CLI value does not prove that the current process changed. This page explains how to choose public entries, place arguments and verify activation. It is an entry to existing public commands and fields, not an exhaustive option list for every platform and subcommand.
 
-**Scope:** the Windows personal edition's effective-configuration entry, published Windows Job/UI options and PII integration settings. See [platform and Agent scope](../agents/compatibility.md) for Linux/macOS policy formats and runtime requirements. Check the installed version's help for option availability; help alone does not replace entry-specific support information and verification.
+**Scope:** the Windows personal edition's effective-configuration entry, published Windows Job/UI options and PII integration settings. See [Linux/macOS platform conditions](../overview/linux-macos.md) and the matching [installation route](../getting-started/install.md) for policy and runtime requirements; Agent-specific routes are in the [compatibility matrix](../agents/compatibility.md). Check the installed version's help for option availability; help alone does not replace entry-specific support information and verification.
 
 ## Classify an option before using it
 

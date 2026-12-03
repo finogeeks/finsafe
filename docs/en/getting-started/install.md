@@ -169,6 +169,6 @@ On macOS and Linux, end protected tasks before replacing the extracted directory
 
 ## Get help
 
-When opening a [GitHub Issue](https://github.com/finogeeks/finsafe/issues/new/choose), include the product version, OS and CPU architecture, Agent name/version, launch entry, reproduction steps, expected and actual results, and redacted errors or logs.
+When opening a [GitHub Issue](https://github.com/finogeeks/finsafe/issues/new/choose), include the product version, OS and CPU architecture, test-program version (Agent name/version for integration issues), execution entry, reproduction steps, expected and actual results, and redacted errors or logs.
 
 Do not submit customer information, keys, session tokens, or complete sensitive conversations. Report sensitive security issues privately through your existing Finogeeks support channel.

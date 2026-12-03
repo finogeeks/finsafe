@@ -165,14 +165,32 @@ Windows 的 Job/UI 与初始桌面使用受支持版本的 CLI 启动参数，�
 
 ## 资源字段
 
-| 字段 | 作用与公开默认状态 |
-| --- | --- |
-| `resources.timeout_ms` | 运行时限；公开插件快照为 `max`，没有用此字段设置有限时限 |
-| `resources.memory_max` | 内存上限；快照为 `max`，不能宣传成已设置某个固定内存配额 |
-| `resources.pids_max` | 进程数上限；快照为 `max`，不能宣传成默认只允许一个进程 |
-| `resources.cpu_max` | CPU 配额字段；快照保留 `100000 100000`。执行方式依平台与版本，不能把 Linux 的配额解释直接当成已验证的 Windows 插件行为 |
+运行时限、内存、进程数和 CPU 限制属于 FinSAFE 的能力。Agent 兼容性是另一个问题：接入需要让目标负载进入相应执行边界。选择资源控制时，应按平台、产品版本、执行模式和主机前提判断。
 
-这些字段的出现不证明插件界面已经提供对应滑块或输入框。改变平台资源行为属于实际产品配置变更，需使用所安装版本支持的入口，并验证结果。
+| 字段 | 作用 |
+| --- | --- |
+| `resources.timeout_ms` | 运行时限；有限值以毫秒计 |
+| `resources.memory_max` | 内存上限；接受的单位与执行效果按所选平台／版本确认 |
+| `resources.pids_max` | 进程数上限 |
+| `resources.cpu_max` | CPU 配额；其他平台不能直接套用 Linux 配额语义 |
+
+### 平台证据
+
+下列结果引用 2026-12-03 的公开 [macOS](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261) 和 [Linux](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7373101907) 报告，本页未重新测试。两者均使用 **v0.11.85** 归档中的 **0.11.48** 可执行文件。
+
+| 平台／执行模式 | 已报告结果 | 范围与前提 |
+| --- | --- | --- |
+| Windows | 本节没有有限配额的执行测试 | 需核对已安装版本与执行模式；下文随包默认值仅是配置证据 |
+| macOS 个人 CLI `run` | `timeout_ms: 1500` 结束了 `sleep 5`；80 MiB 分配超过了 `memory_max: 32M`，`pids_max: 2` 下仍能启动三个额外进程。演示健康接口将 CPU 报告为未强制执行，未声称测量了 CPU 配额 | macOS 26.6.1 arm64、Seatbelt；Linux cgroup 配额不适用 |
+| Linux 个人 CLI `run` | 超时结束了 `sleep 5`；`memory_max: 32M` 下分配 80 MiB 的内部退出码为 137；`pids_max: 2` 阻止 fork；`cpu_max: 10000 100000` 降低了有界忙循环的计数 | 特权 Docker Desktop linuxkit、Ubuntu 24.04.5、Apple Silicon 上模拟 amd64、cgroup v2 可用；不代表所有 Linux 主机验收 |
+
+资源测试可以使用有界的等待、内存分配、派生进程或 CPU 负载，无需 Agent 或模型账号。记录有效值、受控进程／任务范围、错误或终止结果，以及剩余子进程。这些观察不能确定所有进程树、会话或调度任务的清理契约。托管／SaaS 的租户并发和主机调度预算需要单独说明与证据。
+
+### Windows 插件默认值
+
+公开 DSH 和 OpenCode Candidate 快照的 `timeout_ms`、`memory_max`、`pids_max` 为 `max`，这些字段未设置有限配额。`cpu_max` 保留 `'100000 100000'`，字段存在不能证明 Windows CPU 限制生效。这些是接入默认值，不是 FinSAFE 的全局默认值。配置来源和核对日期见[插件默认防护](defaults.md)。
+
+插件没有滑块，不表示产品没有该能力。应使用所安装平台和执行模式已说明的配置接口，并验证效果。资源限制本身不能证明存在模型 Token、外部 API 调用或金额预算控制；本节没有提供这些预算控制的操作说明。
 
 ## 保存之后怎样生效
 

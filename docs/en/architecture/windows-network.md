@@ -46,7 +46,7 @@ WFP does not turn HTTPS into model-request text. The proxy handles supported con
 
 ## How to verify network restrictions
 
-Use a receiver you control and synthetic content. Record FinShield, Agent and Windows versions, the launch entry and effective network mode. Then check each path:
+Use a receiver you control and synthetic content. Record FinShield, test-client and Windows versions, the execution entry and effective network mode. For an Agent integration test, also identify the Agent and actual request path. Then check each path:
 
 | Test | Evidence to retain |
 | --- | --- |

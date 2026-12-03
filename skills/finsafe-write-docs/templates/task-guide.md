@@ -12,7 +12,8 @@ are author notes, not published content. Localize the finished page naturally.
 
 ## Before you start
 
-{Applicable product/Agent entry, platform, and version. Required installation,
+{Applicable product execution entry, platform, and version; Agent details only
+when the task concerns an Agent integration. Required installation,
 permissions, and inputs. State any consequence that matters before execution.}
 
 ## {Perform the task}
