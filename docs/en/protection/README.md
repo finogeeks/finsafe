@@ -2,7 +2,7 @@
 
 [中文](../../zh-CN/protection/README.md) · [Documentation](../README.md)
 
-FinShield adds file, system, device-privacy and desktop-interaction boundaries to protected Agent execution processes. This guide explains **what is protected by default, what remains allowed, what configuration changes, and how to check the result**. Installation is covered by each [Agent integration guide](../agents/README.md).
+Start with your operating system, Agent form and FinShield integration. Find its default protection below, then follow the guide for the setting you want to change. Installation is covered by each [Agent integration guide](../agents/README.md).
 
 > **Check your integration first.** The public DSH and OpenCode Windows plugins default to `network.mode: host`. A “protected” plugin status does not establish website restrictions, HTTPS content inspection or PII redaction. See [Network access, exfiltration and PII](network-pii.md) for their separate configuration requirements.
 
@@ -13,11 +13,34 @@ FinShield adds file, system, device-privacy and desktop-interaction boundaries t
 | DSH / OpenCode Desktop Windows integration plugins | Default file boundaries and system / desktop protection from the public bundled configurations; networking defaults to `host` |
 | Windows FinShield configurations with content inspection and PII developer integration | Check the effective proxy, TLS, permitted destinations and detector settings; a developer example is not an integration-plugin default |
 | WorkBuddy, Hermes, Codex, Claude and other entries | Check their own [compatibility scope](../agents/compatibility.md); do not apply DSH / OpenCode defaults to them |
-| Linux / macOS CLI | Use the platform's policy and host capabilities; Windows plugin configuration and desktop results do not transfer directly |
+| macOS personal CLI | Use the selected Seatbelt policy and [macOS installation entry](../getting-started/install.md#macos); current Agent examples need installed-version verification |
+| Linux personal CLI | Check the selected policy and [Linux host prerequisites](../getting-started/install.md#linux); Windows plugin defaults do not apply |
+| Managed / SaaS deployment, on any platform | Confirm the delivered entry, policy ownership and recording scope through [enterprise solutions](../enterprise/README.md); personal defaults do not establish tenant isolation or service behavior |
 
-## What default protection provides
+## Compare protection by platform
 
-These examples require a FinShield protected launch and depend on the actual version, effective configuration and authorization.
+Windows defaults below refer only to **DSH and OpenCode 0.11.85 bundled configurations**, reviewed on 2026-12-03. macOS and Linux cells describe the documented CLI mechanisms; this review establishes neither a shared default policy nor fresh installed-Agent acceptance on those platforms. **Unverified** means a check is missing, not that a feature is known to be unsupported. Each row links to its detailed guide.
+
+| What you want to control | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| [File access](defaults.md) | Writable baseline; listed paths denied/read-only. Changes need a supported [configuration entry](configuration.md). | Selected Seatbelt path policy; common defaults unverified. [Conditions](../overview/linux-macos.md). | Selected filesystem/Landlock policy; common defaults unverified. [Host conditions](../overview/linux-macos.md). |
+| [Network egress and PII](network-pii.md) | Host network by default. Proxy/TLS/PII require separate supported configuration and request-path checks. | Controlled egress is optional; per-Agent defaults and request coverage unverified here. | Controlled egress is optional; per-Agent defaults and request coverage unverified here. |
+| [Credential files](defaults.md) | Listed directories denied by default; custom locations need rules. | Actual paths depend on selected policy; credential injection unverified for this entry. | Actual paths depend on selected policy; credential injection unverified for this entry. |
+| [Processes and tools](../agents/compatibility.md) | Protected Host and controlled tools; Desktop Main and independent services excluded. | Program launched through Seatbelt; independent services need separate checks. | Launched program's namespaces and applicable syscall rules; independent services need separate checks. |
+| [Desktop and devices](windows-security.md) | AppContainer and effective Job/UI settings; same-desktop capture limits remain. | Windows Job/UI unsupported; equivalent desktop/device coverage unverified. | Windows Job/UI unsupported; equivalent desktop/device coverage unverified. |
+| [Records](../architecture/inspector.md) | Inspector path and retention settings required; protected status alone establishes no content recording. | Entry/source-dependent; complete conversation recording and equivalent Windows UI unverified. | Entry/source-dependent; complete conversation recording and equivalent Windows UI unverified. |
+| [Resource limits](configuration.md#resource-fields) | Timeout, memory and process fields default to `max`; CPU enforcement needs verification. | Documented short-task limits; defaults unverified. Linux cgroup quotas do not apply. | Documented cgroup v2 quotas and task limits; host delegation required, defaults unverified. |
+| [Stopping and cleanup](../getting-started/install.md) | Follow integration procedures; no file undo or third-party credential revocation. | End tasks before package removal; retained files and credentials need separate handling. | End tasks before package removal; retained files and credentials need separate handling. |
+
+### What the evidence establishes
+
+Check Windows defaults against the versioned [DSH configuration](https://github.com/finogeeks/finsafe/blob/febda2c1fec68bee6405d1363c83a6df6578c4c5/integrations/dsh/windows/policy/candidate.yaml) and [OpenCode configuration](https://github.com/finogeeks/finsafe/blob/febda2c1fec68bee6405d1363c83a6df6578c4c5/integrations/opencode/windows/policy/candidate.yaml). These are configuration sources, not a new installed-Agent test. The [platform overview](../overview/linux-macos.md) explains macOS and Linux mechanisms; the [compatibility matrix](../agents/compatibility.md) identifies entries and recorded versions.
+
+A field or implementation explains how a feature works. A release and supported entry establish how users obtain it. A test establishes what happened with named versions, settings and operations. Check all three before treating a capability as verified in your environment. Existing [evaluation records](../agents/compatibility.md#evidence-and-updates) retain their original scope and test dates.
+
+## What Windows plugin defaults provide
+
+These DSH / OpenCode Windows examples require a protected launch and the matching effective configuration and authorization. They do not describe other integrations' defaults.
 
 | Concern | Protection | Boundary to understand |
 | --- | --- | --- |

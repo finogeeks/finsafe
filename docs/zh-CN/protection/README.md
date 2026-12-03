@@ -2,7 +2,7 @@
 
 [English](../../en/protection/README.md) · [文档首页](../README.md)
 
-FinShield 为受保护的 Agent 执行进程增加文件、系统、设备隐私和桌面交互边界。本页解释**默认保护哪些内容、哪些操作仍然允许、配置会改变什么，以及怎样确认实际效果**。安装方法见各 [Agent 接入指南](../agents/README.md)。
+先确认你的操作系统、Agent 形态和 FinShield 接入方式。在下表找到默认防护，再打开你想调整的设置指南。安装方法见各 [Agent 接入指南](../agents/README.md)。
 
 > **先确认接入方式。** 公开的 DSH 和 OpenCode Windows 插件默认使用 `network.mode: host`。插件显示“已受保护”，不表示已经启用网站访问限制、HTTPS 内容检查或 PII 脱敏。网络与 PII 的独立配置条件见[网络访问、外泄与 PII](network-pii.md)。
 
@@ -13,11 +13,34 @@ FinShield 为受保护的 Agent 执行进程增加文件、系统、设备隐私
 | DSH／OpenCode Desktop 的 Windows 接入插件 | 按公开随包配置说明默认文件边界及系统／桌面防护；网络默认为 `host` |
 | 支持内容检查的 Windows FinShield 配置及 PII 开发集成 | 按有效配置检查代理、TLS、允许目标和检测器；不能把开发示例当成接入插件默认值 |
 | WorkBuddy、Hermes、Codex、Claude 等其他入口 | 先核对各自[兼容范围](../agents/compatibility.md)，不直接套用 DSH／OpenCode 的默认配置 |
-| Linux／macOS CLI | 使用对应平台的策略和主机能力；Windows 插件配置格式与桌面防护结果不直接适用 |
+| macOS 个人 CLI | 使用所选 Seatbelt 策略及 [macOS 安装入口](../getting-started/install.md#macos)；当前 Agent 示例仍需安装版本验证 |
+| Linux 个人 CLI | 核对所选策略与 [Linux 主机条件](../getting-started/install.md#linux)；Windows 插件默认值不适用 |
+| 各平台的托管／SaaS 部署 | 通过[企业方案](../enterprise/README.md)确认实际交付入口、策略管理和记录范围；个人版默认值不能说明租户隔离或服务行为 |
 
-## 默认防护能带来什么
+## 按平台查看防护范围
 
-以下场景需从 FinShield 的受保护入口运行，并以实际版本、有效配置和授权为准。
+下表 Windows 默认值只指 **DSH 和 OpenCode 0.11.85 随包配置**，于 2026-12-03 核对。macOS、Linux 两列按已有文档说明 CLI 机制；本次没有确认这两个平台共用的默认策略，也没有新增已安装 Agent 的验收。**未验证** 表示缺少相应检查，不等于已知不支持。每行链接提供具体说明。
+
+| 你想控制什么 | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| [文件访问](defaults.md) | 默认可写，列出的目录禁止或只读；调整需用受支持的[配置入口](configuration.md)。 | 按所选 Seatbelt 路径策略，统一默认值未验证。见[平台条件](../overview/linux-macos.md)。 | 按所选文件系统／Landlock 策略，统一默认值未验证。见[主机条件](../overview/linux-macos.md)。 |
+| [网络外发与 PII](network-pii.md) | 默认宿主网络；代理、TLS、PII 需另行配置并检查实际请求路径。 | 受控出口为可选能力；逐个 Agent 的默认值和请求覆盖未验证。 | 受控出口为可选能力；逐个 Agent 的默认值和请求覆盖未验证。 |
+| [凭据文件](defaults.md) | 默认禁止列出的目录；自定义位置需另设规则。 | 实际路径按所选策略；此入口的凭据注入未验证。 | 实际路径按所选策略；此入口的凭据注入未验证。 |
+| [进程与工具](../agents/compatibility.md) | 保护 Host 及受控工具；不包含桌面 Main 和独立服务。 | 通过 Seatbelt 启动的程序；独立服务需另查。 | 启动程序的命名空间及适用系统调用规则；独立服务需另查。 |
+| [桌面与设备](windows-security.md) | AppContainer 与生效的 Job/UI 设置；仍有同桌面截屏限制。 | 不支持 Windows Job/UI；同等桌面或设备覆盖未验证。 | 不支持 Windows Job/UI；同等桌面或设备覆盖未验证。 |
+| [运行记录](../architecture/inspector.md) | 需有 Inspector 请求路径和保留设置；保护状态不能证明已记录内容。 | 依赖入口及数据来源；完整对话记录、同等 Windows 界面未验证。 | 依赖入口及数据来源；完整对话记录、同等 Windows 界面未验证。 |
+| [资源限制](configuration.md#资源字段) | 时限、内存、进程数字段默认 `max`；CPU 执行效果需验证。 | 文档说明短任务时限，默认值未验证；Linux cgroup 配额不适用。 | 文档说明 cgroup v2 配额和任务时限，需主机委派；默认值未验证。 |
+| [停止与清理](../getting-started/install.md) | 按集成流程操作；不撤销文件改动或第三方凭据。 | 删程序包前先结束任务；留存文件和凭据需分别处理。 | 删程序包前先结束任务；留存文件和凭据需分别处理。 |
+
+### 这些依据能说明什么
+
+Windows 默认值可在固定版本的 [DSH 配置](https://github.com/finogeeks/finsafe/blob/febda2c1fec68bee6405d1363c83a6df6578c4c5/integrations/dsh/windows/policy/candidate.yaml)和 [OpenCode 配置](https://github.com/finogeeks/finsafe/blob/febda2c1fec68bee6405d1363c83a6df6578c4c5/integrations/opencode/windows/policy/candidate.yaml)中核对。这些是配置依据，不是一次新的 Agent 安装测试。[平台介绍](../overview/linux-macos.md)解释 macOS 和 Linux 机制；[兼容矩阵](../agents/compatibility.md)列出已有入口和记录中的版本。
+
+有字段或实现，说明功能怎样工作；有发布版本和受支持入口，说明用户怎样获得它；有测试记录，才说明指定版本、设置和操作下发生了什么。判断自己的环境是否已经验证时，要一起看这三层。[已有测评](../agents/compatibility.md#证据与更新)仍保留原来的条件和测试日期。
+
+## Windows 插件的默认防护能带来什么
+
+以下 DSH／OpenCode Windows 场景需从受保护入口运行，并核对相应的有效配置和授权。这些不是其他集成的默认值。
 
 | 你关心的事 | 防护作用 | 仍需知道的边界 |
 | --- | --- | --- |
