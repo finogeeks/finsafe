@@ -145,6 +145,8 @@ Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按
 
 ## 验证授权范围
 
+测试文件准备、各平台入口核对、网络测试和证据采集见[验证你的防护是否生效](../protection/verify.md)。[证据索引](../reference/verification.md)列出 Windows、macOS 与 Docker-Linux 带日期结果，以及剩余的原生 Linux／其他 Agent 缺口。
+
 使用专用测试目录和测试文件，按实际授权范围验证：
 
 | 范围 | 测试方式 | 预期 |

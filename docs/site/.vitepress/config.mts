@@ -29,6 +29,7 @@ function sections(language: 'en' | 'zh-CN') {
       item('Compatibility', '兼容范围', 'agents/compatibility'),
       { text: zh ? '防护与配置' : 'Protection settings', collapsed: true, items: [
         item('Protection guide', 'FinShield 防护什么', 'protection/'),
+        item('Protection self-check', '防护自检', 'protection/verify'),
         item('Plugin defaults', '插件默认防护', 'protection/defaults'),
         item('Configuration', '配置项作用与生效', 'protection/configuration'),
         item('Windows protection', 'Windows 系统与桌面防护', 'protection/windows-security'),
@@ -64,6 +65,7 @@ function sections(language: 'en' | 'zh-CN') {
     { ...item('Resources', '资源与支持', 'reference/'),
       activeMatch: `^${prefix}reference/(?!faq(?:\\.html)?$|cli-configuration(?:\\.html)?$)`, items: [
       item('Reference', '参考资料', 'reference/'),
+      item('Verification evidence', '验证与性能证据', 'reference/verification'),
       item('Release history', '版本记录', 'reference/changelog'),
       item('Technical archive', '产品机制与测评资料（历史）', 'reference/whitepaper'),
       item('Contributing', '参与贡献', 'reference/contributing'),
