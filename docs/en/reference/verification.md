@@ -103,6 +103,8 @@ The [December 3 macOS verification record](macos-verification-2026-12-03.md) add
 
 `--audit`/`explain` still did not classify the observed filesystem EPERM. Wrapper SIGTERM left `/bin/sleep` running. Device recording was not authorized.
 
+A later trial on that host measured configuration activation: saving a wrapper YAML did not change an already running `run` process; a new `run` or `self-confine` compiled a new `digest=` and then denied the target write with `Operation not permitted`. Authenticated Codex 0.152.0 host-network `exec` produced the same Agent-visible result. Isolated invalid YAML returned wrapper exit 2. See the [macOS record](macos-verification-2026-12-03.md#configuration-activation) and [CLI activation](../protection/configuration.md#personal-cli-on-macos-and-linux).
+
 ### Linux personal-CLI on Docker Desktop linuxkit
 
 The [December 3 Linux verification record](linux-verification-2026-12-03.md) used privileged Docker Desktop 29.7.2, Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon, public v0.11.85 linux-x64 archive containing `finsafe 0.11.48`. A Lima Ubuntu image download did not finish; this is not native Landlock acceptance.
@@ -116,12 +118,14 @@ The [December 3 Linux verification record](linux-verification-2026-12-03.md) use
 | Agent | No Linux Agent CLI. Advertised `finsafe codex` fail-closed on Landlock. Local `privacy verify` rewrote the synthetic resident-ID sample |
 | Defined 1 MiB workload | Ten measured runs: median 0.017904 s ordinary, 0.343637 s protected; every digest matched. Do not quote as native x86_64 overhead |
 
+A later trial on that guest measured configuration activation: saving a wrapper YAML did not change an already running `run` process; a new `run` denied the target write with `Read-only file system`. Undeclared reads still succeeded. Every `self-confine` launch fail-closed with `landlock policy was only partially enforced`. Isolated invalid YAML returned wrapper exit 2. No Linux Agent CLI. See the [Linux record](linux-verification-2026-12-03.md#configuration-activation).
+
 ### Remaining platform and managed-entry checks
 
 | Entry | Evidence status in this inventory | Remaining gap |
 | --- | --- | --- |
-| macOS CLI / selected Agent | Personal-CLI plus Codex host-network complete-Agent and performance recorded above. `finsafe codex` privacy-guard TLS failed. Hermes login still missing | Other Agents, two owned remote destinations, and a trusted-CA privacy-guard path need their own records |
-| Linux CLI / selected Agent | Docker linuxkit personal-CLI, PII component and performance recorded, with undeclared-read and `self-confine` limits | Native Landlock/seccomp host and a Linux Agent CLI remain unexecuted |
+| macOS CLI / selected Agent | Personal-CLI plus Codex host-network complete-Agent, performance and configuration activation recorded above. `finsafe codex` privacy-guard TLS failed. Hermes login still missing | Other Agents, two owned remote destinations, and a trusted-CA privacy-guard path need their own records |
+| Linux CLI / selected Agent | Docker linuxkit personal-CLI, PII component, performance and `run` configuration activation recorded, with undeclared-read and `self-confine` limits | Native Landlock/seccomp host and a Linux Agent CLI remain unexecuted |
 | Desktop/plugin combinations on either platform | No acceptance inferred from Windows or generic CLI examples | Identify the delivered entry first; record unsupported combinations with a source, and unknown combinations as unverified |
 | Managed / SaaS | No service-specific acceptance record included here | Establish delivered administration, execution and evidence interfaces before selecting tests |
 

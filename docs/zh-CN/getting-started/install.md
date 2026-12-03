@@ -143,6 +143,10 @@ finsafe hermes
 
 Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按诊断结果和该版本的发行说明完成主机准备，再通过该版本支持的 FinShield 入口运行。命令行检查通过不能代替实际任务验证。2026-12-03 在特权 Docker Desktop 的 Ubuntu 24.04.5 客户机（内核 7.0.12-linuxkit）上，bubblewrap 0.9.0 与 cgroup 可用，但没有 Landlock，seccomp 功能探测失败。没有 Landlock 时，未声明的自定义凭据路径仍可读。Docker-on-Mac 不是原生 Linux 服务器测量。未测 Agent CLI。
 
+## 修改设置之后
+
+通过[平台与入口生效表](../protection/configuration.md#选择生效流程)确认所选配置、所需授权和重启／刷新操作。Windows 准备流程与 macOS、Linux 启动时选择策略的流程不同。依赖新规则前，确认实际执行进程已采用变更；只保存或新建聊天还不够。同页说明[提示要求批准什么](../protection/configuration.md#每次确认是在批准什么)，以及[应用失败后的恢复](../protection/configuration.md#应用失败后怎样处理)。
+
 ## 验证授权范围
 
 测试文件准备、各平台入口核对、网络测试和证据采集见[验证你的防护是否生效](../protection/verify.md)。[证据索引](../reference/verification.md)列出 Windows、macOS 与 Docker-Linux 带日期结果，以及剩余的原生 Linux／其他 Agent 缺口。

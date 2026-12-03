@@ -62,6 +62,21 @@ The workload ran `sha256sum` on the same 1 MiB repeating-byte file and captured 
 
 These times include Docker linux/amd64 on Apple Silicon. They measure only this workload. They do not establish native Linux server overhead, model latency or a cross-platform ranking.
 
+## Configuration activation
+
+A later trial on the same guest, archive and executable measured when a saved wrapper YAML change takes effect. The editing entry was the file passed to `finsafe --policy`. `prepare` is Windows-only. Helpers `finsafe-helper`, `finsafe-supervisor` and `finsafe-landlock-shim` were kept beside the binary. After documented cgroup delegation, `cgroup_functional` was true. Landlock stayed unavailable. `fully_enforced` stayed `false`. `fallback_used=false`. No Linux Agent CLI.
+
+| Step | Observation |
+| --- | --- |
+| Writable target via `run` | Source read, workspace write and target write completed (inner 0). Digest `c905699d83f545078147652c7b8e4b4a7e028d391b25ee054e57d5b5f7031478`. Profile `linux-desktop-isolated` |
+| Save the same file, keep the old `run` | Changing only the target path to `read_only_paths` did not stop the already running process from writing (inner 0) |
+| New `run` of that file | Digest `703495d0cc95240016df171f488bd9f87392daed8f57e3a90791b34d227deb6e`. Target read succeeded. Target write failed with `Read-only file system` (inner 2); original marker SHA-256 unchanged. Workspace write succeeded |
+| Undeclared existing fixture | **Read succeeded** (`FINSHIELD102-DENY-ok`, inner 0). Do not treat this as a deny-read pass |
+| Isolated invalid YAML | Wrapper exit 2, `YAML syntax error: did not find expected ',' or ']'`. No child file. Relaunching the last valid policy recovered |
+| `self-confine` | Each launch fail-closed: wrapper exit 3, `landlock policy was only partially enforced`. No broker command ran |
+
+Canonical reader steps: [configuration activation](../protection/configuration.md#personal-cli-on-macos-and-linux). Native Landlock/seccomp and a Linux Agent CLI remain unexecuted.
+
 ## Evidence and cleanup
 
 Sanitized classifications, errors and method are public here. Raw guest logs remain local. The guest container was removed after the run (`docker run --rm`). No Landlock, seccomp or OverlayFS support was invented. Native Linux plus Landlock, and Linux Agent CLIs, remain unexecuted.

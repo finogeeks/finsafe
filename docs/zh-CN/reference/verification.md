@@ -103,6 +103,8 @@
 
 `--audit`／`explain` 仍未归类已观察到的文件系统 EPERM。wrapper 收到 SIGTERM 后 `/bin/sleep` 仍存活。未授权设备录制。
 
+同一主机后续试验测量了配置生效：保存 wrapper YAML 不会改变已经运行的 `run` 进程；新的 `run` 或 `self-confine` 会编译新的 `digest=`，随后以 `Operation not permitted` 拒绝目标写入。已登录 Codex 0.152.0 的 host-network `exec` 得到同样的 Agent 可见结果。隔离的无效 YAML 返回 wrapper 退出码 2。见 [macOS 记录](macos-verification-2026-12-03.md#配置生效) 与 [CLI 生效](../protection/configuration.md#macos-与-linux-个人-cli)。
+
 ### Linux 在 Docker Desktop linuxkit 上的个人 CLI
 
 [12 月 3 日 Linux 验证记录](linux-verification-2026-12-03.md)使用特权 Docker Desktop 29.7.2、Ubuntu 24.04.5、内核 7.0.12-linuxkit、Apple Silicon 上的 linux/amd64，公开 v0.11.85 linux-x64 归档内的 `finsafe 0.11.48`。Lima Ubuntu 镜像下载未完成；这不是原生 Landlock 验收。
@@ -116,12 +118,14 @@
 | Agent | 无 Linux Agent CLI。宣传入口 `finsafe codex` 在 Landlock 上失败关闭。本地 `privacy verify` 改写了合成居民身份证样本 |
 | 明确定义的 1 MiB 任务 | 各测十次：普通中位数 0.017904 秒，受保护 0.343637 秒；摘要全部匹配。不得当作原生 x86_64 开销引用 |
 
+同一客户机后续试验测量了配置生效：保存 wrapper YAML 不会改变已经运行的 `run` 进程；新的 `run` 以 `Read-only file system` 拒绝目标写入。未声明读取仍成功。每一次 `self-confine` 都以 `landlock policy was only partially enforced` fail-closed。隔离的无效 YAML 返回 wrapper 退出码 2。无 Linux Agent CLI。见 [Linux 记录](linux-verification-2026-12-03.md#配置生效)。
+
 ### 其余平台与托管入口检查
 
 | 入口 | 本次清单中的证据状态 | 剩余缺口 |
 | --- | --- | --- |
-| macOS CLI／指定 Agent | 上述个人 CLI，以及 Codex host 网络完整 Agent 与性能。`finsafe codex` privacy-guard TLS 失败。Hermes 仍未登录 | 其他 Agent、两个自有远端目标、以及信任 CA 的 privacy-guard 路径需各自记录 |
-| Linux CLI／指定 Agent | 已记录 Docker linuxkit 个人 CLI、PII 组件和性能，含未声明读取与 `self-confine` 限制 | 原生 Landlock／seccomp 主机和 Linux Agent CLI 仍未执行 |
+| macOS CLI／指定 Agent | 上述个人 CLI，以及 Codex host 网络完整 Agent、性能与配置生效。`finsafe codex` privacy-guard TLS 失败。Hermes 仍未登录 | 其他 Agent、两个自有远端目标、以及信任 CA 的 privacy-guard 路径需各自记录 |
+| Linux CLI／指定 Agent | 已记录 Docker linuxkit 个人 CLI、PII 组件、性能和 `run` 配置生效，含未声明读取与 `self-confine` 限制 | 原生 Landlock／seccomp 主机和 Linux Agent CLI 仍未执行 |
 | 两个平台上的桌面／插件组合 | 不从 Windows 或通用 CLI 示例推断验收通过 | 先确认交付入口；不支持需附依据，未知组合记为未验证 |
 | 托管／SaaS | 本页未收录服务专属验收记录 | 选择测试前确认已交付的管理、执行及证据接口 |
 

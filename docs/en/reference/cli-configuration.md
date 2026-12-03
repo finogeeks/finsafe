@@ -62,18 +62,7 @@ There is no universal rule that CLI arguments override YAML. Identify whether th
 
 ## From saved configuration to active behavior
 
-This diagram covers configuration stages in the public PII workflow. Input is the selected Candidate; output is content settings used for subsequent requests. It does not replace authorization needed for file permissions, TLS trust or network-scope changes.
-
-```mermaid
-flowchart LR
-    C[Save selected Candidate] --> M[Materialize matching Effective]
-    M --> A[Authorize or refresh as the change requires]
-    A --> V[Verify subsequent real operations]
-```
-
-The PII example script backs up and replaces the complete network configuration, then invokes existing materialization and Inspector refresh. Saving, materialization and refresh can fail separately; do not report all three as success. Refresh affects subsequently processed requests, while in-flight requests keep their previous settings. See the [redactor example](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md) for full steps and recovery limits.
-
-Do not manually edit generated `effective.yaml` in place of the configuration workflow. Do not replace a narrower destination scope with the example's broad endpoint settings.
+Follow the [platform and entry activation workflow](../protection/configuration.md#choose-the-activation-workflow). It separates saved input, generated/selected configuration, prepared permissions and the running process. The [PII-specific steps](../protection/configuration.md#how-saved-configuration-becomes-effective) describe materialization, authorization and Inspector refresh; they do not apply to every CLI or plugin.
 
 ## Keep verification records for advanced changes
 

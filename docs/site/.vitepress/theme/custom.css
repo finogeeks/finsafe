@@ -18,6 +18,10 @@
 .vp-doc h2 { letter-spacing: -.015em; }
 .vp-doc table { width: 100%; font-size: 14px; }
 .vp-doc th { white-space: nowrap; }
+.vp-doc .configuration-activation table { display: table; table-layout: fixed; }
+.vp-doc .configuration-activation th,
+.vp-doc .configuration-activation td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.vp-doc .configuration-activation code { white-space: normal; }
 .vp-doc a { text-underline-offset: 3px; }
 .VPSidebarItem .text { font-size: 14px; }
 .VPNavBarTitle .title { letter-spacing: -.02em; }
