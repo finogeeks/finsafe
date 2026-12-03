@@ -165,32 +165,17 @@ See [Network access, exfiltration and PII](network-pii.md) for sending and redac
 
 ## Resource fields
 
-Runtime, memory, process-count and CPU limits are FinSAFE capabilities. Agent compatibility is a separate question: an integration must place the intended workload inside the relevant execution boundary. Choose resource controls by platform, product version, execution mode and host prerequisites.
+Runtime, memory, process-count and CPU limits are FinSAFE capabilities. Choose them by platform, executable version, execution mode and host prerequisites. Agent integration separately determines which processes enter the protected boundary.
 
-| Field | Purpose |
-| --- | --- |
-| `resources.timeout_ms` | Runtime limit, in milliseconds for finite values |
-| `resources.memory_max` | Memory maximum; accepted units and enforcement depend on the selected platform/version |
-| `resources.pids_max` | Process-count maximum |
-| `resources.cpu_max` | CPU quota; do not apply Linux quota semantics to another platform without its own support evidence |
+See [Runtime and resource limits](resource-limits.md) for units, scope, defaults, configuration routes, bounded Windows examples, trigger results and service/budget boundaries.
 
 ### Platform evidence
 
-The following results are attributed to the public [macOS](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261) and [Linux](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7373101907) reports from December 3, 2026. This page does not rerun them. Both used executable **0.11.48** from the **v0.11.85** archives.
-
-| Platform / execution mode | Recorded result | Scope and prerequisites |
-| --- | --- | --- |
-| Windows | This section has no finite-quota enforcement test | Check the installed version and execution mode; bundled defaults below are configuration evidence |
-| macOS personal CLI `run` | `timeout_ms: 1500` stopped `sleep 5`; an 80 MiB allocation exceeded `memory_max: 32M`, and three extra processes ran under `pids_max: 2`. The demo health interface reported CPU as unenforced; no CPU-quota measurement is claimed | macOS 26.6.1 arm64, Seatbelt. Linux cgroup quotas do not apply |
-| Linux personal CLI `run` | Timeout stopped `sleep 5`; `memory_max: 32M` yielded inner exit 137 for an 80 MiB allocation; `pids_max: 2` prevented fork; `cpu_max: 10000 100000` reduced a bounded busy-loop count | Privileged Docker Desktop linuxkit, Ubuntu 24.04.5, emulated amd64 on Apple Silicon, functional cgroup v2. Not general Linux-host acceptance |
-
-A resource test can use a bounded sleep, allocation, process-spawn or CPU workload without an Agent or model account. Record effective values, the controlled process/task scope, errors or termination and remaining child processes. These observations do not establish every process-tree, session or scheduler cleanup contract. Managed/SaaS tenant concurrency and host scheduling budgets require their own documentation and evidence.
+The resource guide separates installed Windows 0.11.84 tests from the 0.11.85 preflight failure, and attributes macOS/Linux 0.11.48 results. [Windows resource evidence](../reference/windows-verification-2026-12-03.md#resource-limits) includes Job-wide memory, process-count and timeout checks, plus CPU non-enforcement in the tested `run`. Other entries retain their stated evidence limits.
 
 ### Windows plugin defaults
 
-The public DSH and OpenCode Candidate snapshots use `max` for `timeout_ms`, `memory_max` and `pids_max`: these fields set no finite quota. They retain `cpu_max: '100000 100000'`; its presence does not establish Windows CPU enforcement. These are integration defaults, not global FinSAFE defaults. See [Plugin defaults](defaults.md) for the configuration sources and review date.
-
-A missing plugin slider does not mean a capability is absent. Use a documented configuration interface for the installed platform and execution mode and verify its effect. Resource limits alone do not establish model-token, external API-call or monetary budgets; this section documents no such budget control.
+Reviewed DSH/OpenCode Candidate snapshots use `max` for `timeout_ms`, `memory_max` and `pids_max`, with `cpu_max: '100000 100000'`. These are integration baselines, not universal product defaults. See [Plugin defaults](defaults.md) for sources and [unlimited values](resource-limits.md#defaults-and-unlimited-values) for interpretation. A plugin without a slider does not establish absence of a product configuration interface.
 
 ## How saved configuration becomes effective
 

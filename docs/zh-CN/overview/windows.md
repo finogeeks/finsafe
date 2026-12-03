@@ -19,7 +19,7 @@ DSH 和 OpenCode 的文件权限从可写基线开始，再明确禁止或限制
 
 两种插件默认使用宿主网络，不启用 FinShield 目标过滤、HTTPS 内容检查或 PII 脱敏。这些功能需要相应产品入口、配置，以及对实际请求路径的验证，见[网络访问与 PII](../protection/network-pii.md)。
 
-AppContainer 与生效的 Job/UI 设置共同约束系统和桌面操作，但不能阻止所有截屏方法。依赖桌面防护前，先读 [Windows 安全指南](../protection/windows-security.md)。随包时限、内存和进程数字段使用 `max`，适用范围见[资源设置](../protection/configuration.md#资源字段)。
+AppContainer 与生效的 Job/UI 设置共同约束系统和桌面操作，但不能阻止所有截屏方法。依赖桌面防护前，先读 [Windows 安全指南](../protection/windows-security.md)。随包时限、内存和进程数字段使用 `max`，适用范围见[资源设置](../protection/resource-limits.md)。
 
 ## 运行记录与停止操作
 

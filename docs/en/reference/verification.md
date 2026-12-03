@@ -137,6 +137,10 @@ A later trial on the **public 0.11.48 x64** guest measured configuration activat
 
 #110 stays open while native Linux Landlock and remaining Agent entries are unexecuted. #107 owns this shared guide and index. Documentation build success does not close those issues.
 
+## Resource-control evidence
+
+The [resource guide](../protection/resource-limits.md) separates platform controls from Agent coverage and links the scoped results. The [Windows resource record](windows-verification-2026-12-03.md#resource-limits) adds installed 0.11.84 timeout, Job memory and process-count observations, an independently queried inactive CPU cap, and the separate 0.11.85 preflight blocker. Existing macOS/Linux results retain executable 0.11.48 and their host limits. These checks do not establish token, API-count or monetary budgets.
+
 ## Performance report inventory
 
 The review covered the canonical bilingual guides, [historical editions](history.md), the public AppContainer/Git Bash experiment reports and the dated platform records. Each measurement defines its workload, host, versions, timing boundaries and repetitions. Functional reports remain separate from those measurements.
