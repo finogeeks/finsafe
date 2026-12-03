@@ -105,6 +105,8 @@ The [December 3 macOS verification record](macos-verification-2026-12-03.md) add
 
 A same-day follow-up on the same 0.11.48 archive added wrapper-YAML `--version` for Codex 0.152.0, Claude 2.1.212 and Hermes 0.21.0 (Python interpreter; the bash wrapper was denied `libreadline`), isolation-test file/network denials, and `self-confine` echo / ssh / outside-write. Hermes oneshot and Claude `/login` still failed. Codex `gpt-4o` / `o4-mini` were not in the ChatGPT catalog; the complete-Agent model remains `gpt-5.6-luna`.
 
+A later trial on that host measured configuration activation: saving a wrapper YAML did not change an already running `run` process; a new `run` or `self-confine` compiled a new `digest=` and then denied the target write with `Operation not permitted`. Authenticated Codex 0.152.0 host-network `exec` produced the same Agent-visible result. Isolated invalid YAML returned wrapper exit 2. See the [macOS record](macos-verification-2026-12-03.md#configuration-activation) and [CLI activation](../protection/configuration.md#personal-cli-on-macos-and-linux).
+
 ### Linux personal-CLI on Docker Desktop linuxkit
 
 The [December 3 Linux verification record](linux-verification-2026-12-03.md) used privileged Docker Desktop 29.7.2, Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon, public v0.11.85 linux-x64 archive containing `finsafe 0.11.48`. A Lima Ubuntu image download did not finish; this is not native Landlock acceptance for that archive.
@@ -120,12 +122,14 @@ The [December 3 Linux verification record](linux-verification-2026-12-03.md) use
 
 Same-day follow-up on that **public 0.11.48 x64** guest: overlay helper passed when `TMPDIR` was tmpfs; existing `~/.ssh/id_rsa` deny-read passed; SIGTERM with `network: none` reaped the child; Landlock/`self-confine`/seccomp stayed no. A **separate** native aarch64 container on the same linuxkit kernel, after mounting `securityfs`, ran unix-workspace **`finsafe 0.9.105`** (not the public x64 archive): `probe` Landlock ABI 8, overlay/cgroup yes, undeclared credential **outside** the workdir denied, `self-confine` echo/ssh/outside-write passed, Codex 0.173.0 and Claude 2.1.335 `--version` under `run`. `seccomp_functional` stayed no. Hermes was not launched. LLM oneshots had no guest login. Do not copy the 0.9.105 Landlock rows onto the public linux-x64 package.
 
+A later trial on the **public 0.11.48 x64** guest measured configuration activation: saving a wrapper YAML did not change an already running `run` process; a new `run` denied the target write with `Read-only file system`. Undeclared reads still succeeded. Every `self-confine` launch fail-closed with `landlock policy was only partially enforced`. Isolated invalid YAML returned wrapper exit 2. That activation sequence used no Agent CLI. See the [Linux record](linux-verification-2026-12-03.md#configuration-activation).
+
 ### Remaining platform and managed-entry checks
 
 | Entry | Evidence status in this inventory | Remaining gap |
 | --- | --- | --- |
-| macOS CLI / selected Agent | Personal-CLI plus Codex host-network complete-Agent and performance recorded above. Wrapper YAML `--version` and `self-confine` shell probes added. `finsafe codex` privacy-guard TLS failed. Hermes login still missing | Other Agents, two owned remote destinations, and a trusted-CA privacy-guard path need their own records |
-| Linux CLI / selected Agent | Public 0.11.48 x64 linuxkit personal-CLI recorded, including overlay-tmpfs and SIGTERM+`network: none`. Native aarch64 **0.9.105** Landlock ABI 8 and Codex/Claude `--version` recorded separately | Public linux-x64 Landlock, `seccomp_functional`, Linux Hermes, and Linux Agent LLM tasks remain unexecuted |
+| macOS CLI / selected Agent | Personal-CLI plus Codex host-network complete-Agent, performance and configuration activation recorded above. Wrapper YAML `--version` and `self-confine` shell probes added. `finsafe codex` privacy-guard TLS failed. Hermes login still missing | Other Agents, two owned remote destinations, and a trusted-CA privacy-guard path need their own records |
+| Linux CLI / selected Agent | Public 0.11.48 x64 linuxkit personal-CLI recorded, including overlay-tmpfs, SIGTERM+`network: none` and `run` configuration activation. Native aarch64 **0.9.105** Landlock ABI 8 and Codex/Claude `--version` recorded separately | Public linux-x64 Landlock, `seccomp_functional`, Linux Hermes, and Linux Agent LLM tasks remain unexecuted |
 | Desktop/plugin combinations on either platform | No acceptance inferred from Windows or generic CLI examples | Identify the delivered entry first; record unsupported combinations with a source, and unknown combinations as unverified |
 | Managed / SaaS | No service-specific acceptance record included here | Establish delivered administration, execution and evidence interfaces before selecting tests |
 

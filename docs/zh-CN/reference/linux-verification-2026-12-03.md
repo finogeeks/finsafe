@@ -103,6 +103,21 @@ Landlock ABI 报告含 `"fully_enforced":false`。绑定挂载视图拦住了未
 
 即使 Landlock ABI 8 可用，linuxkit 上 `seccomp_functional` 仍为 no。该容器仍是 Docker Desktop，不是原生 Linux 服务器。
 
+## 配置生效
+
+**公开 0.11.48 linux-x64** 客户机、同一发布包和可执行文件上的后续试验测量：保存 wrapper YAML 后何时生效。修改入口是传给 `finsafe --policy` 的文件。`prepare` 仅用于 Windows。`finsafe-helper`、`finsafe-supervisor` 和 `finsafe-landlock-shim` 与主程序放在一起。完成文档中的 cgroup 委派后 `cgroup_functional` 为 true。Landlock 仍不可用。`fully_enforced` 仍为 `false`。`fallback_used=false`。该生效序列未使用 Agent CLI。
+
+| 步骤 | 观察 |
+| --- | --- |
+| `run` 下目标可写 | 源文件读取、工作区写入和目标写入完成（inner 0）。digest `c905699d83f545078147652c7b8e4b4a7e028d391b25ee054e57d5b5f7031478`。配置为 `linux-desktop-isolated` |
+| 保存同一文件，保留旧 `run` | 只把目标路径改为 `read_only_paths` 后，已运行进程仍能写入（inner 0） |
+| 用该文件重新 `run` | digest `703495d0cc95240016df171f488bd9f87392daed8f57e3a90791b34d227deb6e`。目标可读。目标写入失败，错误为 `Read-only file system`（inner 2）；原始标记 SHA-256 未变。工作区仍可写 |
+| 未声明的已有夹具 | **读取成功**（`FINSHIELD102-DENY-ok`，inner 0）。不能当作 deny-read 通过 |
+| 隔离的无效 YAML | wrapper 退出码 2，`YAML syntax error: did not find expected ',' or ']'`。没有子进程文件。用上一份有效策略重新启动后恢复 |
+| `self-confine` | 每次启动都 fail-closed：wrapper 退出码 3，`landlock policy was only partially enforced`。broker 命令未运行 |
+
+读者步骤见[配置生效](../protection/configuration.md#macos-与-linux-个人-cli)。该公开 x64 客户机上 Landlock／seccomp 仍不可用，`self-confine` 失败关闭。本机 aarch64 **0.9.105** 的 Landlock ABI 8 另行记录，不是本包。
+
 ## 证据与清理
 
 此处公开经过处理的分类、错误和方法。客户机原始日志留在本地。补充测试容器使用 `docker run --rm`。未公布凭据、家目录路径或私有跟踪链接。公开 linux-x64 归档在 amd64 linuxkit 上仍无 Landlock。本机 aarch64 的 Landlock 行只适用于点名的 **0.9.105** unix CLI。完整 Linux Agent LLM 任务仍未执行。

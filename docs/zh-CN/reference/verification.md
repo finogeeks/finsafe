@@ -105,6 +105,8 @@
 
 同日补充：同一 0.11.48 归档上补测了 wrapper YAML 下 Codex 0.152.0、Claude 2.1.212、Hermes 0.21.0 的 `--version`（Hermes 须用 Python 解释器；bash 包装被拒绝 `libreadline`）、isolation 文件／网络拒绝，以及 `self-confine` 的 echo／ssh／区外写入。Hermes 一次性与 Claude `/login` 仍失败。Codex `gpt-4o`／`o4-mini` 不在 ChatGPT catalog；完整 Agent 模型仍是 `gpt-5.6-luna`。
 
+同一主机后续试验测量了配置生效：保存 wrapper YAML 不会改变已经运行的 `run` 进程；新的 `run` 或 `self-confine` 会编译新的 `digest=`，随后以 `Operation not permitted` 拒绝目标写入。已登录 Codex 0.152.0 的 host-network `exec` 得到同样的 Agent 可见结果。隔离的无效 YAML 返回 wrapper 退出码 2。见 [macOS 记录](macos-verification-2026-12-03.md#配置生效) 与 [CLI 生效](../protection/configuration.md#macos-与-linux-个人-cli)。
+
 ### Linux 在 Docker Desktop linuxkit 上的个人 CLI
 
 [12 月 3 日 Linux 验证记录](linux-verification-2026-12-03.md)使用特权 Docker Desktop 29.7.2、Ubuntu 24.04.5、内核 7.0.12-linuxkit、Apple Silicon 上的 linux/amd64，公开 v0.11.85 linux-x64 归档内的 `finsafe 0.11.48`。Lima Ubuntu 镜像下载未完成；对该归档而言这不是原生 Landlock 验收。
@@ -120,12 +122,14 @@
 
 同日补充：该 **公开 0.11.48 x64** 客户机上，`TMPDIR` 放到 tmpfs 后 overlay helper 通过；已存在的 `~/.ssh/id_rsa` deny-read 通过；`network: none` 下 SIGTERM 收掉子进程；Landlock／`self-confine`／seccomp 仍为 no。另在同一 linuxkit 内核上用本机 aarch64 容器跑 unix 工作区 **`finsafe 0.9.105`**（不是公开 x64 归档）：挂上 `securityfs` 后 `probe` Landlock ABI 8，overlay／cgroup 可用，工作目录**外**未声明凭据被拒，`self-confine` echo／ssh／区外写入通过，`run` 下 Codex 0.173.0 与 Claude 2.1.335 `--version` 通过。`seccomp_functional` 仍为 no。Hermes 未启动。LLM 一次性无客户机登录。不要把 0.9.105 的 Landlock 行套到公开 linux-x64 包。
 
+**公开 0.11.48 x64** 客户机后续试验测量了配置生效：保存 wrapper YAML 不会改变已经运行的 `run` 进程；新的 `run` 以 `Read-only file system` 拒绝目标写入。未声明读取仍成功。每一次 `self-confine` 都以 `landlock policy was only partially enforced` fail-closed。隔离的无效 YAML 返回 wrapper 退出码 2。该生效序列未使用 Agent CLI。见 [Linux 记录](linux-verification-2026-12-03.md#配置生效)。
+
 ### 其余平台与托管入口检查
 
 | 入口 | 本次清单中的证据状态 | 剩余缺口 |
 | --- | --- | --- |
-| macOS CLI／指定 Agent | 上述个人 CLI，以及 Codex host 网络完整 Agent 与性能。已补 wrapper YAML `--version` 与 `self-confine` 外壳探测。`finsafe codex` privacy-guard TLS 失败。Hermes 仍未登录 | 其他 Agent、两个自有远端目标、以及信任 CA 的 privacy-guard 路径需各自记录 |
-| Linux CLI／指定 Agent | 已记录公开 0.11.48 x64 linuxkit 个人 CLI（含 overlay-tmpfs 与 SIGTERM+`network: none`）。本机 aarch64 **0.9.105** 的 Landlock ABI 8 与 Codex／Claude `--version` 另行记录 | 公开 linux-x64 的 Landlock、`seccomp_functional`、Linux Hermes 以及 Linux Agent LLM 任务仍未执行 |
+| macOS CLI／指定 Agent | 上述个人 CLI，以及 Codex host 网络完整 Agent、性能与配置生效。已补 wrapper YAML `--version` 与 `self-confine` 外壳探测。`finsafe codex` privacy-guard TLS 失败。Hermes 仍未登录 | 其他 Agent、两个自有远端目标、以及信任 CA 的 privacy-guard 路径需各自记录 |
+| Linux CLI／指定 Agent | 已记录公开 0.11.48 x64 linuxkit 个人 CLI（含 overlay-tmpfs、SIGTERM+`network: none` 与 `run` 配置生效）。本机 aarch64 **0.9.105** 的 Landlock ABI 8 与 Codex／Claude `--version` 另行记录 | 公开 linux-x64 的 Landlock、`seccomp_functional`、Linux Hermes 以及 Linux Agent LLM 任务仍未执行 |
 | 两个平台上的桌面／插件组合 | 不从 Windows 或通用 CLI 示例推断验收通过 | 先确认交付入口；不支持需附依据，未知组合记为未验证 |
 | 托管／SaaS | 本页未收录服务专属验收记录 | 选择测试前确认已交付的管理、执行及证据接口 |
 

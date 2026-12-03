@@ -105,6 +105,24 @@ Later on December 3, 2026, the same public v0.11.85 archive (`finsafe 0.11.48`) 
 
 OpenCode and agy were not installed. No credential or home path is published.
 
+## Configuration activation
+
+A later trial on the same host, archive and executable measured when a saved wrapper YAML change takes effect. The editing entry was the file passed to `finsafe --policy`. `finsafe --help` on 0.11.48 has no macOS apply/reload command; `prepare` is Windows-only. Fixtures were owned directories outside `/tmp`. `fallback_used=false`.
+
+| Step | Observation |
+| --- | --- |
+| Writable target via `run` | Source read, workspace write and target write completed (inner 0). Digest `61dff4ee17ce6421d329c583e278ca6172c136c7b6123a2dc5c88330121bd8e0` |
+| Save the same file, keep the old `run` | Changing only the target path to `read_only_paths` did not stop the already running process from writing (inner 0) |
+| New `run` of that file | Digest `77d0972cc8d143bf8a0ebf92f73ed8f44919ca219cdee08b7c942489efbfbfb5`. Target read succeeded. Target write failed with `Operation not permitted`; original marker SHA-256 unchanged. Workspace write succeeded |
+| Undeclared existing fixture | `cat` failed with `Operation not permitted` when the path was omitted from the policy |
+| Isolated invalid YAML | Wrapper exit 2, `YAML syntax error: did not find expected ',' or ']'`. No child file. Relaunching the last valid policy recovered |
+| `self-confine` separately | Writable launch wrote the target (digest `fd81937f…`). A new read-only launch denied the write with `Operation not permitted` (digest `546599f1…`) and still allowed the read |
+| Codex 0.152.0 host-network `run` | Same digest pair. Writable policy: Agent wrote `FINSHIELD102-R1-OK` and `FINSHIELD102-TARGET-OK`. New read-only launch: Agent `cat` succeeded; `printf … > marker.txt` exited 1 with `Operation not permitted`; workspace file `FINSHIELD102-RO-WS-OK`; host marker unchanged |
+
+Codex used its documented `--dangerously-bypass-approvals-and-sandbox` so tools executed under FinShield. That is not a FinShield setting. No OS/FinShield authorization prompt and no content-approval UI occurred on this host-network path. `finsafe codex` privacy-guard was not re-run. Hermes remained unauthenticated. Test children exited; leftover wrapper pid was none.
+
+Canonical reader steps: [configuration activation](../protection/configuration.md#personal-cli-on-macos-and-linux).
+
 ## Evidence and cleanup
 
 This page publishes sanitized outcomes, versions, method and limits. Raw envelopes, tool streams, timing samples and fixture hashes remain in the operator's local capture. Disposable marker files were removed after the final host-side checks. Test children were allowed to exit or stopped by their owning runner. Policies, credentials and global security settings were preserved.

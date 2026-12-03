@@ -31,7 +31,7 @@ function sections(language: 'en' | 'zh-CN') {
         item('Protection guide', 'FinShield 防护什么', 'protection/'),
         item('Protection self-check', '防护自检', 'protection/verify'),
         item('Plugin defaults', '插件默认防护', 'protection/defaults'),
-        item('Configuration', '配置项作用与生效', 'protection/configuration'),
+        item('Configuration & activation', '配置项作用与生效', 'protection/configuration'),
         item('Windows protection', 'Windows 系统与桌面防护', 'protection/windows-security'),
         item('Network & PII', '网络访问、外泄与 PII', 'protection/network-pii'),
       ] },

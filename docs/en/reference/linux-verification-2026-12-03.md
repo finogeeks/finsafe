@@ -103,6 +103,21 @@ The CLI in this container was the unix-workspace debug binary **`finsafe 0.9.105
 
 `seccomp_functional` stayed no on linuxkit even with ABI 8 Landlock. This container is still Docker Desktop, not a native Linux server.
 
+## Configuration activation
+
+A later trial on the **public 0.11.48 linux-x64** guest, archive and executable measured when a saved wrapper YAML change takes effect. The editing entry was the file passed to `finsafe --policy`. `prepare` is Windows-only. Helpers `finsafe-helper`, `finsafe-supervisor` and `finsafe-landlock-shim` were kept beside the binary. After documented cgroup delegation, `cgroup_functional` was true. Landlock stayed unavailable. `fully_enforced` stayed `false`. `fallback_used=false`. This activation sequence used no Agent CLI.
+
+| Step | Observation |
+| --- | --- |
+| Writable target via `run` | Source read, workspace write and target write completed (inner 0). Digest `c905699d83f545078147652c7b8e4b4a7e028d391b25ee054e57d5b5f7031478`. Profile `linux-desktop-isolated` |
+| Save the same file, keep the old `run` | Changing only the target path to `read_only_paths` did not stop the already running process from writing (inner 0) |
+| New `run` of that file | Digest `703495d0cc95240016df171f488bd9f87392daed8f57e3a90791b34d227deb6e`. Target read succeeded. Target write failed with `Read-only file system` (inner 2); original marker SHA-256 unchanged. Workspace write succeeded |
+| Undeclared existing fixture | **Read succeeded** (`FINSHIELD102-DENY-ok`, inner 0). Do not treat this as a deny-read pass |
+| Isolated invalid YAML | Wrapper exit 2, `YAML syntax error: did not find expected ',' or ']'`. No child file. Relaunching the last valid policy recovered |
+| `self-confine` | Each launch fail-closed: wrapper exit 3, `landlock policy was only partially enforced`. No broker command ran |
+
+Canonical reader steps: [configuration activation](../protection/configuration.md#personal-cli-on-macos-and-linux). On this public x64 guest, Landlock/seccomp stayed unavailable and `self-confine` fail-closed. Native aarch64 **0.9.105** Landlock ABI 8 is recorded separately and is not this package.
+
 ## Evidence and cleanup
 
 Sanitized classifications, errors and method are public here. Raw guest logs remain local. Follow-up containers used `docker run --rm`. No credential, home path or private tracker link is published. The public linux-x64 archive still has no Landlock on amd64 linuxkit. Native aarch64 Landlock rows apply only to the named **0.9.105** unix CLI. Complete Linux Agent LLM tasks remain unexecuted.

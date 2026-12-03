@@ -62,18 +62,7 @@ finsafe prepare check --help
 
 ## 保存配置到运行生效
 
-以下图只描述公开 PII 配置流程的配置阶段；输入是选定 Candidate，输出是之后请求采用的内容设置。它不代替文件权限、TLS 信任或网络范围变更所需的原授权流程。
-
-```mermaid
-flowchart LR
-    C[保存选定 Candidate] --> M[生成对应 Effective]
-    M --> A[按变更要求完成授权或刷新]
-    A --> V[验证后续真实操作]
-```
-
-PII 示例脚本备份并替换完整网络配置，调用既有配置物化与 Inspector 刷新。保存失败、物化失败和刷新失败是不同结果；不能统一显示为成功。刷新影响之后处理的请求，已在处理中的请求保持原设置。完整步骤及恢复限制见[脱敏示例](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md)。
-
-不要手工修改生成的 `effective.yaml` 代替正常配置流程。也不要把示例的宽泛端点范围覆盖到现有更窄配置上。
+按[平台与入口的生效流程](../protection/configuration.md#选择生效流程)操作，分别核对保存的输入、生成／选择的配置、已准备权限与运行进程。[PII 专属步骤](../protection/configuration.md#保存之后怎样生效)说明物化、授权与 Inspector 刷新，不适用于所有 CLI 或插件。
 
 ## 为每次高级调整保留验证记录
 

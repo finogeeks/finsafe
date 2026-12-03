@@ -186,6 +186,10 @@ It depends on the integration. The Agent may manage tool calls and approvals; Fi
 
 Do not assume evaluations leave the native sandbox unchanged and simply add FinShield. The [evaluation archive](whitepaper.md) explains configuration and approval differences between groups. For deployment, identify who launches processes, authorizes files and networking, and controls external tools. Verify using the relevant [Agent guide](../agents/README.md); one layer's protection status cannot establish end-to-end coverage.
 
+FinShield authorization prepares the selected environment's resource permissions. The Agent's tool confirmation decides whether its proposed operation may proceed. On supporting PII paths, content approval decides whether to send an inspected request. One decision does not answer the other two, so an authorized sandbox can still be followed by an Agent confirmation. See [approval scope and when prompts recur](../protection/configuration.md#which-approval-am-i-giving).
+
+For a saved change that appears inactive, follow [the entry's activation steps](../protection/configuration.md#choose-the-activation-workflow) and check the execution process and actual effect. A new chat can reuse an old Host or server; an Inspector refresh has its own request boundary. Use the [failure recovery guidance](../protection/configuration.md#if-application-fails) to distinguish an apply error from an unchanged running process.
+
 ### 29. Where are the differences: protection scope, Agent integration, platforms, policy management or verifiable results?
 
 All are useful comparison dimensions, but claims must follow actual delivery and evidence. Feature names alone do not establish superiority.
