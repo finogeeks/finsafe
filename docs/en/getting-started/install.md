@@ -139,7 +139,7 @@ The current public build target is x86_64 GNU/Linux.
 ./finsafe --help
 ```
 
-Linux capabilities depend on bubblewrap, cgroup, the kernel, and host authorization. Follow diagnostics and that release's host-setup instructions before using a supported FinShield launch entry. Diagnostic success does not replace an actual task check.
+Linux capabilities depend on bubblewrap, cgroup, the kernel, and host authorization. Follow diagnostics and that release's host-setup instructions before using a supported FinShield launch entry. Diagnostic success does not replace an actual task check. On 2026-12-03, a privileged Docker Desktop Ubuntu 24.04.5 guest (kernel 7.0.12-linuxkit) had bubblewrap 0.9.0 and cgroup, but no Landlock and no functional seccomp. Without Landlock, an undeclared custom credential path stayed readable. Docker-on-Mac is not a native Linux server measurement. Agent CLIs were not tested.
 
 ## Verify permission scope
 
