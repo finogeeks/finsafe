@@ -23,7 +23,11 @@ CLI 支持包含 Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot�
 
 已安装？选择下面对应平台的案例。初次使用可先看[安装与接入](#安装并接入自己的-agent)。命令行工具名为 `finsafe`。
 
-### 缓存照常清理，受保护的数据删不掉 (Windows)
+### Windows
+
+安装 FinShield 后，在 PowerShell 中运行下面的案例。
+
+#### 缓存照常清理，受保护的数据删不掉
 
 完成 Windows 默认权限准备后，正常清理仍可执行，而 FinShield 自身的数据目录对沙箱进程只读。这里只操作两个专用测试文件：
 
@@ -37,17 +41,7 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # 提示拒绝访问，受保护的测试文件保留下来。
 ```
 
-### 在 macOS 和 Linux 对比文件访问
-
-将解压后的 CLI 加入 `PATH`，一条命令打开本机对照页：
-
-```sh
-finsafe --visual
-```
-
-选择“**文件保险箱**”，先运行“**项目简报**”，再运行“**薪酬数据**”：项目示例文件仍然可读，开启沙箱后，合成薪酬文件的访问被阻止。页面并排显示实际命令与结果。无需 Agent、模型账号或 YAML。未加入 `PATH` 时，可在解压目录运行 `./finsafe --visual`。[操作步骤与主机要求](https://finshield.finogeeks.club/zh-CN/getting-started/demos.html)。
-
-### 敏感信息发送前，先过信息检查器 (Windows)
+#### 敏感信息发送前，先过信息检查器
 
 使用包含演示入口的 Windows 版本（**v0.11.85+**）：
 
@@ -58,6 +52,21 @@ finsafe demo inspector
 命令会打开本机页面。先发送普通消息预设，再用“**阻止**”发送合成身份证号预设：普通消息正常送达，敏感请求被检测并拦截。还可以切换“**告警**”“**询问**”，展开查看实际请求与接收结果。无需 Agent、模型账号、API Key 或 YAML，按 **Ctrl+C** 结束。
 
 演示复用真实的信息检查链路和本机模拟模型，不修改已安装设置，也不演示 HTTPS 解密或真实 Agent 的流量接入。[完整操作、版本检查与测试文件清理](https://finshield.finogeeks.club/zh-CN/getting-started/demos.html)。
+
+### macOS / Linux
+
+下载并解压对应的 CLI，按[平台指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)完成主机准备；Linux 还需要相应的沙箱依赖与权限。在解压目录运行：
+
+```sh
+./finsafe --visual
+```
+
+命令会打开本机对照页。选择“**文件保险箱**”，保留初始规则，依次运行两个预设：
+
+1. **项目简报**：关闭、开启沙箱时都能读取。
+2. **薪酬数据**：关闭沙箱时可以读取合成薪酬文件，开启后访问被阻止。
+
+页面并排显示实际命令与结果。无需 Agent、模型账号或 YAML，按 **Ctrl+C** 结束。[完整操作步骤](https://finshield.finogeeks.club/zh-CN/getting-started/demos.html)。
 
 ## 核心能力
 

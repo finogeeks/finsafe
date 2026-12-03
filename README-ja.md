@@ -25,7 +25,11 @@ CLI の対応範囲には Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub
 
 インストール済みなら、以下からお使いのプラットフォームの例を選んでください。初めて使う場合は、先に[インストール](#install-and-connect-your-agent)してください。CLI 名は `finsafe` です。
 
-### キャッシュは削除でき、保護対象のデータは残る (Windows)
+### Windows
+
+FinShield をインストールしたら、以下の例を PowerShell で実行してください。
+
+#### キャッシュは削除でき、保護対象のデータは残る
 
 Windows の既定の権限準備を完了すると、通常のクリーンアップは実行できる一方、サンドボックス内のプロセスは FinShield 自身のデータディレクトリを読み取ることしかできません。以下の使い捨てテストファイルだけを使ってください。
 
@@ -39,17 +43,7 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # アクセスが拒否され、保護対象のテストファイルは残ります。
 ```
 
-### macOS と Linux でファイルアクセスを比較する
-
-展開した CLI を `PATH` に追加し、ローカルの比較ページを開きます。
-
-```sh
-finsafe --visual
-```
-
-**File vault** を選び、**Project brief**、**Salary data** の順に実行します。プロジェクトのサンプルファイルは読み取れますが、サンドボックスを有効にすると架空の給与ファイルへのアクセスはブロックされます。実際のコマンドと結果を並べて比較できます。Agent、モデルのアカウント、YAML は不要です。CLI が `PATH` にない場合は、展開先で `./finsafe --visual` を実行してください。[手順とホスト要件（英語）](https://finshield.finogeeks.club/en/getting-started/demos.html)。
-
-### 機密性の高いテキストを送信前に検出する (Windows)
+#### 機密性の高いテキストを送信前に検出する
 
 Inspector デモを含む Windows ビルド（**v0.11.85+**）で実行します。
 
@@ -60,6 +54,21 @@ finsafe demo inspector
 コマンドを実行するとローカルページが開きます。プリセット **Ordinary message**（通常のメッセージ）を送信し、次に合成の身分証番号を含む **Resident ID** プリセットを **Block**（ブロック）で送信してください。通常のメッセージは届きますが、機密情報を含むリクエストは検出され、送信が止まります。**Warn**（警告）と **Ask**（確認）も試し、実際のリクエストと受信結果の詳細を展開して確認できます。エージェント、モデルアカウント、API キー、YAML は不要です。終了するには **Ctrl+C** を押します。
 
 このデモは実際の Inspector のコンテンツ検査経路とローカルの模擬モデルを使います。インストール済みの設定は変更せず、HTTPS の復号や実際のエージェント通信の捕捉を実演するものではありません。[詳しい手順、バージョン確認、後片付け](https://finshield.finogeeks.club/en/getting-started/demos.html)。
+
+### macOS / Linux
+
+対応する CLI をダウンロードして展開し、[プラットフォームの手順](https://finshield.finogeeks.club/en/getting-started/install.html)に沿ってホストを準備してください。Linux にはサンドボックスの依存関係と権限も必要です。展開先のディレクトリで実行します。
+
+```sh
+./finsafe --visual
+```
+
+ローカルの比較ページが開きます。**File vault** を選び、初期ルールのまま次の 2 つを順に実行してください。
+
+1. **Project brief**：サンドボックスの無効時も有効時も読み取れます。
+2. **Salary data**：架空の給与ファイルは無効時には読み取れますが、有効時はアクセスがブロックされます。
+
+実際のコマンドと結果を並べて比較できます。Agent、モデルのアカウント、YAML は不要です。**Ctrl+C** で終了します。[詳しい手順（英語）](https://finshield.finogeeks.club/en/getting-started/demos.html)。
 
 ## 主な機能
 

@@ -25,7 +25,11 @@ O suporte a CLIs inclui Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilo
 
 Já instalou? Escolha o exemplo da sua plataforma abaixo. Caso contrário, [instale primeiro](#install-and-connect-your-agent). A CLI é `finsafe`.
 
-### Limpe o cache e preserve os dados protegidos (Windows)
+### Windows
+
+Com o FinShield instalado, execute estes exemplos no PowerShell.
+
+#### Limpe o cache e preserve os dados protegidos
 
 Com a preparação das permissões padrão do Windows concluída, a limpeza normal funciona, enquanto o diretório de dados do próprio FinShield fica acessível somente para leitura aos processos na sandbox. Use apenas estes arquivos de teste descartáveis:
 
@@ -39,17 +43,7 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # O acesso é negado. O arquivo de teste protegido permanece.
 ```
 
-### Compare o acesso a arquivos no macOS e no Linux
-
-Com a CLI extraída no `PATH`, abra a página local de comparação:
-
-```sh
-finsafe --visual
-```
-
-Selecione **File vault**. Execute **Project brief** e depois **Salary data**: o arquivo de exemplo do projeto continua legível, enquanto a sandbox bloqueia o acesso ao arquivo de salários sintéticos. Compare os comandos e resultados reais lado a lado. Não é necessário Agent, conta de modelo ou YAML. Se a CLI não estiver no `PATH`, execute `./finsafe --visual` no diretório extraído. [Passos e requisitos do sistema, em inglês](https://finshield.finogeeks.club/en/getting-started/demos.html).
-
-### Detecte texto sensível antes do envio (Windows)
+#### Detecte texto sensível antes do envio
 
 Em uma versão para Windows que inclua a demonstração do Inspector (**v0.11.85+**):
 
@@ -60,6 +54,21 @@ finsafe demo inspector
 O comando abre uma página local. Envie a mensagem predefinida **Ordinary message** (mensagem comum) e, em seguida, o exemplo sintético **Resident ID** (número de identidade chinês), com **Block** (bloquear) selecionado. A mensagem comum chega ao destino; a requisição sensível é detectada e bloqueada. Experimente **Warn** (avisar) e **Ask** (pedir confirmação) e expanda os detalhes da requisição e do recebimento real. Não é necessário configurar um agente, conta de modelo, API key ou YAML. Pressione **Ctrl+C** para encerrar.
 
 A demonstração usa o fluxo real de inspeção de conteúdo do Inspector e um modelo simulado local. Ela não altera as configurações instaladas nem demonstra a descriptografia de HTTPS ou a interceptação de um agente real. [Passo a passo completo, verificação de versão e limpeza](https://finshield.finogeeks.club/en/getting-started/demos.html).
+
+### macOS / Linux
+
+Baixe e extraia a CLI correspondente e conclua a [preparação do sistema](https://finshield.finogeeks.club/en/getting-started/install.html). O Linux também precisa das dependências e permissões da sandbox. No diretório extraído, execute:
+
+```sh
+./finsafe --visual
+```
+
+O comando abre uma página local de comparação. Selecione **File vault**, mantenha as regras iniciais e execute estes dois exemplos:
+
+1. **Project brief**: o arquivo pode ser lido com a sandbox desativada ou ativada.
+2. **Salary data**: o arquivo de salários sintéticos pode ser lido sem a sandbox; com ela ativada, o acesso é bloqueado.
+
+Compare os comandos e resultados reais lado a lado. Não é necessário Agent, conta de modelo ou YAML. Pressione **Ctrl+C** para encerrar. [Guia completo, em inglês](https://finshield.finogeeks.club/en/getting-started/demos.html).
 
 ## Recursos principais
 

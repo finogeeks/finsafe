@@ -25,7 +25,11 @@ CLI 지원 범위에는 Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilo
 
 이미 설치했다면 아래에서 플랫폼에 맞는 예제를 선택하세요. 처음 사용하는 경우에는 먼저 [설치](#install-and-connect-your-agent)하세요. CLI 이름은 `finsafe`입니다.
 
-### 캐시는 정리하고, 보호 대상 데이터는 유지하기 (Windows)
+### Windows
+
+FinShield를 설치한 후 PowerShell에서 아래 예제를 실행하세요.
+
+#### 캐시는 정리하고, 보호 대상 데이터는 유지하기
 
 Windows의 기본 권한 준비를 완료하면 일반적인 정리 작업은 계속 실행할 수 있지만, 샌드박스 프로세스에는 FinShield 자체 데이터 디렉터리가 읽기 전용입니다. 아래의 일회용 테스트 파일만 사용하세요.
 
@@ -39,17 +43,7 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # 액세스가 거부되고 보호 대상 테스트 파일은 유지됩니다.
 ```
 
-### macOS와 Linux에서 파일 접근 비교하기
-
-압축을 푼 CLI를 `PATH`에 추가하고 로컬 비교 페이지를 여세요.
-
-```sh
-finsafe --visual
-```
-
-**File vault**를 선택하고 **Project brief**, **Salary data** 순서로 실행하세요. 프로젝트 예제 파일은 계속 읽을 수 있지만, 샌드박스를 켜면 합성 급여 파일에 대한 접근이 차단됩니다. 실제 명령과 결과를 나란히 비교할 수 있습니다. Agent, 모델 계정, YAML은 필요하지 않습니다. CLI가 `PATH`에 없다면 압축을 푼 디렉터리에서 `./finsafe --visual`을 실행하세요. [절차와 호스트 요구 사항(영어)](https://finshield.finogeeks.club/en/getting-started/demos.html).
-
-### 민감한 텍스트를 전송 전에 감지하기 (Windows)
+#### 민감한 텍스트를 전송 전에 감지하기
 
 Inspector 데모가 포함된 Windows 빌드(**v0.11.85+**)에서 실행하세요.
 
@@ -60,6 +54,21 @@ finsafe demo inspector
 명령을 실행하면 로컬 페이지가 열립니다. **Ordinary message**(일반 메시지) 프리셋을 보낸 다음, 합성 신분증 번호가 포함된 **Resident ID** 프리셋을 **Block**(차단)으로 보내세요. 일반 메시지는 수신되지만, 민감한 요청은 감지되어 전송이 중단됩니다. **Warn**(경고)과 **Ask**(확인 요청)도 사용해 보고 실제 요청과 수신 결과의 상세 내용을 펼쳐 확인할 수 있습니다. 에이전트, 모델 계정, API 키 또는 YAML은 필요하지 않습니다. 종료하려면 **Ctrl+C**를 누르세요.
 
 데모는 실제 Inspector 콘텐츠 검사 경로와 로컬 모의 모델을 사용합니다. 설치된 설정을 변경하지 않으며, HTTPS 복호화나 실제 에이전트 트래픽의 가로채기를 시연하지 않습니다. [전체 안내, 버전 확인 및 정리 방법](https://finshield.finogeeks.club/en/getting-started/demos.html)을 참고하세요.
+
+### macOS / Linux
+
+플랫폼에 맞는 CLI를 다운로드하고 압축을 푼 다음 [플랫폼 가이드](https://finshield.finogeeks.club/en/getting-started/install.html)에 따라 호스트를 준비하세요. Linux에는 샌드박스 의존성과 권한도 필요합니다. 압축을 푼 디렉터리에서 실행하세요.
+
+```sh
+./finsafe --visual
+```
+
+로컬 비교 페이지가 열립니다. **File vault**를 선택하고 초기 규칙을 유지한 채 두 예제를 순서대로 실행하세요.
+
+1. **Project brief**: 샌드박스를 끄거나 켠 상태 모두에서 읽을 수 있습니다.
+2. **Salary data**: 합성 급여 파일은 샌드박스를 끄면 읽을 수 있지만, 켜면 접근이 차단됩니다.
+
+실제 명령과 결과를 나란히 비교할 수 있습니다. Agent, 모델 계정, YAML은 필요하지 않습니다. **Ctrl+C**로 종료하세요. [전체 절차(영어)](https://finshield.finogeeks.club/en/getting-started/demos.html).
 
 ## 핵심 기능
 
