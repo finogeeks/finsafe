@@ -11,9 +11,11 @@ This inventory was reviewed on December 3, 2026 (Asia/Shanghai). The latest publ
 | Evidence type | What it can establish | What it does not establish by itself |
 | --- | --- | --- |
 | Configuration or source review | A documented rule, mechanism or delivered entry | Effective runtime settings or an observed enforcement result |
-| Component / execution-entry test | Behavior of the named API, tool or Host under recorded conditions | A complete model-driven Agent task or all desktop behavior |
-| Complete Agent task | The observed task and independently checked effects | Other tasks, versions, platforms or external services |
+| Product capability / execution test | Enforcement of the named control on a test program or bounded workload under recorded conditions | Coverage of a particular Agent integration or all desktop behavior |
+| Agent integration / complete task | The observed task and independently checked effects | Other tasks, versions, platforms or external services |
 | Performance measurement | A defined metric under a fixed workload and method | A protection score, universal overhead or product ranking |
+
+Product controls can be tested with deterministic programs and synthetic requests. Require an Agent login or model task only when the specific workflow needs it; many integration checks need neither. Keep product enforcement and integration coverage separate.
 
 Historical evidence keeps its original date and conditions. A dirty checkout, local runtime modification or reused authorization must be disclosed in its own record. Unchanged script hashes do not alone establish a clean release environment. Later corrections belong beside the original result, with a link to the separate retest; failed, incomplete and unavailable results remain visible.
 
@@ -139,13 +141,13 @@ A later trial on the **public 0.11.48 x64** guest measured configuration activat
 
 The review covered the canonical bilingual guides, [historical editions](history.md), the public AppContainer/Git Bash experiment reports and the dated platform records. Each measurement defines its workload, host, versions, timing boundaries and repetitions. Functional reports remain separate from those measurements.
 
-| Platform | Current installed-version performance evidence in this inventory | Existing material and its limits |
+| Platform | Current installed-version performance evidence | Limits |
 | --- | --- | --- |
 | Windows | Installed 0.11.84, defined startup/file workload | Ten measured runs per condition: median 0.167455 s ordinary and 0.576099 s protected. Earlier 256 KiB output checks, a single Bash elapsed time and Arena protection scores remain functional/security evidence, not this benchmark |
 | macOS | Executable 0.11.48, defined startup/file workload | Ten measured runs: median 0.016533 s ordinary and 0.040028 s protected. #110 timeout and resource probes are controls, not this benchmark |
 | Linux | Executable 0.11.48 in Docker linuxkit (emulated amd64), defined startup/file workload | Ten measured runs: median 0.017904 s ordinary and 0.343637 s protected. Not native server overhead |
 
-For a new performance report, define the workload and success condition, CPU/RAM/storage, OS, product/Agent/runtime versions, effective settings, ordinary/protected comparison conditions, measurement boundaries, warm-up and repetitions. Report startup, task duration and resource use separately, with failures and variation. Record model/network effects where applicable. Do not infer token costs or monetary budgets from process limits.
+For a new performance report, define the workload and success condition, CPU/RAM/storage, OS, product and test-runtime versions, plus Agent versions when an Agent is part of the workload, effective settings, ordinary/protected comparison conditions, measurement boundaries, warm-up and repetitions. Report startup, task duration and resource use separately, with failures and variation. Record model/network effects where applicable. Do not infer token costs or monetary budgets from process limits.
 
 The dated records preserve each sample set's summary and method. This inventory makes no cross-platform performance claim.
 
@@ -167,7 +169,7 @@ A platform owner must supply the version-specific recipe, outcome and accessible
 Provide these fields for every new entry, including unsuccessful trials:
 
 - Date/timezone, platform/build/architecture and relevant environment; hardware for performance claims.
-- Release URL, package/checksum, actual product binary, Agent/plugin versions, runtime versions and artifact provenance.
+- Release URL, package/checksum, actual product binary, test-program/runtime versions, Agent/plugin versions for integration tests and artifact provenance.
 - Supported launch entry, effective settings and prerequisite/authorization state; disclose local modifications and reused state.
 - Tested scope, exact safe steps, expected result, actual output and independently checked file/network/process effect.
 - Outcome: verified in the named environment, failed, incomplete/unverified, or unavailable/unsupported with its basis.

@@ -4,7 +4,7 @@
 
 **Inspector provides proxying and content inspection for requests routed through a supported integration. Whether it sees a particular transmission depends on the actual traffic path, TLS settings, request format, and effective configuration.** A running Inspector process or a protected status alone does not confirm that the request was redacted.
 
-Scope: delivered Windows product configurations that support proxying, TLS inspection, and content inspection. Before integrating, check the [compatibility matrix](../agents/compatibility.md), release notes for your version, and the selected entry point. The public DSH and OpenCode Windows plugins use `host` networking by default. This page does not establish that those plugins enable Inspector, website allowlisting, or PII by default. It explains existing configuration and the public PII integration workflow; it adds no plugin settings entry point.
+Scope: delivered Windows product configurations that support proxying, TLS inspection, and content inspection. Check the [product configuration](../protection/configuration.md), release notes and selected execution entry. For an Agent integration, also check its [compatibility and request coverage](../agents/compatibility.md). The public DSH and OpenCode Windows plugins use `host` networking by default. This page does not establish that those plugins enable Inspector, website allowlisting, or PII by default. It explains existing configuration and the public PII integration workflow; it adds no plugin settings entry point.
 
 ## Try the content path locally
 
@@ -78,7 +78,7 @@ See the [redactor integration example](https://github.com/finogeeks/finsafe/blob
 
 ## How can you verify the path and diagnose failures?
 
-Use a destination you control and synthetic text. Record FinShield, agent, platform, versions, and configuration source:
+Use a destination you control and synthetic text. Record FinShield, test-client and platform versions, execution mode and configuration source. For Agent integration coverage, also record the Agent and its actual request path:
 
 | Check | Result to observe |
 | --- | --- |

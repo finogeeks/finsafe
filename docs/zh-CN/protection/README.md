@@ -2,11 +2,22 @@
 
 [English](../../en/protection/README.md) · [文档首页](../README.md)
 
-先确认你的操作系统、Agent 形态和 FinShield 接入方式。在下表找到默认防护，再打开你想调整的设置指南。安装方法见各 [Agent 接入指南](../agents/README.md)。
+FinShield 为受保护的执行环境提供文件访问、系统、网络与内容检查、资源控制等能力。具体支持情况取决于操作系统、产品版本、执行模式和主机前提。本页说明这些产品能力；[Agent 兼容矩阵](../agents/compatibility.md)说明哪些应用能够接入，以及接入后覆盖哪些进程或请求。
 
-> **先确认接入方式。** 公开的 DSH 和 OpenCode Windows 插件默认使用 `network.mode: host`。插件显示“已受保护”，不表示已经启用网站访问限制、HTTPS 内容检查或 PII 脱敏。网络与 PII 的独立配置条件见[网络访问、外泄与 PII](network-pii.md)。
+## 产品能力
 
-## 先看你使用的产品入口
+| 你想控制什么 | 能力说明 | 需要确认的条件 |
+| --- | --- | --- |
+| 文件读取与修改 | [配置说明](configuration.md#文件权限字段) | 有效路径规则、准备状态和平台执行效果 |
+| 系统与桌面操作 | [Windows 系统与桌面防护](windows-security.md) | Windows 版本、执行模式和有效 Job/UI 权限 |
+| 网络目标与外发敏感内容 | [网络访问、外泄与 PII](network-pii.md) | 网络模式、支持的协议、TLS 信任和实际检查路径 |
+| 运行时限、内存、进程数与 CPU | [资源字段](configuration.md#资源字段) | 平台、产品版本、执行模式和主机前提；这些属于 FinSAFE 的能力 |
+
+验证产品能力时，可以在选定的受保护执行模式中运行小程序或合成负载，无需先登录 Agent 或完成模型驱动任务。接入验证另行检查 Agent 的实际任务是否进入受保护进程或内容检查路径。
+
+## 接入的默认配置
+
+接入方案会选择配置和启动方式。其默认值说明该接入的行为，不能代表 FinSAFE 的全部能力。公开的 DSH 和 OpenCode Windows 插件默认使用 `network.mode: host`；显示“已受保护”不表示启用了网站限制、HTTPS 检查或 PII 脱敏。它们的随包文件规则见下文及[插件默认防护](defaults.md)。
 
 | 使用方式 | 本页怎样解释防护 |
 | --- | --- |
@@ -17,7 +28,9 @@
 | Linux 个人 CLI | 核对所选策略与 [Linux 主机条件](../getting-started/install.md#linux)。个人 CLI 的 `run` 已于 2026-12-03 在 Docker 中实测；配套 helper／shim 须来自同一归档。公开 linux-x64 的 Agent LLM 未完成。限制见 [Linux 记录](../reference/linux-verification-2026-12-03.md) |
 | 各平台的托管／SaaS 部署 | 通过[企业方案](../enterprise/README.md)确认实际交付入口、策略管理和记录范围；个人版默认值不能说明租户隔离或服务行为 |
 
-## 按平台查看防护范围
+## 各平台的配置与实测记录 {#按平台查看防护范围}
+
+下表保留接入默认值和产品测试的观察快照。它们说明指定配置的证据，不是产品支持矩阵，也不要求每项能力都通过 Agent 测试。设置和平台条件见上方能力指南；Agent 相关观察仅说明所测接入的覆盖。
 
 下表 Windows 默认值只指 **DSH 和 OpenCode 0.11.85 随包配置**，于 2026-12-03 核对。macOS 个人 CLI 格子在同一天对照公开 v0.11.85 归档实测（可执行文件为 **finsafe 0.11.48**）。Linux 个人 CLI 的 `run` 格子在同一天用配套 linux-x64 归档在特权 Docker Desktop 中实测（同样是 **finsafe 0.11.48**）。仍没有适用于所有 Agent 的共用默认策略。**未验证** 表示缺少相应检查，不等于已知不支持。每行链接提供具体说明。
 
@@ -29,7 +42,7 @@
 | [进程与工具](../agents/compatibility.md) | 保护 Host 及受控工具；不包含桌面 Main 和独立服务。 | `run` 约束启动的程序；`self-confine` 会 exec 到 broker。Codex 0.152.0 经 host 网络 `run` 完成文件工具。`finsafe hermes` 在 Seatbelt 下启动了 Hermes 0.21.0。主机 UI、浏览器和 MCP 服务仍在边界外。 | 公开 linux-x64：`run` 使用 `linux-desktop-isolated`／bubblewrap；`self-confine` 失败关闭。另用 aarch64 unix CLI 0.9.105：`self-confine` echo／ssh／区外写入通过；`run` 下 Codex 0.173.0 与 Claude 2.1.335 `--version` 通过。不是完整 Agent LLM。 |
 | [桌面与设备](windows-security.md) | AppContainer 与生效的 Job/UI 设置；仍有同桌面截屏限制。 | 不支持 Windows Job/UI。`finsafe --visual` 是本机回环网页，不是桌面截屏控制。未测试摄像头／麦克风。 | 不支持 Windows Job/UI。未测试摄像头／麦克风。 |
 | [运行记录](../architecture/inspector.md) | 需有 Inspector 请求路径和保留设置；保护状态不能证明已记录内容。 | `run --json` 记录 Seatbelt 后端、摘要、超时和内部错误。`--audit`／`explain` 未把已观察到的文件系统 EPERM 归类。完整对话记录和 Windows Inspector 界面未验证。 | `run --json` 记录 bubblewrap 后端和摘要。`explain` 未发现已归类拒绝。完整对话记录和 Windows Inspector 界面未验证。 |
-| [资源限制](configuration.md#资源字段) | 时限、内存、进程数字段默认 `max`；CPU 执行效果需验证。 | `timeout_ms` 结束了短任务 `run`。YAML 接受 `memory_max`、`pids_max`、`cpu_max`，但未强制执行。Linux cgroup 配额不适用。 | `timeout_ms` 结束了短任务 `run`。`memory_max: 32M` 退出 137；`pids_max: 2` 无法 fork；`cpu_max` 约 10% 限制了 2 秒忙循环。Overlay helper 在嵌套 overlay2 上失败，在 tmpfs 暂存上通过。 |
+| [资源限制](configuration.md#资源字段) | 时限、内存、进程数字段默认 `max`；CPU 执行效果需验证。 | `timeout_ms` 结束了短任务 `run`。内存与进程数探测超过配置值。演示健康接口将 CPU 报告为未强制执行，未测量 CPU 配额。Linux cgroup 配额不适用。 | `timeout_ms` 结束了短任务 `run`。`memory_max: 32M` 退出 137；`pids_max: 2` 无法 fork；`cpu_max` 约 10% 限制了 2 秒忙循环。Overlay helper 在嵌套 overlay2 上失败，在 tmpfs 暂存上通过。 |
 | [停止与清理](../getting-started/install.md) | 按集成流程操作；不撤销文件改动或第三方凭据。 | `timeout_ms` 会停止该次 `run`。向 wrapper 发送 SIGTERM 后子进程仍在运行（被过继到 PID 1）。删程序包前先结束任务。 | `timeout_ms` 会停止该次 `run`。`network: host` 下 SIGTERM 后子进程仍在运行；`network: none` 下子进程退出。删程序包前先结束任务。 |
 
 ### 这些依据能说明什么
@@ -77,15 +90,15 @@ Linux 个人 CLI 的 `run` 格子依据同一天对 `finshield-0.11.85-linux-x64
 - [Windows 系统与桌面防护](windows-security.md)：Job/UI 分组、底层 API 访问、进程与注册表权限、兼容性取舍及验证边界。
 - [网络访问、外泄与 PII](network-pii.md)：允许目标、内容检查、告警／阻断／审批与脱敏。
 
-“配置文件中有字段”“界面提供可修改入口”“配置已经生效”是三件事。未开放的配置入口不作为当前可用功能介绍。
+产品能力、配置接口和实际生效状态需要分别说明。插件没有某个界面控件，不表示产品不具备该能力；还需核对其他受支持配置接口、适用版本与执行模式。
 
 ## 怎样验证自己受到了什么保护
 
-范围：用户确认当前防护。输入：当前 Agent、版本和测试配置。输出：允许与拒绝操作的实际结果；错误保留原始原因。不改变现有产品授权流程。
+范围：用户确认当前防护。输入：产品／平台版本、执行模式、测试程序和有效配置。验证接入时，另记 Agent 与启动方式。输出：允许与拒绝操作的实际结果；错误保留原始原因。不改变现有产品授权流程。
 
 ```mermaid
 flowchart TD
-    A[确认 Agent 与接入方式] --> B[核对实际保护状态和有效配置]
+    A[确认能力与执行模式] --> B[核对实际保护状态和有效配置]
     B --> C[用自有测试数据验证允许与拒绝操作]
     C --> D[核对真实文件结果及实际发送内容]
     D --> E[记录版本、配置与结果]

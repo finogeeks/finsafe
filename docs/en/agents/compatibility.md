@@ -47,6 +47,8 @@ A source field describes a mechanism; a release provides an entry; a recorded te
 
 ## Protection and platforms
 
+This matrix describes Agent integration: supported forms and versions, launch routes, and which processes or requests reach FinShield. Product capabilities such as resource limits are documented in the [protection guide](../protection/README.md) by platform, version and execution mode. A missing Agent task test does not invalidate an independently verified product control; it leaves that integration's coverage unverified.
+
 | Capability | What to check |
 | --- | --- |
 | File and workspace permissions | Effective policy and authorization; test both allowed and denied operations in test directories |

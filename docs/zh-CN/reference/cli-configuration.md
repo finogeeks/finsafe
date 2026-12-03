@@ -4,7 +4,7 @@
 
 界面没有某个设置，不代表 CLI 一定没有该能力；CLI 接受一个值，也不证明该值已经改变当前进程。本页说明怎样选择公开入口、理解参数位置，并确认配置真正生效。它是现有公开命令与字段的入口，不是所有平台所有子命令的完整参数清单。
 
-**适用范围：** Windows 个人版有效配置入口、已公开的 Windows Job/UI 参数及 PII 集成配置。Linux／macOS 的 YAML 结构和运行要求另见[平台与 Agent 范围](../agents/compatibility.md)。参数是否存在，以所安装版本的帮助为准；帮助不能替代对应入口的支持说明和实际验证。
+**适用范围：** Windows 个人版有效配置入口、已公开的 Windows Job/UI 参数及 PII 集成配置。Linux／macOS 的策略和运行要求见[平台条件](../overview/linux-macos.md)及对应[安装入口](../getting-started/install.md)；Agent 专属接入见[兼容矩阵](../agents/compatibility.md)。参数是否存在，以所安装版本的帮助为准；帮助不能替代对应入口的支持说明和实际验证。
 
 ## 先确认参数属于哪一类
 

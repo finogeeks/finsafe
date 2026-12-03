@@ -4,7 +4,7 @@
 
 接入的第一步是确定实际执行任务的进程。给桌面安装一个插件、启动一个受保护服务、为内容检查增加检测器，解决的是不同问题。本页帮助你选择已有公开入口，并用一个普通命令进程验证接入边界。
 
-**范围：** 现有 Agent 入口、Windows CLI 及公开 PII 开发包。Windows 命令示例要求一份已经准备和授权的有效配置；本页不为任意应用提供自动适配，也不增加新的安装后实测结论。产品和 Agent 的版本依据见[兼容矩阵](../agents/compatibility.md)。
+**范围：** 现有 Agent 入口、Windows CLI 及公开 PII 开发包。Windows 命令示例要求一份已经准备和授权的有效配置；本页不为任意应用提供自动适配，也不增加新的安装后实测结论。核对所安装产品版本及其[配置接口](../reference/cli-configuration.md)；Agent 专属版本依据见[兼容矩阵](../agents/compatibility.md)。
 
 ## 选择与你的任务匹配的入口
 
@@ -17,7 +17,7 @@
 | 增加敏感信息检测或脱敏规则 | [Windows PII 开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md) | 真实请求是否经过检查路径，检测结果如何影响发送，插件许可 |
 | 需要企业管理和组织级交付 | [企业方案](../enterprise/README.md) | 联系确认环境、试点范围、授权及交付要求 |
 
-Linux／macOS 的通用 CLI 示例和 Windows 的有效配置入口不同，按[平台与 Agent 范围](../agents/compatibility.md)选择，不互换策略文件或直接套用下面的命令。
+Linux／macOS 的通用 CLI 示例和 Windows 的有效配置入口不同，按[平台条件](../overview/linux-macos.md)和对应[安装入口](../getting-started/install.md)选择，不互换策略文件或直接套用下面的命令。
 
 ## 先画清进程边界
 

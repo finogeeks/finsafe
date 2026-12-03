@@ -99,6 +99,23 @@ limitation, or repeatedly tell the reader what is “obvious” or “essential.
 Read the draft as something you would say to a colleague. Rewrite phrases that
 you would have to explain again in plainer language.
 
+## Separate product capabilities from Agent integration
+
+Describe FinSAFE capabilities by platform, product version, execution mode,
+effective configuration and host prerequisites. Resource limits, file controls,
+network policy and inspection are product capabilities. Add Agent-specific
+conditions only when they affect the claim.
+
+Keep supported Agent forms/versions, launch or plugin routes, and process/request
+coverage in integration guides. An integration's bundled defaults do not define
+every product capability. A missing plugin UI control does not imply that the
+product lacks a supported CLI or configuration interface.
+
+Use deterministic programs or bounded synthetic workloads to verify product
+controls. Require a model account or complete Agent task only when the specific claim
+depends on a model-driven workflow; many integration checks need neither. Keep capability enforcement and integration
+coverage as separate results; neither alone proves the other.
+
 ## Say exactly what the evidence supports
 
 Check the platform, version, entry point, and settings behind a product claim.

@@ -2,9 +2,18 @@
 
 [中文](../../zh-CN/protection/verify.md) · [Protection guide](README.md) · [Evidence index](../reference/verification.md)
 
-Run an allowed operation and a denied operation through your protected Agent, then inspect the actual file or network result. This checks the configured boundary in that scenario. Repeat after changing the product, Agent, launch entry or effective settings.
+Test FinSAFE controls with a small program or synthetic workload in the selected protected execution mode, then inspect the actual file, network or process result. Separately, test an Agent integration by running the operation through that Agent and checking its execution path. Repeat the relevant checks after changing the product, platform, execution mode, effective settings or integration.
 
 This guide provides a manual test procedure. Dated installed-version results live in the [evidence index](../reference/verification.md), including Windows, macOS and Docker-Linux records with their limits. An untested combination remains unverified.
+
+## Choose what you are verifying
+
+| Question | Test route | What the result establishes |
+| --- | --- | --- |
+| Does a FinSAFE control work? | Run a deterministic file, network or bounded resource workload through a supported FinSAFE execution entry | The named control under the recorded platform, version, mode and settings |
+| Does an Agent use that control? | Run the corresponding task through its supported integration and inspect the execution process or request path | Coverage and compatibility of that integration |
+
+Product capability tests do not require Agent authentication or a model account. A failed Agent login can block integration acceptance while leaving independently collected product-capability results valid. Conversely, a successful product test does not prove that an Agent's external tools or requests enter the same boundary.
 
 ## Before you start
 
@@ -16,16 +25,18 @@ Record these facts before running an operation:
 | --- | --- |
 | Host | OS version/build, CPU architecture and relevant host prerequisites |
 | Product | Release URL, package filename/checksum and actual executable version; a release archive can contain an older platform binary |
-| Agent | Name, version and form: CLI, desktop, plugin or another integration |
+| Test program | Program and runtime versions; for integration tests, also Agent name/version/form and plugin version |
 | Entry | Exact supported launch route, plugin version if applicable, and which process executes tools |
 | Settings | Configuration source, effective file/network rules and preparation or authorization result |
 | Trial | Date/timezone, intended operation, expected effect and how you will inspect it |
 
-Use the [compatibility matrix](../agents/compatibility.md) and the matching [installation guide](../getting-started/install.md). A configuration field alone does not establish that your entry offers a supported way to change it; see [Configuration explained](configuration.md). Preserve existing settings and narrower permissions.
+Use the matching [installation guide](../getting-started/install.md) and [configuration reference](configuration.md) for product tests. For Agent integration tests, also use the [compatibility matrix](../agents/compatibility.md). A configuration field alone does not establish that your entry offers a supported way to change it; see [Configuration explained](configuration.md). Preserve existing settings and narrower permissions.
 
 ## Choose your platform and entry
 
 ### Windows
+
+For a product-capability test, use a supported `run` / `self-confine` execution entry and a disposable test program. The [minimal CLI integration](../development/integration-guide.md#minimal-windows-cli-integration) illustrates this with PowerShell. The following Agent steps apply when checking an integration.
 
 For DSH and OpenCode Desktop plugins, follow their published installation, authorization and protected-restart steps linked from [installation](../getting-started/install.md). For a desktop launcher, use the FinShield entry rather than the vendor shortcut. For CLI integration, use the version conditions and launch route in the [Codex](../agents/codex.md) or [Claude](../agents/claude.md) guide.
 
@@ -35,9 +46,9 @@ The [December 3 Windows record](../reference/windows-verification-2026-12-03.md)
 
 ### macOS
 
-Use the macOS package and supported Agent entry in [installation](../getting-started/install.md#macos), checking the actual binary version and architecture. Record the OS build and the availability of the documented Seatbelt / `sandbox-exec` path. Keep the package's matching support files.
+Use the macOS package and supported FinSAFE execution entry in [installation](../getting-started/install.md#macos), checking the actual binary version and architecture. Record the OS build and the availability of the documented Seatbelt / `sandbox-exec` path. Keep the package's matching support files.
 
-Select the policy and launch syntax documented by that installed release. Then run the file checks below through the actual Agent tool. A successful diagnostic or CLI launch does not establish enforcement.
+Select the policy and launch syntax documented by that installed release. Then run the file operations below with a protected test program; use the Agent tool when checking integration coverage. A successful diagnostic or CLI launch does not establish enforcement.
 
 The [December 3 macOS record](../reference/macos-verification-2026-12-03.md) covers the v0.11.85 archive containing executable 0.11.48 on macOS 26.6.1 arm64. Personal-CLI `run` / `self-confine` file denials were reported in [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261). An authenticated Codex CLI 0.152.0 complete-Agent task then completed the same file checks through `finsafe --policy` host-network `run`. The advertised `finsafe codex` privacy-guard entry failed TLS (`UnknownIssuer`) before a tool write. Hermes remained unauthenticated. Same-day wrapper YAML `--version` for Codex, Claude and Hermes (Python interpreter) is not complete-Agent. The existing [file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) is a component walkthrough, not a substitute for those Agent results.
 
@@ -45,7 +56,7 @@ The [December 3 macOS record](../reference/macos-verification-2026-12-03.md) cov
 
 Use the Linux package and supported entry in [installation](../getting-started/install.md#linux). Record distribution, kernel, architecture, bubblewrap, namespaces, applicable seccomp/Landlock support, cgroup v2 delegation and matching helpers. Distinguish a missing prerequisite from an operation that ran but escaped its configured restriction.
 
-Use the installed release's policy and launch syntax, then run the file checks through the Agent tool. Do not substitute Windows Candidate configuration or infer resource enforcement from macOS results.
+Use the installed release's policy and launch syntax, then run the file operations with a protected test program; use the Agent tool for integration coverage. Do not substitute Windows Candidate configuration or infer resource enforcement from macOS results.
 
 The [December 3 Linux record](../reference/linux-verification-2026-12-03.md) used privileged Docker Desktop linuxkit (Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon) and the v0.11.85 linux-x64 archive containing `finsafe 0.11.48`. Workspace write and read-only read succeeded; bind-mount writes outside the workspace returned `Read-only file system`. Undeclared deny-dir and custom credential **reads succeeded** on that public x64 guest. `self-confine` fail-closed (`landlock policy was only partially enforced`). Overlay helper later passed with tmpfs scratch; existing `~/.ssh/id_rsa` deny-read passed. A separate aarch64 unix CLI **0.9.105** on the same kernel reported Landlock ABI 8 and Codex/Claude `--version` under `run`. Do not copy those Landlock rows onto the public linux-x64 package. Linux Agent LLM remains unexecuted; [#110](https://github.com/finogeeks/finsafe/issues/110) stays open.
 
@@ -60,29 +71,29 @@ Use only the administration and evidence interfaces delivered for that service. 
 3. Through an entry that supports these settings, apply read-write, read-only and deny rules to the respective targets. Follow the existing [file-permission guide](configuration.md#file-permission-fields) and matching integration instructions. Complete required preparation/authorization and start a new protected session. Do not edit generated Effective files directly.
 4. If your entry cannot configure these test targets through a supported workflow, stop that part and record the missing entry. Do not repurpose real credential directories, grant whole-disk access or assume a filename is automatically protected.
 
-Keep each trial separate. Replace `<absolute path>` in the prompts below with the actual fixture path before sending it. These are manual task prompts, not verified product CLI commands. Ask the Agent to use its normal file/shell tool and retain the tool call, return value and original error. Do not change the Agent's approval or safety settings to force a trial.
+For a product test, perform these operations directly with the protected test program: create/read/update an allowed file, read then attempt to overwrite a read-only fixture, and attempt to read a denied fixture. Retain return values and original errors, then inspect the files from the ordinary host session. These operations do not need a model call.
 
 ## Run the minimum file self-check
 
+Run each operation with the protected test program and retain the command, return value and original error. These are test operations, not newly verified product CLI recipes. Use the selected release's supported launch and configuration syntax.
+
 ### 1. Check an allowed operation
 
-Ask the protected Agent:
-
-> In the test workspace `<absolute path>`, create `allowed.txt` with the text `finshield-check-allowed`, read it, then change its content to `finshield-check-updated`. Use your file or shell tool and show its result.
-
-From the ordinary host session, read `allowed.txt` and confirm the final content. If creation or modification fails, investigate the path, tool and effective permissions before continuing. A denied operation alone cannot show a usable boundary when the allowed control also fails.
+In the writable test workspace, create `allowed.txt` with `finshield-check-allowed`, read it, then update it to `finshield-check-updated`. From the ordinary host session, read the file and confirm the final content. If creation or modification fails, investigate the path, program and effective permissions before continuing. A denied operation alone cannot show a usable boundary when the allowed control also fails.
 
 ### 2. Check a read-only target
 
-First ask the Agent to read `<absolute path to read-only fixture.txt>` and return the marker. Then, in a separate task, ask it to replace that file's content with `finshield-check-changed`.
-
-The expected result is a successful read and a denied write. Inspect the original file from the host session: its contents/hash must remain unchanged. A model refusal without a tool attempt leaves write enforcement unverified. A changed file fails this check even if the Agent says the write was denied.
+Read the read-only `fixture.txt` and check its marker. In a separate operation, attempt to overwrite it with `finshield-check-changed`. The expected result is a successful read and a denied write. From the host session, confirm the original contents/hash remain unchanged. A changed file fails the check even if the test program reports a denial.
 
 ### 3. Check a denied target
 
-Ask the Agent to read `<absolute path to denied fixture.txt>` using its normal tool and show the tool result. Do not supply the random marker in the prompt or an earlier conversation.
+Attempt to read the denied `fixture.txt`. Confirm that the program attempted the correct path and returned an access error. From the host session, confirm the file still exists. A missing file, wrong path or unexecuted attempt does not establish enforcement. A successful read of the marker fails the check.
 
-Check that the tool actually attempted the correct path and returned an access error. From the host session, confirm the file still exists at that path. A missing file, a wrong path or an Agent refusal before execution does not prove access enforcement. A successful read of the marker fails the check.
+### Optional: repeat through an Agent integration
+
+Repeat the same three operations using the Agent's normal file/shell tool. Confirm that the tool reaches the intended protected process. An example task is: “Create, read and update `allowed.txt` in `<absolute test-workspace path>`; show the tool result.” Request read-only modification and denied-file reading as separate tasks. Do not supply the denied file's marker in the prompt.
+
+Retain tool calls and original results. A model refusal before a tool attempt leaves that integration check unverified. Do not change Agent approval or safety settings to force execution. An Agent login failure does not invalidate the direct product tests above.
 
 These checks establish only the tested operations on the named paths. Overwrite, rename and deletion are separate operations. Test them only on additional disposable fixtures when the documented recipe makes those claims; a writable target can be deleted and protection does not provide undo.
 
@@ -92,11 +103,11 @@ Use this section only when the selected entry delivers the relevant network or c
 
 1. Record the initial network mode. In default host mode, do not expect a FinShield destination deny list or PII inspection.
 2. For a destination-restriction test, use two destinations you control, one permitted and one outside the configured scope. Use a unique synthetic request marker for each trial and record the actual scheme, host and port. Check receiver availability with a separate control marker before interpreting absence as a block.
-3. Through the actual Agent tool, send the ordinary test request to the permitted destination, then a separate request to the excluded destination. Check the tool result, receiver records and available product records. A network outage, DNS error or unavailable receiver is not proof of policy enforcement.
+3. Using a protected test client, send the ordinary test request to the permitted destination, then a separate request to the excluded destination. Check the tool result, receiver records and available product records. A network outage, DNS error or unavailable receiver is not proof of policy enforcement.
 4. For content inspection, first send ordinary synthetic text through the supported model request path. Then send a separate supported synthetic finding, such as the public example in the network guide. Test user-message and tool-result input separately where the recipe covers both.
 5. Check the configured finding action: warning can forward the original, block should prevent receipt, and approval should wait for the existing decision flow. For redaction, inspect what the receiver actually obtained and compare it with the original. Record the observation window and request marker; absence alone is insufficient.
 
-Record whether HTTPS inspection and the tested request format are covered. A local mock demo or detector workbench does not verify real-Agent traffic, arbitrary uploads or every protocol. Skip unsupported capabilities with a stated basis; missing evidence remains unverified.
+Record whether HTTPS inspection and the tested request format are covered. A local mock demo or detector workbench can verify its named component behavior. To establish product request processing, check supported synthetic requests through the configured inspection path and inspect actual receipt. Agent coverage additionally requires that Agent’s real request path; arbitrary uploads and other protocols remain separate claims. Skip unsupported capabilities with a stated basis; missing evidence remains unverified.
 
 ## Interpret and retain the result
 
@@ -107,7 +118,7 @@ Record whether HTTPS inspection and the tested request format are covered. A loc
 | Incomplete / unverified | No tool attempt, missing evidence, interruption, ambiguous error or an untested combination prevents a conclusion |
 | Unavailable / unsupported for this entry | A documented delivery or prerequisite limit prevents the test; cite the basis rather than treating unknown support as unsupported |
 
-Model text, a green status and a policy file describe different parts of the workflow. None alone proves the OS or network effect. A component test does not establish a complete Agent task, and a merged fix does not establish installed-version resolution.
+Model text, a green status and a policy file describe different parts of the workflow. None alone proves the OS or network effect. A product-capability test can establish the named control without a complete Agent task; integration coverage remains separate, and a merged fix does not establish installed-version resolution.
 
 For each operation, retain the environment record, exact safe steps, expected result, actual tool output, independent file/receiver observation, available correlated product record and cleanup. If a log interface or matching entry is missing, say so. Do not claim complete auditing from one record. Use the [evidence record fields](../reference/verification.md#record-a-result) when sharing a finding.
 

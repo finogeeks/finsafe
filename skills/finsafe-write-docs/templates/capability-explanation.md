@@ -4,6 +4,10 @@ Use when a reader needs to understand what a feature does or choose a setting.
 Adapt the dimensions to the question; do not add unrelated platforms to fill a
 table. Replace brace placeholders and remove unused sections before delivery.
 The instructions outside the fence are author notes. Localize the finished page.
+Product capability tables do not need an Agent dimension unless the capability
+claim depends on that integration. Describe integration defaults separately.
+Use deterministic programs or synthetic workloads for product checks; verify
+Agent process/request coverage separately when making an integration claim.
 
 ```markdown
 # {Reader's capability question}
@@ -14,7 +18,7 @@ The instructions outside the fence are author notes. Localize the finished page.
 
 | Environment / entry | Default behavior | Available change and prerequisite | Evidence / guide |
 | --- | --- | --- | --- |
-| {Platform, edition, Agent, version scope} | {Actual default or explicit unknown} | {Supported configuration entry or availability limit} | {Public source and verification scope} |
+| {Platform, product version, execution mode and relevant host conditions} | {Actual default or explicit unknown} | {Supported configuration entry or availability limit} | {Public source and verification scope} |
 
 ## {How the protection or feature works}
 
