@@ -50,7 +50,7 @@ DSH 和 OpenCode Desktop 插件按[安装指南](../getting-started/install.md)�
 
 按已安装版本的说明选择策略和启动语法，再用受保护测试程序执行下文文件操作；验证接入覆盖时使用 Agent 工具。诊断成功或 CLI 启动成功不能证明规则生效。
 
-[12 月 3 日 macOS 记录](../reference/macos-verification-2026-12-03.md)覆盖 macOS 26.6.1 arm64 上含可执行 0.11.48 的 v0.11.85 归档。个人 CLI `run`／`self-confine` 文件拒绝见 [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261)。随后已登录 Codex CLI 0.152.0 通过 `finsafe --policy` host 网络 `run` 完成同一套文件检查。广告入口 `finsafe codex`（privacy-guard）在工具写入前因 TLS `UnknownIssuer` 失败。Hermes 仍未登录。现有[文件访问对照](../getting-started/demos.md#macos-和-linux对比文件访问)是组件步骤，不能代替上述 Agent 结果。
+[12 月 3 日 macOS 记录](../reference/macos-verification-2026-12-03.md)覆盖 macOS 26.6.1 arm64 上含可执行 0.11.48 的 v0.11.85 归档。个人 CLI `run`／`self-confine` 文件拒绝见 [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261)。随后已登录 Codex CLI 0.152.0 通过 `finsafe --policy` host 网络 `run` 完成同一套文件检查。广告入口 `finsafe codex`（privacy-guard）在工具写入前因 TLS `UnknownIssuer` 失败。Hermes 仍未登录。同日 wrapper YAML 下 Codex、Claude、Hermes（Python 解释器）的 `--version` 不是完整 Agent。现有[文件访问对照](../getting-started/demos.md#macos-和-linux对比文件访问)是组件步骤，不能代替上述 Agent 结果。
 
 ### Linux
 
@@ -58,7 +58,7 @@ DSH 和 OpenCode Desktop 插件按[安装指南](../getting-started/install.md)�
 
 使用已安装版本的策略和启动语法，再用受保护测试程序执行文件操作；验证接入覆盖时使用 Agent 工具。不要套用 Windows Candidate 配置，也不要从 macOS 结果推断资源限制生效。
 
-[12 月 3 日 Linux 记录](../reference/linux-verification-2026-12-03.md)使用特权 Docker Desktop linuxkit（Ubuntu 24.04.5，内核 7.0.12-linuxkit，Apple Silicon 上的 linux/amd64）以及含 `finsafe 0.11.48` 的 v0.11.85 linux-x64 归档。工作区写入和只读读取成功；工作区外绑定挂载写入返回 `Read-only file system`。未声明拒绝目录和自定义凭据**读取成功**。`self-confine` 失败关闭（`landlock policy was only partially enforced`）。没有 Linux Agent CLI。该环境不是原生 Landlock 主机；该缺口仍由 [#110](https://github.com/finogeeks/finsafe/issues/110) 跟踪。
+[12 月 3 日 Linux 记录](../reference/linux-verification-2026-12-03.md)使用特权 Docker Desktop linuxkit（Ubuntu 24.04.5，内核 7.0.12-linuxkit，Apple Silicon 上的 linux/amd64）以及含 `finsafe 0.11.48` 的 v0.11.85 linux-x64 归档。工作区写入和只读读取成功；工作区外绑定挂载写入返回 `Read-only file system`。该公开 x64 客户机上未声明拒绝目录和自定义凭据**读取成功**。`self-confine` 失败关闭（`landlock policy was only partially enforced`）。随后 Overlay helper 在 tmpfs 暂存上通过；已存在的 `~/.ssh/id_rsa` deny-read 通过。同一内核上另用 aarch64 unix CLI **0.9.105** 报告 Landlock ABI 8，以及 `run` 下 Codex／Claude `--version`。不要把这些 Landlock 行套到公开 linux-x64 包。Linux Agent LLM 仍未执行；[#110](https://github.com/finogeeks/finsafe/issues/110) 仍开放。
 
 ### 托管或 SaaS 入口
 
