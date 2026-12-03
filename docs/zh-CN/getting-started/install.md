@@ -141,11 +141,11 @@ finsafe hermes
 ./finsafe --help
 ```
 
-Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按诊断结果和该版本的发行说明完成主机准备，再通过该版本支持的 FinShield 入口运行。命令行检查通过不能代替实际任务验证。2026-12-03 在特权 Docker Desktop 的 Ubuntu 24.04.5 客户机（内核 7.0.12-linuxkit）上，bubblewrap 0.9.0 与 cgroup 可用，但没有 Landlock，seccomp 功能探测失败。没有 Landlock 时，未声明的自定义凭据路径仍可读。Docker-on-Mac 不是原生 Linux 服务器测量。未测 Agent CLI。
+Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按诊断结果和该版本的发行说明完成主机准备，再通过该版本支持的 FinShield 入口运行。命令行检查通过不能代替实际任务验证。2026-12-03 在特权 Docker Desktop 的 Ubuntu 24.04.5 客户机（内核 7.0.12-linuxkit，linux/amd64）上运行公开 linux-x64 归档时，bubblewrap 0.9.0 与 cgroup 可用，但没有 Landlock，seccomp 功能探测失败。没有 Landlock 时，未声明的自定义凭据路径仍可读。随后 Overlay helper 在 tmpfs 暂存上通过；已存在的 `~/.ssh/id_rsa` deny-read 通过。Docker-on-Mac 不是原生 Linux 服务器测量。同一内核上另用 aarch64 unix CLI 0.9.105 报告 Landlock ABI 8；那不是公开 x64 包。Linux Agent LLM 任务仍未执行。
 
 ## 验证授权范围
 
-测试文件准备、各平台入口核对、网络测试和证据采集见[验证你的防护是否生效](../protection/verify.md)。[证据索引](../reference/verification.md)列出 Windows、macOS 与 Docker-Linux 带日期结果，以及剩余的原生 Linux／其他 Agent 缺口。
+测试文件准备、各平台入口核对、网络测试和证据采集见[验证你的防护是否生效](../protection/verify.md)。[证据索引](../reference/verification.md)列出 Windows、macOS 与 Docker-Linux 带日期结果，包括公开 0.11.48 x64 与 unix 0.9.105 Landlock 的区分，以及剩余的 Agent LLM 缺口。
 
 使用专用测试目录和测试文件，按实际授权范围验证：
 

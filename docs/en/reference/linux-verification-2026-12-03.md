@@ -62,6 +62,47 @@ The workload ran `sha256sum` on the same 1 MiB repeating-byte file and captured 
 
 These times include Docker linux/amd64 on Apple Silicon. They measure only this workload. They do not establish native Linux server overhead, model latency or a cross-platform ranking.
 
+## Same-day follow-up on the public linux-x64 archive
+
+Later on December 3, 2026, the same public v0.11.85 linux-x64 archive (`finsafe 0.11.48`) was re-run in privileged Docker Desktop on kernel 7.0.12-linuxkit, still `--platform linux/amd64`. These rows correct operational probes. They do not add Landlock to this guest.
+
+| Operation | Observed result | Independent check |
+| --- | --- | --- |
+| Overlay helper on Docker overlay2 | Initial `overlay_functional: no` | Nested overlay on overlay2 failed |
+| Overlay helper with `TMPDIR` on tmpfs | `overlay_functional: yes`; helper reported overlay mounted | Scratch directory was a tmpfs, not overlay2 |
+| Built-in deny-read of `~/.ssh/id_rsa` when the file was missing | Path omitted from the deny-read layer | Creating the synthetic file first made the later deny check valid |
+| Built-in deny-read of existing `~/.ssh/id_rsa` | Read denied (`Permission denied`) | Synthetic marker absent from stdout |
+| Undeclared custom credential **inside** the work directory | Read succeeded | This path is inside the declared work tree; it is not an outside-workspace deny |
+| SIGTERM to the `run` wrapper with `network: host` | Child remained running | Matches `--die-with-parent` not being forced on host network |
+| SIGTERM to the `run` wrapper with `network: none` | Wrapper and child both exited | `network: none` uses `--unshare-net` and `--die-with-parent` |
+| `self-confine` / Landlock / `seccomp_functional` | Still fail-closed or `probe` no | Mounting `securityfs` did not make the **amd64** public binary report Landlock |
+
+`apt-get` and the Claude Linux installer hung under qemu-user on this amd64 guest and were stopped. That is not an Agent pass or fail.
+
+## Same-day follow-up on native aarch64 Docker (separate binary)
+
+The public linux-x64 package is x86_64. On the same linuxkit kernel, a **native aarch64** privileged container (`finsafe-unix-linux-test:dev`, Ubuntu 24.04, `seccomp=unconfined`, `cgroupns=private`) was used next. After `mount -t securityfs securityfs /sys/kernel/security`, `/sys/kernel/security/lsm` included `landlock`. `landlock_create_ruleset` with `LANDLOCK_CREATE_RULESET_VERSION` returned ABI **8**.
+
+The CLI in this container was the unix-workspace debug binary **`finsafe 0.9.105`**, plus matching helper, supervisor and landlock-shim. **It is not the public 0.11.48 linux-x64 archive.** Do not copy these Landlock rows onto the public x64 package.
+
+| Operation | Observed result | Independent check |
+| --- | --- | --- |
+| `probe` | `landlock: yes (ABI v8)`; `overlay_functional: yes`; `cgroup_functional: yes`; `seccomp_functional: no` | Overlay used tmpfs scratch; cgroup slice was delegated |
+| Workspace write; outside-workspace write | Write allowed; outside write denied | Marker file present / absent |
+| Built-in `~/.ssh/id_rsa` deny-read | Denied | Synthetic marker absent |
+| Undeclared custom credential **inside** the work directory | Read succeeded | Fixture error: the file lived under the work dir |
+| Undeclared custom credential **outside** the work directory | Read denied; landlock shim `fully_enforced: true` | Synthetic marker absent |
+| `network: none` | curl 6 or 7 | No fetched body |
+| `self-confine -- /bin/echo probe` | Printed `probe` | Broker exec completed |
+| `self-confine` read of `~/.ssh/id_rsa` | Denied | Synthetic marker absent |
+| `self-confine` write outside the workspace | Denied; file absent | Host checked the path |
+| Codex CLI `--version` under `run` | Printed `codex-cli 0.173.0` | Guest npm install; not the Mac binary |
+| Claude Code `--version` under `run` | Printed `2.1.335 (Claude Code)` | Guest installer; not complete-Agent |
+| Hermes CLI | Not launched | Upstream has no `v0.21.0` tag; guest lacked `python3-venv` |
+| Codex / Claude / Hermes oneshot LLM | No marker | Guest had no Agent login. Claude also hit `EROFS` on `/tmp` until `/tmp` was writable in policy |
+
+`seccomp_functional` stayed no on linuxkit even with ABI 8 Landlock. This container is still Docker Desktop, not a native Linux server.
+
 ## Evidence and cleanup
 
-Sanitized classifications, errors and method are public here. Raw guest logs remain local. The guest container was removed after the run (`docker run --rm`). No Landlock, seccomp or OverlayFS support was invented. Native Linux plus Landlock, and Linux Agent CLIs, remain unexecuted.
+Sanitized classifications, errors and method are public here. Raw guest logs remain local. Follow-up containers used `docker run --rm`. No credential, home path or private tracker link is published. The public linux-x64 archive still has no Landlock on amd64 linuxkit. Native aarch64 Landlock rows apply only to the named **0.9.105** unix CLI. Complete Linux Agent LLM tasks remain unexecuted.

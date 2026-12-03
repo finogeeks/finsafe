@@ -4,7 +4,7 @@
 
 FinShield 面向主流 Agent 提供安全边界。优先使用已发布的 Agent 接入插件；没有插件时，可以通过 `finsafe` 命令行接入。产品支持 Windows、macOS 和 Linux，但每个 Agent 的形态、接入方式和验证范围需分别确认。
 
-本页于 2026-11-24 整理；macOS 个人 CLI、macOS Codex 完整 Agent 与 Linux Docker `run` 实测补充于 2026-12-03。**已支持 CLI**表示现在即可通过命令行接入；**已发布**表示有公开交付入口；**测评验证**表示有特定版本、配置和案例的测评证据；**有示例**表示有策略材料，仍需验证当前版本。Agent 接入能力与独立插件交付状态分别列出，暂无公开插件入口不影响已有 CLI 接入。
+本页于 2026-11-24 整理；macOS 个人 CLI、macOS Codex 完整 Agent 与 Linux Docker `run` 实测补充于 2026-12-03，同日 Agent `--version` 与 Landlock 后续单独记录。**已支持 CLI**表示现在即可通过命令行接入；**已发布**表示有公开交付入口；**测评验证**表示有特定版本、配置和案例的测评证据；**有示例**表示有策略材料，仍需验证当前版本。Agent 接入能力与独立插件交付状态分别列出，暂无公开插件入口不影响已有 CLI 接入。
 
 ## 按 Agent 选择
 
@@ -18,11 +18,14 @@ FinShield 面向主流 Agent 提供安全边界。优先使用已发布的 Agent
 | Claude Code CLI | Windows x64 | 暂无公开插件入口 | **已支持 CLI**（测评验证）：`self-confine` 包裹 Claude CLI；见[指南](claude.md) | Arena 配置记录 Claude `2.1.314`；采用与 Codex 相同的已安装 FinShield 配置；具体案例以测评记录为准 |
 | WorkBuddy 桌面版 | Windows x64 | 本页不提供已发布独立插件入口 | FinShield 桌面入口 | 桌面接入与测评已有材料；版本和配置见[测评](https://safety.finaios.ai/)及[桌面上手](../getting-started/install.md#windows) |
 | 个人 CLI（`run`、`self-confine`、`visual-sandbox`） | macOS arm64 | 无插件 | **已支持 CLI**（2026-12-03 组件实测）：公开 v0.11.85 归档，可执行文件 `finsafe 0.11.48` | macOS 26.6.1（25G76），系统提供 `/usr/bin/sandbox-exec`。已记录文件、网络、超时和 visual-sandbox 车道。不是完整 Agent 验收。见 [macOS 介绍](../overview/linux-macos.md) |
-| Hermes CLI | macOS arm64 | 本页不提供已发布插件入口 | **已支持 CLI**（`finsafe hermes`，无需策略文件）：Seatbelt + privacy_guard | 2026-12-03 在 v0.11.48 CLI 下启动 Hermes 0.21.0。`--version` 成功。一次性 LLM 因缺少 Nous 登录而停止。工具调用未验证 |
-| Codex CLI | macOS arm64 | 本页不提供已发布插件入口 | **已支持 CLI**（2026-12-03 完整 Agent 实测）：`finsafe --policy` host 网络 `run` 包裹 Codex `exec` | Codex 0.152.0，`gpt-5.6-luna`。已记录文件拒绝和自有接收端 POST。广告入口 `finsafe codex` privacy-guard TLS 失败（`UnknownIssuer`）。见 [macOS 记录](../reference/macos-verification-2026-12-03.md) |
+| Hermes CLI | macOS arm64 | 本页不提供已发布插件入口 | **已支持 CLI**（`finsafe hermes` 或 wrapper YAML `run`）：Seatbelt + privacy_guard | Hermes 0.21.0。Python 解释器下 `--version` 成功；bash 包装被拒绝 `libreadline`。一次性 LLM 因缺少 Nous 登录而停止。工具调用未验证 |
+| Codex CLI | macOS arm64 | 本页不提供已发布插件入口 | **已支持 CLI**（2026-12-03 完整 Agent 实测）：`finsafe --policy` host 网络 `run` 包裹 Codex `exec` | Codex 0.152.0，`gpt-5.6-luna`。已记录文件拒绝和自有接收端 POST。广告入口 `finsafe codex` privacy-guard TLS 失败（`UnknownIssuer`）。`gpt-4o`／`o4-mini` 不在 ChatGPT catalog。见 [macOS 记录](../reference/macos-verification-2026-12-03.md) |
+| Claude Code CLI | macOS arm64 | 本页不提供已发布插件入口 | **已支持 CLI**（仅组件 `--version`）：wrapper YAML `run` | Claude 2.1.212 `--version` 在 `run` 下通过。`/login` 与一次性 LLM 未完成。不是完整 Agent |
 | OpenCode、agy CLI | macOS | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数；使用前按当前版本核对、调整并验证，不能直接套用 Windows 指南；见 [macOS 主机条件](../getting-started/install.md#macos)，当前安装版本验收仍未验证 |
-| 个人 CLI（`run`） | 特权 Docker 中的 Linux x64 | 无插件 | **已支持 CLI**（2026-12-03 组件实测）：公开 v0.11.85 linux-x64 归档，可执行文件 `finsafe 0.11.48` | Ubuntu 24.04.5，linuxkit 7.0.12。已记录 bubblewrap 与 cgroup；本内核无 Landlock／seccomp；未声明读取成功；`self-confine` 失败关闭。未测 Agent CLI。见 [Linux 记录](../reference/linux-verification-2026-12-03.md) |
-| Codex、Hermes、OpenCode、agy CLI | Linux | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数。原生 Landlock 主机和 Linux Agent CLI 仍未验证。见 [Linux 主机条件](../getting-started/install.md#linux) |
+| 个人 CLI（`run`） | 特权 Docker 中的 Linux x64 | 无插件 | **已支持 CLI**（2026-12-03 组件实测）：公开 v0.11.85 linux-x64 归档，可执行文件 `finsafe 0.11.48` | Ubuntu 24.04.5，linuxkit 7.0.12。已记录 bubblewrap 与 cgroup；该 amd64 客户机无 Landlock／seccomp；未声明读取成功；tmpfs 上 overlay helper 通过；已存在的 `~/.ssh/id_rsa` deny-read 通过；`self-confine` 失败关闭。见 [Linux 记录](../reference/linux-verification-2026-12-03.md) |
+| 个人 CLI（`run`、`self-confine`） | 特权 Docker 中的 Linux aarch64 | 无插件 | **另用 unix CLI**（不是公开 linux-x64 包）：调试版 `finsafe 0.9.105` | 同一 linuxkit 内核挂上 `securityfs` 后 Landlock ABI 8；overlay／cgroup 可用；工作目录**外**未声明凭据被拒；`self-confine` echo／ssh／区外写入通过。`seccomp_functional` 仍为 no。不要套到公开 0.11.48 x64 |
+| Codex CLI、Claude Code CLI | Linux aarch64 Docker，unix CLI 0.9.105 | 本页不提供已发布插件入口 | **仅 `run` 下 `--version`** | Codex 0.173.0 与 Claude 2.1.335 `--version`。客户机无登录；不是完整 Agent LLM。Hermes 未启动 |
+| OpenCode、agy、Hermes CLI | Linux | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数。公开 linux-x64 的 Landlock 与 Linux Agent LLM 仍未执行。见 [Linux 主机条件](../getting-started/install.md#linux) |
 | 其他 Agent／自建 Agent | 按发行包与主机能力选择 | 按该 Agent 的实际交付状态确认 | 通用 CLI 接入需要适配和验证 | 能启动进程不等于已验证该 Agent 的全部工具和防护能力 |
 
 Codex CLI 的测评结果不覆盖 Codex 桌面版或 IDE 扩展；Claude Code CLI 的结果不覆盖 Claude 桌面版。插件安装成功、进程启动成功和保护已生效是不同状态。
@@ -60,6 +63,6 @@ Windows 使用 AppContainer；macOS 使用 Seatbelt；Linux 依赖 bubblewrap、
 - [Codex 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/codex/evaluation.json)。
 - [Claude 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/claude/evaluation.json)。
 - [Agent Safety Arena](https://safety.finaios.ai/)：录像、测试条件和结果；测评工具中的接入不等于独立产品插件发布。
-- [finogeeks/finsafe#110](https://github.com/finogeeks/finsafe/issues/110)：2026-12-03 的 macOS 个人 CLI、macOS Codex 完整 Agent 与 Linux Docker `run` 实测（归档 v0.11.85／可执行文件 0.11.48）。未运行 Linux Agent CLI。
+- [finogeeks/finsafe#110](https://github.com/finogeeks/finsafe/issues/110)：2026-12-03 的 macOS 个人 CLI、macOS Codex 完整 Agent（`gpt-5.6-luna`）与 Linux Docker `run` 实测（归档 v0.11.85／可执行文件 0.11.48）。同日补充：macOS Agent `--version` 与 isolation；公开 linux-x64 overlay-tmpfs／ssh deny-read；另用 unix CLI 0.9.105 的 Landlock ABI 8 与 Linux Codex／Claude `--version`。Linux Agent LLM 未执行。
 
 升级 FinShield 或 Agent 后，记录两个产品的版本，重新进行[授权范围验证](../getting-started/install.md#验证授权范围)。新增矩阵条目时，同时提供交付入口、平台、版本和验证依据。
