@@ -18,14 +18,13 @@ A setting absent from the interface may still have a supported CLI entry. An acc
 
 ## Identify the command, version and configuration target
 
-Record `finsafe --version`, then read the subcommand's help. Common Windows entries include:
+Record `finsafe --version`, then read that executable's command listing:
 
 ```powershell
 finsafe help
-finsafe run --help
-finsafe self-confine --help
-finsafe prepare check --help
 ```
+
+Subcommand `--help` support depends on the version. Installed Windows 0.11.84 returned `unknown flag: --help` for `run --help`; use its `finsafe help` listing instead. This argument error is not a failed sandbox operation.
 
 With several installations, plugins or configurations, use the actual EXE's full path to avoid a different PATH version. Select the effective configuration used by that installation. Identically named DSH, OpenCode and standalone personal-edition files do not identify the same instance.
 

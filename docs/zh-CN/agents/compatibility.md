@@ -8,6 +8,8 @@ FinShield 面向主流 Agent 提供安全边界。优先使用已发布的 Agent
 
 ## 按 Agent 选择
 
+[接入流程](README.md#选择平台和启动方式)链接各入口的安装、启动和验证步骤，并说明账号／状态访问、外部工具与排错方式；与本矩阵的版本范围一起使用。
+
 | Agent／形态 | 平台 | Agent 接入插件 | 非插件接入 | 版本与验证范围 |
 | --- | --- | --- | --- | --- |
 | DSH Desktop | Windows x64 | **已发布**：`@finogeeks2026/finshield-dsh` | FinShield 桌面入口 | 插件要求 DSH `>=0.2.1-rc.5 <0.3.0`、Node `>=24.9.0`；以[插件说明](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)为准 |

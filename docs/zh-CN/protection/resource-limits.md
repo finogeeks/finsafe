@@ -121,6 +121,8 @@ macOS 报告将 `resources.timeout_ms: 1500` 用于 `/bin/sleep 5`。Linux 分�
 
 ## 停止与清理
 
+正常退出、中断、并行工作及保留授权见[会话、停止与清理](lifecycle.md)。本节保留资源测试结果与对应限制设置。
+
 Windows `run` 的 1500 毫秒时限结束了五秒父子进程测试；返回后，所记录的子进程 PID 已不在运行。Job 查询显示设置了关闭时终止进程的标志。这只覆盖该 Job 和启动，不覆盖独立服务或所有桌面／插件生命周期。
 
 macOS／Linux 记录确认超时结束了指定 `run`，没有证明所有后代都已回收。另行中断测试中，macOS 的 SIGTERM 留下了子进程；公开 Linux 0.11.48 在 `network: host` 时留下子进程，在 `network: none` 时回收。超时、中断 wrapper 和应用退出是不同事件。

@@ -18,14 +18,13 @@
 
 ## 确认命令、版本与配置目标
 
-先记录 `finsafe --version`，再阅读该子命令的帮助。Windows 接入常用：
+先记录 `finsafe --version`，再阅读该可执行文件的命令清单：
 
 ```powershell
 finsafe help
-finsafe run --help
-finsafe self-confine --help
-finsafe prepare check --help
 ```
+
+子命令是否支持 `--help` 取决于版本。已安装 Windows 0.11.84 的 `run --help` 返回 `unknown flag: --help`；应改用它的 `finsafe help` 清单。这个参数错误不是沙箱操作失败。
 
 在多套安装、插件和配置并存时，使用真实 EXE 的完整路径，避免 PATH 选中另一版本。使用该安装实际选择的有效配置，不把 DSH、OpenCode、独立个人版的同名文件视为同一实例。
 

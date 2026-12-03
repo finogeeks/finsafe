@@ -36,6 +36,8 @@ function sections(language: 'en' | 'zh-CN') {
         item('Resource limits', '运行时限与资源限制', 'protection/resource-limits'),
         item('Windows protection', 'Windows 系统与桌面防护', 'protection/windows-security'),
         item('Network & PII', '网络访问、外泄与 PII', 'protection/network-pii'),
+        item('Records & diagnostics', '记录、拒绝与诊断', 'protection/records'),
+        item('Sessions & cleanup', '会话、停止与清理', 'protection/lifecycle'),
       ] },
       item('DSH operations', 'DSH 运行说明', 'agents/dsh-operations'),
     ] },

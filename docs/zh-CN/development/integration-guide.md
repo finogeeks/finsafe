@@ -52,7 +52,7 @@ $workspace = 'C:\YourAuthorizedTestWorkspace'
 $shellExe = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
 
 & $finshieldExe --version
-& $finshieldExe self-confine --help
+& $finshieldExe help
 & $finshieldExe prepare check --yaml-path $effectiveYaml --json
 ```
 

@@ -90,6 +90,8 @@ Content inspection must first cover the actual request. After a finding, `warnin
 - [Configuration explained](configuration.md): path permissions, network, PII and resource fields, with the currently documented configuration entry points.
 - [Windows system and desktop protection](windows-security.md): Job/UI groups, low-level APIs, process and registry access, compatibility tradeoffs and verification limits.
 - [Network access, exfiltration and PII](network-pii.md): permitted destinations, inspection, warnings, blocking, approval and redaction.
+- [Records and diagnostics](records.md): available record interfaces, denial evidence, retention limits and a sanitized support bundle.
+- [Sessions, stopping and cleanup](lifecycle.md): execution exit, retained files, parallel boundaries, authorization and removal.
 
 A product capability, the interface used to configure it, and an effective setting are separate facts. A plugin without a UI control can still use a product capability through another supported configuration interface; check the documented version and execution mode.
 

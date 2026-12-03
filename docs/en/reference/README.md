@@ -14,6 +14,8 @@ The [public release history snapshot](changelog.md) preserves historical entries
 
 ## Advanced configuration and CLI
 
+For an operation that failed or produced no record, use [Records, denials and diagnostic evidence](../protection/records.md). It distinguishes available Windows, macOS and Linux interfaces and supplies a manual support-bundle checklist. Use [Sessions, stopping and cleanup](../protection/lifecycle.md) before removing task files or native components.
+
 [Advanced configuration and CLI reference](cli-configuration.md) explains supported, experimental and internal parameters, their applicable routes, defaults and activation rules. If the interface has no setting, first confirm that your release offers a supported CLI operation. A field name or accepted argument alone does not prove that a feature is active.
 
 ## Child-process compatibility experiments
