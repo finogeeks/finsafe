@@ -12,10 +12,10 @@
 | --- | --- | --- |
 | Windows 个人 CLI | 使用已准备的配置和[已公开的 CLI 入口](../development/integration-guide.md)。`run` 启动短任务，`self-confine` 启动选定的长期运行程序；通过程序自身正常退出 | 超时实测见下文。任务结束不会随之删除工作目录或已有准备授权 |
 | Windows Codex CLI | 按 [Codex 指南](../agents/codex.md)启动受保护 `app-server`，再连接普通 TUI | 先退出 TUI 会话，再在原终端停止服务器并确认退出。客户端断开不证明服务器结束；新连接可能复用它 |
-| Windows DSH Desktop 插件 | 使用 DSH 正常插件及受保护启动流程，保存工作后正常退出 Desktop | 在 DSH 中禁用或移除，再退出并重新打开以改变后续启动。插件禁用不会让现有 Host 失去 AppContainer。见 [DSH 运行说明](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS-zh.md) |
+| Windows DSH Desktop 插件 | 使用 DSH 正常插件及受保护启动流程，保存工作后正常退出 Desktop | 在 DSH 中禁用或移除，再退出并重新打开以改变后续启动。插件禁用不会让现有 Host 失去 AppContainer。见 [DSH 运行说明](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS-zh.md#停用与卸载) |
 | Windows OpenCode Desktop 插件 | 按 **Settings → FinShield** 页面、准备流程和提示手动退出并重新打开 | 接入保护执行 Host，Desktop Main 保持普通进程。移除插件保留原生运行时、配置和授权。按 [OpenCode 指南](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)操作，不能套用 DSH 清理约定 |
 | Windows 其他桌面／测试插件 | 按所选 [Agent 入口](../agents/compatibility.md)保存、退出、重新打开 | 不要把 DSH／OpenCode 的退出或移除行为推及其他启动器。Kilo 测试入口的会话恢复和退出验收尚未完成 |
-| macOS 个人 CLI | 启动时选择 wrapper YAML。`program_mode: short-lived` 使用 `run`，`interactive` 使用 `self-confine`；正常退出所选程序 | 0.11.48 的 SIGTERM 测试留下了子进程。中断和超时需分别判断，见下文。`--visual` 对比服务器按[演示指南](../getting-started/demos.md)在其终端中用 **Ctrl+C** 停止 |
+| macOS 个人 CLI | 启动时选择 wrapper YAML。`program_mode: short-lived` 使用 `run`，`interactive` 使用 `self-confine`；正常退出所选程序 | 0.11.48 的 SIGTERM 测试留下了子进程。中断和超时需分别判断，见下文。`--visual` 对比服务器按[演示指南](../getting-started/demos.md#macos-和-linux对比文件访问)在其终端中用 **Ctrl+C** 停止 |
 | Linux 个人 CLI | 选择 wrapper YAML，保留匹配的辅助程序，完成[主机准备](../getting-started/install.md#linux)后使用受支持模式 | 已测公共 x64 linuxkit 环境中，`run` 可运行；`self-confine` 因 Landlock 仅部分生效，在命令启动前停止。SIGTERM 的结果随网络模式不同 |
 | macOS／Linux 桌面或插件入口 | 在[兼容矩阵](../agents/compatibility.md)中单独确认实际交付入口 | 引用的个人 CLI 记录不证明桌面／插件的停止、会话保留或卸载约定 |
 | 各平台托管／SaaS | 使用该服务实际交付的管理和执行接口 | 公开个人版／插件结果不证明服务会话 TTL、运行中任务终止 API、租户隔离或保留策略。按[交付范围](../enterprise/README.md)确认 |

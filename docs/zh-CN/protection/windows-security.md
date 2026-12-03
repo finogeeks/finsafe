@@ -37,7 +37,7 @@ Microsoft 的 [Job/UI 说明](https://learn.microsoft.com/en-us/windows/win32/ap
 
 ## CLI 如何表达 UI 权限
 
-在提供这些选项的 Windows `finsafe run`／`self-confine` 版本中，使用分组选项表达意图，不直接填写原始位掩码。先检查所安装版本的 `finsafe run --help` 与 `finsafe self-confine --help`。这些是启动参数，不是可直接添加到插件 Candidate YAML 的字段。
+在提供这些选项的 Windows `finsafe run`／`self-confine` 版本中，使用分组选项表达意图，不直接填写原始位掩码。先看所安装可执行文件的 `finsafe help` 清单。子命令 `--help` 因版本而异；已安装 Windows 0.11.84 的 `run --help` 返回 `unknown flag: --help`。这些是启动参数，不是可直接添加到插件 Candidate YAML 的字段。
 
 | 选项 | 取值 | 省略时的 CLI 行为 |
 | --- | --- | --- |

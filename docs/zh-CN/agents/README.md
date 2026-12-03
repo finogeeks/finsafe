@@ -24,8 +24,8 @@ Windows 还支持 [OpenCode Desktop 插件或桌面入口](https://github.com/fi
 
 | 平台／Agent 形态 | 安装与启动 | 开始工作前检查什么 |
 | --- | --- | --- |
-| Windows DSH Desktop | 在 [DSH Desktop 插件管理器](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)安装 `@finogeeks2026/finshield-dsh`，完成原生准备和授权，退出并重新打开 DSH | 查看 **Plugins → Installed → FinShield**，再通过工具执行下文文件检查；安装到 `web` 配置是另一目标 |
-| Windows OpenCode Desktop | 使用 [Desktop 随带 CLI](../getting-started/install.md#opencode-desktop)或[插件的全局配置入口](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)。完成准备，退出并重新打开 | 查看 **Settings → FinShield**，再检查实际 Host 工具效果；Desktop Main 仍在沙箱外 |
+| Windows DSH Desktop | 在 [DSH Desktop 插件管理器](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md#在dsh桌面版安装)安装 `@finogeeks2026/finshield-dsh`，完成原生准备和授权，退出并重新打开 DSH | 查看 **Plugins → Installed → FinShield**，再通过工具执行下文文件检查；安装到 `web` 配置是另一目标 |
+| Windows OpenCode Desktop | 使用 [Desktop 随带 CLI](../getting-started/install.md#opencode-desktop)或[插件的全局配置入口](https://finshield.finogeeks.club/zh-CN/agents/opencode.html#不使用-cli-安装)。完成准备，退出并重新打开 | 查看 **Settings → FinShield**，再检查实际 Host 工具效果；Desktop Main 仍在沙箱外 |
 | Windows WorkBuddy／Hermes Desktop | 单独安装 Agent，通过[独立版 Console／Widget](../getting-started/install.md#windows)启动；[Hermes Desktop](../getting-started/install.md#hermes-desktop)使用自己的原生配置 | 确认选中的可执行文件和受保护执行 Host；供应商快捷方式或普通 UI 已打开，不证明该边界成立 |
 | Windows Codex CLI | 按[双终端流程](codex.md)，让已准备 FinShield `self-confine` 启动 `app-server`，普通 TUI 再连接它 | 确认实际执行工具的服务端，不只看 TUI 已连接。指南保留 Arena 原版本；已安装 0.11.84 的受保护认证失败见 [Windows 记录](../reference/windows-verification-2026-12-03.md) |
 | Windows Claude Code CLI | 按[原生 EXE 流程](claude.md)，通过所选安装已准备的 `self-confine` 启动 | 先确认普通登录与 shell，再检查受保护 CLI 的文件效果；Claude Desktop 与 IDE 形态另行判断 |
@@ -73,7 +73,7 @@ flowchart LR
     A -. 外部请求 .-> E[此次启动之外的服务]
 ```
 
-Linux 有自己的 bubblewrap／内核前提，不采用上面的 macOS Seatbelt 流程。Windows [Codex 服务端图](codex.md)与 [Claude CLI 图](claude.md)分别说明它们的入口。
+Linux 有自己的 bubblewrap／内核前提，不采用上面的 macOS Seatbelt 流程。Windows [Codex 服务端图](codex.md#连接-codex-终端界面)与 [Claude CLI 图](claude.md#启动-claude-cli)分别说明它们的入口。
 
 | 工具或依赖 | 需要确认的边界 |
 | --- | --- |

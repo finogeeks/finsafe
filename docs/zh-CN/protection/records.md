@@ -13,7 +13,7 @@
 | 平台与入口 | 从哪里开始 | 范围与限制 |
 | --- | --- | --- |
 | Windows 个人 CLI | 保存所选 `run --json` 输出和 stderr，保留该安装打印的诊断日志位置，再核对实际文件或进程结果 | 已安装 0.11.84 产生了 `windows_appcontainer` 执行 envelope。帮助将默认文件拒绝日志描述为尽力采集，不覆盖每个 API、子进程或操作 |
-| Windows 桌面／DSH／OpenCode | 打开该接入的正常状态页，保留其反馈或诊断详情。DSH [反馈链接](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md)可预填插件、版本、状态字段 | 受保护状态不是操作记录。本次核对未建立有版本依据的 **Protection history（防护历史）** 菜单、时间／应用筛选或事件详情流程，因此不提供猜测的 UI 路径 |
+| Windows 桌面／DSH／OpenCode | 打开该接入的正常状态页，保留其反馈或诊断详情。DSH [反馈链接](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md#文档与支持)可预填插件、版本、状态字段 | 受保护状态不是操作记录。本次核对未建立有版本依据的 **Protection history（防护历史）** 菜单、时间／应用筛选或事件详情流程，因此不提供猜测的 UI 路径 |
 | Windows 已配置 Inspector 路径 | 使用所选安装支持的请求／记录界面，并在自有接收端独立核对合成请求 | 需要满足 [Inspector 与留存条件](../architecture/inspector.md)。host 网络插件默认值不证明会话内容采集 |
 | macOS 个人 CLI | 保存 wrapper `run --json` 的 stdout 和 stderr，对采集的 envelope 使用 `explain` | 0.11.48 Seatbelt 记录包含 backend／digest、超时和内部错误。audit／explain 漏掉了一次实际文件拒绝。现有记录未建立与 Windows 等价的历史 UI |
 | Linux 个人 CLI | 保存 wrapper `run --json` 的 stdout 和 stderr，以及相关 `probe --json`／`doctor` 结果 | 公共 0.11.48 linux-x64 在 Docker linuxkit 上实测，记录了 bubblewrap backend／digest，但 `explain` 未分类出拒绝。不代表原生 Linux 或完整 Agent 验收 |
@@ -112,7 +112,7 @@ JSON 的具体嵌套随入口和发布变化。保留完整 envelope，不要假
 
 ## 留存、删除与分享
 
-执行元数据、安全事件和会话内容是不同记录，启用其中一种不证明其他记录也存在。公开 Windows PII 模板中的 `llm_content.retention: true` 可能保留原文，即使外发文本已改写；见 [Inspector 留存说明](../architecture/inspector.md)。请求脱敏不代表本地原文已被删除。
+执行元数据、安全事件和会话内容是不同记录，启用其中一种不证明其他记录也存在。公开 Windows PII 模板中的 `llm_content.retention: true` 可能保留原文，即使外发文本已改写；见 [Inspector 留存说明](../architecture/inspector.md#数据留存与转发是两回事)。请求脱敏不代表本地原文已被删除。
 
 本次核对的入口没有建立通用留存天数、清空历史操作或诊断导出器。只使用已安装产品或服务说明的留存／删除操作。移除插件可能保留原生组件、配置和日志；删除自己的采集目录也不会清空这些存储或远端接收记录。不要通过手动删除授权回执或运行中服务数据来清理日志。
 

@@ -37,7 +37,7 @@ Microsoft documents the [basic Job/UI restrictions](https://learn.microsoft.com/
 
 ## CLI UI permissions
 
-Windows versions of `finsafe run` / `self-confine` that expose these options use groups rather than a raw bitmask. Check the installed version's `finsafe run --help` and `finsafe self-confine --help` first. These are launch arguments, not fields to insert into plugin Candidate YAML.
+Windows versions of `finsafe run` / `self-confine` that expose these options use groups rather than a raw bitmask. Check the installed executable's `finsafe help` listing first. Subcommand `--help` is version-dependent; installed Windows 0.11.84 returned `unknown flag: --help` for `run --help`. These are launch arguments, not fields to insert into plugin Candidate YAML.
 
 | Option | Values | CLI behavior when omitted |
 | --- | --- | --- |
