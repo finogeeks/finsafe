@@ -51,6 +51,8 @@ Windows uses AppContainer, macOS uses Seatbelt, and Linux depends on host capabi
 
 ## Evidence and updates
 
+The [verification and performance evidence index](../reference/verification.md) records dated environments, tested scope and missing platform runs. Follow the [self-check guide](../protection/verify.md) for independent allowed/denied results after an upgrade.
+
 - [Codex wrapping implementation](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md) and [evaluation version profile](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/codex/evaluation.json).
 - [Claude wrapping implementation](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md) and [evaluation version profile](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/claude/evaluation.json).
 - [Agent Safety Arena](https://safety.finaios.ai/): recordings, conditions, and results. Integration in an evaluation tool does not establish a standalone product plugin release.

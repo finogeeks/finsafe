@@ -113,5 +113,9 @@
   "en/blog/msys-git-bash-compatibility.html": "Recorded experiments compare Git Bash in ordinary processes, native AppContainer, MXC and FinShield, with Bash code, WorkBuddy core CodeBuddy, Hermes and 69 verified checks.",
   "zh-CN/blog/msys-git-bash-compatibility.html": "GitBash兼容实测：对照普通进程、原生AppContainer、MXC和FinShield，结合Shell代码、WorkBuddy内核CodeBuddy与Hermes案例，呈现69项检查结果。",
   "en/reference/msys-git-bash-experiments.html": "Git Bash experiment evidence: all 69 current checks across four Windows environments, fixed runtimes, CodeBuddy and Hermes scope, startup diagnostics and retest provenance.",
-  "zh-CN/reference/msys-git-bash-experiments.html": "GitBash对照实验证据：四种Windows环境的69项当前检查、固定运行时、CodeBuddy与Hermes范围、启动报错及复测来源。"
+  "zh-CN/reference/msys-git-bash-experiments.html": "GitBash对照实验证据：四种Windows环境的69项当前检查、固定运行时、CodeBuddy与Hermes范围、启动报错及复测来源。",
+  "en/protection/verify.html": "Run allowed and denied file checks through your Agent and inspect actual effects. Choose Windows, macOS or Linux scope, verify supported network recipes and retain evidence without inferring untested passes.",
+  "en/reference/verification.html": "Find dated Windows protection and compatibility evidence, reported macOS personal-CLI measurements, remaining Agent and Linux checks, and the limits of current performance evidence.",
+  "zh-CN/protection/verify.html": "通过 Agent 执行允许与禁止文件操作，独立核对实际效果；分别确认 Windows、macOS、Linux 范围，检查受支持网络方案并保留证据，不推断未测试结果。",
+  "zh-CN/reference/verification.html": "查找 Windows 防护与兼容性证据及已报告的 macOS 个人 CLI 实测，了解待补 Agent、Linux 验证和当前性能证据限制。"
 }

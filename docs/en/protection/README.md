@@ -87,4 +87,4 @@ flowchart TD
     D --> E[Record versions, configuration and results]
 ```
 
-Save tasks first. Use owned test directories for writable, read-only and denied targets. Use synthetic text and an owned receiver for network and PII checks; do not test with real credentials or customer data. Editor text, a model's verbal refusal, or success in a standalone developer tool cannot replace actual file results or forwarded payloads. See [Installation checks](../getting-started/install.md#verify-permission-scope).
+Save tasks first. Use owned test directories for writable, read-only and denied targets. Use synthetic text and an owned receiver for network and PII checks; do not test with real credentials or customer data. Editor text, a model's verbal refusal, or success in a standalone developer tool cannot replace actual file results or forwarded payloads. Follow the [protection self-check](verify.md) for fixture preparation, separate platform entries, actual-result checks and cleanup. The [evidence index](../reference/verification.md) lists dated results, limits and pending runs.

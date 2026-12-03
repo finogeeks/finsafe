@@ -73,7 +73,7 @@ New to FinShield? Read [common questions](reference/faq.md): 32 questions about 
 
 1. [Check compatibility](agents/compatibility.md): Agent form, platform, plugin status, and verification scope.
 2. [Choose an integration route and install](getting-started/install.md): follow the DSH / OpenCode Windows plugin guides, use the FinShield launcher for Hermes Desktop or the test plugin for Kilo CLI, and follow the individual CLI guides for Codex and Claude.
-3. [Verify protection](getting-started/install.md#verify-permission-scope) with both allowed and denied operations.
+3. [Verify protection](protection/verify.md) with both allowed and denied operations; check the [published evidence and its limits](reference/verification.md).
 
 ## Agent integration guides
 

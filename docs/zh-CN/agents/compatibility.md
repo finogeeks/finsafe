@@ -51,6 +51,8 @@ Windows 使用 AppContainer；macOS 使用 Seatbelt；Linux 依赖 bubblewrap、
 
 ## 证据与更新
 
+[验证与性能证据索引](../reference/verification.md)记录测试日期、环境、范围及待补的平台实测。升级后按[自检指南](../protection/verify.md)独立核对允许与拒绝操作结果。
+
 - [Codex 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/codex/evaluation.json)。
 - [Claude 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/claude/evaluation.json)。
 - [Agent Safety Arena](https://safety.finaios.ai/)：录像、测试条件和结果；测评工具中的接入不等于独立产品插件发布。

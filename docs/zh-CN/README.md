@@ -73,7 +73,7 @@ finsafe demo inspector
 
 1. [查看兼容矩阵](agents/compatibility.md)，确认 Agent 形态、平台、插件状态与验证范围。
 2. [选择接入方式并安装](getting-started/install.md)：DSH／OpenCode Windows 按插件指南接入；Hermes Desktop 可从 FinShield 桌面启动，Kilo CLI 使用测试插件；Codex／Claude CLI 按各自指南接入。
-3. [验证保护生效](getting-started/install.md#验证授权范围)，检查允许与拒绝两种操作。
+3. [验证保护生效](protection/verify.md)，检查允许与拒绝两种操作，并查阅[公开证据及其限制](reference/verification.md)。
 
 ## Agent 接入指南
 
