@@ -19,7 +19,7 @@ DSH and OpenCode start from a writable file baseline and explicitly deny or rest
 
 Both plugins default to host networking. This does not enable a FinShield destination filter, HTTPS content inspection or PII redaction. Those need a supporting product entry, configuration and verification of the actual request path. See [network access and PII](../protection/network-pii.md).
 
-AppContainer and effective Job/UI settings constrain system and desktop operations. They do not block every screen-capture method. Read the [Windows security guide](../protection/windows-security.md) before relying on a desktop boundary. The bundled timeout, memory and process-count fields use `max`; see [resource settings](../protection/configuration.md#resource-fields) for their scope.
+AppContainer and effective Job/UI settings constrain system and desktop operations. They do not block every screen-capture method. Read the [Windows security guide](../protection/windows-security.md) before relying on a desktop boundary. The bundled timeout, memory and process-count fields use `max`; see [resource settings](../protection/resource-limits.md) for their scope.
 
 ## Records and stopping
 

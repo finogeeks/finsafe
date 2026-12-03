@@ -11,7 +11,7 @@ FinShield 为受保护的执行环境提供文件访问、系统、网络与内�
 | 文件读取与修改 | [配置说明](configuration.md#文件权限字段) | 有效路径规则、准备状态和平台执行效果 |
 | 系统与桌面操作 | [Windows 系统与桌面防护](windows-security.md) | Windows 版本、执行模式和有效 Job/UI 权限 |
 | 网络目标与外发敏感内容 | [网络访问、外泄与 PII](network-pii.md) | 网络模式、支持的协议、TLS 信任和实际检查路径 |
-| 运行时限、内存、进程数与 CPU | [资源字段](configuration.md#资源字段) | 平台、产品版本、执行模式和主机前提；这些属于 FinSAFE 的能力 |
+| 运行时限、内存、进程数与 CPU | [资源字段](resource-limits.md) | 平台、产品版本、执行模式和主机前提；这些属于 FinSAFE 的能力 |
 
 验证产品能力时，可以在选定的受保护执行模式中运行小程序或合成负载，无需先登录 Agent 或完成模型驱动任务。接入验证另行检查 Agent 的实际任务是否进入受保护进程或内容检查路径。
 
@@ -42,7 +42,7 @@ FinShield 为受保护的执行环境提供文件访问、系统、网络与内�
 | [进程与工具](../agents/compatibility.md) | 保护 Host 及受控工具；不包含桌面 Main 和独立服务。 | `run` 约束启动的程序；`self-confine` 会 exec 到 broker。Codex 0.152.0 经 host 网络 `run` 完成文件工具。`finsafe hermes` 在 Seatbelt 下启动了 Hermes 0.21.0。主机 UI、浏览器和 MCP 服务仍在边界外。 | 公开 linux-x64：`run` 使用 `linux-desktop-isolated`／bubblewrap；`self-confine` 失败关闭。另用 aarch64 unix CLI 0.9.105：`self-confine` echo／ssh／区外写入通过；`run` 下 Codex 0.173.0 与 Claude 2.1.335 `--version` 通过。不是完整 Agent LLM。 |
 | [桌面与设备](windows-security.md) | AppContainer 与生效的 Job/UI 设置；仍有同桌面截屏限制。 | 不支持 Windows Job/UI。`finsafe --visual` 是本机回环网页，不是桌面截屏控制。未测试摄像头／麦克风。 | 不支持 Windows Job/UI。未测试摄像头／麦克风。 |
 | [运行记录](../architecture/inspector.md) | 需有 Inspector 请求路径和保留设置；保护状态不能证明已记录内容。 | `run --json` 记录 Seatbelt 后端、摘要、超时和内部错误。`--audit`／`explain` 未把已观察到的文件系统 EPERM 归类。完整对话记录和 Windows Inspector 界面未验证。 | `run --json` 记录 bubblewrap 后端和摘要。`explain` 未发现已归类拒绝。完整对话记录和 Windows Inspector 界面未验证。 |
-| [资源限制](configuration.md#资源字段) | 时限、内存、进程数字段默认 `max`；CPU 执行效果需验证。 | `timeout_ms` 结束了短任务 `run`。内存与进程数探测超过配置值。演示健康接口将 CPU 报告为未强制执行，未测量 CPU 配额。Linux cgroup 配额不适用。 | `timeout_ms` 结束了短任务 `run`。`memory_max: 32M` 退出 137；`pids_max: 2` 无法 fork；`cpu_max` 约 10% 限制了 2 秒忙循环。Overlay helper 在嵌套 overlay2 上失败，在 tmpfs 暂存上通过。 |
+| [资源限制](resource-limits.md) | 时限、内存、进程数字段默认 `max`；CPU 执行效果需验证。 | `timeout_ms` 结束了短任务 `run`。内存与进程数探测超过配置值。演示健康接口将 CPU 报告为未强制执行，未测量 CPU 配额。Linux cgroup 配额不适用。 | `timeout_ms` 结束了短任务 `run`。`memory_max: 32M` 退出 137；`pids_max: 2` 无法 fork；`cpu_max` 约 10% 限制了 2 秒忙循环。Overlay helper 在嵌套 overlay2 上失败，在 tmpfs 暂存上通过。 |
 | [停止与清理](../getting-started/install.md) | 按集成流程操作；不撤销文件改动或第三方凭据。 | `timeout_ms` 会停止该次 `run`。向 wrapper 发送 SIGTERM 后子进程仍在运行（被过继到 PID 1）。删程序包前先结束任务。 | `timeout_ms` 会停止该次 `run`。`network: host` 下 SIGTERM 后子进程仍在运行；`network: none` 下子进程退出。删程序包前先结束任务。 |
 
 ### 这些依据能说明什么

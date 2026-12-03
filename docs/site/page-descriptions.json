@@ -118,10 +118,12 @@
   "zh-CN/blog/msys-git-bash-compatibility.html": "GitBash兼容实测：对照普通进程、原生AppContainer、MXC和FinShield，结合Shell代码、WorkBuddy内核CodeBuddy与Hermes案例，呈现69项检查结果。",
   "en/reference/msys-git-bash-experiments.html": "Git Bash experiment evidence: all 69 current checks across four Windows environments, fixed runtimes, CodeBuddy and Hermes scope, startup diagnostics and retest provenance.",
   "zh-CN/reference/msys-git-bash-experiments.html": "GitBash对照实验证据：四种Windows环境的69项当前检查、固定运行时、CodeBuddy与Hermes范围、启动报错及复测来源。",
-  "en/reference/windows-verification-2026-12-03.html": "Recorded Windows file controls through run and self-confine, protected Agent authentication failures, local Inspector delivery checks and a defined ten-pair startup/file performance measurement with version-specific limits.",
-  "zh-CN/reference/windows-verification-2026-12-03.html": "2026年12月3日Windows实测：run与self-confine文件限制、受保护Agent鉴权失败、本机Inspector实际接收核对，以及有明确版本与方法的十组启动和文件性能对照。",
+  "en/reference/windows-verification-2026-12-03.html": "Recorded Windows 0.11.84 file and resource controls, inactive Job CPU rate control, separate 0.11.85 preflight and Inspector checks, Agent authentication failures and a defined startup/file workload.",
+  "zh-CN/reference/windows-verification-2026-12-03.html": "2026年12月3日Windows实测：0.11.84文件与资源控制、未启用的Job CPU配额、独立0.11.85前置与Inspector检查、Agent鉴权失败及固定启动和文件任务。",
   "en/reference/macos-verification-2026-12-03.html": "Recorded macOS Codex complete-Agent file and host-network checks through run, wrapper YAML --version suites, configuration activation that requires a new launch, a failed finsafe codex privacy-guard TLS trial, local PII rewrite versus original forwarding, and a defined ten-pair 1 MiB performance measurement.",
   "zh-CN/reference/macos-verification-2026-12-03.html": "2026年12月3日macOS实测：Codex经run完成文件与host网络检查、wrapper YAML --version、配置需新启动才生效、finsafe codex privacy-guard TLS失败、本地PII改写与原文转发对照，以及十组1 MiB启动和文件性能测量。",
   "en/reference/linux-verification-2026-12-03.html": "Recorded Linux personal-CLI results in Docker Desktop linuxkit: public 0.11.48 x64 bind-write deny, undeclared-read success, overlay-tmpfs pass, run activation that requires a new launch, separate unix 0.9.105 Landlock ABI 8, Codex/Claude --version, and an emulated 1 MiB measurement that is not native x86_64 overhead.",
-  "zh-CN/reference/linux-verification-2026-12-03.html": "2026年12月3日Linux实测：Docker Desktop linuxkit上公开0.11.48 x64工作区外写入拒绝与未声明读取成功、overlay-tmpfs通过、run需新启动才生效、另用unix 0.9.105 Landlock ABI 8与Codex/Claude --version，以及不可当作原生x86_64开销的1 MiB性能测量。"
+  "zh-CN/reference/linux-verification-2026-12-03.html": "2026年12月3日Linux实测：Docker Desktop linuxkit上公开0.11.48 x64工作区外写入拒绝与未声明读取成功、overlay-tmpfs通过、run需新启动才生效、另用unix 0.9.105 Landlock ABI 8与Codex/Claude --version，以及不可当作原生x86_64开销的1 MiB性能测量。",
+  "en/protection/resource-limits.html": "Choose FinSAFE runtime, memory, process and CPU controls by platform and version. Check scope, defaults, configuration, bounded Windows probes and resource limits versus service or spending budgets.",
+  "zh-CN/protection/resource-limits.html": "按平台与版本选择 FinSAFE 时限、内存、进程数和 CPU 控制，核对范围、默认值、配置方式与 Windows 有界探测，区分资源限制、服务能力及费用预算。"
 }

@@ -89,6 +89,44 @@ Warn 模式接收端正文为：
 
 这些耗时只适用于本机这一小型启动与文件任务，不测模型延迟、持续吞吐、通用 Agent 完成时间或跨产品性能。运行时启动记录包含测试工作区路径，但这一关联不能证明完整操作级审计。
 
+## 资源限制
+
+2026-12-03 当天稍后（Asia/Shanghai），有界资源探测使用上文同一套已安装 **0.11.84** 独立程序和运行时 DLL、Windows PowerShell 5.1 及已有授权的 AppContainer 配置，没有模型或外部 API 请求。这些是产品控制测试，与 Agent 兼容性分别验证。
+
+每项探测将所选 Candidate 复制到临时目录，只修改 `policy.resources`，再用同一安装的 `config materialize` 生成新的 Effective。`prepare check` 返回 `filesystem: same`、`network: same`、`result: same`。没有执行 `prepare apply`、替换已安装配置或改变全局权限。原 Candidate 的 SHA-256 未变。除超时探测外，各项均设有 10,000 毫秒时限。
+
+| 探测 | 对照／限制 | 观察 |
+| --- | --- | --- |
+| 五秒等待，`run` | `timeout_ms: 10000`／`1500` | 对照输出 START／END、退出 0。限制组只有 START，退出 124、`timed_out: true`、`termination_reason: timeout_killed` |
+| 有界数组分配，`run` | 内存 `max`／`128M` | 对照持有十个 16 MiB 数组（160 MiB），退出 0。限制组持有四个（64 MiB），下一次分配捕获到 `MethodInvocationException`，探测退出 23 |
+| 最多三个子进程，`run` | 进程数 `max`／`2` | 对照启动并回收三个子进程。限制组启动一个，再启动时报 `Not enough quota is available to process this command`。错误被捕获，最终退出 0，需根据标准输出而非退出码判断 |
+| 同样的内存／进程／时限，`self-confine` | 分别测试 `128M`、`2`、`1500` | 出现相同的分配／启动失败；五秒等待退出 124、`termination_reason: timeout_killed`。信封报告范围为 `broker_and_tools` |
+| 单个忙循环，`run` | CPU `100000 100000`／`1000 100000`，各 2.5 秒 | 对照 5,455,839 次迭代、1,140.625 毫秒进程 CPU；限制字段组 5,112,302 次、1,312.5 毫秒。没有出现相应配额效果；两次单项观察不是性能基准 |
+| 父子进程各等待五秒，`run` | `timeout_ms: 1500` | 父进程在结束前输出子进程 PID。wrapper 退出 124，返回后子进程已不在运行 |
+
+内存命令使用 `List<byte[]>`，最多持有十个 `byte[16777216]` 数组，每 4,096 字节写入一个字节。进程命令使用 `ProcessStartInfo`，设置 `UseShellExecute=false`、`CreateNoWindow=true`，Windows PowerShell 子进程执行 `[Threading.Thread]::Sleep(5000)`。`finally` 对每个成功启动的子进程按需调用 `Kill`，再 `WaitForExit`。应用捕获分配失败后不一定被终止；本探测明确返回 23。
+
+在受保护进程内，只读调用 `QueryInformationJobObject` 独立检查实际 Job，查询类型为 `JobObjectExtendedLimitInformation` 和 `JobObjectCpuRateControlInformation`：
+
+| 配置 | 实际 Job 查询 |
+| --- | --- |
+| 基线 | 限制标志 8192（`KILL_ON_JOB_CLOSE`）；进程／Job 内存及活动进程上限均为零 |
+| `memory_max: 128M` | 标志 8704；`JobMemoryLimit=134217728`、`ProcessMemoryLimit=0`，限制整个 Job 的提交内存 |
+| `pids_max: 2` | 标志 8200；`ActiveProcessLimit=2`，主进程计入数量 |
+| `cpu_max: 1000 100000` | 查询成功，`ControlFlags=0`、`CpuRate=0`，未启用速率控制 |
+
+信封仍会输出包含 `cpu=1000 100000` 的 `windows_job_limits`，这一文本不能证明 CPU 配额已经应用。查询使用内存中构建的小型 .NET P/Invoke 辅助类型。之前尝试加载临时辅助 DLL 返回 `Access is denied`，不计入查询结果，也没有为此新增访问授权。
+
+### 最新安装包的前置边界
+
+另行检查了 DSH 安装包内的 **0.11.85** 程序，SHA-256 为 `fc2ee65dd483961cf859f2e83976a25f7a18e319b7a6369cdc0721994d34724d`。从该包根目录生成配置后，与独立版准备记录不匹配，没有继续应用权限。独立版生成的仅修改资源的 Effective 仍检查为 `same`，但用另一安装的 0.11.85 程序启动时，在子负载启动前退出 3：
+
+```text
+finsafe: inspector: actual_state=unavailable reason=transparent caller is not this installation's Inspector executable
+```
+
+这是安装／Inspector 前置检查失败，不是资源限制执行结果。上文有限配额观察仍属于 **0.11.84**，不能当作最新版本验收。没有升级或替换任何安装包。[资源指南](../protection/resource-limits.md)提供对应 Windows 版本的操作步骤，并分别引用 macOS／Linux 证据。
+
 ## 证据与清理
 
 本页公开脱敏后的结果、版本、方法与限制。原始信封、工具流、计时样本及文件哈希保留在执行者本地，不提供原始日志公开下载。最终主机核对后，临时标记文件逐个移除。测试进程正常退出或由所属执行器停止，策略、凭据和全局安全设置保持原状。

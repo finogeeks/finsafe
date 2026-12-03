@@ -89,6 +89,44 @@ The parent measured wall time immediately before process creation through proces
 
 These times apply to this small startup-and-file workload on this host. They do not measure model latency, sustained throughput, general Agent completion time or cross-product performance. Runtime launch records contained the test workspace path; that correlation does not establish complete operation-level auditing.
 
+## Resource limits
+
+Later on December 3, 2026 (Asia/Shanghai), bounded resource probes used the same installed **0.11.84** standalone executable and runtime hook listed above, Windows PowerShell 5.1, and the existing prepared AppContainer configuration. They made no model or external API requests. These are product-control tests, independent of Agent compatibility.
+
+Each probe copied the selected Candidate into a disposable directory, changed only `policy.resources`, and used that installation's `config materialize` to create a new Effective. `prepare check` returned `filesystem: same`, `network: same`, `result: same`; no `prepare apply`, installed-configuration replacement or global permission change was performed. The original Candidate's SHA-256 remained unchanged. All non-timeout probes used a 10,000 ms watchdog.
+
+| Probe | Control / limit | Observation |
+| --- | --- | --- |
+| Five-second wait, `run` | `timeout_ms: 10000` / `1500` | Control printed START/END, exit 0. Limited run printed START only, exit 124, `timed_out: true`, `termination_reason: timeout_killed` |
+| Bounded array allocation, `run` | Memory `max` / `128M` | Control held ten 16 MiB arrays (160 MiB), exit 0. Limited run held four (64 MiB); the next allocation was caught as `MethodInvocationException`, probe exit 23 |
+| At most three child processes, `run` | Process count `max` / `2` | Control started/reaped three children. Limited run started one; the next start reported `Not enough quota is available to process this command`. The catch left exit 0; stdout, rather than exit alone, establishes the result |
+| Same memory/process/timeout settings, `self-confine` | `128M`, `2`, `1500` in separate trials | Same caught allocation/spawn outcomes; five-second wait exit 124 and `termination_reason: timeout_killed`. The envelope reported `broker_and_tools` |
+| Single busy loop, `run` | CPU `100000 100000` / `1000 100000`, each 2.5 seconds | Control: 5,455,839 iterations, 1,140.625 ms process CPU. Limited field: 5,112,302 iterations, 1,312.5 ms process CPU. No corresponding quota effect; these single trials are not a performance benchmark |
+| Parent/child five-second waits, `run` | `timeout_ms: 1500` | Parent recorded its child PID before termination. Wrapper exit 124; child no longer running after return |
+
+The memory command used a `List<byte[]>`, at most ten `byte[16777216]` arrays, and wrote one byte per 4,096-byte page. The process command used `ProcessStartInfo` with `UseShellExecute=false`, `CreateNoWindow=true`, and Windows PowerShell children running `[Threading.Thread]::Sleep(5000)`. Its `finally` block called `Kill` if needed and `WaitForExit` on every successfully started child. A failed allocation does not necessarily kill an application that catches it; the probe deliberately returned 23.
+
+Read-only `QueryInformationJobObject` calls inside the protected process independently inspected its actual Job. They used `JobObjectExtendedLimitInformation` and `JobObjectCpuRateControlInformation`:
+
+| Configuration | Actual Job query |
+| --- | --- |
+| Baseline | Limit flags 8192 (`KILL_ON_JOB_CLOSE`); process/Job memory and active-process limits zero |
+| `memory_max: 128M` | Flags 8704; `JobMemoryLimit=134217728`, `ProcessMemoryLimit=0` — Job-wide committed memory |
+| `pids_max: 2` | Flags 8200; `ActiveProcessLimit=2` — the main process counts toward the limit |
+| `cpu_max: 1000 100000` | CPU query succeeded, `ControlFlags=0`, `CpuRate=0` — rate control was not enabled |
+
+The envelope nevertheless printed `windows_job_limits` with `cpu=1000 100000`. That text alone did not prove an applied CPU cap. The Job queries were implemented in memory with a small .NET P/Invoke helper; a preceding attempt to load a temporary helper DLL failed with `Access is denied` and was excluded from the query results. No access grant was added to make that attempt pass.
+
+### Latest-package preflight boundary
+
+A separately installed **0.11.85** DSH-package executable (SHA-256 `fc2ee65dd483961cf859f2e83976a25f7a18e319b7a6369cdc0721994d34724d`) was also checked. Materializing through that package root produced a preparation mismatch with the standalone receipt; no permission application followed. The standalone-generated resource-only Effective still checked `same`, but launching it through the other installation's 0.11.85 executable exited 3 before a child workload:
+
+```text
+finsafe: inspector: actual_state=unavailable reason=transparent caller is not this installation's Inspector executable
+```
+
+This is an installation/Inspector preflight failure, not a resource-enforcement result. The finite-quota observations above remain **0.11.84**, not latest-release acceptance. No package was upgraded or replaced. The [resource guide](../protection/resource-limits.md) supplies the versioned Windows recipe and attributes the separate macOS/Linux evidence.
+
 ## Evidence and cleanup
 
 This page publishes the sanitized outcomes, versions, method and limits. Raw envelopes, tool streams, timing samples and fixture hashes remain in the operator's local capture; they are not a public raw-log download. Temporary marker files were removed individually after their final host-side checks. Test processes were allowed to exit or stopped by their owning runner. Policies, credentials and global security settings were preserved.

@@ -20,6 +20,8 @@
 
 从 [Linux 安装](../getting-started/install.md#linux)开始，核对该版本主机要求，配套程序要来自同一程序包。进程启动成功不等于某个 Agent 的完整工具链已经通过测试。Linux 不提供 Windows Job/UI 选项。
 
+运行时限、内存、进程数和 CPU 设置的单位、范围及被测限制，统一见[运行时限与资源限制](../protection/resource-limits.md)。
+
 ## 默认行为与可选能力
 
 | 你想知道什么 | macOS 个人 CLI | Linux 个人 CLI |

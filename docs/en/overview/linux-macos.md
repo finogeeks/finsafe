@@ -20,6 +20,8 @@ On 2026-12-03, privileged Docker Desktop ran the public v0.11.85 linux-x64 archi
 
 Start with [Linux installation](../getting-started/install.md#linux), check the release's host setup, and keep accompanying programs from the same package. Launching a process alone does not verify an Agent's complete tool chain. Windows Job/UI options are unavailable on Linux.
 
+Runtime, memory, process-count and CPU settings, their units and scope, and the tested limits are collected in [Runtime and resource limits](../protection/resource-limits.md).
+
 ## Defaults and optional capabilities
 
 | Question | macOS personal CLI | Linux personal CLI |
