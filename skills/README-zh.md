@@ -1,4 +1,4 @@
-# FinSAFE 运维技能（供 AI Agent）
+# FinSAFE 技能（供 AI Agent）
 
 > 文中旧版操作参考链接已固定到清理前的历史版本，采用前请核对实际安装版本。
 
@@ -6,12 +6,26 @@
 
 本目录下的运维技能为**自包含**：运维人员只需 [GitHub Releases](https://github.com/finogeeks/finsafe/releases) 中的对应二进制与本技能文件，**无需**本地克隆文档仓库。
 
-## 在 Agent 中使用
+## 仓库写作与问题报告
 
-提报 bug 时，打开本仓库并阅读 [AGENTS.md](../AGENTS.md) 和
-[finsafe-report-bug](finsafe-report-bug/SKILL.md)。该技能收集证据并向
-`finogeeks/finsafe` 提交英文 issue，详见[贡献指南](../CONTRIBUTING-zh.md)。
-以下运维技能也可以脱离仓库单独使用。
+打开本仓库，先阅读 [AGENTS.md](../AGENTS.md)，再选择对应技能。
+写作技能依赖本仓库的正式文档和网站维护指南。
+贡献与发布范围见[贡献指南](../CONTRIBUTING-zh.md)。
+
+| 技能 | 适用场景 |
+| --- | --- |
+| [finsafe-write-docs](finsafe-write-docs/SKILL.md) | 为公开操作指南、能力说明和技术文章拟提纲、写作、编辑或翻译 |
+| [finsafe-report-bug](finsafe-report-bug/SKILL.md) | 收集证据、检查重复、提交英文 bug 报告并验证修复 |
+
+写作技能附带三类可调整的模板：
+[操作指南](finsafe-write-docs/templates/task-guide.md)、
+[能力说明](finsafe-write-docs/templates/capability-explanation.md)、
+[技术文章](finsafe-write-docs/templates/technical-article.md)。
+技能与模板用英文维护，产出的公开文档按要求保持中英文一致。
+
+## 脱离仓库使用运维技能
+
+以下运维技能也可以脱离本仓库单独使用。
 
 1. 将技能文件交给 Agent（例如 `finsafe-bundlectl/SKILL-zh.md`）。
 2. 确保 `finsafe-bundlectl` 在 `PATH` 上，并按技能设置环境变量。

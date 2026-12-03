@@ -6,14 +6,54 @@ This is the public FinSAFE / FinShield release and documentation repository.
 Report product bugs in **finogeeks/finsafe**. Runtime source and fixes belong
 in the private upstream repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Communication and writing
+
+- Chat can use Chinese. Write GitHub issue titles, descriptions, and comments
+  in English. Preserve exact error messages and quoted evidence in their
+  original language; identify translations.
+- Use plain language and stable product terms. Apply ASD-STE100 principles
+  where useful; clarity takes priority over rigid wording rules.
+- Start with the reader's question and the answer or action they need. Explain
+  technical details where they help the reader decide, act, or verify a result.
+- Use tables for comparisons and Mermaid for useful flows or relationships.
+  Follow the existing site components when presentation needs more than Markdown.
+- Keep mechanisms, delivered features, effective defaults, and observed results
+  distinct. State the platform, product entry, version, and evidence limits
+  that affect a claim.
+
+## Repository map and task guides
+
+| Location | Responsibility |
+| --- | --- |
+| `docs/en/`, `docs/zh-CN/` | Canonical bilingual user documentation |
+| `docs/site/` | Website source, imported guides, metadata, and build checks |
+| Plugin and PII-kit Markdown/HTML guides | Public installation and usage documentation |
+| `skills/` | Canonical Agent task procedures and their supporting resources |
+| `.github/ISSUE_TEMPLATE/` | Public bug and plugin feedback forms |
+
+Read the matching skill before its task. Use the original under `skills/`
+even when a tool's skill picker does not list it.
+
+| Task | Procedure |
+| --- | --- |
+| Write, revise, or translate public guides and articles | [finsafe-write-docs](skills/finsafe-write-docs/SKILL.md) |
+| Report a bug, collect evidence, check duplicates, or verify a fix | [finsafe-report-bug](skills/finsafe-report-bug/SKILL.md) |
+| Run, verify, or troubleshoot a sandbox; deploy managed policies | Select the matching [operator skill](skills/README.md) |
+| Maintain website navigation, metadata, builds, or publication | [Website maintenance](docs/site/README.md) |
+
+Keep reusable procedures in `skills/`, repository-wide rules here, and website
+mechanics in the maintenance guide. Do not create tool-specific copies of the
+skill tree. When adding or renaming a skill, update its English `SKILL.md`, both
+[English](skills/README.md) and [Chinese](skills/README-zh.md) indexes, and affected
+task links. Its YAML `name` must match its directory; its `description` must say
+what it does and when to use it. Link templates and references from the skill.
+
 ## Report and verify bugs
 
 Read [finsafe-report-bug](https://github.com/finogeeks/finsafe/blob/main/skills/finsafe-report-bug/SKILL.md) when reporting a
 bug, collecting evidence, checking a duplicate, or verifying a reported fix.
 Use the [bug form](https://github.com/finogeeks/finsafe/blob/main/.github/ISSUE_TEMPLATE/bug_report.yml).
 
-- Chat can use Chinese. Write issue titles, descriptions, and comments in English.
-  Preserve exact error messages in their original language.
 - Use authenticated `gh` commands with `--repo finogeeks/finsafe`. Search open
   and closed issues before creating a report. An unauthenticated 404 does not
   prove that a private source issue is missing.
@@ -33,7 +73,8 @@ Use the [bug form](https://github.com/finogeeks/finsafe/blob/main/.github/ISSUE_
 ## Repository changes
 
 Read files before editing and inspect command results before claiming success.
-Validate changed YAML, local links, skill metadata, and whitespace. Website source
+Preserve unrelated working-tree changes. Validate changed YAML, local links,
+skill metadata, and whitespace. Website source
 and user guides are maintained here under `docs/site/`, `docs/en/` and `docs/zh-CN/`.
 Plugin and PII-kit Markdown/HTML usage guides are also maintained here. Run
 `npm ci` and `npm run check` from `docs/site/` for website changes; see its
