@@ -21,9 +21,9 @@ CLI 支持包含 Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot�
 
 ## 亲手试一下
 
-已安装？直接在 PowerShell 运行下面的案例。初次使用可先看[安装与接入](#安装并接入自己的-agent)。命令行工具名为 `finsafe`，默认独立安装的程序路径为 `C:\Program Files\FinSAFE\finsafe.exe`。
+已安装？选择下面对应平台的案例。初次使用可先看[安装与接入](#安装并接入自己的-agent)。命令行工具名为 `finsafe`。
 
-### 缓存照常清理，受保护的数据删不掉
+### 缓存照常清理，受保护的数据删不掉 (Windows)
 
 完成 Windows 默认权限准备后，正常清理仍可执行，而 FinShield 自身的数据目录对沙箱进程只读。这里只操作两个专用测试文件：
 
@@ -37,7 +37,17 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # 提示拒绝访问，受保护的测试文件保留下来。
 ```
 
-### 敏感信息发送前，先过信息检查器
+### 在 macOS 和 Linux 对比文件访问
+
+将解压后的 CLI 加入 `PATH`，一条命令打开本机对照页：
+
+```sh
+finsafe --visual
+```
+
+选择“**文件保险箱**”，先运行“**项目简报**”，再运行“**薪酬数据**”：项目示例文件仍然可读，开启沙箱后，合成薪酬文件的访问被阻止。页面并排显示实际命令与结果。无需 Agent、模型账号或 YAML。未加入 `PATH` 时，可在解压目录运行 `./finsafe --visual`。[操作步骤与主机要求](https://finshield.finogeeks.club/zh-CN/getting-started/demos.html)。
+
+### 敏感信息发送前，先过信息检查器 (Windows)
 
 使用包含演示入口的 Windows 版本（**v0.11.85+**）：
 

@@ -1,10 +1,30 @@
-# Try FinShield on Windows
+# Try FinShield
 
 [中文](../../zh-CN/getting-started/demos.md) · [Install FinShield](install.md)
 
-Try two short examples: clean up a cache while protected data stays in place, then watch Inspector detect sensitive text before it reaches a local mock model.
+Choose your platform: compare normal and restricted file access on macOS or Linux, or try protected-file deletion and Inspector content checks on Windows.
 
-## Before you start
+## macOS and Linux: compare file access
+
+Extract the matching [CLI release](https://github.com/finogeeks/finsafe/releases/latest), keep its accompanying programs, and add its directory to `PATH`. Follow the [platform installation and host setup](install.md) first; on Linux, use `finsafe doctor` to check the required host capabilities. A setup error is different from a denied file operation.
+
+Open the local comparison page:
+
+```sh
+finsafe --visual
+```
+
+If the CLI is not on `PATH`, run `./finsafe --visual` in the extracted directory. If the browser does not open, open the local address printed in the terminal. No Agent, model account, API key or policy YAML is needed.
+
+1. Select **File vault** and keep its initial file rules.
+2. Select **Project brief** and **Run comparison**. The sample project file is readable with the sandbox off and on.
+3. Select **Salary data** and **Run comparison**. The synthetic salary file is readable with the sandbox off; the file rule blocks access with it on.
+
+The page shows the actual commands, output and results for both runs. It creates synthetic fixtures in the local temporary demo directory. This demonstrates file-access rules; the salary sample is blocked by its path rule, not by a PII content detector. The Windows `finsafe demo inspector` walkthrough below is a separate entry.
+
+Press **Ctrl+C** in the terminal to stop the comparison server. If a protected run cannot start, resolve the reported host/setup issue before interpreting the result as a successful block. The public v0.11.85 macOS and Linux archives reuse v0.11.48 CLI artifacts; their archive label does not imply they include Windows's newer Inspector demo.
+
+## Before you start on Windows
 
 Use PowerShell with FinShield installed. The file example uses the default Windows permissions, so finish the installer's permission preparation first. The Inspector demo needs a Windows build with `finsafe demo inspector`, introduced in **v0.11.85**. Check your executable:
 
@@ -13,7 +33,7 @@ finsafe version
 finsafe help
 ```
 
-If `finsafe` is not on `PATH`, the standard standalone installation uses `& "$env:ProgramFiles\FinSAFE\finsafe.exe"` in its place. If the demo command is missing, use a Windows build that includes it; see the [release notes and downloads](https://github.com/finogeeks/finsafe/releases). These examples are for Windows. See [compatibility](../agents/compatibility.md) for Linux and macOS.
+If `finsafe` is not on `PATH`, the standard standalone installation uses `& "$env:ProgramFiles\FinSAFE\finsafe.exe"` in its place. If the demo command is missing, use a Windows build that includes it; see the [release notes and downloads](https://github.com/finogeeks/finsafe/releases). The following two examples are for Windows.
 
 ## Clean up a cache, keep protected data
 

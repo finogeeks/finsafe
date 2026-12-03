@@ -2,9 +2,29 @@
 
 [English](../../en/getting-started/demos.md) · [安装 FinShield](install.md)
 
-用两个简短案例看看防护怎样工作：正常清理缓存，受保护的数据保留下来；再让 Inspector 在消息发送前发现敏感信息，阻止它到达本机模拟模型。
+按平台选择案例：在 macOS 或 Linux 对比普通文件与受限文件的访问；在 Windows 尝试受保护文件的删除限制，以及信息检查器的内容检查。
 
-## 开始之前
+## macOS 和 Linux：对比文件访问
+
+解压对应平台的 [CLI 发布包](https://github.com/finogeeks/finsafe/releases/latest)，保留随附程序，并将目录加入 `PATH`。先按[平台安装说明](install.md)完成主机准备；Linux 可用 `finsafe doctor` 检查所需的主机能力。环境准备失败与文件操作被拒绝是不同结果。
+
+一条命令打开本机对照页：
+
+```sh
+finsafe --visual
+```
+
+未加入 `PATH` 时，在解压目录运行 `./finsafe --visual`。如果浏览器没有打开，手动打开终端打印的本机地址。无需 Agent、模型账号、API Key 或策略 YAML。
+
+1. 选择“**文件保险箱**”，保留初始文件规则。
+2. 选择“**项目简报**”，点击“**开始对比**”。关闭和开启沙箱时，项目示例文件都可读取。
+3. 选择“**薪酬数据**”，点击“**开始对比**”。关闭沙箱时可以读取合成薪酬文件；开启后，文件规则阻止访问。
+
+页面显示两次运行的实际命令、输出和结果，并在本机临时演示目录创建合成测试文件。这个案例展示文件访问规则；薪酬样例根据路径规则被阻止，不是由 PII 内容检测器判定。下面的 Windows `finsafe demo inspector` 是另一个入口。
+
+在终端按 **Ctrl+C** 停止对照服务。如果受保护运行无法启动，应先解决报告的主机或环境问题，不能将启动失败视为成功拦截。公开 v0.11.85 的 macOS、Linux 压缩包复用了 v0.11.48 CLI，压缩包版本名不代表包含 Windows 新增的信息检查器演示。
+
+## Windows：开始之前
 
 在已安装 FinShield 的 Windows 上打开 PowerShell。文件案例使用默认目录权限，请先完成安装时的权限准备。Inspector 演示需要包含 `finsafe demo inspector` 的 Windows 版本，该入口从 **v0.11.85** 引入。先确认当前命令：
 
@@ -13,7 +33,7 @@ finsafe version
 finsafe help
 ```
 
-如果 `finsafe` 尚未加入 `PATH`，默认独立安装可将它替换为 `& "$env:ProgramFiles\FinSAFE\finsafe.exe"`。如果帮助中没有演示入口，请使用包含该功能的 Windows 版本，见[发行说明与下载](https://github.com/finogeeks/finsafe/releases)。下面两个案例面向 Windows；Linux 和 macOS 的支持范围见[兼容矩阵](../agents/compatibility.md)。
+如果 `finsafe` 尚未加入 `PATH`，默认独立安装可将它替换为 `& "$env:ProgramFiles\FinSAFE\finsafe.exe"`。如果帮助中没有演示入口，请使用包含该功能的 Windows 版本，见[发行说明与下载](https://github.com/finogeeks/finsafe/releases)。下面两个案例面向 Windows。
 
 ## 缓存照常清理，受保护的数据删不掉
 

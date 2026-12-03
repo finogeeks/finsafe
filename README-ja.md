@@ -23,9 +23,9 @@ CLI の対応範囲には Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub
 
 ## 実際に試す
 
-インストール済みなら、PowerShell で次の例を実行できます。初めて使う場合は、先に[インストール](#install-and-connect-your-agent)してください。CLI 名は `finsafe` です。標準の単体インストールでは、実行ファイルは `C:\Program Files\FinSAFE\finsafe.exe` にあります。
+インストール済みなら、以下からお使いのプラットフォームの例を選んでください。初めて使う場合は、先に[インストール](#install-and-connect-your-agent)してください。CLI 名は `finsafe` です。
 
-### キャッシュは削除でき、保護対象のデータは残る
+### キャッシュは削除でき、保護対象のデータは残る (Windows)
 
 Windows の既定の権限準備を完了すると、通常のクリーンアップは実行できる一方、サンドボックス内のプロセスは FinShield 自身のデータディレクトリを読み取ることしかできません。以下の使い捨てテストファイルだけを使ってください。
 
@@ -39,7 +39,17 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # アクセスが拒否され、保護対象のテストファイルは残ります。
 ```
 
-### 機密性の高いテキストを送信前に検出する
+### macOS と Linux でファイルアクセスを比較する
+
+展開した CLI を `PATH` に追加し、ローカルの比較ページを開きます。
+
+```sh
+finsafe --visual
+```
+
+**File vault** を選び、**Project brief**、**Salary data** の順に実行します。プロジェクトのサンプルファイルは読み取れますが、サンドボックスを有効にすると架空の給与ファイルへのアクセスはブロックされます。実際のコマンドと結果を並べて比較できます。Agent、モデルのアカウント、YAML は不要です。CLI が `PATH` にない場合は、展開先で `./finsafe --visual` を実行してください。[手順とホスト要件（英語）](https://finshield.finogeeks.club/en/getting-started/demos.html)。
+
+### 機密性の高いテキストを送信前に検出する (Windows)
 
 Inspector デモを含む Windows ビルド（**v0.11.85+**）で実行します。
 

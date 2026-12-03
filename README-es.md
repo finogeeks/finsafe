@@ -23,9 +23,9 @@ La compatibilidad con CLI incluye Codex, Claude Code, Pi, Gemini, Kimi Code, Git
 
 ## Pruébalo
 
-¿Ya lo has instalado? Ejecuta los ejemplos en PowerShell. Si no, [instálalo primero](#instalar-y-conectar-tu-agente). La CLI se llama `finsafe`; el ejecutable de la instalación independiente estándar es `C:\Program Files\FinSAFE\finsafe.exe`.
+¿Ya lo has instalado? Elige el ejemplo de tu plataforma. Si no, [instálalo primero](#instalar-y-conectar-tu-agente). La CLI se llama `finsafe`.
 
-### Limpia la caché y conserva los datos protegidos
+### Limpia la caché y conserva los datos protegidos (Windows)
 
 Una vez preparados los permisos predeterminados de Windows, la limpieza normal funciona, mientras que el directorio de datos de FinShield es de solo lectura para los procesos aislados. Usa únicamente estos archivos de prueba desechables:
 
@@ -39,7 +39,17 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # Acceso denegado. El archivo de prueba protegido se conserva.
 ```
 
-### Detecta el texto sensible antes de enviarlo
+### Compara el acceso a archivos en macOS y Linux
+
+Con la CLI extraída en `PATH`, abre la página local de comparación:
+
+```sh
+finsafe --visual
+```
+
+Elige **File vault**. Ejecuta **Project brief** y después **Salary data**: el archivo de ejemplo del proyecto sigue siendo legible, mientras que el sandbox bloquea el acceso al archivo de salarios sintético. Compara los comandos y resultados reales en paralelo. No necesitas un Agent, una cuenta de modelo ni YAML. Si la CLI no está en `PATH`, ejecuta `./finsafe --visual` desde el directorio extraído. [Pasos y requisitos del sistema, en inglés](https://finshield.finogeeks.club/en/getting-started/demos.html).
+
+### Detecta el texto sensible antes de enviarlo (Windows)
 
 En una compilación para Windows que incluya la demostración de Inspector (**v0.11.85+**):
 

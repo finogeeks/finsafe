@@ -21,9 +21,9 @@ CLI coverage includes Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot 
 
 ## Try it yourself
 
-Already installed? Run the examples in PowerShell. Otherwise, [install first](#install-and-connect-your-agent). The CLI is `finsafe`; the standard standalone executable is `C:\Program Files\FinSAFE\finsafe.exe`.
+Already installed? Choose the example for your platform below. Otherwise, [install first](#install-and-connect-your-agent). The CLI is `finsafe`.
 
-### Clean up a cache, keep protected data
+### Clean up a cache, keep protected data (Windows)
 
 With the default Windows permissions prepared, normal cleanup works while FinShield's own data directory is read-only to sandboxed processes. Use only these disposable test files:
 
@@ -37,7 +37,17 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # Access is denied. The protected test file remains.
 ```
 
-### Catch sensitive text before it is sent
+### Compare file access on macOS and Linux
+
+With the extracted CLI on `PATH`, open the local comparison page:
+
+```sh
+finsafe --visual
+```
+
+Choose **File vault**. Run **Project brief**, then **Salary data**: the sample project file stays readable, while access to the synthetic salary file is blocked with the sandbox enabled. Compare the actual commands and results side by side. No Agent, model account or YAML is needed. Use `./finsafe --visual` from the extracted directory if the CLI is not on `PATH`. [Walkthrough and host requirements](https://finshield.finogeeks.club/en/getting-started/demos.html).
+
+### Catch sensitive text before it is sent (Windows)
 
 On a Windows build with the Inspector demo (**v0.11.85+**):
 
