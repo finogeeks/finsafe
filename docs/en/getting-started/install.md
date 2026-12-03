@@ -141,6 +141,10 @@ The current public build target is x86_64 GNU/Linux.
 
 Linux capabilities depend on bubblewrap, cgroup, the kernel, and host authorization. Follow diagnostics and that release's host-setup instructions before using a supported FinShield launch entry. Diagnostic success does not replace an actual task check. On 2026-12-03, a privileged Docker Desktop Ubuntu 24.04.5 guest (kernel 7.0.12-linuxkit) had bubblewrap 0.9.0 and cgroup, but no Landlock and no functional seccomp. Without Landlock, an undeclared custom credential path stayed readable. Docker-on-Mac is not a native Linux server measurement. Agent CLIs were not tested.
 
+## After changing settings
+
+Use the [platform and entry activation table](../protection/configuration.md#choose-the-activation-workflow) to identify the selected configuration, required authorization and restart/refresh. Windows preparation and macOS/Linux launch-selected policies have different workflows. Confirm the actual execution process uses the change before relying on it; saving or opening a new chat is insufficient. The same page explains [which approval a prompt requests](../protection/configuration.md#which-approval-am-i-giving) and [recovery after a failed apply](../protection/configuration.md#if-application-fails).
+
 ## Verify permission scope
 
 Use dedicated test directories and files under the effective permissions:

@@ -2,7 +2,72 @@
 
 [中文](../../zh-CN/protection/configuration.md) · [Protection guide](README.md)
 
-Identify your integration first. Bundled DSH / OpenCode settings, the Windows PII integration example and Linux / macOS CLI policies are not interchangeable configurations.
+Saving a setting does not prove that a running Agent uses it. Follow the activation steps for your platform and integration, then check the actual result. Bundled DSH / OpenCode settings, the Windows PII integration example and macOS / Linux CLI policies are not interchangeable configurations.
+
+<div class="configuration-activation">
+
+## Choose the activation workflow
+
+Reviewed on 2026-12-03 against public guides and the [v0.11.85 release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85). That release delivers Windows 0.11.85 and reuses macOS / Linux **0.11.48** builds. This review adds no installed-product acceptance. The Windows CLI guides retain their named Arena versions; the PII example requires an external-processor-capable build. Check the actual executable, Agent and plugin versions before using those guides.
+
+| Platform and entry | Editing entry and configuration location | Apply and launch boundary |
+| --- | --- | --- |
+| Windows personal desktop / CLI | Use the selected installation's Console and supported settings. The personal PII example defaults to `%ProgramData%\FinSAFE\config`; custom installations can differ. CLI launch selects the prepared Effective file explicitly | Complete the product's configuration generation and required preparation/authorization. For file permissions and launch options, end the old Agent execution process and use its documented protected entry for a new session. Codex requires a new protected `app-server`, not just a new TUI connection |
+| Windows DSH Desktop plugin | Use DSH's FinShield page for setup/status/update. Native configuration is normally `%ProgramData%\FinSAFE\dsh-plugin-versions\<release>\config`. No arbitrary policy editor is established by the published YAML | Follow the plugin's native setup, authorization and exit/reopen prompt; then check actual protection in the new session. The native workflow owns Candidate materialization. See [DSH operations](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS.md) |
+| Windows OpenCode Desktop plugin | Use **Settings > FinShield** for setup/status/update. Native configuration is normally `%ProgramData%\FinSAFE\opencode-plugin-versions\<release>\config`. OpenCode's global configuration controls plugin loading; native EXE/YAML/version-root overrides are retired | Follow preparation and authorization prompts, save work, exit and reopen OpenCode as requested. The new execution Host must report protection. Do not edit an old `finsafe-windows/config.json` to select native configuration; see the [plugin guide](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) |
+| Windows external PII integration | Use the matching [redactor walkthrough](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md) and selected installation's Candidate, not a plugin's host-network baseline | Materialize, complete any required network/TLS authorization, and refresh an existing Inspector for subsequent requests. If it is stopped, the next normal protected launch loads the settings after required authorization; see [PII activation](#how-saved-configuration-becomes-effective) |
+| macOS personal CLI | Use the policy file selected by the matching CLI launch and its platform-specific examples. There is no Windows ProgramData configuration path to copy | Select the changed policy for a new protected launch; do not assume a running Agent reloads it. Check the documented Seatbelt / `sandbox-exec` prerequisites. Per-Agent configuration-change acceptance remains unverified; [compatibility](../agents/compatibility.md) scopes the recorded personal-CLI measurements |
+| Linux personal CLI | Use the policy file selected by the matching CLI launch and Linux examples; keep the matching helper programs | Select the changed policy for a new protected launch. Resolve the documented host requirements for bubblewrap, namespaces, Landlock/seccomp and cgroup where applicable. Windows preparation commands do not apply. Native-Linux Agent configuration-change acceptance remains unverified; Docker component results have a narrower scope |
+| Managed fleet / SaaS, on any platform | Use only that deployment's delivered administrator policy and service interfaces | Distribution, host authorization and running-worker activation need deployment-specific evidence. This page supplies no public managed/SaaS activation recipe; personal or plugin results do not verify it |
+
+The DSH and OpenCode plugin rows cover Windows only. Their guides do not establish macOS or Linux plugin support. Other desktop launchers and the Kilo test plugin retain their own [installation and version requirements](../getting-started/install.md). This page adds no new executable command or verified Agent recipe for macOS or Linux.
+
+## What each state proves
+
+| State | What it establishes | What remains to check |
+| --- | --- | --- |
+| Desired configuration saved | The intended setting is stored; Windows calls this Candidate in the workflows above | Generation/application may still fail |
+| Generated / selected configuration | Windows Effective was generated, or a macOS/Linux launch selected its policy input | File existence does not prove preparation or what an already running process loaded |
+| Permissions prepared, where required | The selected environment completed its authorization/preparation workflow | Which execution process was started with it, and whether a changed permission needs preparation again |
+| Running boundary observed | A real operation through the current Agent produced the expected file/network effect | Only the named operation, entry and versions were checked |
+
+Windows preparation checks in the [CLI reference](../reference/cli-configuration.md#identify-the-command-version-and-configuration-target) compare preparation with the selected Effective file. Read `result` and `differences`: `same` is the matching result; exit code 0 alone is insufficient. This does not identify what an older running process loaded. No common cross-platform command is documented here for querying a running Agent's policy version.
+
+## Which approval am I giving?
+
+FinShield authorization and the Agent's own confirmation are separate decisions. A configured sandbox does not automatically disable confirmations in the Agent.
+
+| Decision | What you approve | When another prompt can be expected |
+| --- | --- | --- |
+| Operating-system / FinShield authorization | Setup or preparation of the selected environment's resource permissions; Windows may request administrator consent | Initial preparation, changed permissions or a version/update workflow that requests authorization. Do not assume authorization can be reused across versions |
+| Agent tool confirmation | The operation the Agent proposes under its own permission settings | According to that Agent/version's rules. The documented Codex route keeps `on-request`; Claude handles normal permission prompts. FinShield authorization does not answer these prompts |
+| Request/content approval | Sending the inspected request when a supporting PII path selects `approval_required` and finds content | A qualifying request reaches the existing approval UI. Warning can send without this approval; block stops sending. Approving content does not grant file access or change the long-term policy |
+
+See the [Codex](../agents/codex.md), [Claude](../agents/claude.md) and [PII finding-action](network-pii.md#what-happens-after-a-pii-finding) contracts. Request approval is available only on an integrated, inspectable path; host-network plugin defaults do not enable it. Do not suppress Agent confirmations to test configuration activation.
+
+## Confirm one changed setting
+
+Use a disposable test session and a setting with a supported editing entry. For a file-rule change, use an owned test directory; for PII, follow the walkthrough's synthetic-text and receiver checks. If no supported editing entry exists, record that limit instead of editing a generated file.
+
+1. Record OS/build, actual FinShield executable path/version, Agent/plugin versions, launch entry and the selected configuration's absolute path. Keep a local copy or hash of the selected policy and the changed value. A release/archive name can differ from the executable version.
+2. Save through the supported entry, retain the apply result, and complete the row's required preparation and activation. On Windows, do not confuse a similarly named personal, DSH or OpenCode configuration with the target installation. Keep old and new configuration records distinguishable.
+3. End/relaunch the execution process where required. For plugins, inspect current protection after reopening; for Codex, identify the protected server that actually executes tools. A new chat or a reconnected UI can reuse an old process.
+4. Through that Agent, run an allowed control and the operation affected by the changed rule. Inspect the actual file state or receiver payload using [permission verification](../getting-started/install.md#verify-permission-scope). A verbal refusal without a tool attempt leaves enforcement unverified.
+5. Record expected and actual results, original errors, preparation/refresh outcomes and the process/session being tested. If the loaded policy cannot be identified, say so; a saved file's hash is not a runtime policy digest.
+
+## If application fails
+
+| Observation | Recovery within the existing workflow |
+| --- | --- |
+| Save or generation fails | Retain the original error and identify the failed stage before launching. In the PII script, failed materialization after saving Candidate leaves the previous Effective contents; correct the cause and rerun, or restore the matching backups as its walkthrough describes |
+| Preparation is missing or differs | Return to the selected installation's authorization/preparation entry and review the intended scope. An existing Effective file is insufficient. Do not grant whole-disk access to make the check pass |
+| Inspector refresh fails or reports not running | Saving and materialization may have succeeded independently. Correct the reported refresh error through the PII walkthrough. A not-running report does not start Inspector or prove authorization; use the normal protected launch only after required preparation |
+| Settings saved, old session unchanged | Check the selected instance and process. Complete its documented restart/reopen or Inspector refresh rather than repeatedly saving or creating new chats |
+| Agent asks again, or macOS/Linux launch fails | Handle the Agent's own approval normally. For launch errors, retain the policy path and diagnostics and resolve that platform's documented prerequisite; no fallback to weaker execution is prescribed here |
+
+[Issue #63](https://github.com/finogeeks/finsafe/issues/63) records a Windows PII save message that said “next Agent start” after authorization was revoked. Its evidence is historical, not a v0.11.85 retest. Do not use that message as proof that authorization is ready. When recovery is unclear, preserve redacted versions, paths, stage results and errors for [support](../getting-started/install.md#get-help).
+
+</div>
 
 ## Currently documented entry points
 
