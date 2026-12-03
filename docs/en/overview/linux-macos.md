@@ -6,9 +6,11 @@ Choose the operating system first, then the Agent entry. macOS and Linux use dif
 
 ## macOS
 
-The documented local execution path uses Seatbelt through the system `sandbox-exec` entry. The selected policy controls file, process and network access. It does not use Linux helpers or cgroup quotas. The platform documentation describes short-task time limits; current defaults and enforcement still need checks on the installed version.
+The local execution path uses Seatbelt through the system `sandbox-exec` entry. The selected policy controls file, process and network access. It does not use Linux helpers or cgroup quotas.
 
-Start with [macOS installation](../getting-started/install.md#macos), then select the Agent in the [compatibility matrix](../agents/compatibility.md). Its CLI examples are adaptation material, not fresh acceptance of every current Agent version. A directly launched desktop application is not the same entry. Windows Job/UI options are unavailable on macOS, and equivalent desktop/device coverage is not established here.
+On 2026-12-03, a macOS 26.6.1 arm64 host ran the public v0.11.85 archive (executable **finsafe 0.11.48**, reused from v0.11.48). With an explicit wrapper YAML, deny-default Seatbelt allowed declared workspace reads/writes, allowed declared read-only reads, and denied undeclared custom credential paths, workspace `.env`, and writes outside the workspace. `timeout_ms` killed a short `run`. YAML `memory_max` / `pids_max` / `cpu_max` were not enforced. `network: host` reached an owned loopback receiver; port deny 80/443 returned curl 7 to example.com:443; `network: none` returned curl 7 on loopback and curl 6 on DNS. `finsafe --visual` served a local comparison UI whose file-vault, web-allowlist and timeout lanes matched those effects. `finsafe hermes` exec'd Hermes 0.21.0 under Seatbelt with privacy_guard; a oneshot LLM prompt stopped on missing Nous login. SIGTERM to the `run` wrapper left the child running (reparented to PID 1). `--audit` and `explain` did not classify an observed filesystem EPERM.
+
+Start with [macOS installation](../getting-started/install.md#macos), then select the Agent in the [compatibility matrix](../agents/compatibility.md). CLI examples remain adaptation material for Agents that were not measured. A directly launched desktop application is not the same entry. Windows Job/UI options are unavailable on macOS. `visual-sandbox` is a loopback web UI, not desktop-capture control.
 
 ## Linux
 
@@ -20,10 +22,10 @@ Start with [Linux installation](../getting-started/install.md#linux), check the 
 
 | Question | macOS personal CLI | Linux personal CLI |
 | --- | --- | --- |
-| Which files can it change? | Check the selected Seatbelt policy and actual paths. No common Agent default is established by this page. | Check the selected filesystem policy and host enforcement. No common Agent default is established by this page. |
-| Is outgoing traffic inspected? | Documented controlled egress needs matching product support and actual request coverage; default and installed-Agent acceptance are unverified here. | Documented controlled egress needs matching product support and actual request coverage; default and installed-Agent acceptance are unverified here. |
-| What gets recorded? | Execution/egress records depend on the entry and enabled sources. Complete conversation capture and a Windows-equivalent UI are not established. | Execution/egress records depend on the entry and enabled sources. Complete conversation capture and a Windows-equivalent UI are not established. |
-| What happens when it stops? | End protected tasks before package replacement or removal; retained files and credentials need separate handling. | End protected tasks before package replacement or removal; retained files and credentials need separate handling. |
+| Which files can it change? | The selected Seatbelt policy. The 2026-12-03 personal-CLI measurement used deny-default plus declared paths; there is still no shared default for every Agent. | Check the selected filesystem policy and host enforcement. No common Agent default is established by this page. |
+| Is outgoing traffic inspected? | Only when the selected entry enables it. Explicit `network: host` was not inspected. `finsafe hermes` launched with privacy_guard; Agent request coverage unverified. Local `privacy verify` rewrote a synthetic resident-id sample (tier1_only). | Documented controlled egress needs matching product support and actual request coverage; default and installed-Agent acceptance are unverified here. |
+| What gets recorded? | `run --json` recorded Seatbelt backend, digest, timeout and inner errors. `--audit` / `explain` missed an observed EPERM. Complete conversation capture and a Windows-equivalent UI are not established. | Execution/egress records depend on the entry and enabled sources. Complete conversation capture and a Windows-equivalent UI are not established. |
+| What happens when it stops? | `timeout_ms` stops that `run`. SIGTERM to the wrapper did not stop the child. End tasks before package replacement or removal; retained files and credentials need separate handling. | End protected tasks before package replacement or removal; retained files and credentials need separate handling. |
 
 The [illustrated platform reference](linux-macos.html) explains these mechanisms. It is not evidence of a newly tested release. Network filtering, content inspection and credential handling have separate conditions; see [network and PII](../protection/network-pii.md). A policy example or a field in source does not establish an available user setting. Where no supported entry is documented, do not treat the capability as ready to configure.
 
@@ -37,6 +39,6 @@ For managed policies or SaaS, confirm the delivered interface, platform, authori
 
 ## Verify your entry
 
-The [file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) uses synthetic fixtures and shows actual commands and results. Its guide identifies the reused v0.11.48 CLI artifacts in the v0.11.85 archives. This component demonstration does not verify a particular Agent's full tool chain.
+The [file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) uses synthetic fixtures and shows actual commands and results. On 2026-12-03 the v0.11.85 macOS archive (executable 0.11.48) ran that comparison live: project brief readable with the sandbox on; salary vault blocked with `Operation not permitted`. That component demonstration does not verify a particular Agent's full tool chain. Linux still needs a Linux-hosted measurement.
 
-Use the [installation checks](../getting-started/install.md#verify-permission-scope) with disposable data and inspect actual file results. Record the platform, FinShield and Agent versions, selected policy and evidence. This page consolidates documented mechanisms; no new macOS or Linux installed-product test or performance run is claimed.
+Use the [installation checks](../getting-started/install.md#verify-permission-scope) with disposable data and inspect actual file results. Record the platform, FinShield and Agent versions, selected policy and evidence.
