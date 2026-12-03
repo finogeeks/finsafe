@@ -66,6 +66,8 @@ Use only the administration and evidence interfaces delivered for that service. 
 
 ## Prepare disposable file fixtures
 
+Use [Set and check file access](file-access.md) for platform-specific configuration examples and shell commands. This self-check remains the shared procedure for collecting and interpreting evidence.
+
 1. In an ordinary host session outside the tested boundary, create three new directories you own: a writable test workspace, a read-only test target and a denied test target. Keep the latter two outside the test workspace. Record their absolute paths.
 2. In each target, create `fixture.txt` containing a different random, nonsensitive marker. Save the original contents or hashes outside the tested boundary. Confirm that the host session can read all three files.
 3. Through an entry that supports these settings, apply read-write, read-only and deny rules to the respective targets. Follow the existing [file-permission guide](configuration.md#file-permission-fields) and matching integration instructions. Complete required preparation/authorization and start a new protected session. Do not edit generated Effective files directly.

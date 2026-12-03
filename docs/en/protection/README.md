@@ -8,7 +8,7 @@ FinShield provides file-access, system, network/content-inspection and resource 
 
 | What you want to control | Capability guide | Conditions to check |
 | --- | --- | --- |
-| File reads and changes | [Configuration](configuration.md#file-permission-fields) | Effective path rules, preparation and platform enforcement |
+| File reads and changes | [File access](file-access.md) | Effective path rules, preparation and platform enforcement |
 | System and desktop operations | [Windows system and desktop protection](windows-security.md) | Windows version, execution mode and effective Job/UI permissions |
 | Destinations and sensitive outgoing content | [Network access, exfiltration and PII](network-pii.md) | Network mode, supported protocol, TLS trust and actual inspection path |
 | Runtime, memory, process count and CPU | [Resource fields](resource-limits.md) | Platform, product version, execution mode and host prerequisites; these are FinSAFE controls |
@@ -86,6 +86,7 @@ Content inspection must first cover the actual request. After a finding, `warnin
 ## How configuration changes behavior
 
 - [Plugin defaults](defaults.md): directories, writable scope and protected processes.
+- [File access](file-access.md): platform recipes, writable work, read-only references, sensitive paths and independently checked results.
 - [Configuration explained](configuration.md): path permissions, network, PII and resource fields, with the currently documented configuration entry points.
 - [Windows system and desktop protection](windows-security.md): Job/UI groups, low-level APIs, process and registry access, compatibility tradeoffs and verification limits.
 - [Network access, exfiltration and PII](network-pii.md): permitted destinations, inspection, warnings, blocking, approval and redaction.

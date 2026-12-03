@@ -61,6 +61,8 @@ For important data, check file permissions, destinations and content-inspection 
 
 ## Configuration sources and verification
 
+To check writable, read-only and denied targets separately, follow [Set and check file access](file-access.md). It also distinguishes custom credential locations from filename rules and explains which entries lack a supported custom-path workflow.
+
 - [DSH bundled Candidate YAML](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/policy/candidate.yaml)
 - [OpenCode bundled Candidate YAML](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/policy/candidate.yaml)
 - [DSH operations](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS.md)

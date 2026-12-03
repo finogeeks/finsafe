@@ -61,6 +61,8 @@ DSH 与 OpenCode 插件保护其 Agent 执行 Host 及相应的受控执行路�
 
 ## 配置依据与验证
 
+按[配置并检查文件访问权限](file-access.md)分别检查可写、只读和拒绝目标；其中也区分自定义凭据位置与文件名规则，并说明哪些入口缺少受支持的自定义路径流程。
+
 - [DSH 随包 Candidate YAML](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/policy/candidate.yaml)
 - [OpenCode 随包 Candidate YAML](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/policy/candidate.yaml)
 - [DSH 运行说明](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS-zh.md)
