@@ -43,9 +43,9 @@ even when a tool's skill picker does not list it.
 
 Keep reusable procedures in `skills/`, repository-wide rules here, and website
 mechanics in the maintenance guide. Do not create tool-specific copies of the
-skill tree. When adding or renaming a skill, update its English `SKILL.md`, both
-[English](skills/README.md) and [Chinese](skills/README-zh.md) indexes, and affected
-task links. Its YAML `name` must match its directory; its `description` must say
+skill tree. When adding or renaming a skill, update its English `SKILL.md`, the
+[skill index](skills/README.md), and affected task links. Maintain one English
+skill index. Its YAML `name` must match its directory; its `description` must say
 what it does and when to use it. Link templates and references from the skill.
 
 ## Report and verify bugs

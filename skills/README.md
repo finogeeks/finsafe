@@ -2,8 +2,6 @@
 
 > Older operation references link to the pre-cleanup version; check them against your installed release.
 
-**中文：** [README-zh.md](./README-zh.md)
-
 The operator skills under this directory are **self-contained**: an operator can use them with release
 binaries from [GitHub Releases](https://github.com/finogeeks/finsafe/releases) and the skill
 file — no local checkout of the documentation tree is required.
