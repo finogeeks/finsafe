@@ -1,20 +1,20 @@
-# Try FinShield
+# Test file permissions and content inspection
 
 [中文](../../zh-CN/getting-started/demos.md) · [Install FinShield](install.md)
 
-Choose your platform: compare normal and restricted file access on macOS or Linux, or try protected-file deletion and Inspector content checks on Windows.
+These examples check file operations and model requests. File permissions determine which files a process can read or delete; Inspector applies content policy to sensitive text waiting to be sent. Complete installation and host setup, then choose your platform.
 
 ## macOS and Linux: compare file access
 
-Extract the matching [CLI release](https://github.com/finogeeks/finsafe/releases/latest), keep its accompanying programs, and add its directory to `PATH`. Follow the [platform installation and host setup](install.md) first; on Linux, use `finsafe doctor` to check the required host capabilities. A setup error is different from a denied file operation.
+Extract the matching [CLI release](https://github.com/finogeeks/finsafe/releases/latest) and keep its accompanying programs. Follow the [platform installation and host setup](install.md) first; on Linux, use `./finsafe doctor` from the extracted directory to check the required host capabilities. A setup error is different from a denied file operation.
 
-Open the local comparison page:
+Open the local comparison page from the extracted directory:
 
 ```sh
-finsafe --visual
+./finsafe --visual
 ```
 
-If the CLI is not on `PATH`, run `./finsafe --visual` in the extracted directory. If the browser does not open, open the local address printed in the terminal. No Agent, model account, API key or policy YAML is needed.
+If the browser does not open, open the local address printed in the terminal. No Agent, model account, API key or policy YAML is needed.
 
 1. Select **File vault** and keep its initial file rules.
 2. Select **Project brief** and **Run comparison**. The sample project file is readable with the sandbox off and on.
@@ -35,14 +35,16 @@ finsafe help
 
 If `finsafe` is not on `PATH`, the standard standalone installation uses `& "$env:ProgramFiles\FinSAFE\finsafe.exe"` in its place. If the demo command is missing, use a Windows build that includes it; see the [release notes and downloads](https://github.com/finogeeks/finsafe/releases). The following two examples are for Windows.
 
-## Clean up a cache, keep protected data
+<a id="clean-up-a-cache-keep-protected-data"></a>
 
-Normal cleanup still works. Create a disposable cache file, then delete it through the sandbox:
+## File permissions: test deletion in a read-only directory
+
+Create a test file in the temporary directory, then execute its deletion in the sandbox. The default configuration permits writes to this directory:
 
 ```powershell
 Set-Content "$env:TEMP\finsafe-demo-cache.txt" cache
 finsafe run -- cmd /c del "$env:TEMP\finsafe-demo-cache.txt"
-# The cache file is deleted.
+# Deletion succeeds.
 ```
 
 Now put a test file in FinShield's own data directory, which the default policy makes read-only to sandboxed processes:
@@ -53,7 +55,7 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 # Access is denied. The test file remains.
 ```
 
-The ordinary PowerShell session creates the test file; `finsafe run` applies the sandbox to the deletion command. Only the named test files are used. No extra YAML or new directory authorization is needed.
+PowerShell outside the sandbox creates the test files; `finsafe run` executes their deletion inside it. Both files were created by the same user, but their directory permissions inside the sandbox produce different results. Only the named test files are used. No extra YAML or new directory authorization is needed.
 
 When finished, remove the protected test file from the ordinary PowerShell session:
 
@@ -63,9 +65,11 @@ Remove-Item "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 
 This illustrates the default directory boundary. Other writable directories can still be changed or deleted; see [plugin defaults](../protection/defaults.md).
 
-## Catch sensitive text before it is sent
+<a id="catch-sensitive-text-before-it-is-sent"></a>
 
-Start the local Inspector + PII walkthrough:
+## Content inspection: block sensitive text before it reaches a model
+
+Start the local Inspector + PII demo and check whether the request actually reaches the receiver:
 
 ```powershell
 finsafe demo inspector

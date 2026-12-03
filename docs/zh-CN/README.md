@@ -20,10 +20,10 @@ FinShield（智安盾）是面向 AI 智能体执行进程的操作系统级沙�
 
 选择[对应平台的简短案例](getting-started/demos.md)：macOS、Linux 的文件访问对照，或 Windows 的文件删除限制与敏感内容检查。
 
-在 macOS／Linux 打开本机对照页，选择“**文件保险箱**”：
+在 macOS／Linux 的 CLI 解压目录打开本机对照页，选择“**文件保险箱**”：
 
 ```sh
-finsafe --visual
+./finsafe --visual
 ```
 
 对比“**项目简报**”与“**薪酬数据**”，查看合成样例在沙箱关闭、开启时的实际结果。请先按平台指南完成安装与主机准备。

@@ -20,10 +20,10 @@ Python / Node.js agent CLIs and the labeled desktop routes. Choose your [integra
 
 Choose a [short example for your platform](getting-started/demos.md): file-access comparisons on macOS and Linux, or protected-file deletion and sensitive-text checks on Windows.
 
-On macOS / Linux, open the local comparison page and choose **File vault**:
+From the extracted CLI directory on macOS / Linux, open the local comparison page and choose **File vault**:
 
 ```sh
-finsafe --visual
+./finsafe --visual
 ```
 
 Compare **Project brief** with **Salary data**, using the synthetic fixtures and actual sandbox-off/on results. Follow your platform's installation and host-setup guide first.
