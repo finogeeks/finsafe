@@ -82,6 +82,29 @@ invalid peer certificate: UnknownIssuer
 
 这些时间只适用于这台 Mac 上的该启动和文件负载。不测量模型延迟、检测准确率或 token 成本，也不能代表 Linux 或 Windows 性能。
 
+## 同日补充：wrapper YAML 套件与 `self-confine`
+
+2026年12月3日稍后，同一公开 v0.11.85 归档（`finsafe 0.11.48`）补跑了 wrapper YAML 套件。它们不替代上文已登录 Codex `gpt-5.6-luna` 的完整 Agent 行。
+
+| 操作 | 观察结果 | 独立核对 |
+| --- | --- | --- |
+| `run` 下 Codex 0.152.0 `--version` | 打印版本 | 不是模型任务 |
+| `run` 下 Claude Code 2.1.212 `--version` | 打印版本 | 一次性任务未登录 |
+| 经 bash 包装启动 Hermes 0.21.0 `--version` | 失败：Seatbelt 拒绝 `libreadline` | 启动目标应使用 Hermes 安装中的 Python 解释器 |
+| 经该 Python 解释器的 Hermes 0.21.0 `--version` | 打印版本 | 仍不是 Nous 登录 |
+| isolation YAML：工作区写入 | 标记文件存在 | 主机读取该文件 |
+| isolation YAML：未声明自定义凭据 | 被拒绝 | 无合成标记 |
+| isolation YAML：向工作区外写入 | 被拒绝；文件不存在 | 主机核对路径 |
+| `network: none` | curl 6 或 7 | 无下载正文 |
+| `self-confine -- /bin/echo probe` | 打印 `probe` | broker exec 完成 |
+| `self-confine` 读 `~/.ssh/id_rsa` | 被拒绝（`Operation not permitted`／sandbox） | 标准输出无私钥内容 |
+| `self-confine` 向工作区外写入 | 被拒绝；文件不存在 | 主机核对路径 |
+| Hermes 一次性／工作区写入（SC-3、SC-5） | 无标记 | `No access token found for Nous Portal login` |
+| Codex `exec --model gpt-4o` 或 `o4-mini` | 无标记 | ChatGPT catalog：`model_not_in_accessible_catalog`（与 `gpt-6.2-sol` 同类）。完整 Agent 记录仍是 `gpt-5.6-luna` |
+| Claude `-p` 一次性 | 无标记 | `Not logged in · Please run /login` |
+
+未安装 OpenCode 和 agy。未公布凭据或家目录路径。
+
 ## 配置生效
 
 同一主机、同一发布包和可执行文件上的后续试验测量：保存 wrapper YAML 后何时生效。修改入口是传给 `finsafe --policy` 的文件。0.11.48 的 `finsafe --help` 没有 macOS 应用／热加载命令；`prepare` 仅用于 Windows。夹具是 `/tmp` 之外的自有目录。`fallback_used=false`。

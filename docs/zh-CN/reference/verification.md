@@ -4,7 +4,7 @@
 
 每条结果只适用于列出的版本、环境和场景。通过本索引查找公开证据、理解结论范围，并确认缺少哪些验证。未测试的组合仍为未验证。
 
-本清单于 2026 年 12 月 3 日（Asia/Shanghai）核对，最新公开版本为 [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85)。Windows 记录包含已安装 0.11.84 文件／Agent／性能测试，以及独立的 0.11.85 Inspector 演示测试。macOS 页面区分 #110 个人 CLI 测量与同一归档复用 0.11.48 二进制上后续的 Codex 完整 Agent 与性能记录。Linux 页面记录 Docker Desktop linuxkit 个人 CLI 结果，包括无 Landlock 时未声明读取成功。发行包标签和实际平台二进制版本分别记录，某一入口的结果不能代表其他入口验收。
+本清单于 2026 年 12 月 3 日（Asia/Shanghai）核对，最新公开版本为 [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85)。Windows 记录包含已安装 0.11.84 文件／Agent／性能测试，以及独立的 0.11.85 Inspector 演示测试。macOS 页面区分 #110 个人 CLI 测量与同一归档复用 0.11.48 二进制上后续的 Codex 完整 Agent 与性能记录，以及同日 wrapper YAML `--version` 套件。Linux 页面记录 Docker Desktop linuxkit 上公开 **0.11.48 x64** 个人 CLI（无 Landlock 时未声明读取成功；随后 overlay-tmpfs 通过），以及另用 unix CLI **0.9.105** aarch64 的 Landlock ABI 8。发行包标签和实际平台二进制版本分别记录，某一入口的结果不能代表其他入口验收。
 
 ## 按范围理解证据
 
@@ -103,29 +103,33 @@
 
 `--audit`／`explain` 仍未归类已观察到的文件系统 EPERM。wrapper 收到 SIGTERM 后 `/bin/sleep` 仍存活。未授权设备录制。
 
+同日补充：同一 0.11.48 归档上补测了 wrapper YAML 下 Codex 0.152.0、Claude 2.1.212、Hermes 0.21.0 的 `--version`（Hermes 须用 Python 解释器；bash 包装被拒绝 `libreadline`）、isolation 文件／网络拒绝，以及 `self-confine` 的 echo／ssh／区外写入。Hermes 一次性与 Claude `/login` 仍失败。Codex `gpt-4o`／`o4-mini` 不在 ChatGPT catalog；完整 Agent 模型仍是 `gpt-5.6-luna`。
+
 同一主机后续试验测量了配置生效：保存 wrapper YAML 不会改变已经运行的 `run` 进程；新的 `run` 或 `self-confine` 会编译新的 `digest=`，随后以 `Operation not permitted` 拒绝目标写入。已登录 Codex 0.152.0 的 host-network `exec` 得到同样的 Agent 可见结果。隔离的无效 YAML 返回 wrapper 退出码 2。见 [macOS 记录](macos-verification-2026-12-03.md#配置生效) 与 [CLI 生效](../protection/configuration.md#macos-与-linux-个人-cli)。
 
 ### Linux 在 Docker Desktop linuxkit 上的个人 CLI
 
-[12 月 3 日 Linux 验证记录](linux-verification-2026-12-03.md)使用特权 Docker Desktop 29.7.2、Ubuntu 24.04.5、内核 7.0.12-linuxkit、Apple Silicon 上的 linux/amd64，公开 v0.11.85 linux-x64 归档内的 `finsafe 0.11.48`。Lima Ubuntu 镜像下载未完成；这不是原生 Landlock 验收。
+[12 月 3 日 Linux 验证记录](linux-verification-2026-12-03.md)使用特权 Docker Desktop 29.7.2、Ubuntu 24.04.5、内核 7.0.12-linuxkit、Apple Silicon 上的 linux/amd64，公开 v0.11.85 linux-x64 归档内的 `finsafe 0.11.48`。Lima Ubuntu 镜像下载未完成；对该归档而言这不是原生 Landlock 验收。
 
 | 范围 | 观察结果 |
 | --- | --- |
 | 文件 `run` | 工作区读写和只读读取成功。只读覆盖／删除和工作区外写入返回 `Read-only file system`。**未声明拒绝目录和自定义凭据读取成功**（`fully_enforced: false`） |
 | `self-confine` | 失败关闭：`landlock policy was only partially enforced` |
 | 网络 | host 模式自有接收端存入 `FINSHIELD113-LNET-OK`。`network: none` 产生 curl 7（回环）和 6（DNS） |
-| 资源／记录 | 按文档做 cgroup 委派后，`timeout_ms` 杀掉 `sleep 5`。初始探测 `cgroup_functional: false`。`explain` 未找到已分类拒绝。OverlayFS 与 seccomp 探测失败 |
-| Agent | 无 Linux Agent CLI。宣传入口 `finsafe codex` 在 Landlock 上失败关闭。本地 `privacy verify` 改写了合成居民身份证样本 |
+| 资源／记录 | 按文档做 cgroup 委派后，`timeout_ms` 杀掉 `sleep 5`。初始探测 `cgroup_functional: false`。`explain` 未找到已分类拒绝。随后 OverlayFS 在 tmpfs 暂存上通过；seccomp 仍为 no |
+| Agent | 公开 x64 首轮无 Agent CLI。宣传入口 `finsafe codex` 在 Landlock 上失败关闭。后续 `--version` 使用另用 0.9.105 二进制。本地 `privacy verify` 改写了合成居民身份证样本 |
 | 明确定义的 1 MiB 任务 | 各测十次：普通中位数 0.017904 秒，受保护 0.343637 秒；摘要全部匹配。不得当作原生 x86_64 开销引用 |
 
-同一客户机后续试验测量了配置生效：保存 wrapper YAML 不会改变已经运行的 `run` 进程；新的 `run` 以 `Read-only file system` 拒绝目标写入。未声明读取仍成功。每一次 `self-confine` 都以 `landlock policy was only partially enforced` fail-closed。隔离的无效 YAML 返回 wrapper 退出码 2。无 Linux Agent CLI。见 [Linux 记录](linux-verification-2026-12-03.md#配置生效)。
+同日补充：该 **公开 0.11.48 x64** 客户机上，`TMPDIR` 放到 tmpfs 后 overlay helper 通过；已存在的 `~/.ssh/id_rsa` deny-read 通过；`network: none` 下 SIGTERM 收掉子进程；Landlock／`self-confine`／seccomp 仍为 no。另在同一 linuxkit 内核上用本机 aarch64 容器跑 unix 工作区 **`finsafe 0.9.105`**（不是公开 x64 归档）：挂上 `securityfs` 后 `probe` Landlock ABI 8，overlay／cgroup 可用，工作目录**外**未声明凭据被拒，`self-confine` echo／ssh／区外写入通过，`run` 下 Codex 0.173.0 与 Claude 2.1.335 `--version` 通过。`seccomp_functional` 仍为 no。Hermes 未启动。LLM 一次性无客户机登录。不要把 0.9.105 的 Landlock 行套到公开 linux-x64 包。
+
+**公开 0.11.48 x64** 客户机后续试验测量了配置生效：保存 wrapper YAML 不会改变已经运行的 `run` 进程；新的 `run` 以 `Read-only file system` 拒绝目标写入。未声明读取仍成功。每一次 `self-confine` 都以 `landlock policy was only partially enforced` fail-closed。隔离的无效 YAML 返回 wrapper 退出码 2。该生效序列未使用 Agent CLI。见 [Linux 记录](linux-verification-2026-12-03.md#配置生效)。
 
 ### 其余平台与托管入口检查
 
 | 入口 | 本次清单中的证据状态 | 剩余缺口 |
 | --- | --- | --- |
-| macOS CLI／指定 Agent | 上述个人 CLI，以及 Codex host 网络完整 Agent、性能与配置生效。`finsafe codex` privacy-guard TLS 失败。Hermes 仍未登录 | 其他 Agent、两个自有远端目标、以及信任 CA 的 privacy-guard 路径需各自记录 |
-| Linux CLI／指定 Agent | 已记录 Docker linuxkit 个人 CLI、PII 组件、性能和 `run` 配置生效，含未声明读取与 `self-confine` 限制 | 原生 Landlock／seccomp 主机和 Linux Agent CLI 仍未执行 |
+| macOS CLI／指定 Agent | 上述个人 CLI，以及 Codex host 网络完整 Agent、性能与配置生效。已补 wrapper YAML `--version` 与 `self-confine` 外壳探测。`finsafe codex` privacy-guard TLS 失败。Hermes 仍未登录 | 其他 Agent、两个自有远端目标、以及信任 CA 的 privacy-guard 路径需各自记录 |
+| Linux CLI／指定 Agent | 已记录公开 0.11.48 x64 linuxkit 个人 CLI（含 overlay-tmpfs、SIGTERM+`network: none` 与 `run` 配置生效）。本机 aarch64 **0.9.105** 的 Landlock ABI 8 与 Codex／Claude `--version` 另行记录 | 公开 linux-x64 的 Landlock、`seccomp_functional`、Linux Hermes 以及 Linux Agent LLM 任务仍未执行 |
 | 两个平台上的桌面／插件组合 | 不从 Windows 或通用 CLI 示例推断验收通过 | 先确认交付入口；不支持需附依据，未知组合记为未验证 |
 | 托管／SaaS | 本页未收录服务专属验收记录 | 选择测试前确认已交付的管理、执行及证据接口 |
 
@@ -151,9 +155,9 @@
 | --- | --- | --- |
 | 被测入口之外的 Windows Agent 兼容性 | 已安装 0.11.84 的文件与性能测试已有结果；被测受保护 Codex 任务在工具执行前因鉴权失败。其他入口／版本需有各自结果 | [Windows 实测记录](windows-verification-2026-12-03.md)；平台执行验收通过 PR 交接跟踪 |
 | 被测 Codex 之外的 macOS Agent | Hermes 仍未登录；Claude 未登录；`finsafe codex` privacy-guard TLS 失败 | [macOS 记录](macos-verification-2026-12-03.md)；[#110](https://github.com/finogeeks/finsafe/issues/110) |
-| Linux 原生 Landlock 主机与 Agent CLI | 已记录 Docker linuxkit 个人 CLI；未声明读取成功；无 Linux Agent | [Linux 记录](linux-verification-2026-12-03.md)；[#110](https://github.com/finogeeks/finsafe/issues/110) |
+| Linux 原生 Landlock 主机与 Agent CLI | 公开 0.11.48 x64 在 amd64 linuxkit 上仍无 Landlock。本机 aarch64 **0.9.105** 仅记录 ABI 8 与 `--version` | [Linux 记录](linux-verification-2026-12-03.md)；[#110](https://github.com/finogeeks/finsafe/issues/110) |
 | 已宣传的目标限制／PII 方案 | 各平台已记录本地改写与 host 网络原文转发；`finsafe codex` 未检查 ChatGPT 请求 | #107；host 默认值不是 PII 方案 |
-| 记录、资源、桌面与生命周期声明 | 已记录 macOS audit／explain 缺口与 SIGTERM 子进程存活；Linux `self-confine` 失败关闭；两平台均无 Windows Job／UI | 经 #107 协调 #100–#106 相关指南 |
+| 记录、资源、桌面与生命周期声明 | 已记录 macOS audit／explain 缺口；公开 0.11.48 在 `network: host` 下 SIGTERM 后子进程存活，在 `network: none` 下子进程被收掉；该归档上 Linux `self-confine` 失败关闭；两平台均无 Windows Job／UI | 经 #107 协调 #100–#106 相关指南 |
 | 明确定义的 1 MiB 任务之外的性能 | Windows、macOS 和 Docker-Linux 各有该任务；其他指标需各自方法 | 带日期平台记录；不推断排名 |
 
 平台执行者需提供具体版本的操作方案、结果及可访问证据。文档构建成功不能完成产品测试。原生 Linux Landlock 与其余 Agent 入口保持开放，或链接明确的平台执行者和验收条件的后续任务。

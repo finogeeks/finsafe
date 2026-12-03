@@ -62,9 +62,50 @@ Landlock ABI 报告含 `"fully_enforced":false`。绑定挂载视图拦住了未
 
 这些时间含 Apple Silicon 上的 Docker linux/amd64。只测量该负载。不能代表原生 Linux 服务器开销、模型延迟或跨平台排名。
 
+## 同日补充：公开 linux-x64 归档
+
+2026年12月3日稍后，同一公开 v0.11.85 linux-x64 归档（`finsafe 0.11.48`）再次在特权 Docker Desktop、内核 7.0.12-linuxkit、`--platform linux/amd64` 下重跑。这些行修正操作探测，**不**给该客户机补上 Landlock。
+
+| 操作 | 观察结果 | 独立核对 |
+| --- | --- | --- |
+| Overlay helper 叠在 Docker overlay2 上 | 最初 `overlay_functional: no` | 不能在 overlay2 上再叠一层 overlay |
+| Overlay helper 且 `TMPDIR` 在 tmpfs 上 | `overlay_functional: yes`；helper 报告 overlay mounted | 暂存目录是 tmpfs，不是 overlay2 |
+| 内置 deny-read `~/.ssh/id_rsa`（文件不存在） | 该路径未进入 deny-read 层 | 必须先创建合成文件，后续拒绝检查才有效 |
+| 内置 deny-read 已存在的 `~/.ssh/id_rsa` | 读取被拒（`Permission denied`） | 标准输出无合成标记 |
+| 工作目录**内**的未声明自定义凭据 | 读取成功 | 该路径在已声明工作树内，不是区外拒绝 |
+| 向 `network: host` 的 `run` wrapper 发 SIGTERM | 子进程仍在运行 | 宿主网络不会强制 `--die-with-parent` |
+| 向 `network: none` 的 `run` wrapper 发 SIGTERM | wrapper 与子进程均退出 | `network: none` 使用 `--unshare-net` 和 `--die-with-parent` |
+| `self-confine`／Landlock／`seccomp_functional` | 仍 fail-closed 或 `probe` 为 no | 挂上 `securityfs` 后，**amd64** 公开二进制仍报告无 Landlock |
+
+该 amd64 客户机里 `apt-get` 和 Claude Linux 安装脚本在 qemu-user 下卡住后被停止。这不是 Agent 通过或失败。
+
+## 同日补充：本机 aarch64 Docker（另一份二进制）
+
+公开 linux-x64 包是 x86_64。同一 linuxkit 内核上，接着使用 **本机 aarch64** 特权容器（`finsafe-unix-linux-test:dev`，Ubuntu 24.04，`seccomp=unconfined`，`cgroupns=private`）。执行 `mount -t securityfs securityfs /sys/kernel/security` 后，`/sys/kernel/security/lsm` 含 `landlock`。带 `LANDLOCK_CREATE_RULESET_VERSION` 的 `landlock_create_ruleset` 返回 ABI **8**。
+
+该容器中的 CLI 是 unix 工作区调试二进制 **`finsafe 0.9.105`**，以及配套 helper、supervisor、landlock-shim。**不是公开 0.11.48 linux-x64 归档。** 不要把这些 Landlock 行套到公开 x64 包上。
+
+| 操作 | 观察结果 | 独立核对 |
+| --- | --- | --- |
+| `probe` | `landlock: yes (ABI v8)`；`overlay_functional: yes`；`cgroup_functional: yes`；`seccomp_functional: no` | Overlay 使用 tmpfs 暂存；cgroup slice 已委派 |
+| 工作区写入；工作区外写入 | 允许写入；区外写入被拒 | 标记文件存在／不存在 |
+| 内置 `~/.ssh/id_rsa` deny-read | 被拒绝 | 无合成标记 |
+| 工作目录**内**的未声明自定义凭据 | 读取成功 | 夹具错误：文件在工作目录下 |
+| 工作目录**外**的未声明自定义凭据 | 读取被拒；landlock shim `fully_enforced: true` | 无合成标记 |
+| `network: none` | curl 6 或 7 | 无下载正文 |
+| `self-confine -- /bin/echo probe` | 打印 `probe` | broker exec 完成 |
+| `self-confine` 读 `~/.ssh/id_rsa` | 被拒绝 | 无合成标记 |
+| `self-confine` 向工作区外写入 | 被拒绝；文件不存在 | 主机核对路径 |
+| `run` 下 Codex CLI `--version` | 打印 `codex-cli 0.173.0` | 客户机 npm 安装，不是 Mac 二进制 |
+| `run` 下 Claude Code `--version` | 打印 `2.1.335 (Claude Code)` | 客户机安装程序；不是完整 Agent |
+| Hermes CLI | 未启动 | 上游无 `v0.21.0` 标签；客户机缺少 `python3-venv` |
+| Codex／Claude／Hermes 一次性 LLM | 无标记 | 客户机没有 Agent 登录。Claude 在策略未声明可写 `/tmp` 时还遇到 `EROFS` |
+
+即使 Landlock ABI 8 可用，linuxkit 上 `seccomp_functional` 仍为 no。该容器仍是 Docker Desktop，不是原生 Linux 服务器。
+
 ## 配置生效
 
-同一客户机、同一发布包和可执行文件上的后续试验测量：保存 wrapper YAML 后何时生效。修改入口是传给 `finsafe --policy` 的文件。`prepare` 仅用于 Windows。`finsafe-helper`、`finsafe-supervisor` 和 `finsafe-landlock-shim` 与主程序放在一起。完成文档中的 cgroup 委派后 `cgroup_functional` 为 true。Landlock 仍不可用。`fully_enforced` 仍为 `false`。`fallback_used=false`。没有 Linux Agent CLI。
+**公开 0.11.48 linux-x64** 客户机、同一发布包和可执行文件上的后续试验测量：保存 wrapper YAML 后何时生效。修改入口是传给 `finsafe --policy` 的文件。`prepare` 仅用于 Windows。`finsafe-helper`、`finsafe-supervisor` 和 `finsafe-landlock-shim` 与主程序放在一起。完成文档中的 cgroup 委派后 `cgroup_functional` 为 true。Landlock 仍不可用。`fully_enforced` 仍为 `false`。`fallback_used=false`。该生效序列未使用 Agent CLI。
 
 | 步骤 | 观察 |
 | --- | --- |
@@ -75,8 +116,8 @@ Landlock ABI 报告含 `"fully_enforced":false`。绑定挂载视图拦住了未
 | 隔离的无效 YAML | wrapper 退出码 2，`YAML syntax error: did not find expected ',' or ']'`。没有子进程文件。用上一份有效策略重新启动后恢复 |
 | `self-confine` | 每次启动都 fail-closed：wrapper 退出码 3，`landlock policy was only partially enforced`。broker 命令未运行 |
 
-读者步骤见[配置生效](../protection/configuration.md#macos-与-linux-个人-cli)。原生 Landlock／seccomp 和 Linux Agent CLI 仍未执行。
+读者步骤见[配置生效](../protection/configuration.md#macos-与-linux-个人-cli)。该公开 x64 客户机上 Landlock／seccomp 仍不可用，`self-confine` 失败关闭。本机 aarch64 **0.9.105** 的 Landlock ABI 8 另行记录，不是本包。
 
 ## 证据与清理
 
-此处公开经过处理的分类、错误和方法。客户机原始日志留在本地。运行后容器已删除（`docker run --rm`）。未发明 Landlock、seccomp 或 OverlayFS 支持。原生 Linux + Landlock，以及 Linux Agent CLI，仍未执行。
+此处公开经过处理的分类、错误和方法。客户机原始日志留在本地。补充测试容器使用 `docker run --rm`。未公布凭据、家目录路径或私有跟踪链接。公开 linux-x64 归档在 amd64 linuxkit 上仍无 Landlock。本机 aarch64 的 Landlock 行只适用于点名的 **0.9.105** unix CLI。完整 Linux Agent LLM 任务仍未执行。

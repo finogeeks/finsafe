@@ -139,7 +139,7 @@ The current public build target is x86_64 GNU/Linux.
 ./finsafe --help
 ```
 
-Linux capabilities depend on bubblewrap, cgroup, the kernel, and host authorization. Follow diagnostics and that release's host-setup instructions before using a supported FinShield launch entry. Diagnostic success does not replace an actual task check. On 2026-12-03, a privileged Docker Desktop Ubuntu 24.04.5 guest (kernel 7.0.12-linuxkit) had bubblewrap 0.9.0 and cgroup, but no Landlock and no functional seccomp. Without Landlock, an undeclared custom credential path stayed readable. Docker-on-Mac is not a native Linux server measurement. Agent CLIs were not tested.
+Linux capabilities depend on bubblewrap, cgroup, the kernel, and host authorization. Follow diagnostics and that release's host-setup instructions before using a supported FinShield launch entry. Diagnostic success does not replace an actual task check. On 2026-12-03, a privileged Docker Desktop Ubuntu 24.04.5 guest (kernel 7.0.12-linuxkit, linux/amd64) running the public linux-x64 archive had bubblewrap 0.9.0 and cgroup, but no Landlock and no functional seccomp. Without Landlock, an undeclared custom credential path stayed readable. Overlay helper later passed with tmpfs scratch; existing `~/.ssh/id_rsa` deny-read passed. Docker-on-Mac is not a native Linux server measurement. A separate aarch64 unix CLI 0.9.105 on the same kernel reported Landlock ABI 8; that is not the public x64 package. Linux Agent LLM tasks remain unexecuted.
 
 ## After changing settings
 
@@ -147,7 +147,7 @@ Use the [platform and entry activation table](../protection/configuration.md#cho
 
 ## Verify permission scope
 
-For fixture preparation, platform-specific entry checks, network tests and evidence collection, follow [Verify that your protection takes effect](../protection/verify.md). The [evidence index](../reference/verification.md) lists dated Windows, macOS and Docker-Linux results and remaining native-Linux / other-Agent gaps.
+For fixture preparation, platform-specific entry checks, network tests and evidence collection, follow [Verify that your protection takes effect](../protection/verify.md). The [evidence index](../reference/verification.md) lists dated Windows, macOS and Docker-Linux results, including the public 0.11.48 x64 versus unix 0.9.105 Landlock distinction, and remaining Agent LLM gaps.
 
 Use dedicated test directories and files under the effective permissions:
 

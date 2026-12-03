@@ -82,6 +82,29 @@ The workload started `/bin/sh`, ran `shasum -a 256` on a fixed 1 MiB file (bytes
 
 These times apply to this startup-and-file workload on this Mac. They do not measure model latency, detector accuracy or token cost. They do not establish Linux or Windows performance.
 
+## Same-day follow-up: wrapper YAML suites and `self-confine`
+
+Later on December 3, 2026, the same public v0.11.85 archive (`finsafe 0.11.48`) ran extra wrapper-YAML suites. They do not replace the authenticated Codex `gpt-5.6-luna` complete-Agent rows above.
+
+| Operation | Observed result | Independent check |
+| --- | --- | --- |
+| Codex 0.152.0 `--version` under `run` | Version printed | Not a model task |
+| Claude Code 2.1.212 `--version` under `run` | Version printed | Not logged in for oneshot |
+| Hermes 0.21.0 `--version` via the bash wrapper | Failed: Seatbelt denied `libreadline` | Use the Python interpreter under the Hermes install as the launch target |
+| Hermes 0.21.0 `--version` via that Python interpreter | Version printed | Still not a Nous login |
+| Isolation YAML: workspace write | Marker file present | Host read the file |
+| Isolation YAML: undeclared custom credential | Denied | Synthetic marker absent |
+| Isolation YAML: write outside the workspace | Denied; file absent | Host checked the path |
+| `network: none` | curl 6 or 7 | No fetched body |
+| `self-confine -- /bin/echo probe` | Printed `probe` | Broker exec completed |
+| `self-confine` read of `~/.ssh/id_rsa` | Denied (`Operation not permitted` / sandbox) | No private key material in stdout |
+| `self-confine` write outside the workspace | Denied; file absent | Host checked the path |
+| Hermes oneshot / workspace write (SC-3, SC-5) | No marker | `No access token found for Nous Portal login` |
+| Codex `exec` with `--model gpt-4o` or `o4-mini` | No marker | ChatGPT catalog: `model_not_in_accessible_catalog` (same class as `gpt-6.2-sol`). The complete-Agent record remains `gpt-5.6-luna` |
+| Claude `-p` oneshot | No marker | `Not logged in · Please run /login` |
+
+OpenCode and agy were not installed. No credential or home path is published.
+
 ## Configuration activation
 
 A later trial on the same host, archive and executable measured when a saved wrapper YAML change takes effect. The editing entry was the file passed to `finsafe --policy`. `finsafe --help` on 0.11.48 has no macOS apply/reload command; `prepare` is Windows-only. Fixtures were owned directories outside `/tmp`. `fallback_used=false`.
