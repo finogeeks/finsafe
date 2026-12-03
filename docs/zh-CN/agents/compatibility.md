@@ -17,7 +17,8 @@ FinShield 面向主流 Agent 提供安全边界。优先使用已发布的 Agent
 | Codex CLI | Windows x64 | 暂无公开插件入口 | **已支持 CLI**（测评验证）：`self-confine` 包裹 `app-server`，TUI 连接该服务；见[指南](codex.md) | Arena 配置记录 Codex `0.166.0`；Windows FinShield `0.10.9` 路径见下方实现说明；不构成后续版本的全量兼容承诺 |
 | Claude Code CLI | Windows x64 | 暂无公开插件入口 | **已支持 CLI**（测评验证）：`self-confine` 包裹 Claude CLI；见[指南](claude.md) | Arena 配置记录 Claude `2.1.314`；采用与 Codex 相同的已安装 FinShield 配置；具体案例以测评记录为准 |
 | WorkBuddy 桌面版 | Windows x64 | 本页不提供已发布独立插件入口 | FinShield 桌面入口 | 桌面接入与测评已有材料；版本和配置见[测评](https://safety.finaios.ai/)及[桌面上手](../getting-started/install.md#windows) |
-| Codex、Hermes、OpenCode、agy CLI | Linux／macOS；按示例选择 | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数；使用前按当前版本核对、调整并验证，不能直接套用 Windows 指南 |
+| Codex、Hermes、OpenCode、agy CLI | macOS | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数；使用前按当前版本核对、调整并验证，不能直接套用 Windows 指南；见 [macOS 主机条件](../getting-started/install.md#macos)，当前安装版本验收仍未验证 |
+| Codex、Hermes、OpenCode、agy CLI | Linux | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数；使用前按当前版本核对、调整并验证，不能直接套用 Windows 指南；见 [Linux 主机条件](../getting-started/install.md#linux)，当前安装版本验收仍未验证 |
 | 其他 Agent／自建 Agent | 按发行包与主机能力选择 | 按该 Agent 的实际交付状态确认 | 通用 CLI 接入需要适配和验证 | 能启动进程不等于已验证该 Agent 的全部工具和防护能力 |
 
 Codex CLI 的测评结果不覆盖 Codex 桌面版或 IDE 扩展；Claude Code CLI 的结果不覆盖 Claude 桌面版。插件安装成功、进程启动成功和保护已生效是不同状态。
@@ -28,6 +29,14 @@ Codex CLI 的测评结果不覆盖 Codex 桌面版或 IDE 扩展；Claude Code C
 - **PII 检测／脱敏插件**：扩展敏感信息识别与文本改写规则。已有[Windows 开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md)，包含 SDK、协议、示例和本地调试工具。它不是 Codex／Claude 接入插件。
 
 PII 开发包以 `pii-plugins/release.json` 标识配套产品版本。独立调试通过不代表某个 Agent 的真实请求已被检查；正式接入还需匹配产品版本、网络配置与可检查的请求路径。插件商用须事先取得书面许可，见[开发包许可](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE)。
+
+## 按接入方式核对默认值
+
+[平台防护表](../protection/README.md#按平台查看防护范围)分别说明 Windows、macOS 和 Linux 的默认值、可选配置和证据边界。DSH／OpenCode 随包默认值属于这两个 Windows 插件；CLI 和其他桌面入口需核对各自的有效策略。
+
+上面的 Agent 表说明个人 CLI 和桌面／插件接入。托管策略和 SaaS 需要另行确认[企业交付范围](../enterprise/README.md)。本表不能证明托管默认值、租户隔离或公开 SaaS 配置入口。
+
+实现字段说明机制，发布版本提供入口，测试记录验证指定环境。这是三件事。平台范围于 2026-12-03 核对，测评日期和版本仍以原始记录为准。更换 Agent、产品版本或接入方式后，应重新检查相应操作。
 
 ## 防护能力与平台
 

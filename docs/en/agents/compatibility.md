@@ -17,7 +17,8 @@ Reviewed on 2026-11-24. **CLI supported** means command-line integration is avai
 | Codex CLI | Windows x64 | No public plugin entry currently | **CLI supported** (evaluation verified): `self-confine` wraps `app-server`; the TUI connects to that server. See the [guide](codex.md) | Arena records Codex `0.166.0`; its Windows FinShield `0.10.9` route is documented below. This is not a blanket compatibility promise for later releases |
 | Claude Code CLI | Windows x64 | No public plugin entry currently | **CLI supported** (evaluation verified): `self-confine` wraps the Claude CLI. See the [guide](claude.md) | Arena records Claude `2.1.314` and uses the same installed FinShield configuration as Codex; consult individual evaluation records |
 | WorkBuddy desktop | Windows x64 | No released standalone plugin entry on this page | FinShield desktop launcher | Desktop integration and evaluation material exist; consult the [evaluations](https://safety.finaios.ai/) and [desktop setup](../getting-started/install.md#windows) for versions and configuration |
-| Codex, Hermes, OpenCode, agy CLI | Linux / macOS; select by example | No released plugin entry on this page | **Examples available**: generic `run` / `self-confine` and [sample policies](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | Examples can contain older Agent arguments. Check, adapt, and verify them for the installed version. Windows guides do not transfer directly |
+| Codex, Hermes, OpenCode, agy CLI | macOS; select by example | No released plugin entry on this page | **Examples available**: generic `run` / `self-confine` and [sample policies](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | Examples can contain older Agent arguments. Check, adapt, and verify them for the installed version. See [macOS prerequisites](../getting-started/install.md#macos); current installed-version acceptance is unverified |
+| Codex, Hermes, OpenCode, agy CLI | Linux; select by example | No released plugin entry on this page | **Examples available**: generic `run` / `self-confine` and [sample policies](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | Examples can contain older Agent arguments. Check, adapt, and verify them for the installed version. See [Linux prerequisites](../getting-started/install.md#linux); current installed-version acceptance is unverified |
 | Other / custom Agents | Depends on release package and host capabilities | Check actual delivery status for that Agent | Generic CLI integration needs adaptation and verification | Starting a process does not verify all Agent tools or protection features |
 
 Codex CLI results do not cover the Codex desktop app or IDE extension. Claude Code CLI results do not cover Claude Desktop. Plugin installation, process startup, and effective protection are separate states.
@@ -28,6 +29,14 @@ Codex CLI results do not cover the Codex desktop app or IDE extension. Claude Co
 - **PII detection / redaction plugins** extend sensitive-information detection and text rewriting. The existing [Windows developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md) includes the SDK, protocol, examples, and local workbench. It is not a Codex or Claude integration plugin.
 
 The PII kit's `pii-plugins/release.json` identifies its matching product release. Standalone debugging does not prove that an Agent's real requests are inspected. Product integration also needs matching versions, network configuration, and inspectable request paths. Commercial plugin use requires prior written permission; see the [kit license](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE).
+
+## Match the entry to its defaults
+
+The [platform protection table](../protection/README.md#compare-protection-by-platform) separates Windows, macOS and Linux defaults, optional configuration and evidence limits. DSH/OpenCode bundled defaults belong to those Windows plugins; CLI and other desktop entries need their own effective-policy checks.
+
+The Agent rows above describe personal CLI and desktop/plugin routes. Managed policies and SaaS require a separately confirmed [enterprise delivery scope](../enterprise/README.md). This matrix does not establish managed defaults, tenant isolation or a public SaaS setup entry.
+
+A source field describes a mechanism; a release provides an entry; a recorded test verifies a named environment. These are separate facts. Platform scope was reviewed on 2026-12-03; evaluation dates and versions remain those of the original records. Repeat the relevant checks after changing the Agent, product version or entry.
 
 ## Protection and platforms
 

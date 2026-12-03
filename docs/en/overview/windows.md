@@ -1,46 +1,34 @@
-# FinShield Windows product introduction
+# FinShield on Windows
 
-[中文](../../zh-CN/overview/windows.md) · [Documentation](../README.md) · [Agent Safety Evaluation](https://agent-safety-arena.finogeeks.club/index.html) ([中文](https://agent-safety-arena.finogeeks.club/zh-CN.html))
+[中文](../../zh-CN/overview/windows.md) · [Documentation](../README.md)
 
-FinShield helps enterprises use Agents on Windows computers with greater control: protect computers and business information, and collect operational data produced during work so the enterprise can build its own data assets.
+Start with the Agent you use and its launch route. Windows plugins, the FinShield desktop launcher and personal CLI integrations do not all use the same configuration. The [protection comparison](../protection/README.md#compare-protection-by-platform) lists defaults and limits; the [compatibility matrix](../agents/compatibility.md) identifies supported forms and recorded versions.
 
-- **Security:** keep Agent actions within granted permissions and reduce accidental changes and information disclosure.
-- **Data value:** collect operational data that business work already produces, preserving information that would otherwise be lost.
+## Choose a Windows entry
 
-## Security
+| Entry | What applies |
+| --- | --- |
+| DSH / OpenCode Desktop plugins | The documented 0.11.85 bundled defaults cover the execution Host and controlled tool paths. Desktop Main and independent services remain outside that scope. Follow the [Agent guides](../agents/README.md). |
+| Other desktop integrations | WorkBuddy and Hermes use their documented launcher entries. Check the Agent version and verification scope in the compatibility matrix; do not reuse plugin defaults by assumption. |
+| Personal CLI | Codex CLI and Claude Code CLI have specific Windows launch and evaluation records. These do not establish support for their desktop or IDE forms. |
+| Managed / SaaS deployment | Confirm the delivered interface, policy ownership and recording scope through [enterprise solutions](../enterprise/README.md). Personal settings do not establish tenant isolation or managed defaults. |
 
-The protection model has **three areas and two methods**: the areas define what to protect; the methods define how.
+## What the plugin defaults do
 
-**Three areas: interaction security, system security, and information security.**
+DSH and OpenCode start from a writable file baseline and explicitly deny or restrict listed directories. Files outside the workspace are not all blocked. Custom credential locations need their own rules, and writable files can still be overwritten or deleted. Keep backups of important data. The [default guide](../protection/defaults.md) lists paths and compatibility exceptions.
 
-- **Interaction security:** restrict unnecessary desktop interaction and reduce interference with other applications and daily work.
-- **System security:** restrict unauthorized system changes and control resource use to reduce the effect of mistakes and runaway tasks.
-- **Information security:** define which information can be read or changed and which services can be reached. For detected sensitive content, record, block, or request approval according to settings.
+Both plugins default to host networking. This does not enable a FinShield destination filter, HTTPS content inspection or PII redaction. Those need a supporting product entry, configuration and verification of the actual request path. See [network access and PII](../protection/network-pii.md).
 
-**Two methods: permission enforcement and behavioral guidance.**
+AppContainer and effective Job/UI settings constrain system and desktop operations. They do not block every screen-capture method. Read the [Windows security guide](../protection/windows-security.md) before relying on a desktop boundary. The bundled timeout, memory and process-count fields use `max`; see [resource settings](../protection/configuration.md#resource-fields) for their scope.
 
-- **Permission enforcement:** refuse unauthorized operations so the Agent follows its assigned permissions.
-- **Behavioral guidance:** explain the permission boundary and guide the Agent toward authorized work rather than repeated attempts to bypass restrictions.
+## Records and stopping
 
-Enforcement stops unauthorized operations; guidance helps the Agent adjust its approach. Together they can reduce unnecessary attempts.
+A protected status identifies an execution boundary; it does not establish that conversations or every tool action are recorded. [Inspector](../architecture/inspector.md) describes supported request recording and its conditions. Verify the entry, enabled sources and retention settings before relying on a record. Enterprise retention and management belong to the agreed delivery scope.
 
-## Data value
+Use the integration's supported stop, disable and uninstall operations. Stopping execution does not restore changed files or revoke third-party credentials. See [installation and cleanup](../getting-started/install.md).
 
-Agents produce trace data while working: conversations, tool calls, and results. These records contain real business requirements and processing steps, but can be overlooked or lost when a task ends.
+## Check the result
 
-FinShield collects and retains supported business records so enterprises can build data assets while completing their work.
+Use the [allowed and denied file checks](../getting-started/install.md#verify-permission-scope) with disposable data. Record product and Agent versions, effective settings and actual results. A bundled configuration establishes a default; a dated test establishes behavior only for its named environment. The [evidence links](../agents/compatibility.md#evidence-and-updates) preserve that distinction.
 
-- **Collect existing data:** retain conversations and their supported tool calls and results.
-- **Preserve context:** associate sources and sessions so records have an identifiable origin and their business context can be reviewed.
-- **Build enterprise assets:** use encrypted local retention and queries to accumulate operational data that the enterprise can save, manage, and use.
-
-## Enterprise benefits
-
-**Help Agents work safely and keep business data under enterprise control.** During normal Agent use, preserve the operational records that could otherwise be lost.
-
-## Further reading
-
-- [Windows system and desktop protection](../protection/windows-security.md): Job/UI, clipboard and window limits, low-level APIs, process / registry access and practical boundaries.
-- [Windows illustrated overview](windows.html): security, data value, architecture, and comparisons.
-- [Sensitive information handling](windows.html#data): findings, blocking, and approval.
-- [Enterprise integration and validation (historical reference)](../reference/whitepaper.md#6-enterprise-integration-and-validation): business needs, deployment considerations, and acceptance.
+The [Windows illustrated overview](windows.html) provides additional mechanism and deployment context. Use the current entry-specific guides above for defaults and operations.
