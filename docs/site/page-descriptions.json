@@ -124,6 +124,8 @@
   "zh-CN/reference/macos-verification-2026-12-03.html": "2026年12月3日macOS实测：Codex经run完成文件与host网络检查、wrapper YAML --version、配置需新启动才生效、finsafe codex privacy-guard TLS失败、本地PII改写与原文转发对照，以及十组1 MiB启动和文件性能测量。",
   "en/reference/linux-verification-2026-12-03.html": "Recorded Linux personal-CLI results in Docker Desktop linuxkit: public 0.11.48 x64 bind-write deny, undeclared-read success, overlay-tmpfs pass, run activation that requires a new launch, separate unix 0.9.105 Landlock ABI 8, Codex/Claude --version, and an emulated 1 MiB measurement that is not native x86_64 overhead.",
   "zh-CN/reference/linux-verification-2026-12-03.html": "2026年12月3日Linux实测：Docker Desktop linuxkit上公开0.11.48 x64工作区外写入拒绝与未声明读取成功、overlay-tmpfs通过、run需新启动才生效、另用unix 0.9.105 Landlock ABI 8与Codex/Claude --version，以及不可当作原生x86_64开销的1 MiB性能测量。",
+  "en/protection/file-access.html": "Configure and check writable work, read-only references and sensitive paths. Follow prepared Windows checks, macOS wrapper examples and Linux-specific read restrictions, with dated versions and independent file checks.",
+  "zh-CN/protection/file-access.html": "配置并检查可写工作目录、只读资料与敏感路径，按已准备 Windows 路径、macOS wrapper 和 Linux 读取限制分别操作，核对日期版本与独立文件结果。",
   "en/protection/resource-limits.html": "Choose FinSAFE runtime, memory, process and CPU controls by platform and version. Check scope, defaults, configuration, bounded Windows probes and resource limits versus service or spending budgets.",
   "zh-CN/protection/resource-limits.html": "按平台与版本选择 FinSAFE 时限、内存、进程数和 CPU 控制，核对范围、默认值、配置方式与 Windows 有界探测，区分资源限制、服务能力及费用预算。"
 }

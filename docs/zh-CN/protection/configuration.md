@@ -124,6 +124,8 @@ FinShield 授权与 Agent 自身的确认是两个决定。配置好沙箱后，
 
 ## 文件权限字段
 
+分平台配置示例和实际文件检查见[配置并检查文件访问权限](file-access.md)。Windows 已准备路径、macOS 未声明路径与 Linux bind／Landlock 的边界不同。
+
 Windows 的 Job/UI 与初始桌面使用受支持版本的 CLI 启动参数，不是本页 Candidate 的文件权限字段。各组取值、默认行为和底层 API 边界见 [Windows 系统与桌面防护](windows-security.md)。
 
 以下路径相对于 Windows Candidate 的 `policy` 部分。默认范围见[插件默认防护](defaults.md)。
