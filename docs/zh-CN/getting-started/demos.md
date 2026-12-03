@@ -1,10 +1,30 @@
-# 动手体验 FinShield 防护
+# 验证文件权限与内容检查
 
 [English](../../en/getting-started/demos.md) · [安装 FinShield](install.md)
 
-用两个简短案例看看防护怎样工作：正常清理缓存，受保护的数据保留下来；再让 Inspector 在消息发送前发现敏感信息，阻止它到达本机模拟模型。
+这组示例分别检查文件操作和模型请求：文件权限决定进程能读取或删除哪些文件，信息检查器根据内容策略处理待发送的敏感文本。先完成安装与主机准备，再选择对应平台。
 
-## 开始之前
+## macOS 和 Linux：对比文件访问
+
+解压对应平台的 [CLI 发布包](https://github.com/finogeeks/finsafe/releases/latest)，保留随附程序。先按[平台安装说明](install.md)完成主机准备；Linux 可在解压目录用 `./finsafe doctor` 检查所需的主机能力。环境准备失败与文件操作被拒绝是不同结果。
+
+在解压目录打开本机对照页：
+
+```sh
+./finsafe --visual
+```
+
+如果浏览器没有打开，手动打开终端打印的本机地址。无需 Agent、模型账号、API Key 或策略 YAML。
+
+1. 选择“**文件保险箱**”，保留初始文件规则。
+2. 选择“**项目简报**”，点击“**开始对比**”。关闭和开启沙箱时，项目示例文件都可读取。
+3. 选择“**薪酬数据**”，点击“**开始对比**”。关闭沙箱时可以读取合成薪酬文件；开启后，文件规则阻止访问。
+
+页面显示两次运行的实际命令、输出和结果，并在本机临时演示目录创建合成测试文件。这个案例展示文件访问规则；薪酬样例根据路径规则被阻止，不是由 PII 内容检测器判定。下面的 Windows `finsafe demo inspector` 是另一个入口。
+
+在终端按 **Ctrl+C** 停止对照服务。如果受保护运行无法启动，应先解决报告的主机或环境问题，不能将启动失败视为成功拦截。公开 v0.11.85 的 macOS、Linux 压缩包复用了 v0.11.48 CLI，压缩包版本名不代表包含 Windows 新增的信息检查器演示。
+
+## Windows：开始之前
 
 在已安装 FinShield 的 Windows 上打开 PowerShell。文件案例使用默认目录权限，请先完成安装时的权限准备。Inspector 演示需要包含 `finsafe demo inspector` 的 Windows 版本，该入口从 **v0.11.85** 引入。先确认当前命令：
 
@@ -13,16 +33,18 @@ finsafe version
 finsafe help
 ```
 
-如果 `finsafe` 尚未加入 `PATH`，默认独立安装可将它替换为 `& "$env:ProgramFiles\FinSAFE\finsafe.exe"`。如果帮助中没有演示入口，请使用包含该功能的 Windows 版本，见[发行说明与下载](https://github.com/finogeeks/finsafe/releases)。下面两个案例面向 Windows；Linux 和 macOS 的支持范围见[兼容矩阵](../agents/compatibility.md)。
+如果 `finsafe` 尚未加入 `PATH`，默认独立安装可将它替换为 `& "$env:ProgramFiles\FinSAFE\finsafe.exe"`。如果帮助中没有演示入口，请使用包含该功能的 Windows 版本，见[发行说明与下载](https://github.com/finogeeks/finsafe/releases)。下面两个案例面向 Windows。
 
-## 缓存照常清理，受保护的数据删不掉
+<a id="缓存照常清理受保护的数据删不掉"></a>
 
-先创建一个临时缓存文件，再通过沙箱删除：
+## 文件权限：验证只读目录的删除限制
+
+先在临时目录创建测试文件，再通过沙箱执行删除。默认配置允许写入这个目录：
 
 ```powershell
 Set-Content "$env:TEMP\finsafe-demo-cache.txt" cache
 finsafe run -- cmd /c del "$env:TEMP\finsafe-demo-cache.txt"
-# 正常删除缓存文件。
+# 删除成功。
 ```
 
 再把测试文件放到 FinShield 自身的数据目录。默认配置让沙箱进程只能读取这个目录：
@@ -30,10 +52,10 @@ finsafe run -- cmd /c del "$env:TEMP\finsafe-demo-cache.txt"
 ```powershell
 Set-Content "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt" keep
 finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
-# 提示拒绝访问，测试文件保留下来。
+# 拒绝访问，文件仍在。
 ```
 
-普通 PowerShell 创建测试文件，`finsafe run` 为删除命令应用沙箱。这里只操作指定的测试文件，不需要额外 YAML，也不用给新目录授权。
+测试文件在沙箱外的 PowerShell 中创建，`finsafe run` 在沙箱中执行删除。同一用户创建的两个文件得到不同结果，是因为沙箱中的目录权限不同。这里只操作指定测试文件，不需要额外 YAML 或新的目录授权。
 
 演示结束后，在普通 PowerShell 中清理留下的测试文件：
 
@@ -43,9 +65,11 @@ Remove-Item "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 
 这个案例展示默认目录边界。其他允许写入的目录仍可能被修改或删除，详见[插件默认防护](../protection/defaults.md)。
 
-## 敏感信息发送前，先过 Inspector
+<a id="敏感信息发送前先过-inspector"></a>
 
-一条命令启动 Inspector＋PII 本机演示：
+## 内容检查：阻止敏感文本发往模型
+
+启动信息检查器＋PII 本机演示，检查请求是否真正到达接收端：
 
 ```powershell
 finsafe demo inspector

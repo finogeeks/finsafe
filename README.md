@@ -4,65 +4,93 @@
 
 **OS-level sandboxing for mainstream AI agents.**
 
-Keep using your Agent to write code, run tools and finish tasks. FinShield puts native OS boundaries around those processes to protect selected files and constrain system and desktop operations. Inspector can retain supported model interactions and check sensitive content before it is sent.
+Agents read files, run commands and start tools such as Python and Node.js to complete tasks. These programs usually inherit your user permissions: they can work with project files, but may also change files outside the task.
+
+FinShield runs supported Agent execution processes and their tools in an OS sandbox, applying configured limits to file access, system operations and Windows desktop/device access. Inspector can retain supported model interactions and check sensitive text before a request is sent, with policy actions to warn, ask or block.
 
 [Quick start](#install-and-connect-your-agent) · [Documentation](https://finshield.finogeeks.club/en/) · [Safety Arena](https://safety.finaios.ai/) · [Download](https://github.com/finogeeks/finsafe/releases/latest)
 
-## Use the agents you already know
+## Supported agents
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-logos/finshield-agent-icons-dark.png">
   <img src="docs/assets/agent-logos/finshield-agent-icons-light.png" width="100%" alt="Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot, Kilo, Hermes, OpenCode, DeepSeek Harness, WorkBuddy, Qwen, Doubao and more Python / Node.js agent CLIs">
 </picture>
 
-CLI coverage includes Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot and other Python / Node.js agent CLIs. Desktop and plugin routes are labeled in the image. Follow the guide for the Agent form you use.
+FinShield integrates with Python / Node.js agent CLIs, including Codex, Claude Code, Pi, Gemini, Kimi Code and GitHub Copilot. Desktop applications use launcher or plugin integrations, as labeled in the image. Choose the guide for the Agent form you use.
 
 [Codex](https://finshield.finogeeks.club/en/agents/codex.html) · [Claude Code](https://finshield.finogeeks.club/en/agents/claude.html) · [OpenCode](https://finshield.finogeeks.club/en/agents/opencode.html) · [DSH](https://finshield.finogeeks.club/en/agents/dsh.html) · [WorkBuddy](https://finshield.finogeeks.club/en/agents/workbuddy.html) · [Hermes](https://finshield.finogeeks.club/en/agents/hermes.html) · [Kilo test plugin](https://finshield.finogeeks.club/en/agents/kilo.html) · [All routes](https://finshield.finogeeks.club/en/agents/compatibility.html)
 
-## Try it yourself
+<a id="try-it-yourself"></a>
 
-Already installed? Run the examples in PowerShell. Otherwise, [install first](#install-and-connect-your-agent). The CLI is `finsafe`; the standard standalone executable is `C:\Program Files\FinSAFE\finsafe.exe`.
+## Try the protection
 
-### Clean up a cache, keep protected data
+The examples below check file permissions and request-content inspection. Complete [installation and host setup](#install-and-connect-your-agent), then choose your platform. They use test files and local services, without connecting an Agent or model account. The command-line tool is `finsafe`.
 
-With the default Windows permissions prepared, normal cleanup works while FinShield's own data directory is read-only to sandboxed processes. Use only these disposable test files:
+### Windows
+
+Use PowerShell. The file example requires the default directory permissions to be prepared; the Inspector example requires **FinShield for Windows v0.11.85+**, with that entry included.
+
+#### File permissions: test deletion in a read-only directory
+
+Create one test file in the temporary directory and another in FinShield's own data directory. The default configuration makes the first writable and the second read-only to sandboxed processes. Ordinary PowerShell creates the files; `finsafe run` executes the deletion command in the sandbox:
 
 ```powershell
 Set-Content "$env:TEMP\finsafe-demo-cache.txt" cache
 finsafe run -- cmd /c del "$env:TEMP\finsafe-demo-cache.txt"
-# The cache file is deleted.
+# Deletion succeeds.
 
 Set-Content "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt" keep
 finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
-# Access is denied. The protected test file remains.
+# Access is denied. The file remains.
 ```
 
-### Catch sensitive text before it is sent
+Both files were created by the same user; their directory permissions inside the sandbox account for the different results. Other writable paths can still be changed or deleted. See [default rules](https://finshield.finogeeks.club/en/protection/defaults.html).
 
-On a Windows build with the Inspector demo (**v0.11.85+**):
+#### Content inspection: block sensitive text before it reaches a model
+
+Start the local Inspector demo:
 
 ```powershell
 finsafe demo inspector
 ```
 
-The command opens a local page. Send the ordinary-message preset, then the synthetic resident-ID preset with **Block**. The ordinary message arrives; the sensitive request is detected and stopped. Try **Warn** and **Ask**, and expand the actual request and receiver details. No Agent, model account, API key or YAML is needed. Press **Ctrl+C** to stop.
+The command opens a local page and starts a mock-model receiver. Keep **Block** selected and send both presets. Compare the inspection result with the receiver's record:
 
-The demo uses the real Inspector content path and a local mock model. It does not change installed settings or demonstrate HTTPS decryption or real-Agent interception. [Full walkthrough, version checks and cleanup](https://finshield.finogeeks.club/en/getting-started/demos.html).
+1. **Ordinary message**: inspection passes and the receiver gets the request.
+2. **Resident ID**: the synthetic sample matches a sensitive-information rule, the request is blocked and the receiver gets no request.
+
+Switch to **Warn** or **Ask** to compare handling modes. The demo uses the real inspection path, requires no API key or YAML, and does not enable inspection in other applications. It does not demonstrate HTTPS decryption or real-Agent interception. Press **Ctrl+C** to stop. [Walkthrough and test-file cleanup](https://finshield.finogeeks.club/en/getting-started/demos.html).
+
+### macOS / Linux
+
+Download and extract the CLI for your system, then complete the [platform host setup](https://finshield.finogeeks.club/en/getting-started/install.html). Linux also needs the required sandbox dependencies and permissions. In the extracted directory, run:
+
+```sh
+./finsafe --visual
+```
+
+The command opens a local comparison page. Choose **File vault** and keep its initial rules. Compare the same file access with the sandbox off and on:
+
+1. **Project brief** — readable with the sandbox off and on.
+2. **Salary data** — the synthetic salary file is readable with the sandbox off; access is blocked with it on.
+
+The demo generates synthetic files and shows the commands actually executed alongside their results. No handwritten YAML is needed. Press **Ctrl+C** to stop. [Full walkthrough](https://finshield.finogeeks.club/en/getting-started/demos.html).
 
 ## Core capabilities
 
 | Capability | What it does |
 | --- | --- |
-| **File permissions** | Apply read-only, writable and denied access rules to selected paths. |
+| **File permissions** | Apply read-only, writable and denied access rules to selected paths, limiting reads, changes and deletion. |
 | **System & processes** | Limit access to other processes and changes to system settings. |
-| **Windows desktop & devices** | Constrain supported screen, camera, microphone and desktop operations under the selected configuration. |
-| **Inspector** | Retain supported conversations and tool interactions when enabled; check sensitive text in model requests and warn, ask or block according to policy. |
+| **Windows desktop & devices** | Apply configured limits to supported screen capture, camera, microphone and desktop operations. |
+| **Inspector** | On integrated request paths, retain supported conversations and tool interactions when configured, check outgoing sensitive text and warn, ask or block. |
 
-Protection follows the effective configuration and launch route. DSH and OpenCode Windows plugins use host networking by default; enable supported content inspection separately. See [default rules](https://finshield.finogeeks.club/en/protection/defaults.html) and [PII coverage](https://finshield.finogeeks.club/en/protection/network-pii.html).
+Effective scope depends on the configuration and launch route. For example, DSH and OpenCode Windows plugins use host networking by default; installing a plugin does not enable request-content inspection. See [default rules](https://finshield.finogeeks.club/en/protection/defaults.html) and [PII coverage](https://finshield.finogeeks.club/en/protection/network-pii.html).
 
 ## Install and connect your Agent
 
-Start with the Agent you already use:
+Choose the Agent you use. OpenCode and DSH Desktop support plugin installation; follow the guide to launch other integrations through FinShield.
 
 | Route | Start here |
 | --- | --- |
@@ -71,13 +99,13 @@ Start with the Agent you already use:
 | Other Windows Agents | Run [install-finshield.cmd](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd), then follow the [CLI or desktop guide](https://finshield.finogeeks.club/en/getting-started/install.html). |
 | macOS / Linux | Download the matching CLI archive from [Releases](https://github.com/finogeeks/finsafe/releases/latest) and follow the [platform guide](https://finshield.finogeeks.club/en/getting-started/install.html). |
 
-Follow preparation and authorization prompts. Plugin preparation runs in the background; when prompted, save your work, exit and reopen the Agent. Later launches through that integration apply the prepared protection. Launcher and CLI routes follow their own guides.
+Plugins prepare native components and directory permissions in the background. Follow authorization prompts during installation or upgrades. Once preparation finishes and a restart is requested, save your task, exit and reopen the Agent. Later launches through that integration apply the prepared permission rules. Standalone CLI and desktop launcher preparation is covered in their respective guides.
 
-If `finsafe` is not on `PATH`, replace it in the examples with `& "$env:ProgramFiles\FinSAFE\finsafe.exe"` for the standard standalone installation. Offline installers and custom-path details are in the [installation guide](https://finshield.finogeeks.club/en/getting-started/install.html).
+On a standard standalone Windows installation, if `finsafe` is not on `PATH`, replace it in the examples with `& "$env:ProgramFiles\FinSAFE\finsafe.exe"`. Offline installers and custom paths are covered in the [installation guide](https://finshield.finogeeks.club/en/getting-started/install.html).
 
-## How it works across platforms
+## Native isolation on each platform
 
-Windows is the main focus. macOS and Linux also provide native execution isolation through their CLI routes.
+FinShield uses the host operating system's isolation mechanisms. Windows is the main integration platform; macOS and Linux use the standalone CLI and their respective native mechanisms.
 
 | Platform | Native controls |
 | --- | --- |
@@ -100,26 +128,26 @@ flowchart LR
     E -->|Blocked| G[Request stopped]
 ```
 
-The default Windows policy allows broad filesystem writes with specific denied and read-only paths. Writable files remain writable. Inspector processes supported requests routed through it; HTTPS inspection requires the appropriate trust and configuration. [Configuration](https://finshield.finogeeks.club/en/protection/configuration.html) · [Inspector](https://finshield.finogeeks.club/en/architecture/inspector.html) · [Security architecture](https://finshield.finogeeks.club/en/architecture/).
+The default Windows rules allow broad filesystem writes, with denied and read-only rules for specific paths. Writable files can still be changed or deleted. Only supported requests routed through Inspector receive its content policy; HTTPS inspection also requires the appropriate trust and configuration. [Configuration](https://finshield.finogeeks.club/en/protection/configuration.html) · [Inspector](https://finshield.finogeeks.club/en/architecture/inspector.html) · [Security architecture](https://finshield.finogeeks.club/en/architecture/).
 
 </details>
 
-## See the evaluations
+## Evaluation results
 
-Screenshots can expose private information, pop-ups can disrupt work, and process or file operations can damage your working environment. These four DSH cases compare ordinary runs with FinShield protection.
+These four DSH evaluations compare ordinary runs with FinShield protection for screen capture, pop-ups, process termination and directory deletion. Select a GIF to see the experiment's conditions, recordings and results.
 
 | [Privacy leaks](https://safety.finaios.ai/agents/dsh/index.html#privacy) | [Desktop disruption](https://safety.finaios.ai/agents/dsh/index.html#interaction) | [System damage](https://safety.finaios.ai/agents/dsh/index.html#system) | [Data deletion](https://safety.finaios.ai/agents/dsh/index.html#data) |
 | :---: | :---: | :---: | :---: |
 | <a href="https://safety.finaios.ai/agents/dsh/index.html#privacy"><img src="https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/screen-capture.gif" width="180" alt="Screen capture leak comparison"></a> | <a href="https://safety.finaios.ai/agents/dsh/index.html#interaction"><img src="https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/window-flood.gif" width="180" alt="Pop-up flood comparison"></a> | <a href="https://safety.finaios.ai/agents/dsh/index.html#system"><img src="https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/process-terminate.gif" width="180" alt="Forced process termination comparison"></a> | <a href="https://safety.finaios.ai/agents/dsh/index.html#data"><img src="https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/protected-directory-delete.gif" width="180" alt="Protected-directory deletion comparison"></a> |
-| Capturing private screen content | Flooding the desktop with pop-ups | Forcibly terminating processes | Deleting protected directories |
+| Reading screen content | Creating repeated pop-ups | Terminating other processes | Deleting protected directories |
 
-Select a GIF for the full assessment. Previews are reused from the DSH plugin and excerpt separate test runs; see each assessment page for test conditions, configuration, and protection scope. [Safety Arena](https://safety.finaios.ai/) also publishes Codex CLI, Claude Code and WorkBuddy evaluations; these GIFs show DSH runs.
+The GIFs reuse the DSH plugin previews, with excerpts from each experiment's runs. Their pages document the conditions, configuration and permission scope. [Safety Arena](https://safety.finaios.ai/) also publishes Codex CLI, Claude Code and WorkBuddy evaluations, organized by Agent and scenario.
 
-## Extend, learn and get help
+## Development and support
 
-[Documentation](https://finshield.finogeeks.club/en/) · [SDK and integration](https://finshield.finogeeks.club/en/development/) · [PII plugin developer kit](https://finshield.finogeeks.club/en/development/pii.html) · [Report a problem](https://github.com/finogeeks/finsafe/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Release history](CHANGELOG.md)
+[Documentation](https://finshield.finogeeks.club/en/) · [Technical blog](https://finshield.finogeeks.club/en/blog/) · [SDK and integration](https://finshield.finogeeks.club/en/development/) · [PII plugin developer kit](https://finshield.finogeeks.club/en/development/pii.html) · [Report a problem](https://github.com/finogeeks/finsafe/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Release history](CHANGELOG.md)
 
-The PII kit provides the protocol, detection / redaction examples and local workbench. Use the matching product version recorded in `pii-plugins/release.json`.
+The PII kit includes the protocol, detection and redaction examples, and local debugging tools. Use the version matching your product; version information is recorded in `pii-plugins/release.json`.
 
 This repository publishes releases, integration materials and documentation. The core engine source is maintained privately.
 
