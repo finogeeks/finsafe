@@ -18,6 +18,8 @@ The [public release history snapshot](changelog.md) preserves historical entries
 
 ## Child-process compatibility experiments
 
+For dated results across protection and compatibility, start with the [verification and performance evidence index](verification.md). It identifies version/environment limits, dated Windows/macOS/Linux records and remaining native-Linux / other-Agent gaps. To check your own installation, use the [protection self-check](../protection/verify.md).
+
 The [AppContainer child-process experiment record](appcontainer-child-process-experiments.md) contains complete native AC, MXC and FinShield comparisons, environment details, public sources and verification scope. Read the [companion article](../blog/appcontainer-child-processes.md) for the narrative and code explanations.
 
 ## AI-readable documentation

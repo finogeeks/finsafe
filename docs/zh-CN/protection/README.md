@@ -13,8 +13,8 @@
 | DSH／OpenCode Desktop 的 Windows 接入插件 | 按公开随包配置说明默认文件边界及系统／桌面防护；网络默认为 `host` |
 | 支持内容检查的 Windows FinShield 配置及 PII 开发集成 | 按有效配置检查代理、TLS、允许目标和检测器；不能把开发示例当成接入插件默认值 |
 | WorkBuddy、Hermes、Codex、Claude 等其他入口 | 先核对各自[兼容范围](../agents/compatibility.md)，不直接套用 DSH／OpenCode 的默认配置 |
-| macOS 个人 CLI | 使用所选 Seatbelt 策略及 [macOS 安装入口](../getting-started/install.md#macos)。个人 CLI 的 `run`／`self-confine`／`visual-sandbox` 已于 2026-12-03 实测；完整 Agent 工具调用仍需按 Agent 核验 |
-| Linux 个人 CLI | 核对所选策略与 [Linux 主机条件](../getting-started/install.md#linux)。个人 CLI 的 `run` 已于 2026-12-03 在 Docker 中实测；配套 helper／shim 须来自同一归档。未测 Agent CLI |
+| macOS 个人 CLI | 使用所选 Seatbelt 策略及 [macOS 安装入口](../getting-started/install.md#macos)。个人 CLI 的 `run`／`self-confine`／`visual-sandbox` 已于 2026-12-03 实测。Codex 经 host 网络 `run` 的完整 Agent 见 [macOS 记录](../reference/macos-verification-2026-12-03.md) |
+| Linux 个人 CLI | 核对所选策略与 [Linux 主机条件](../getting-started/install.md#linux)。个人 CLI 的 `run` 已于 2026-12-03 在 Docker 中实测；配套 helper／shim 须来自同一归档。未测 Agent CLI。限制见 [Linux 记录](../reference/linux-verification-2026-12-03.md) |
 | 各平台的托管／SaaS 部署 | 通过[企业方案](../enterprise/README.md)确认实际交付入口、策略管理和记录范围；个人版默认值不能说明租户隔离或服务行为 |
 
 ## 按平台查看防护范围
@@ -24,9 +24,9 @@
 | 你想控制什么 | Windows | macOS | Linux |
 | --- | --- | --- | --- |
 | [文件访问](defaults.md) | 默认可写，列出的目录禁止或只读；调整需用受支持的[配置入口](configuration.md)。 | 显式 wrapper YAML：Seatbelt 默认拒绝。已声明工作区可写；已声明只读目录可读；未声明的自定义凭据路径和工作区 `.env` 被拒绝。没有共用的 Agent 默认策略。见[平台条件](../overview/linux-macos.md)。 | 显式 wrapper YAML + bubblewrap 挂载。工作区可写；已声明只读目录是只读文件系统；未声明写入被拒绝。工作区 `.env` 的 deny-read 生效。无 Landlock 时自定义凭据文件**仍可读**。见[主机条件](../overview/linux-macos.md)。 |
-| [网络外发与 PII](network-pii.md) | 默认宿主网络；代理、TLS、PII 需另行配置并检查实际请求路径。 | 显式 `network: host` 允许访问自有回环接收端。可选端口拒绝（80/443）和 `network: none` 拦住了对应探测。`finsafe hermes` 启动时开启 privacy_guard；Agent 请求覆盖未验证。本地 `privacy verify` 是另一条 CLI。 | 显式 `network: host` 允许访问自有回环接收端。`network: none` 拦住回环（curl 7）和 DNS（curl 6）。未测 Agent 请求覆盖和 PII 检查。 |
+| [网络外发与 PII](network-pii.md) | 默认宿主网络；代理、TLS、PII 需另行配置并检查实际请求路径。 | 显式 `network: host` 允许访问自有回环接收端。host 网络 Codex 转发原始合成 PII。广告入口 `finsafe codex` TLS 失败（`UnknownIssuer`）。可选端口拒绝（80/443）和 `network: none` 拦住了对应探测。本地 `privacy verify` 是另一条 CLI。 | 显式 `network: host` 允许访问自有回环接收端。`network: none` 拦住回环（curl 7）和 DNS（curl 6）。未测 Agent 请求覆盖和 PII 检查。 |
 | [凭据文件](defaults.md) | 默认禁止列出的目录；自定义位置需另设规则。 | 未声明的自定义位置被默认拒绝。内置 deny-read 覆盖工作区 `.env`。凭据注入和远程 API 授权未验证。 | 工作区 `.env` 掩码拒绝读取。无 Landlock 时未声明的自定义凭据文件可读。凭据注入未验证。 |
-| [进程与工具](../agents/compatibility.md) | 保护 Host 及受控工具；不包含桌面 Main 和独立服务。 | `run` 约束启动的程序；`self-confine` 会 exec 到 broker。`finsafe hermes` 在 Seatbelt 下启动了 Hermes 0.21.0。主机 UI、浏览器和 MCP 服务仍在边界外。 | `run` 使用 `linux-desktop-isolated`／bubblewrap。`self-confine` 失败关闭（`landlock policy was only partially enforced`）。未测 Agent CLI。 |
+| [进程与工具](../agents/compatibility.md) | 保护 Host 及受控工具；不包含桌面 Main 和独立服务。 | `run` 约束启动的程序；`self-confine` 会 exec 到 broker。Codex 0.152.0 经 host 网络 `run` 完成文件工具。`finsafe hermes` 在 Seatbelt 下启动了 Hermes 0.21.0。主机 UI、浏览器和 MCP 服务仍在边界外。 | `run` 使用 `linux-desktop-isolated`／bubblewrap。`self-confine` 失败关闭（`landlock policy was only partially enforced`）。未测 Agent CLI。 |
 | [桌面与设备](windows-security.md) | AppContainer 与生效的 Job/UI 设置；仍有同桌面截屏限制。 | 不支持 Windows Job/UI。`finsafe --visual` 是本机回环网页，不是桌面截屏控制。未测试摄像头／麦克风。 | 不支持 Windows Job/UI。未测试摄像头／麦克风。 |
 | [运行记录](../architecture/inspector.md) | 需有 Inspector 请求路径和保留设置；保护状态不能证明已记录内容。 | `run --json` 记录 Seatbelt 后端、摘要、超时和内部错误。`--audit`／`explain` 未把已观察到的文件系统 EPERM 归类。完整对话记录和 Windows Inspector 界面未验证。 | `run --json` 记录 bubblewrap 后端和摘要。`explain` 未发现已归类拒绝。完整对话记录和 Windows Inspector 界面未验证。 |
 | [资源限制](configuration.md#资源字段) | 时限、内存、进程数字段默认 `max`；CPU 执行效果需验证。 | `timeout_ms` 结束了短任务 `run`。YAML 接受 `memory_max`、`pids_max`、`cpu_max`，但未强制执行。Linux cgroup 配额不适用。 | `timeout_ms` 结束了短任务 `run`。`memory_max: 32M` 退出 137；`pids_max: 2` 无法 fork；`cpu_max` 约 10% 限制了 2 秒忙循环。本机 OverlayFS helper 探测失败。 |
@@ -36,9 +36,9 @@
 
 Windows 默认值可在固定版本的 [DSH 配置](https://github.com/finogeeks/finsafe/blob/febda2c1fec68bee6405d1363c83a6df6578c4c5/integrations/dsh/windows/policy/candidate.yaml)和 [OpenCode 配置](https://github.com/finogeeks/finsafe/blob/febda2c1fec68bee6405d1363c83a6df6578c4c5/integrations/opencode/windows/policy/candidate.yaml)中核对。这些是配置依据，不是一次新的 Agent 安装测试。
 
-macOS 个人 CLI 格子依据 2026-12-03 对 [`v0.11.85`](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) `finshield-0.11.85-macos-arm64.tar.zst` 的实测（SHA-256 `38fbe07955cea277e640db66c8f32b6e88212e2d37135fddf00b5f25ae21569a`）。该归档复用 v0.11.48 Apple Silicon CLI（`finsafe 0.11.48`）。主机：macOS 26.6.1（25G76），arm64，系统提供 `/usr/bin/sandbox-exec`。入口：显式 `finsafe --policy` 的 `run` 和 `self-confine`、`visual-sandbox`，以及 `finsafe hermes`。`visual-sandbox` 的文件保险箱／网站白名单／超时对照是组件演示，不是完整 Agent 验收。Hermes 一次性 LLM 任务因缺少 Nous 登录而未完成。
+macOS 个人 CLI 格子依据 2026-12-03 对 [`v0.11.85`](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) `finshield-0.11.85-macos-arm64.tar.zst` 的实测（SHA-256 `38fbe07955cea277e640db66c8f32b6e88212e2d37135fddf00b5f25ae21569a`）。该归档复用 v0.11.48 Apple Silicon CLI（`finsafe 0.11.48`）。主机：macOS 26.6.1（25G76），arm64，系统提供 `/usr/bin/sandbox-exec`。入口：显式 `finsafe --policy` 的 `run` 和 `self-confine`、`visual-sandbox`，以及 `finsafe hermes`。`visual-sandbox` 的文件保险箱／网站白名单／超时对照是组件演示，不是完整 Agent 验收。Hermes 一次性 LLM 任务因缺少 Nous 登录而未完成。[macOS Codex 记录](../reference/macos-verification-2026-12-03.md)补充同一归档上已登录的完整 Agent 任务。
 
-Linux 个人 CLI 的 `run` 格子依据同一天对 `finshield-0.11.85-linux-x64.tar.zst` 的实测（SHA-256 `496aa373a251e2114cccc268293e5b0c1990e9143967379f2311a41344d9f90e`；可执行文件 **finsafe 0.11.48**，并含 `finsafe-helper`、`finsafe-supervisor`、`finsafe-landlock-shim`）。环境：特权 Docker Desktop 29.7.2，Ubuntu 24.04.5，内核 7.0.12-linuxkit，Apple Silicon 主机上的 linux/amd64 用户态。`probe`：bubblewrap 0.9.0 就绪；cgroup 可用；无 Landlock；`seccomp_functional` 为 no；Overlay 探测失败。未运行 Agent CLI。详见[平台介绍](../overview/linux-macos.md)和[兼容矩阵](../agents/compatibility.md)。
+Linux 个人 CLI 的 `run` 格子依据同一天对 `finshield-0.11.85-linux-x64.tar.zst` 的实测（SHA-256 `496aa373a251e2114cccc268293e5b0c1990e9143967379f2311a41344d9f90e`；可执行文件 **finsafe 0.11.48**，并含 `finsafe-helper`、`finsafe-supervisor`、`finsafe-landlock-shim`）。环境：特权 Docker Desktop 29.7.2，Ubuntu 24.04.5，内核 7.0.12-linuxkit，Apple Silicon 主机上的 linux/amd64 用户态。`probe`：bubblewrap 0.9.0 就绪；cgroup 可用；无 Landlock；`seccomp_functional` 为 no；Overlay 探测失败。未运行 Agent CLI。[Linux 记录](../reference/linux-verification-2026-12-03.md)复述这些限制。详见[平台介绍](../overview/linux-macos.md)和[兼容矩阵](../agents/compatibility.md)。
 
 有字段或实现，说明功能怎样工作；有发布版本和受支持入口，说明用户怎样获得它；有测试记录，才说明指定版本、设置和操作下发生了什么。判断自己的环境是否已经验证时，要一起看这三层。[已有测评](../agents/compatibility.md#证据与更新)仍保留原来的条件和测试日期。
 
@@ -91,4 +91,4 @@ flowchart TD
     D --> E[记录版本、配置与结果]
 ```
 
-先保存任务，在自有测试目录分别测试可写、只读及禁止访问的目标。网络与 PII 使用合成文本及自有接收端验证；不要用真实凭据或客户数据做测试。输入框里的文本、模型口头拒绝和独立开发工具测试成功，都不能代替实际文件结果或真实转发载荷。操作步骤见[安装与验证](../getting-started/install.md#验证授权范围)。
+先保存任务，在自有测试目录分别测试可写、只读及禁止访问的目标。网络与 PII 使用合成文本及自有接收端验证；不要用真实凭据或客户数据做测试。输入框里的文本、模型口头拒绝和独立开发工具测试成功，都不能代替实际文件结果或真实转发载荷。[防护自检](verify.md)提供文件准备、各平台入口、实际结果核对及清理步骤；[证据索引](../reference/verification.md)列出带日期结果、限制与剩余的原生 Linux／其他 Agent 缺口。

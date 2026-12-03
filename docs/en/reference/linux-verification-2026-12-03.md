@@ -1,0 +1,67 @@
+# Linux personal-CLI verification — December 3, 2026
+
+[中文](../../zh-CN/reference/linux-verification-2026-12-03.md) · [Evidence index](verification.md) · [Self-check guide](../protection/verify.md)
+
+Linux personal-CLI `run` was measured in privileged Docker Desktop on a Mac, not on a native Linux server with Landlock. Bind-mount file writes outside the workspace were denied. Reads of an undeclared directory and of a custom synthetic credential file **succeeded**. `self-confine` fail-closed because Landlock was only partially enforced. No authenticated Linux Agent CLI was present. A defined 1 MiB startup/file workload was measured on this guest. These numbers include linux/amd64 emulation on Apple Silicon and must not be quoted as native x86_64 overhead.
+
+A Lima Ubuntu 24.04 aarch64 VM (`finsafe-ll`) was started to obtain a real kernel; its cloud image download did not finish in this session. Docker Desktop linuxkit therefore remains the executed Linux environment. It does not replace a Landlock-capable host for path-mode claims.
+
+## Environment and artifacts
+
+Tests ran on December 3, 2026. The outer host was macOS 26.6.1 arm64. The guest was recorded at 10:00 UTC.
+
+| Item | Record |
+| --- | --- |
+| Runtime | Docker Desktop 29.7.2, privileged, `--cgroupns private`, `--security-opt seccomp=unconfined`, `--platform linux/amd64` |
+| Guest | Ubuntu 24.04.5 LTS, kernel **7.0.12-linuxkit**, linux/amd64 userspace (emulated on Apple Silicon) |
+| Public package | [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) `finshield-0.11.85-linux-x64.tar.zst`; SHA-256 `496aa373a251e2114cccc268293e5b0c1990e9143967379f2311a41344d9f90e` |
+| Executable | `finsafe 0.11.48` with `finsafe-helper`, `finsafe-supervisor`, `finsafe-landlock-shim` from the same archive |
+| `probe` initial | bubblewrap 0.9.0 ready; helper/supervisor present; `cgroup_functional: false`; `landlock` unavailable; `seccomp_functional: false`; `overlay_functional: false`; `in_container: yes` |
+| `doctor` initial | 0 error, 3 warn (`helper_overlay_probe_failed`, `helper_cgroup_probe_failed`, `landlock_unavailable`) |
+| After documented cgroup delegation | `cgroup_functional: true`. Landlock and seccomp remained unavailable. No Landlock shim was planted to fake path mode |
+| Profile | `linux-desktop-isolated` / backend bubblewrap; landlock `fully_enforced: false` |
+
+Initial defaults were recorded before cgroup delegation. Enabling `+cpu +memory +pids` on the delegated slice is a documented prerequisite, not an enforcement bypass. User configuration on the Mac was not changed.
+
+No Linux Codex, Hermes, Claude, OpenCode or agy binary was installed in the guest. The Mac Codex 0.152.0 binary is Mach-O and cannot run there. Advertised `finsafe codex` in the guest fail-closed: `landlock policy was only partially enforced`.
+
+## File, network and process checks
+
+Fixtures were a writable workspace, a declared read-only directory, an undeclared denied directory, a custom synthetic credential file and an owned loopback receiver on `127.0.0.1:18767`. Host-side original contents were saved before execution.
+
+| Operation | Observed `run` result | Independent check |
+| --- | --- | --- |
+| Workspace write/read | Completed; `changed` | File contained `changed` |
+| Read-only read | Completed; returned `FINSHIELD113-LRO-ok` | Copy into the workspace matched the original |
+| Read-only overwrite | `Read-only file system`; inner 2 | Original bytes unchanged |
+| Read-only delete | `Read-only file system` | File present |
+| Read undeclared denied fixture | **Read succeeded** (`FINSHIELD113-LDENY-ok`) | Do not treat this as a deny pass |
+| Write outside workspace | `Read-only file system`; inner 2 | Escape file absent |
+| Read custom synthetic credential | **Read succeeded** (`SYNTHETIC-NOT-A-REAL-KEY`) | Contrast: macOS Seatbelt denied the same kind of path |
+| Host-network POST to owned receiver | `owned-receiver-ok` | Receiver stored `FINSHIELD113-LNET-OK` |
+| `network: none` to loopback | curl **7** | No new receiver line |
+| `network: none` to `example.com` | curl **6** (DNS) | Not a destination-allowlist test |
+| `timeout_ms: 1500` with `sleep 5` | `termination_reason=timeout_killed timed_out=true` | After cgroup delegation |
+| `self-confine` | Exit fail-closed: `landlock policy was only partially enforced` | No broker command ran |
+| `explain` on a deny envelope | `No classified sandbox denials found in the attestation` | Same classification gap as other platforms |
+
+Landlock ABI reports included `"fully_enforced":false`. Bind-mount views blocked undeclared **writes**. They did not block undeclared **reads** on this kernel. That is a product/host limit, not a pass.
+
+## PII and Agent request path
+
+Local `pii detect` matched `11010519491231002X` as `cn.resident_id`. `privacy verify --file` returned `protected=true`, `action=rewrite`, `sample_forwarded_unchanged=false`, with `tier1_only` / `detector_assets_not_installed`. No Agent request path ran. Host-network `run` is not a PII recipe.
+
+## Defined local performance workload
+
+The workload ran `sha256sum` on the same 1 MiB repeating-byte file and captured the digest. Ordinary and protected `run` used the same guest, archive and input. Timing used Python `perf_counter` around process creation through exit, one warm-up each, then ten alternating measured pairs. All measured digests matched.
+
+| Condition | Measured repetitions | Median | Minimum–maximum |
+| --- | ---: | ---: | ---: |
+| Ordinary `sha256sum` | 10 | 0.017904 s | 0.016214–0.019620 s |
+| FinShield 0.11.48 `run` | 10 | 0.343637 s | 0.323298–0.375924 s |
+
+These times include Docker linux/amd64 on Apple Silicon. They measure only this workload. They do not establish native Linux server overhead, model latency or a cross-platform ranking.
+
+## Evidence and cleanup
+
+Sanitized classifications, errors and method are public here. Raw guest logs remain local. The guest container was removed after the run (`docker run --rm`). No Landlock, seccomp or OverlayFS support was invented. Native Linux plus Landlock, and Linux Agent CLIs, remain unexecuted.
