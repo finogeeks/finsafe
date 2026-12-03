@@ -1,19 +1,30 @@
-# FinSAFE operator skills (for AI agents)
+# FinSAFE skills (for AI agents)
 
 > Older operation references link to the pre-cleanup version; check them against your installed release.
-
-**中文：** [README-zh.md](./README-zh.md)
 
 The operator skills under this directory are **self-contained**: an operator can use them with release
 binaries from [GitHub Releases](https://github.com/finogeeks/finsafe/releases) and the skill
 file — no local checkout of the documentation tree is required.
 
-## How to use with an agent
+## Repository writing and bug reporting
 
-For bug reporting, open this repository and read [AGENTS.md](../AGENTS.md) and
-[finsafe-report-bug](finsafe-report-bug/SKILL.md). It collects evidence and files
-English issues in `finogeeks/finsafe`; see [CONTRIBUTING.md](../CONTRIBUTING.md).
-The operator skills below can also be used separately from a checkout.
+Open this repository and read [AGENTS.md](../AGENTS.md), then the matching skill.
+The writing skill uses the checkout's canonical pages and maintenance guide.
+For contribution and publication scope, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+| Skill | Use when |
+| --- | --- |
+| [finsafe-write-docs](finsafe-write-docs/SKILL.md) | Outline, write, edit, or translate public guides, capability explanations, and technical articles |
+| [finsafe-report-bug](finsafe-report-bug/SKILL.md) | Collect evidence, check duplicates, file English bug reports, and verify fixes |
+
+The writing skill includes adaptable templates for a
+[task guide](finsafe-write-docs/templates/task-guide.md),
+[capability explanation](finsafe-write-docs/templates/capability-explanation.md),
+and [technical article](finsafe-write-docs/templates/technical-article.md).
+
+## Use an operator skill without a checkout
+
+The operator skills below can also be used separately from this repository.
 
 1. Give the agent the skill file (for example copy `finsafe-bundlectl/SKILL.md` into your agent’s skill path, or attach it to the session).
 2. Ensure `finsafe-bundlectl` is on `PATH` and environment variables from the skill are set.
