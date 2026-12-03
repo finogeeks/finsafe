@@ -17,8 +17,8 @@ FinShield 面向主流 Agent 提供安全边界。优先使用已发布的 Agent
 | Codex CLI | Windows x64 | 暂无公开插件入口 | **已支持 CLI**（测评验证）：`self-confine` 包裹 `app-server`，TUI 连接该服务；见[指南](codex.md) | Arena 配置记录 Codex `0.166.0`；Windows FinShield `0.10.9` 路径见下方实现说明；不构成后续版本的全量兼容承诺 |
 | Claude Code CLI | Windows x64 | 暂无公开插件入口 | **已支持 CLI**（测评验证）：`self-confine` 包裹 Claude CLI；见[指南](claude.md) | Arena 配置记录 Claude `2.1.314`；采用与 Codex 相同的已安装 FinShield 配置；具体案例以测评记录为准 |
 | WorkBuddy 桌面版 | Windows x64 | 本页不提供已发布独立插件入口 | FinShield 桌面入口 | 桌面接入与测评已有材料；版本和配置见[测评](https://safety.finaios.ai/)及[桌面上手](../getting-started/install.md#windows) |
-| Codex、Hermes、OpenCode、agy CLI | macOS | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数；使用前按当前版本核对、调整并验证，不能直接套用 Windows 指南；见 [macOS 主机条件](../getting-started/install.md#macos)，当前安装版本验收仍未验证 |
-| Codex、Hermes、OpenCode、agy CLI | Linux | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数；使用前按当前版本核对、调整并验证，不能直接套用 Windows 指南；见 [Linux 主机条件](../getting-started/install.md#linux)，当前安装版本验收仍未验证 |
+| Codex、Hermes、OpenCode、agy CLI | macOS | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数。[12 月 3 日 macOS 记录](../reference/macos-verification-2026-12-03.md)：Codex 0.152.0 经 host 网络 `run` 完成完整 Agent；广告入口 `finsafe codex` privacy-guard TLS 失败；Hermes 未登录。见 [macOS 主机条件](../getting-started/install.md#macos) |
+| Codex、Hermes、OpenCode、agy CLI | Linux | 本页不提供已发布插件入口 | **有示例**：通用 `run`／`self-confine` 与[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) | 示例可能沿用旧版 Agent 参数。[12 月 3 日 Linux 记录](../reference/linux-verification-2026-12-03.md)：Docker linuxkit 个人 CLI；未声明读取成功；无 Agent CLI。原生 Landlock 主机未验证。见 [Linux 主机条件](../getting-started/install.md#linux) |
 | 其他 Agent／自建 Agent | 按发行包与主机能力选择 | 按该 Agent 的实际交付状态确认 | 通用 CLI 接入需要适配和验证 | 能启动进程不等于已验证该 Agent 的全部工具和防护能力 |
 
 Codex CLI 的测评结果不覆盖 Codex 桌面版或 IDE 扩展；Claude Code CLI 的结果不覆盖 Claude 桌面版。插件安装成功、进程启动成功和保护已生效是不同状态。
@@ -51,7 +51,7 @@ Windows 使用 AppContainer；macOS 使用 Seatbelt；Linux 依赖 bubblewrap、
 
 ## 证据与更新
 
-[验证与性能证据索引](../reference/verification.md)记录测试日期、环境、范围及待补的平台实测。升级后按[自检指南](../protection/verify.md)独立核对允许与拒绝操作结果。
+[验证与性能证据索引](../reference/verification.md)记录测试日期、环境、范围及剩余的原生 Linux／其他 Agent 缺口。升级后按[自检指南](../protection/verify.md)独立核对允许与拒绝操作结果。
 
 - [Codex 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/codex/evaluation.json)。
 - [Claude 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/claude/evaluation.json)。

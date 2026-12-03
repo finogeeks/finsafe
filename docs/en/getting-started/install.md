@@ -143,7 +143,7 @@ Linux capabilities depend on bubblewrap, cgroup, the kernel, and host authorizat
 
 ## Verify permission scope
 
-For fixture preparation, platform-specific entry checks, network tests and evidence collection, follow [Verify that your protection takes effect](../protection/verify.md). The [evidence index](../reference/verification.md) separates historical results from pending installed-version tests.
+For fixture preparation, platform-specific entry checks, network tests and evidence collection, follow [Verify that your protection takes effect](../protection/verify.md). The [evidence index](../reference/verification.md) lists dated Windows, macOS and Docker-Linux results and remaining native-Linux / other-Agent gaps.
 
 Use dedicated test directories and files under the effective permissions:
 

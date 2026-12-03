@@ -13,23 +13,23 @@
 | DSH／OpenCode Desktop 的 Windows 接入插件 | 按公开随包配置说明默认文件边界及系统／桌面防护；网络默认为 `host` |
 | 支持内容检查的 Windows FinShield 配置及 PII 开发集成 | 按有效配置检查代理、TLS、允许目标和检测器；不能把开发示例当成接入插件默认值 |
 | WorkBuddy、Hermes、Codex、Claude 等其他入口 | 先核对各自[兼容范围](../agents/compatibility.md)，不直接套用 DSH／OpenCode 的默认配置 |
-| macOS 个人 CLI | 使用所选 Seatbelt 策略及 [macOS 安装入口](../getting-started/install.md#macos)；当前 Agent 示例仍需安装版本验证 |
-| Linux 个人 CLI | 核对所选策略与 [Linux 主机条件](../getting-started/install.md#linux)；Windows 插件默认值不适用 |
+| macOS 个人 CLI | 使用所选 Seatbelt 策略及 [macOS 安装入口](../getting-started/install.md#macos)；带日期 Codex `run` 结果见 [macOS 记录](../reference/macos-verification-2026-12-03.md) |
+| Linux 个人 CLI | 核对所选策略与 [Linux 主机条件](../getting-started/install.md#linux)；Docker linuxkit 限制见 [Linux 记录](../reference/linux-verification-2026-12-03.md) |
 | 各平台的托管／SaaS 部署 | 通过[企业方案](../enterprise/README.md)确认实际交付入口、策略管理和记录范围；个人版默认值不能说明租户隔离或服务行为 |
 
 ## 按平台查看防护范围
 
-下表 Windows 默认值只指 **DSH 和 OpenCode 0.11.85 随包配置**，于 2026-12-03 核对。macOS、Linux 两列按已有文档说明 CLI 机制；本次没有确认这两个平台共用的默认策略，也没有新增已安装 Agent 的验收。**未验证** 表示缺少相应检查，不等于已知不支持。每行链接提供具体说明。
+下表 Windows 默认值只指 **DSH 和 OpenCode 0.11.85 随包配置**，于 2026-12-03 核对。macOS、Linux 两列按已有文档说明 CLI 机制，并附显式 wrapper YAML 的带日期记录，不是共用 Agent 默认值。**未验证** 表示缺少相应检查，不等于已知不支持。每行链接提供具体说明。
 
 | 你想控制什么 | Windows | macOS | Linux |
 | --- | --- | --- | --- |
-| [文件访问](defaults.md) | 默认可写，列出的目录禁止或只读；调整需用受支持的[配置入口](configuration.md)。 | 按所选 Seatbelt 路径策略，统一默认值未验证。见[平台条件](../overview/linux-macos.md)。 | 按所选文件系统／Landlock 策略，统一默认值未验证。见[主机条件](../overview/linux-macos.md)。 |
-| [网络外发与 PII](network-pii.md) | 默认宿主网络；代理、TLS、PII 需另行配置并检查实际请求路径。 | 受控出口为可选能力；逐个 Agent 的默认值和请求覆盖未验证。 | 受控出口为可选能力；逐个 Agent 的默认值和请求覆盖未验证。 |
-| [凭据文件](defaults.md) | 默认禁止列出的目录；自定义位置需另设规则。 | 实际路径按所选策略；此入口的凭据注入未验证。 | 实际路径按所选策略；此入口的凭据注入未验证。 |
+| [文件访问](defaults.md) | 默认可写，列出的目录禁止或只读；调整需用受支持的[配置入口](configuration.md)。 | 按所选 Seatbelt 路径策略；带日期 Codex `run` 拒绝未声明读取。无共用 Agent 默认值。见[平台条件](../overview/linux-macos.md)。 | 按所选文件系统／Landlock 策略；Docker linuxkit 上未声明读取成功。见[主机条件](../overview/linux-macos.md)。 |
+| [网络外发与 PII](network-pii.md) | 默认宿主网络；代理、TLS、PII 需另行配置并检查实际请求路径。 | host 网络 Codex 转发原始合成 PII；广告入口 `finsafe codex` TLS 失败。 | host 模式个人 CLI 到达自有接收端；无 Linux Agent 请求路径。 |
+| [凭据文件](defaults.md) | 默认禁止列出的目录；自定义位置需另设规则。 | 带日期 Codex `run` 拒绝自定义位置合成凭据读取。注入未验证。 | Docker linuxkit 上自定义位置合成凭据**读取成功**。注入未验证。 |
 | [进程与工具](../agents/compatibility.md) | 保护 Host 及受控工具；不包含桌面 Main 和独立服务。 | 通过 Seatbelt 启动的程序；独立服务需另查。 | 启动程序的命名空间及适用系统调用规则；独立服务需另查。 |
 | [桌面与设备](windows-security.md) | AppContainer 与生效的 Job/UI 设置；仍有同桌面截屏限制。 | 不支持 Windows Job/UI；同等桌面或设备覆盖未验证。 | 不支持 Windows Job/UI；同等桌面或设备覆盖未验证。 |
 | [运行记录](../architecture/inspector.md) | 需有 Inspector 请求路径和保留设置；保护状态不能证明已记录内容。 | 依赖入口及数据来源；完整对话记录、同等 Windows 界面未验证。 | 依赖入口及数据来源；完整对话记录、同等 Windows 界面未验证。 |
-| [资源限制](configuration.md#资源字段) | 时限、内存、进程数字段默认 `max`；CPU 执行效果需验证。 | 文档说明短任务时限，默认值未验证；Linux cgroup 配额不适用。 | 文档说明 cgroup v2 配额和任务时限，需主机委派；默认值未验证。 |
+| [资源限制](configuration.md#资源字段) | 时限、内存、进程数字段默认 `max`；CPU 执行效果需验证。 | 观察到短 `run` 超时；内存／进程探测超过配置值。Linux cgroup 配额不适用。 | 按文档做 cgroup 委派后 `timeout_ms` 杀掉 sleep；初始探测无可用 cgroup。 |
 | [停止与清理](../getting-started/install.md) | 按集成流程操作；不撤销文件改动或第三方凭据。 | 删程序包前先结束任务；留存文件和凭据需分别处理。 | 删程序包前先结束任务；留存文件和凭据需分别处理。 |
 
 ### 这些依据能说明什么
@@ -87,4 +87,4 @@ flowchart TD
     D --> E[记录版本、配置与结果]
 ```
 
-先保存任务，在自有测试目录分别测试可写、只读及禁止访问的目标。网络与 PII 使用合成文本及自有接收端验证；不要用真实凭据或客户数据做测试。输入框里的文本、模型口头拒绝和独立开发工具测试成功，都不能代替实际文件结果或真实转发载荷。[防护自检](verify.md)提供文件准备、各平台入口、实际结果核对及清理步骤；[证据索引](../reference/verification.md)列出带日期结果、限制与待补测试。
+先保存任务，在自有测试目录分别测试可写、只读及禁止访问的目标。网络与 PII 使用合成文本及自有接收端验证；不要用真实凭据或客户数据做测试。输入框里的文本、模型口头拒绝和独立开发工具测试成功，都不能代替实际文件结果或真实转发载荷。[防护自检](verify.md)提供文件准备、各平台入口、实际结果核对及清理步骤；[证据索引](../reference/verification.md)列出带日期结果、限制与剩余的原生 Linux／其他 Agent 缺口。

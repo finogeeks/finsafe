@@ -6,7 +6,7 @@ Choose the operating system first, then the Agent entry. macOS and Linux use dif
 
 ## macOS
 
-The documented local execution path uses Seatbelt through the system `sandbox-exec` entry. The selected policy controls file, process and network access. It does not use Linux helpers or cgroup quotas. The platform documentation describes short-task time limits; current defaults and enforcement still need checks on the installed version.
+The documented local execution path uses Seatbelt through the system `sandbox-exec` entry. The selected policy controls file, process and network access. It does not use Linux helpers or cgroup quotas. The platform documentation describes short-task time limits. The [December 3 macOS record](../reference/macos-verification-2026-12-03.md) observed a short `run` timeout on executable 0.11.48; memory and process-count probes still exceeded configured values.
 
 Start with [macOS installation](../getting-started/install.md#macos), then select the Agent in the [compatibility matrix](../agents/compatibility.md). Its CLI examples are adaptation material, not fresh acceptance of every current Agent version. A directly launched desktop application is not the same entry. Windows Job/UI options are unavailable on macOS, and equivalent desktop/device coverage is not established here.
 
@@ -14,14 +14,16 @@ Start with [macOS installation](../getting-started/install.md#macos), then selec
 
 The documented execution path uses bubblewrap filesystem views and namespaces, with seccomp and Landlock where applicable. Resource quotas depend on cgroup v2 and host delegation. Kernel support, authorization and accompanying helper programs affect what can be enforced; a shared policy field does not remove those prerequisites.
 
-Start with [Linux installation](../getting-started/install.md#linux), check the release's host setup, and select the Agent entry in the compatibility matrix. Keep accompanying programs from the same package. The available CLI examples need current-version verification; launching a process alone does not verify its complete tool chain. Windows Job/UI options are unavailable on Linux.
+Start with [Linux installation](../getting-started/install.md#linux), check the release's host setup, and select the Agent entry in the compatibility matrix. Keep accompanying programs from the same package. Launching a process alone does not verify its complete tool chain. Windows Job/UI options are unavailable on Linux.
+
+The [December 3 Linux record](../reference/linux-verification-2026-12-03.md) used Docker Desktop linuxkit, not a native Landlock host. Undeclared path reads succeeded. `self-confine` fail-closed. No Linux Agent CLI was present.
 
 ## Defaults and optional capabilities
 
 | Question | macOS personal CLI | Linux personal CLI |
 | --- | --- | --- |
-| Which files can it change? | Check the selected Seatbelt policy and actual paths. No common Agent default is established by this page. | Check the selected filesystem policy and host enforcement. No common Agent default is established by this page. |
-| Is outgoing traffic inspected? | Documented controlled egress needs matching product support and actual request coverage; default and installed-Agent acceptance are unverified here. | Documented controlled egress needs matching product support and actual request coverage; default and installed-Agent acceptance are unverified here. |
+| Which files can it change? | Check the selected Seatbelt policy and actual paths. Dated Codex `run` and personal-CLI records used explicit YAML, not a shared Agent default. | Check the selected filesystem policy and host enforcement. On Docker linuxkit, undeclared reads succeeded; bind-mount writes outside the workspace were denied. |
+| Is outgoing traffic inspected? | Host-network Codex forwarded original synthetic PII. Advertised `finsafe codex` privacy-guard TLS failed (`UnknownIssuer`). | Host-mode personal CLI reached an owned receiver. No Linux Agent request path was inspected. |
 | What gets recorded? | Execution/egress records depend on the entry and enabled sources. Complete conversation capture and a Windows-equivalent UI are not established. | Execution/egress records depend on the entry and enabled sources. Complete conversation capture and a Windows-equivalent UI are not established. |
 | What happens when it stops? | End protected tasks before package replacement or removal; retained files and credentials need separate handling. | End protected tasks before package replacement or removal; retained files and credentials need separate handling. |
 
@@ -39,4 +41,4 @@ For managed policies or SaaS, confirm the delivered interface, platform, authori
 
 The [file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) uses synthetic fixtures and shows actual commands and results. Its guide identifies the reused v0.11.48 CLI artifacts in the v0.11.85 archives. This component demonstration does not verify a particular Agent's full tool chain.
 
-Use the [installation checks](../getting-started/install.md#verify-permission-scope) with disposable data and inspect actual file results. Record the platform, FinShield and Agent versions, selected policy and evidence. This page consolidates documented mechanisms; no new macOS or Linux installed-product test or performance run is claimed.
+Use the [installation checks](../getting-started/install.md#verify-permission-scope) with disposable data and inspect actual file results. Record the platform, FinShield and Agent versions, selected policy and evidence. Dated results and remaining native-Linux / other-Agent gaps are in the [evidence index](../reference/verification.md).

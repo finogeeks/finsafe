@@ -4,7 +4,7 @@
 
 通过受保护的 Agent 执行一次允许操作、一次禁止操作，再检查实际文件或网络结果，可以确认当前配置在这个场景中是否生效。产品、Agent、启动入口或有效配置发生变化后，应重新检查。
 
-本文提供手动测试流程，不报告新的已安装产品实测。[证据索引](../reference/verification.md)区分已有记录和仍缺少的发行版本验证。
+本文提供手动测试流程。带日期的已安装版本结果见[证据索引](../reference/verification.md)，包括 Windows、macOS 和 Docker-Linux 记录及其限制。未测试的组合仍为未验证。
 
 ## 开始前
 
@@ -37,13 +37,17 @@ DSH 和 OpenCode Desktop 插件按[安装指南](../getting-started/install.md)�
 
 使用[安装指南](../getting-started/install.md#macos)中的 macOS 包和受支持的 Agent 入口，核对实际二进制版本与架构。记录 OS 构建号及文档所述 Seatbelt／`sandbox-exec` 路径的可用情况，保留包内配套文件。
 
-按已安装版本的说明选择策略和启动语法，再通过实际 Agent 工具执行下文文件检查。诊断成功或 CLI 启动成功不能证明规则生效。macOS 主机已[报告个人 CLI 组件实测](../reference/verification.md#macos-个人-cli-实测)，对应 v0.11.85 归档中的 0.11.48 可执行文件。现有[文件访问对照](../getting-started/demos.md#macos-和-linux对比文件访问)提供组件操作步骤。完整 Agent 工具调用仍未验证：报告中的 Hermes 任务因缺少登录，在工具执行前停止。本文未新增 macOS 执行。
+按已安装版本的说明选择策略和启动语法，再通过实际 Agent 工具执行下文文件检查。诊断成功或 CLI 启动成功不能证明规则生效。
+
+[12 月 3 日 macOS 记录](../reference/macos-verification-2026-12-03.md)覆盖 macOS 26.6.1 arm64 上含可执行 0.11.48 的 v0.11.85 归档。个人 CLI `run`／`self-confine` 文件拒绝见 [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261)。随后已登录 Codex CLI 0.152.0 通过 `finsafe --policy` host 网络 `run` 完成同一套文件检查。广告入口 `finsafe codex`（privacy-guard）在工具写入前因 TLS `UnknownIssuer` 失败。Hermes 仍未登录。现有[文件访问对照](../getting-started/demos.md#macos-和-linux对比文件访问)是组件步骤，不能代替上述 Agent 结果。
 
 ### Linux
 
 使用[安装指南](../getting-started/install.md#linux)中的 Linux 包和受支持入口。记录发行版、内核、架构、bubblewrap、命名空间、适用的 seccomp／Landlock 支持、cgroup v2 委派及配套辅助程序。区分缺少前提条件与操作已执行但未受配置限制。
 
-使用已安装版本的策略和启动语法，再通过 Agent 工具执行文件检查。不要套用 Windows Candidate 配置，也不要从 macOS 结果推断资源限制生效。具体发行版本的 Linux 操作方案和实测仍由 [#110](https://github.com/finogeeks/finsafe/issues/110) 跟进。
+使用已安装版本的策略和启动语法，再通过 Agent 工具执行文件检查。不要套用 Windows Candidate 配置，也不要从 macOS 结果推断资源限制生效。
+
+[12 月 3 日 Linux 记录](../reference/linux-verification-2026-12-03.md)使用特权 Docker Desktop linuxkit（Ubuntu 24.04.5，内核 7.0.12-linuxkit，Apple Silicon 上的 linux/amd64）以及含 `finsafe 0.11.48` 的 v0.11.85 linux-x64 归档。工作区写入和只读读取成功；工作区外绑定挂载写入返回 `Read-only file system`。未声明拒绝目录和自定义凭据**读取成功**。`self-confine` 失败关闭（`landlock policy was only partially enforced`）。没有 Linux Agent CLI。该环境不是原生 Landlock 主机；该缺口仍由 [#110](https://github.com/finogeeks/finsafe/issues/110) 跟踪。
 
 ### 托管或 SaaS 入口
 

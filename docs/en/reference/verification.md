@@ -4,7 +4,7 @@
 
 Each result applies to its listed versions, environment and scenario. Use this index to find public evidence, understand what it establishes and identify missing verification. An untested combination remains unverified.
 
-This inventory was reviewed on December 3, 2026 (Asia/Shanghai). The latest public release observed was [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85). The Windows record below contains new installed-0.11.84 file/Agent/performance trials and separate 0.11.85 Inspector-demo trials. The macOS entry summarizes separately reported personal-CLI measurements on that archive's reused 0.11.48 binary. Package tags and actual platform binary versions are recorded separately; one entry's result does not establish another entry's acceptance.
+This inventory was reviewed on December 3, 2026 (Asia/Shanghai). The latest public release observed was [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85). The Windows record contains installed-0.11.84 file/Agent/performance trials and separate 0.11.85 Inspector-demo trials. The macOS pages distinguish #110 personal-CLI measurements from a later Codex complete-Agent and performance record on the same archive's reused 0.11.48 binary. The Linux page records Docker Desktop linuxkit personal-CLI results, including undeclared-read failures without Landlock. Package tags and actual platform binary versions are recorded separately; one entry's result does not establish another entry's acceptance.
 
 ## Read the evidence by scope
 
@@ -87,45 +87,72 @@ The [macOS host report in #110](https://github.com/finogeeks/finsafe/issues/110#
 | Incomplete / unavailable | Hermes oneshot stopped with `No access token found for Nous Portal login`; no model-driven tool task completed. Windows Job/UI unavailable; camera/microphone, credential injection, remote API authorization and complete conversation recording not verified |
 | Evidence limits | Public comment includes classifications and selected errors; raw captures remain local. Some network probes used example.com/example.org rather than two owned remote receivers. No general performance benchmark or Linux result follows from these observations |
 
-The [existing file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) is a component recipe. The two-owned-destination procedure in the self-check guide is a proposed verification method, not a description of every reported macOS network probe. Keep the reported configuration and errors beside each conclusion.
+The [existing file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) is a component recipe. The two-owned-destination procedure in the self-check guide is a verification method, not a description of every reported macOS network probe. Keep the reported configuration and errors beside each conclusion.
+
+### macOS Codex complete-Agent and performance
+
+The [December 3 macOS verification record](macos-verification-2026-12-03.md) adds an authenticated Codex CLI 0.152.0 task on the same v0.11.85 / executable 0.11.48 host. Hermes remained unauthenticated; Claude Code was not logged in.
+
+| Scope | Observed result |
+| --- | --- |
+| `finsafe --policy` host-network `run` wrapping Codex `exec` (`gpt-5.6-luna`) | Allowed workspace read/model/write completed; host confirmed `FINSHIELD113-R1-OK`. Read-only read succeeded; overwrite/delete, undeclared deny read, custom credential read and outside-workspace write failed with `Operation not permitted`; files unchanged or absent. Owned loopback POST stored `FINSHIELD113-NET-OK` |
+| Advertised `finsafe codex` (privacy_guard, `tls_terminate`) | Model requests failed with `invalid peer certificate: UnknownIssuer` to ChatGPT WebSocket. No marker file. This is a failed privacy-guard Agent task, not a file-tool deny |
+| Default Codex model `gpt-6.2-sol` | Ordinary control failed with `model_not_in_accessible_catalog` before the accessible-model trials |
+| Host-network PII | Agent POSTed original synthetic `11010519491231002X` to the owned receiver. Local `privacy verify` rewrote that sample; ChatGPT request-path inspection was not delivered on `finsafe codex` |
+| Defined 1 MiB startup/file workload | Ten measured runs per condition after one warm-up each: median 0.016533 s ordinary, 0.040028 s protected; every digest matched |
+
+`--audit`/`explain` still did not classify the observed filesystem EPERM. Wrapper SIGTERM left `/bin/sleep` running. Device recording was not authorized.
+
+### Linux personal-CLI on Docker Desktop linuxkit
+
+The [December 3 Linux verification record](linux-verification-2026-12-03.md) used privileged Docker Desktop 29.7.2, Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon, public v0.11.85 linux-x64 archive containing `finsafe 0.11.48`. A Lima Ubuntu image download did not finish; this is not native Landlock acceptance.
+
+| Scope | Observed result |
+| --- | --- |
+| File `run` | Workspace write/read and read-only read succeeded. Read-only overwrite/delete and outside-workspace write returned `Read-only file system`. **Undeclared deny-dir and custom credential reads succeeded** (`fully_enforced: false`) |
+| `self-confine` | Fail-closed: `landlock policy was only partially enforced` |
+| Network | Host-mode owned receiver stored `FINSHIELD113-LNET-OK`. `network: none` produced curl 7 (loopback) and 6 (DNS) |
+| Resources / records | After documented cgroup delegation, `timeout_ms` killed `sleep 5`. Initial probe had `cgroup_functional: false`. `explain` found no classified denials. OverlayFS and seccomp probes failed |
+| Agent | No Linux Agent CLI. Advertised `finsafe codex` fail-closed on Landlock. Local `privacy verify` rewrote the synthetic resident-ID sample |
+| Defined 1 MiB workload | Ten measured runs: median 0.017904 s ordinary, 0.343637 s protected; every digest matched. Do not quote as native x86_64 overhead |
 
 ### Remaining platform and managed-entry checks
 
-| Entry | Evidence status in this inventory | Required follow-up |
+| Entry | Evidence status in this inventory | Remaining gap |
 | --- | --- | --- |
-| macOS CLI / selected Agent | Personal-CLI measurements reported above; complete Hermes tool task unresolved after missing login | [#110 macOS track](https://github.com/finogeeks/finsafe/issues/110): retain component results and select an authenticated supported Agent task for remaining acceptance |
-| Linux CLI / selected Agent | No new installed-version acceptance record collected by this documentation task | [#110 Linux track](https://github.com/finogeeks/finsafe/issues/110): actual host prerequisites, selected release/Agent and enforcement |
+| macOS CLI / selected Agent | Personal-CLI plus Codex host-network complete-Agent and performance recorded above. `finsafe codex` privacy-guard TLS failed. Hermes login still missing | Other Agents, two owned remote destinations, and a trusted-CA privacy-guard path need their own records |
+| Linux CLI / selected Agent | Docker linuxkit personal-CLI, PII component and performance recorded, with undeclared-read and `self-confine` limits | Native Landlock/seccomp host and a Linux Agent CLI remain unexecuted |
 | Desktop/plugin combinations on either platform | No acceptance inferred from Windows or generic CLI examples | Identify the delivered entry first; record unsupported combinations with a source, and unknown combinations as unverified |
 | Managed / SaaS | No service-specific acceptance record included here | Establish delivered administration, execution and evidence interfaces before selecting tests |
 
-The December 3 macOS handoff reports that host's component measurements complete and Linux not started. Complete-Agent gaps remain explicit above. The linked task owns platform execution; #107 owns this shared guide and index. Retaining “unverified” wording does not complete missing execution, and the issue body's earlier unassigned status must be read with its later comment.
+#110 stays open while native Linux Landlock and remaining Agent entries are unexecuted. #107 owns this shared guide and index. Documentation build success does not close those issues.
 
 ## Performance report inventory
 
-The review covered the canonical bilingual guides, [historical editions](history.md), the public AppContainer/Git Bash experiment reports and the macOS handoff above. The new [Windows measurement](windows-verification-2026-12-03.md#defined-local-performance-workload) defines its workload, host, versions, timing boundaries and repetitions. Earlier functional reports remain separate from that measurement.
+The review covered the canonical bilingual guides, [historical editions](history.md), the public AppContainer/Git Bash experiment reports and the dated platform records. Each measurement defines its workload, host, versions, timing boundaries and repetitions. Functional reports remain separate from those measurements.
 
 | Platform | Current installed-version performance evidence in this inventory | Existing material and its limits |
 | --- | --- | --- |
 | Windows | Installed 0.11.84, defined startup/file workload | Ten measured runs per condition: median 0.167455 s ordinary and 0.576099 s protected. Earlier 256 KiB output checks, a single Bash elapsed time and Arena protection scores remain functional/security evidence, not this benchmark |
-| macOS | Not established | The handoff's timeout and bounded resource checks test controls, not comparative overhead; collect a separate host-specific benchmark |
-| Linux | Not established | No qualifying performance report identified in the reviewed material; collect a separate host-specific measurement |
+| macOS | Executable 0.11.48, defined startup/file workload | Ten measured runs: median 0.016533 s ordinary and 0.040028 s protected. #110 timeout and resource probes are controls, not this benchmark |
+| Linux | Executable 0.11.48 in Docker linuxkit (emulated amd64), defined startup/file workload | Ten measured runs: median 0.017904 s ordinary and 0.343637 s protected. Not native server overhead |
 
 For a new performance report, define the workload and success condition, CPU/RAM/storage, OS, product/Agent/runtime versions, effective settings, ordinary/protected comparison conditions, measurement boundaries, warm-up and repetitions. Report startup, task duration and resource use separately, with failures and variation. Record model/network effects where applicable. Do not infer token costs or monetary budgets from process limits.
 
-The dated Windows record preserves the actual samples' summary and method. This inventory makes no cross-platform performance claim.
+The dated records preserve each sample set's summary and method. This inventory makes no cross-platform performance claim.
 
 ## Missing verification runs
 
 | Recipe or claim | Smallest evidence still needed | Tracking |
 | --- | --- | --- |
 | Windows Agent compatibility beyond the measured entry | The installed 0.11.84 file and performance trials have results; the measured protected Codex task failed at authentication before tool work. Any different entry/version requires its own outcome | [Measured Windows record](windows-verification-2026-12-03.md); platform execution acceptance is tracked through the PR handoff |
-| macOS complete-Agent self-check | Preserve reported personal-CLI results; complete the file controls through an authenticated supported Agent tool, retaining actual tool output and host observations | [#110](https://github.com/finogeeks/finsafe/issues/110), component handoff available; complete Agent task unresolved |
-| Linux self-check | Run the file controls on a Linux host; verify the release's launch/configuration commands before publishing an executable recipe | [#110](https://github.com/finogeeks/finsafe/issues/110), Linux not started in the handoff |
-| Advertised destination / PII recipe | For each delivered entry, check ordinary/denied synthetic requests and actual receipt; test the advertised finding/rewrite action and protocol coverage | #107 evidence gap; platform-specific results feed from #110; host-mode defaults are not a PII recipe |
-| Records, resources, desktop and lifecycle claims | Correlate one controlled operation with the delivered record interface; use bounded platform-specific checks only for the particular advertised control | #110 for macOS/Linux; coordinate related guides under #100–#106 through #107 |
-| Current performance statement | A defined repeatable workload and ordinary/protected measurements on each claimed platform, with hardware and method | Pending; no benchmark or platform pass inferred |
+| macOS Agents other than measured Codex | Hermes login still missing; Claude not logged in; `finsafe codex` privacy-guard TLS failed | [macOS record](macos-verification-2026-12-03.md); [#110](https://github.com/finogeeks/finsafe/issues/110) |
+| Linux native Landlock host and Agent CLI | Docker linuxkit personal-CLI is recorded; undeclared reads succeeded; no Linux Agent | [Linux record](linux-verification-2026-12-03.md); [#110](https://github.com/finogeeks/finsafe/issues/110) |
+| Advertised destination / PII recipe | Local rewrite and host-network original forwarding are recorded per platform; `finsafe codex` did not inspect ChatGPT requests | #107; host-mode defaults are not a PII recipe |
+| Records, resources, desktop and lifecycle claims | macOS audit/explain gap and SIGTERM child survival recorded; Linux `self-confine` fail-closed; Windows Job/UI unavailable on both | Coordinate related guides under #100–#106 through #107 |
+| Performance beyond the defined 1 MiB workload | Windows, macOS and Docker-Linux each have that workload; additional metrics need their own method | Dated platform records; no ranking inferred |
 
-A platform owner must supply the version-specific recipe, outcome and accessible evidence. Documentation build success does not complete a product test. Keep pending runs open or link an explicit follow-up with a host owner and acceptance criteria.
+A platform owner must supply the version-specific recipe, outcome and accessible evidence. Documentation build success does not complete a product test. Keep native Linux Landlock and remaining Agent entries open, or link an explicit follow-up with a host owner and acceptance criteria.
 
 ## Record a result
 

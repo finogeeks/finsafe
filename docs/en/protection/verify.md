@@ -4,7 +4,7 @@
 
 Run an allowed operation and a denied operation through your protected Agent, then inspect the actual file or network result. This checks the configured boundary in that scenario. Repeat after changing the product, Agent, launch entry or effective settings.
 
-This guide provides a manual test procedure. It does not report a new installed-product test. The [evidence index](../reference/verification.md) separates recorded results from missing release-specific verification.
+This guide provides a manual test procedure. Dated installed-version results live in the [evidence index](../reference/verification.md), including Windows, macOS and Docker-Linux records with their limits. An untested combination remains unverified.
 
 ## Before you start
 
@@ -37,13 +37,17 @@ The [December 3 Windows record](../reference/windows-verification-2026-12-03.md)
 
 Use the macOS package and supported Agent entry in [installation](../getting-started/install.md#macos), checking the actual binary version and architecture. Record the OS build and the availability of the documented Seatbelt / `sandbox-exec` path. Keep the package's matching support files.
 
-Select the policy and launch syntax documented by that installed release. Then run the file checks below through the actual Agent tool. A successful diagnostic or CLI launch does not establish enforcement. A macOS host has [reported personal-CLI component measurements](../reference/verification.md#macos-personal-cli-measurements) for the v0.11.85 archive containing executable 0.11.48. The existing [file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) provides the component walkthrough. Complete Agent tool-calling remains unverified: the reported Hermes task stopped on missing login before tool execution. This guide adds no new macOS execution.
+Select the policy and launch syntax documented by that installed release. Then run the file checks below through the actual Agent tool. A successful diagnostic or CLI launch does not establish enforcement.
+
+The [December 3 macOS record](../reference/macos-verification-2026-12-03.md) covers the v0.11.85 archive containing executable 0.11.48 on macOS 26.6.1 arm64. Personal-CLI `run` / `self-confine` file denials were reported in [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261). An authenticated Codex CLI 0.152.0 complete-Agent task then completed the same file checks through `finsafe --policy` host-network `run`. The advertised `finsafe codex` privacy-guard entry failed TLS (`UnknownIssuer`) before a tool write. Hermes remained unauthenticated. The existing [file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) is a component walkthrough, not a substitute for those Agent results.
 
 ### Linux
 
 Use the Linux package and supported entry in [installation](../getting-started/install.md#linux). Record distribution, kernel, architecture, bubblewrap, namespaces, applicable seccomp/Landlock support, cgroup v2 delegation and matching helpers. Distinguish a missing prerequisite from an operation that ran but escaped its configured restriction.
 
-Use the installed release's policy and launch syntax, then run the file checks through the Agent tool. Do not substitute Windows Candidate configuration or infer resource enforcement from macOS results. Release-specific Linux recipes and measurements remain pending in [#110](https://github.com/finogeeks/finsafe/issues/110).
+Use the installed release's policy and launch syntax, then run the file checks through the Agent tool. Do not substitute Windows Candidate configuration or infer resource enforcement from macOS results.
+
+The [December 3 Linux record](../reference/linux-verification-2026-12-03.md) used privileged Docker Desktop linuxkit (Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon) and the v0.11.85 linux-x64 archive containing `finsafe 0.11.48`. Workspace write and read-only read succeeded; bind-mount writes outside the workspace returned `Read-only file system`. Undeclared deny-dir and custom credential **reads succeeded**. `self-confine` fail-closed (`landlock policy was only partially enforced`). No Linux Agent CLI was present. That environment is not a native Landlock host; [#110](https://github.com/finogeeks/finsafe/issues/110) stays open for that gap.
 
 ### Managed or SaaS entry
 
