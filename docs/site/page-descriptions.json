@@ -117,5 +117,7 @@
   "en/protection/verify.html": "Run allowed and denied file checks through your Agent and inspect actual effects. Choose Windows, macOS or Linux scope, verify supported network recipes and retain evidence without inferring untested passes.",
   "en/reference/verification.html": "Find dated Windows protection and compatibility evidence, reported macOS personal-CLI measurements, remaining Agent and Linux checks, and the limits of current performance evidence.",
   "zh-CN/protection/verify.html": "通过 Agent 执行允许与禁止文件操作，独立核对实际效果；分别确认 Windows、macOS、Linux 范围，检查受支持网络方案并保留证据，不推断未测试结果。",
-  "zh-CN/reference/verification.html": "查找 Windows 防护与兼容性证据及已报告的 macOS 个人 CLI 实测，了解待补 Agent、Linux 验证和当前性能证据限制。"
+  "zh-CN/reference/verification.html": "查找 Windows 防护与兼容性证据及已报告的 macOS 个人 CLI 实测，了解待补 Agent、Linux 验证和当前性能证据限制。",
+  "en/reference/windows-verification-2026-12-03.html": "Recorded Windows file controls through run and self-confine, protected Agent authentication failures, local Inspector delivery checks and a defined ten-pair startup/file performance measurement with version-specific limits.",
+  "zh-CN/reference/windows-verification-2026-12-03.html": "2026年12月3日Windows实测：run与self-confine文件限制、受保护Agent鉴权失败、本机Inspector实际接收核对，以及有明确版本与方法的十组启动和文件性能对照。"
 }

@@ -31,7 +31,7 @@ For DSH and OpenCode Desktop plugins, follow their published installation, autho
 
 Confirm that the tool task reaches the protected execution Host/process. The UI and separately running browser or MCP service can remain outside that boundary. Record their scope separately. Published plugin [defaults](defaults.md) do not restrict all outside-workspace files, and host networking does not enable destination filtering or PII inspection.
 
-The existing Windows evidence covers named older configurations. It does not validate every entry on the latest release; check the [pending runs](../reference/verification.md#missing-verification-runs) before treating a recipe as release-accepted.
+The [December 3 Windows record](../reference/windows-verification-2026-12-03.md) documents installed-0.11.84 file checks and a separate 0.11.85 Inspector demo. It also records a protected Codex authentication failure before tool execution. Use the named versions and entry conditions when interpreting those outcomes; they do not validate every Windows integration.
 
 ### macOS
 

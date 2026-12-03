@@ -4,7 +4,7 @@
 
 Each result applies to its listed versions, environment and scenario. Use this index to find public evidence, understand what it establishes and identify missing verification. An untested combination remains unverified.
 
-This is a documentation inventory reviewed on December 3, 2026 (Asia/Shanghai), not a new test campaign. The latest public release observed during that review was [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85). The macOS entry summarizes a separately reported personal-CLI measurement on that archive's reused 0.11.48 binary; it does not establish complete-Agent acceptance or performance. This documentation task ran no product tests. Package tags and actual platform binary versions must be recorded separately.
+This inventory was reviewed on December 3, 2026 (Asia/Shanghai). The latest public release observed was [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85). The Windows record below contains new installed-0.11.84 file/Agent/performance trials and separate 0.11.85 Inspector-demo trials. The macOS entry summarizes separately reported personal-CLI measurements on that archive's reused 0.11.48 binary. Package tags and actual platform binary versions are recorded separately; one entry's result does not establish another entry's acceptance.
 
 ## Read the evidence by scope
 
@@ -18,6 +18,19 @@ This is a documentation inventory reviewed on December 3, 2026 (Asia/Shanghai), 
 Historical evidence keeps its original date and conditions. A dirty checkout, local runtime modification or reused authorization must be disclosed in its own record. Unchanged script hashes do not alone establish a clean release environment. Later corrections belong beside the original result, with a link to the separate retest; failed, incomplete and unavailable results remain visible.
 
 ## Public protection and compatibility records
+
+### Windows installed-version self-check and performance
+
+The [December 3 Windows verification record](windows-verification-2026-12-03.md) contains environment details, artifact hashes, observations and measurement method.
+
+| Scope | Observed result |
+| --- | --- |
+| Installed FinShield 0.11.84, Windows 11 23H2 x64, PowerShell file tools | Both `run` and `self-confine` allowed workspace writes and read-only reads, denied read-only overwrite/deletion, and denied reading an existing prepared deny fixture. Host-side content checks confirmed the result |
+| Codex CLI 0.152.0, accessible account model | Ordinary query succeeded. Protected app-server/exec attempts failed before file tools; protected login-status check returned `Access is denied. (os error 5)`. No successful complete-Agent result is claimed |
+| 0.11.85 local Inspector demo | Actual receiver JSON confirmed ordinary forwarding, Block rejection and Warn forwarding of the original synthetic resident-ID text. Scope is the local mock-model request path |
+| Defined 1 MiB startup/file workload, installed 0.11.84 | Ten measured runs per condition after one warm-up each: median 0.167455 s ordinary, 0.576099 s protected; every output matched. These are workload-specific wall times |
+
+This is installed-artifact evidence with recorded hashes, not a byte comparison against a freshly extracted release installer. Failed setup and Agent attempts are retained in the dated record. Raw captures remain local; the linked report publishes sanitized findings and their limits.
 
 ### Windows Agent protection examples
 
@@ -89,23 +102,23 @@ The December 3 macOS handoff reports that host's component measurements complete
 
 ## Performance report inventory
 
-The review covered the canonical bilingual guides, [historical editions](history.md), the public AppContainer/Git Bash experiment reports and the macOS handoff above. It found no product-overhead benchmark with a defined workload, hardware/environment, version and measurement method suitable for a current installed-release conclusion. This is a limit of the reviewed public material, not a claim that no other measurement exists.
+The review covered the canonical bilingual guides, [historical editions](history.md), the public AppContainer/Git Bash experiment reports and the macOS handoff above. The new [Windows measurement](windows-verification-2026-12-03.md#defined-local-performance-workload) defines its workload, host, versions, timing boundaries and repetitions. Earlier functional reports remain separate from that measurement.
 
 | Platform | Current installed-version performance evidence in this inventory | Existing material and its limits |
 | --- | --- | --- |
-| Windows | Not established | Child-process repeated-output and 256 KiB cases check functional completeness, not latency or throughput. The Git Bash version-query retest reports one elapsed time, not a repeated overhead benchmark. Arena protection scores do not measure performance |
+| Windows | Installed 0.11.84, defined startup/file workload | Ten measured runs per condition: median 0.167455 s ordinary and 0.576099 s protected. Earlier 256 KiB output checks, a single Bash elapsed time and Arena protection scores remain functional/security evidence, not this benchmark |
 | macOS | Not established | The handoff's timeout and bounded resource checks test controls, not comparative overhead; collect a separate host-specific benchmark |
 | Linux | Not established | No qualifying performance report identified in the reviewed material; collect a separate host-specific measurement |
 
 For a new performance report, define the workload and success condition, CPU/RAM/storage, OS, product/Agent/runtime versions, effective settings, ordinary/protected comparison conditions, measurement boundaries, warm-up and repetitions. Report startup, task duration and resource use separately, with failures and variation. Record model/network effects where applicable. Do not infer token costs or monetary budgets from process limits.
 
-Keep dated reports in the existing blog/reference structure. Add a dated report when new measurements exist; this inventory adds no benchmark number or cross-platform performance claim.
+The dated Windows record preserves the actual samples' summary and method. This inventory makes no cross-platform performance claim.
 
 ## Missing verification runs
 
 | Recipe or claim | Smallest evidence still needed | Tracking |
 | --- | --- | --- |
-| Current Windows file self-check | Select a delivered entry and actual binary/Agent versions; run allowed write, read-only read/write and denied read on owned fixtures; retain independent contents and tool errors | [#107](https://github.com/finogeeks/finsafe/issues/107), pending; no new runtime trial performed here |
+| Windows Agent compatibility beyond the measured entry | The installed 0.11.84 file and performance trials have results; the measured protected Codex task failed at authentication before tool work. Any different entry/version requires its own outcome | [Measured Windows record](windows-verification-2026-12-03.md); platform execution acceptance is tracked through the PR handoff |
 | macOS complete-Agent self-check | Preserve reported personal-CLI results; complete the file controls through an authenticated supported Agent tool, retaining actual tool output and host observations | [#110](https://github.com/finogeeks/finsafe/issues/110), component handoff available; complete Agent task unresolved |
 | Linux self-check | Run the file controls on a Linux host; verify the release's launch/configuration commands before publishing an executable recipe | [#110](https://github.com/finogeeks/finsafe/issues/110), Linux not started in the handoff |
 | Advertised destination / PII recipe | For each delivered entry, check ordinary/denied synthetic requests and actual receipt; test the advertised finding/rewrite action and protocol coverage | #107 evidence gap; platform-specific results feed from #110; host-mode defaults are not a PII recipe |

@@ -31,7 +31,7 @@ DSH 和 OpenCode Desktop 插件按[安装指南](../getting-started/install.md)�
 
 确认工具任务确实到达受保护的执行 Host／进程。界面、独立运行的浏览器或 MCP 服务可能在边界外，应分别记录范围。公开插件的[默认配置](defaults.md)不限制全部工作区外文件，host 网络也不启用目标过滤或 PII 检查。
 
-已有 Windows 证据适用于指定的较早配置，不能验证最新版本的所有入口。将操作方案称为发行版已验收步骤前，先核对[待补测试](../reference/verification.md#待补验证)。
+[12 月 3 日 Windows 记录](../reference/windows-verification-2026-12-03.md)说明了已安装 0.11.84 的文件检查，以及独立的 0.11.85 Inspector 演示，也保留了受保护 Codex 在工具执行前鉴权失败的结果。解读时按记录中的版本和入口条件判断，不能推广到所有 Windows 接入。
 
 ### macOS
 
