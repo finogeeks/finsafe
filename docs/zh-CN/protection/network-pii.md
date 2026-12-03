@@ -36,6 +36,57 @@ finsafe demo inspector
 
 需要缩小外发范围时，先列出业务必需的模型、代码仓库和 API 目的地，再通过所用产品已支持的入口配置，分别测试允许目标与范围外目标。保留已有更严格的范围，不直接用 `"*.*"` 覆盖。Linux／macOS 等 CLI 的旧版策略示例使用另一种格式，不能直接贴进 Windows Candidate。
 
+## 可选 HTTP 请求规则（尚未发布）
+
+`network.request_rules` 用于限制 HTTP 方法和请求正文大小，与 PII 独立。
+该功能仍在开发中，示例不表示已安装版本接受这些字段。应用前请核对对应版本的
+发布说明。不配置该对象时保持现有流量和 TLS 处理，不自动限制为 GET/HEAD，也不自动开启 TLS 解密。
+
+下面是 Windows 来源 YAML 的片段：默认允许不带正文的 GET/HEAD；一个精确 API
+目标允许所有受支持的 HTTP 方法，请求负载最多 1 MiB。替换示例域名，再通过现有
+配置与授权流程应用。
+
+```yaml
+network:
+  mode: proxy
+  tls_terminate: true
+  endpoints: ["docs.example.com", "api.example.com"]
+  denied_hosts: ["blocked.example.com"]
+  denied_ip_cidrs: ["10.0.0.0/8"]
+  request_rules:
+    protocols: [http, https]
+    default:
+      methods: [GET, HEAD]
+      max_body_bytes: 0
+    targets:
+      - target: https://api.example.com:443
+        methods: all
+        max_body_bytes: 1048576
+```
+
+目标规则仅替换默认的方法和正文上限，不能覆盖目标黑名单、已有请求禁止、内容控制
+或资源上限。将目标写入规则不会自动把它加入 `endpoints`。包括 LLM 在内的任何服务
+都使用同一规则，没有服务会自动获得访问许可。
+
+目标按协议、规范化主机和端口精确匹配；HTTP 和 HTTPS 省略端口时分别使用 80 和 443。
+重复的等价目标会导致配置错误。目标不接受通配符或 URL 路径。删除目标规则后恢复
+默认规则；空的方法或协议列表会禁止对应范围。正文上限统计去除传输分块、内容解码
+前的负载字节；`0` 表示禁止正文。上限不能超过 16 MiB，也不能提高已有保护上限。
+
+明文 HTTP 不需要 TLS 解密。HTTPS 检查使用现有 TLS Inspector 及证书信任；实际 TLS
+或 HTTP 处理失败时不能改为透传放行。`all` 仅表示受支持的 HTTP 方法，不表示允许
+任意 CONNECT 隧道、Upgrade/WebSocket、SSH、UDP 或 HTTP/3。
+
+Linux/macOS 高层策略 YAML 也把同一对象放在 `network` 下，与该格式的 `allowlist`、
+`denied_hosts` 和 `denied_ip_cidrs` 并列。上面的 Windows 片段不适用于底层 wrapper
+策略。Unix 首期请求规则覆盖 HTTP 正向代理和经过检查的 HTTPS CONNECT；SOCKS 和
+透明转接入口会明确拒绝这些规则。macOS 原生环境和 Windows 安装后路由仍需单独验收。
+Windows 本地回环中继保持现有覆盖限制。
+
+启用请求规则不会启用 PII/DLP 检测器或原文留存。文件和内容控制保留各自配置与处理
+结果。允许的 URL、查询参数、请求头和提交内容仍可能携带数据；方法限制不等于所有
+远端服务只读，也不表示能阻止所有数据外发。
+
 ## PII 实际检查什么
 
 PII 是个人身份信息。在公开插件协议中，FinShield 先从实际拦截的出站模型 API 请求中选择当前输入文本，再交给检测器；插件不接收任意完整硬盘或全部会话。

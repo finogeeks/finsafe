@@ -36,6 +36,67 @@ This guide does not claim a built-in category list of all dangerous websites, fi
 
 To narrow outbound scope, first list required model, repository and API destinations. Configure them through an entry supported by your product, then test both permitted and out-of-scope destinations. Preserve existing narrower rules rather than replacing them with `"*.*"`. Older CLI policy examples for Linux / macOS and other routes use a different format; do not paste them directly into a Windows Candidate.
 
+## Optional HTTP request rules (not yet released)
+
+`network.request_rules` limits HTTP methods and request-body size independently
+of PII. This feature is under development; the example does not mean an installed
+release accepts these fields. Check the applicable release notes before applying
+it. Omitting the object preserves existing traffic and TLS handling. There is
+no automatic GET/HEAD restriction or TLS decryption.
+
+This Windows authoring-YAML fragment permits default GET/HEAD requests with no
+body. One exact API origin permits all supported HTTP methods and up to 1 MiB
+of request payload. Replace the example hosts and use the existing configuration
+and authorization workflow.
+
+```yaml
+network:
+  mode: proxy
+  tls_terminate: true
+  endpoints: ["docs.example.com", "api.example.com"]
+  denied_hosts: ["blocked.example.com"]
+  denied_ip_cidrs: ["10.0.0.0/8"]
+  request_rules:
+    protocols: [http, https]
+    default:
+      methods: [GET, HEAD]
+      max_body_bytes: 0
+    targets:
+      - target: https://api.example.com:443
+        methods: all
+        max_body_bytes: 1048576
+```
+
+A target replaces only the default methods and body limit. It cannot override
+a destination blacklist, an existing request deny, content controls or resource
+limits. Listing a target does not add it to `endpoints`. Any service, including
+an LLM service, uses the same rules and gets no automatic access.
+
+Targets match exact scheme, canonical host and port; omitted ports mean 80 for
+HTTP and 443 for HTTPS. Equivalent duplicate origins reject. Target entries do
+not accept wildcards or URL paths. Removing an entry restores the default.
+An empty method or protocol list denies that scope. Body limits count payload
+bytes after transfer framing and before content decoding; zero forbids a body.
+A limit cannot exceed 16 MiB or raise an existing protection limit.
+
+Plain HTTP needs no TLS decryption. HTTPS checks use the existing TLS Inspector
+and certificate trust. Actual TLS/HTTP failures cannot fall back to opaque
+forwarding. `all` permits supported HTTP methods, not arbitrary CONNECT tunnels,
+Upgrade/WebSocket, SSH, UDP or HTTP/3.
+
+Linux/macOS high-level policy YAML places the same object under `network`,
+alongside that format's `allowlist`, `denied_hosts` and `denied_ip_cidrs`.
+The Windows fragment is not a lower-level wrapper policy. Initial Unix request
+rules cover HTTP forward-proxy and inspected HTTPS CONNECT; SOCKS and transparent
+handoff reject these rules as unsupported. Native macOS and installed Windows
+routing still require separate acceptance. Windows loopback relays retain their
+existing coverage limits.
+
+Enabling these rules does not enable PII/DLP detectors or retention. File and
+content controls retain their separate settings and results. Allowed URL/query/
+header values and submissions can still carry data; method restrictions do not
+establish universal remote read-only access or prevention of all exfiltration.
+
 ## What PII inspection covers
 
 PII means personally identifiable information. Under the public plugin protocol, FinShield first selects current input text from an actual intercepted outbound model API request, then supplies it to the detector. The plugin does not receive an arbitrary whole disk or every conversation.
