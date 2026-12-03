@@ -82,6 +82,24 @@ invalid peer certificate: UnknownIssuer
 
 这些时间只适用于这台 Mac 上的该启动和文件负载。不测量模型延迟、检测准确率或 token 成本，也不能代表 Linux 或 Windows 性能。
 
+## 配置生效
+
+同一主机、同一发布包和可执行文件上的后续试验测量：保存 wrapper YAML 后何时生效。修改入口是传给 `finsafe --policy` 的文件。0.11.48 的 `finsafe --help` 没有 macOS 应用／热加载命令；`prepare` 仅用于 Windows。夹具是 `/tmp` 之外的自有目录。`fallback_used=false`。
+
+| 步骤 | 观察 |
+| --- | --- |
+| `run` 下目标可写 | 源文件读取、工作区写入和目标写入完成（inner 0）。digest `61dff4ee17ce6421d329c583e278ca6172c136c7b6123a2dc5c88330121bd8e0` |
+| 保存同一文件，保留旧 `run` | 只把目标路径改为 `read_only_paths` 后，已运行进程仍能写入（inner 0） |
+| 用该文件重新 `run` | digest `77d0972cc8d143bf8a0ebf92f73ed8f44919ca219cdee08b7c942489efbfbfb5`。目标可读。目标写入失败，错误为 `Operation not permitted`；原始标记 SHA-256 未变。工作区仍可写 |
+| 未声明的已有夹具 | 策略未列出该路径时，`cat` 失败，错误为 `Operation not permitted` |
+| 隔离的无效 YAML | wrapper 退出码 2，`YAML syntax error: did not find expected ',' or ']'`。没有子进程文件。用上一份有效策略重新启动后恢复 |
+| 单独的 `self-confine` | 可写启动写入了目标（digest `fd81937f…`）。新的只读启动拒绝写入，错误为 `Operation not permitted`（digest `546599f1…`），读取仍成功 |
+| Codex 0.152.0 host-network `run` | digest 与 shell `run` 两次一致。可写策略：Agent 写入 `FINSHIELD102-R1-OK` 和 `FINSHIELD102-TARGET-OK`。只读新启动：Agent `cat` 成功；`printf … > marker.txt` 退出码 1 且报 `Operation not permitted`；工作区文件 `FINSHIELD102-RO-WS-OK`；主机侧标记未变 |
+
+Codex 使用其文档中的 `--dangerously-bypass-approvals-and-sandbox`，使工具在 FinShield 下执行。这不是 FinShield 设置。这条 host-network 路径没有操作系统／FinShield 授权提示，也没有内容审批界面。未重跑 `finsafe codex` privacy-guard。Hermes 仍未登录。测试子进程已退出；无残留 wrapper。
+
+读者步骤见[配置生效](../protection/configuration.md#macos-与-linux-个人-cli)。
+
 ## 证据与清理
 
 本页公布经过处理的结果、版本、方法和限制。原始信封、工具流、计时样本和夹具哈希留在操作者本地。一次性标记文件在最终主机核对后删除。测试子进程自行退出或由运行器停止。策略、凭据和全局安全设置未改。

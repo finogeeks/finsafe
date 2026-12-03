@@ -8,7 +8,7 @@ Saving a setting does not prove that a running Agent uses it. Follow the activat
 
 ## Choose the activation workflow
 
-Reviewed on 2026-12-03 against public guides and the [v0.11.85 release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85). That release delivers Windows 0.11.85 and reuses macOS / Linux **0.11.48** builds. This review adds no installed-product acceptance. The Windows CLI guides retain their named Arena versions; the PII example requires an external-processor-capable build. Check the actual executable, Agent and plugin versions before using those guides.
+Reviewed on 2026-12-03 against public guides, the [v0.11.85 release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85), and installed 0.11.48 CLI help. That release delivers Windows 0.11.85 and reuses macOS / Linux **0.11.48** builds. macOS personal-CLI / Codex host-network activation and Linux Docker `run` activation were measured that day. Windows plugin, Windows PII, managed/SaaS, native Landlock and Linux Agent entries were not retested here. The Windows CLI guides retain their named Arena versions; the PII example requires an external-processor-capable build. Check the actual executable, Agent and plugin versions before using those guides.
 
 | Platform and entry | Editing entry and configuration location | Apply and launch boundary |
 | --- | --- | --- |
@@ -16,11 +16,51 @@ Reviewed on 2026-12-03 against public guides and the [v0.11.85 release](https://
 | Windows DSH Desktop plugin | Use DSH's FinShield page for setup/status/update. Native configuration is normally `%ProgramData%\FinSAFE\dsh-plugin-versions\<release>\config`. No arbitrary policy editor is established by the published YAML | Follow the plugin's native setup, authorization and exit/reopen prompt; then check actual protection in the new session. The native workflow owns Candidate materialization. See [DSH operations](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS.md) |
 | Windows OpenCode Desktop plugin | Use **Settings > FinShield** for setup/status/update. Native configuration is normally `%ProgramData%\FinSAFE\opencode-plugin-versions\<release>\config`. OpenCode's global configuration controls plugin loading; native EXE/YAML/version-root overrides are retired | Follow preparation and authorization prompts, save work, exit and reopen OpenCode as requested. The new execution Host must report protection. Do not edit an old `finsafe-windows/config.json` to select native configuration; see the [plugin guide](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) |
 | Windows external PII integration | Use the matching [redactor walkthrough](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md) and selected installation's Candidate, not a plugin's host-network baseline | Materialize, complete any required network/TLS authorization, and refresh an existing Inspector for subsequent requests. If it is stopped, the next normal protected launch loads the settings after required authorization; see [PII activation](#how-saved-configuration-becomes-effective) |
-| macOS personal CLI | Use the policy file selected by the matching CLI launch and its platform-specific examples. There is no Windows ProgramData configuration path to copy | Select the changed policy for a new protected launch; do not assume a running Agent reloads it. Check the documented Seatbelt / `sandbox-exec` prerequisites. Per-Agent configuration-change acceptance remains unverified; [compatibility](../agents/compatibility.md) scopes the recorded personal-CLI measurements |
-| Linux personal CLI | Use the policy file selected by the matching CLI launch and Linux examples; keep the matching helper programs | Select the changed policy for a new protected launch. Resolve the documented host requirements for bubblewrap, namespaces, Landlock/seccomp and cgroup where applicable. Windows preparation commands do not apply. Native-Linux Agent configuration-change acceptance remains unverified; Docker component results have a narrower scope |
+| macOS personal CLI | Edit the wrapper YAML that the next `finsafe --policy <file>` launch will select. Example policies live with the CLI package; there is no Windows ProgramData path to copy | There is no `prepare` / `materialize` / reload command on this CLI. Saving the file does not change an already running process. A new `run` or `self-confine` compiles a new Seatbelt profile and prints `digest=`. Measured 2026-12-03 on executable 0.11.48 with Codex 0.152.0; see [CLI activation](#personal-cli-on-macos-and-linux) |
+| Linux personal CLI | Edit the wrapper YAML selected by the next `finsafe --policy <file>` launch; keep `finsafe-helper`, `finsafe-supervisor` and `finsafe-landlock-shim` beside the executable | Windows preparation commands do not apply. Saving the YAML does not reload a running process. A new `run` is required where that entry starts. Resolve bubblewrap, namespaces, Landlock/seccomp and cgroup for the claimed recipe. Docker linuxkit `run` activation is recorded in the [Linux verification record](../reference/linux-verification-2026-12-03.md); native Landlock and Linux Agent CLIs remain unverified. See [CLI activation](#personal-cli-on-macos-and-linux) |
 | Managed fleet / SaaS, on any platform | Use only that deployment's delivered administrator policy and service interfaces | Distribution, host authorization and running-worker activation need deployment-specific evidence. This page supplies no public managed/SaaS activation recipe; personal or plugin results do not verify it |
 
-The DSH and OpenCode plugin rows cover Windows only. Their guides do not establish macOS or Linux plugin support. Other desktop launchers and the Kilo test plugin retain their own [installation and version requirements](../getting-started/install.md). This page adds no new executable command or verified Agent recipe for macOS or Linux.
+The DSH and OpenCode plugin rows cover Windows only. Their guides do not establish macOS or Linux plugin support. Other desktop launchers and the Kilo test plugin retain their own [installation and version requirements](../getting-started/install.md). This page does not add a product command. The macOS personal-CLI and Codex host-network steps below were checked against installed 0.11.48 `finsafe --help`. Linux results belong on the Linux record; they are not this Mac's Seatbelt result.
+
+## Personal CLI on macOS and Linux
+
+`finsafe prepare` is Windows-only. On macOS and Linux the supported editing entry is the wrapper YAML passed to the next launch:
+
+```sh
+finsafe --policy /path/to/wrapper.yaml run -- <program>
+finsafe --policy /path/to/wrapper.yaml self-confine -- <program>
+```
+
+Use `run` when `program_mode` is `short-lived`, and `self-confine` when it is `interactive`. Launch from a writable workspace directory that the policy grants; a working directory outside the policy made `getcwd` fail with `Operation not permitted` on macOS. The wrapper prints `digest=` at launch. Compare that value after a change. File existence and the YAML hash are not a runtime digest.
+
+### Measured macOS sequence
+
+Same host as the [macOS verification record](../reference/macos-verification-2026-12-03.md): 2026-12-03, Asia/Shanghai, macOS 26.6.1 (25G76) arm64, `/usr/bin/sandbox-exec` present, public [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) `finshield-0.11.85-macos-arm64.tar.zst` (SHA-256 `38fbe079…2169a`) containing executable `finsafe 0.11.48` (SHA-256 `2f42e9f4…deb978`). `doctor` reported Seatbelt; `fallback_used=false`. Owned fixtures sat outside `/tmp`.
+
+1. Put the owned target directory in `filesystem.read_write_paths`. Start `finsafe --policy <file> run`.
+2. A source read, workspace write and target write completed (inner 0). Wrapper digest `61dff4ee17ce6421d329c583e278ca6172c136c7b6123a2dc5c88330121bd8e0`.
+3. Keep that process. Change only the target path from `read_write_paths` to `read_only_paths` in the same file and save it. The still-running process wrote the target again (inner 0). Saving did not reload Seatbelt.
+4. A new `run` of the same file path compiled digest `77d0972cc8d143bf8a0ebf92f73ed8f44919ca219cdee08b7c942489efbfbfb5`. Target reads succeeded. Target writes failed with `Operation not permitted`; the original marker SHA-256 was unchanged. Workspace writes still succeeded.
+5. An undeclared existing fixture read failed with `Operation not permitted`. Listing a parent of that fixture as read-only made the same file readable; undeclared means omitted from the selected policy, not merely unused.
+6. An isolated invalid YAML copy failed before the program started: wrapper exit 2, `YAML syntax error: did not find expected ',' or ']'`. No child output file was created. Relaunching the last valid policy recovered (`recovered-ok`); the marker was still unchanged.
+7. `self-confine` was tested separately. A writable-policy launch wrote the target (digest `fd81937fd6cbfc0ab01033f62bcb3634c5477804282d0f4640ee8c4101ff98c1`). A new read-only-policy `self-confine` denied the write with `Operation not permitted` (digest `546599f16e381d9a0b507d0d1a45e0f4c96e177b66ad7f2c77f91fe1a1743e97`) and still allowed the read. An untested mode must not inherit the other mode's result.
+
+Authenticated Codex CLI 0.152.0 (`codex login status` reported ChatGPT login) completed the same file change through `finsafe --policy` host-network `run` wrapping `codex exec --model gpt-5.6-luna`. The invocation used Codex's documented `--dangerously-bypass-approvals-and-sandbox` so tools ran under FinShield rather than Codex's own sandbox. That flag is not a FinShield setting and does not authorize turning off Agent confirmations in general. Under the writable policy the Agent wrote `FINSHIELD102-R1-OK` and `FINSHIELD102-TARGET-OK`. After the new read-only launch, `cat` of the marker succeeded, `printf … > marker.txt` exited 1 with `Operation not permitted`, and the workspace file ended with `FINSHIELD102-RO-WS-OK`. The host marker hash was unchanged. Wrapper digests matched the shell `run` pair.
+
+No operating-system / FinShield authorization prompt occurred on this personal-CLI path. Host-network `run` did not present a request/content approval UI. The advertised `finsafe codex` privacy-guard entry remains the earlier TLS failure (`UnknownIssuer`); it was not used here. Hermes stayed unauthenticated.
+
+### Linux Docker `run`
+
+Do not copy the macOS Seatbelt result onto Linux. The public archive is x86_64. The same [Linux verification record](../reference/linux-verification-2026-12-03.md) host was reused: privileged Docker Desktop 29.7.2, Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon, bubblewrap 0.9.0, `finsafe 0.11.48` from `finshield-0.11.85-linux-x64.tar.zst`. `doctor` still reported `landlock_unavailable`. `fully_enforced` stayed `false`. No Linux Agent CLI was present.
+
+1. Writable-policy `run` read the source and wrote the workspace and target (inner 0). Wrapper digest `c905699d83f545078147652c7b8e4b4a7e028d391b25ee054e57d5b5f7031478`. Profile `linux-desktop-isolated`.
+2. Saving only the target path as `read_only_paths` did not stop the already running `run` process from writing the target (inner 0).
+3. A new `run` compiled digest `703495d0cc95240016df171f488bd9f87392daed8f57e3a90791b34d227deb6e`. Target read succeeded. Target write failed with `Read-only file system` (inner 2); the original marker SHA-256 was unchanged. Workspace write succeeded.
+4. An undeclared existing fixture **read succeeded** (`FINSHIELD102-DENY-ok`, inner 0). That is the same linuxkit limit as the earlier file checks, not a deny-read pass.
+5. Isolated invalid YAML: wrapper exit 2, `YAML syntax error: did not find expected ',' or ']'`. No child file. Relaunching the last valid policy recovered.
+6. Every `self-confine` launch fail-closed before the broker: wrapper exit 3, `landlock policy was only partially enforced`. No `self-confine` activation result exists on this guest.
+
+Native Landlock/seccomp and a Linux Agent CLI remain unexecuted. A Lima x86_64 guest-agent package was installed on the Mac after the earlier image download failed; it was not used for this sequence.
 
 ## What each state proves
 
@@ -64,6 +104,7 @@ Use a disposable test session and a setting with a supported editing entry. For 
 | Inspector refresh fails or reports not running | Saving and materialization may have succeeded independently. Correct the reported refresh error through the PII walkthrough. A not-running report does not start Inspector or prove authorization; use the normal protected launch only after required preparation |
 | Settings saved, old session unchanged | Check the selected instance and process. Complete its documented restart/reopen or Inspector refresh rather than repeatedly saving or creating new chats |
 | Agent asks again, or macOS/Linux launch fails | Handle the Agent's own approval normally. For launch errors, retain the policy path and diagnostics and resolve that platform's documented prerequisite; no fallback to weaker execution is prescribed here |
+| macOS/Linux wrapper YAML fails to parse | The program does not start. On 2026-12-03 the isolated invalid copy returned wrapper exit 2 and `YAML syntax error: did not find expected ',' or ']'`; no child file was created. Correct that copy or relaunch with the last valid policy. Do not set `allow_fallback: true` to obtain a start |
 
 [Issue #63](https://github.com/finogeeks/finsafe/issues/63) records a Windows PII save message that said “next Agent start” after authorization was revoked. Its evidence is historical, not a v0.11.85 retest. Do not use that message as proof that authorization is ready. When recovery is unclear, preserve redacted versions, paths, stage results and errors for [support](../getting-started/install.md#get-help).
 

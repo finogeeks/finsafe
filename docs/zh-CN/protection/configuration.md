@@ -8,7 +8,7 @@
 
 ## 选择生效流程
 
-本页于 2026-12-03 核对公开指南及 [v0.11.85 发布说明](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85)。该版本交付 Windows 0.11.85，macOS／Linux 复用 **0.11.48** 构建。本次文档核对没有新增安装版产品验收。Windows CLI 指南仍保留其 Arena 版本范围；PII 示例要求支持外部检测器的构建。使用这些指南前，核对实际程序、Agent 和插件版本。
+本页于 2026-12-03 核对公开指南、[v0.11.85 发布说明](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) 以及已安装 0.11.48 CLI 帮助。该版本交付 Windows 0.11.85，macOS／Linux 复用 **0.11.48** 构建。当天实测了 macOS 个人 CLI／Codex host-network 生效，以及 Linux Docker `run` 生效。Windows 插件、Windows PII、托管／SaaS、原生 Landlock 和 Linux Agent 入口未在此复测。Windows CLI 指南仍保留其 Arena 版本范围；PII 示例要求支持外部检测器的构建。使用这些指南前，核对实际程序、Agent 和插件版本。
 
 | 平台与入口 | 修改入口与配置位置 | 应用与启动边界 |
 | --- | --- | --- |
@@ -16,11 +16,51 @@
 | Windows DSH Desktop 插件 | 在 DSH 的 FinShield 页面安装、查看状态和更新。原生配置通常位于 `%ProgramData%\FinSAFE\dsh-plugin-versions\<release>\config`。公开 YAML 不表示提供任意策略编辑器 | 按插件提示完成原生安装、授权及退出重开，再检查新会话的实际保护状态。Candidate 物化由原生流程负责。见 [DSH 运行说明](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS.md) |
 | Windows OpenCode Desktop 插件 | 在 **Settings > FinShield** 安装、查看状态和更新。原生配置通常位于 `%ProgramData%\FinSAFE\opencode-plugin-versions\<release>\config`。OpenCode 全局配置控制插件加载；手动覆盖原生 EXE、YAML 和版本根目录的入口已停用 | 按提示完成准备与授权，保存工作，按要求退出并重开 OpenCode；新执行 Host 必须显示实际受保护。不通过旧 `finsafe-windows/config.json` 选择原生配置。见[插件指南](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) |
 | Windows 外部 PII 集成 | 使用匹配版本的[脱敏示例接入](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md)及所选安装的 Candidate，不覆盖插件的 host 网络基线 | 物化配置，完成必要的网络／TLS 授权，再刷新已有 Inspector，使后续请求采用新内容设置。若 Inspector 未运行，完成必要授权后的下一次正常受保护启动会加载配置。见 [PII 生效步骤](#保存之后怎样生效) |
-| macOS 个人 CLI | 使用对应 CLI 启动时选择的策略文件及该平台示例；不复制 Windows ProgramData 配置路径 | 在新的受保护启动中选择修改后的策略，不假定运行中的 Agent 会重新加载。检查文档要求的 Seatbelt／`sandbox-exec` 条件。各 Agent 的配置变更验收仍未验证；已有个人 CLI 测量的范围见[兼容矩阵](../agents/compatibility.md) |
-| Linux 个人 CLI | 使用对应 CLI 启动时选择的策略文件及 Linux 示例，保留匹配的辅助程序 | 在新的受保护启动中选择修改后的策略。按所用功能满足 bubblewrap、namespace、Landlock／seccomp、cgroup 等宿主条件。不使用 Windows 准备命令。原生 Linux 上的 Agent 配置变更验收仍未验证；Docker 组件结果范围更窄 |
+| macOS 个人 CLI | 编辑下一次 `finsafe --policy <file>` 将选择的 wrapper YAML。示例策略随 CLI 包提供；不复制 Windows ProgramData 路径 | 此 CLI 没有 `prepare`／`materialize`／热加载命令。保存文件不会改变已经运行的进程。新的 `run` 或 `self-confine` 会编译新的 Seatbelt 配置并打印 `digest=`。2026-12-03 在可执行文件 0.11.48 与 Codex 0.152.0 上实测；见 [CLI 生效](#macos-与-linux-个人-cli) |
+| Linux 个人 CLI | 编辑下一次 `finsafe --policy <file>` 将选择的 wrapper YAML；把 `finsafe-helper`、`finsafe-supervisor` 和 `finsafe-landlock-shim` 与主程序放在一起 | 不使用 Windows 准备命令。保存 YAML 不会让运行中的进程重新加载。需要新的 `run` 才能让该入口采用变更。按所用配方满足 bubblewrap、namespace、Landlock／seccomp、cgroup。Docker linuxkit 上的 `run` 生效记录见 [Linux 验证记录](../reference/linux-verification-2026-12-03.md)；原生 Landlock 与 Linux Agent CLI 仍未验证。见 [CLI 生效](#macos-与-linux-个人-cli) |
 | 各平台托管终端／SaaS | 只使用该部署交付的管理员策略与服务接口 | 策略分发、宿主授权与运行 worker 的生效需要部署专属证据。本页不提供公开托管／SaaS 生效配方；个人版或插件结果不能验证这些部署 |
 
-DSH 与 OpenCode 插件两行仅适用于 Windows，相关指南不证明插件支持 macOS 或 Linux。其他桌面入口及 Kilo 测试插件仍按各自的[安装和版本要求](../getting-started/install.md)操作。本页没有新增可执行命令或已验证的 macOS、Linux Agent 配方。
+DSH 与 OpenCode 插件两行仅适用于 Windows，相关指南不证明插件支持 macOS 或 Linux。其他桌面入口及 Kilo 测试插件仍按各自的[安装和版本要求](../getting-started/install.md)操作。本页没有新增产品命令。下面的 macOS 个人 CLI 与 Codex host-network 步骤已对照已安装 0.11.48 的 `finsafe --help`。Linux 结果写在 Linux 记录中，不能当作这台 Mac 的 Seatbelt 结果。
+
+## macOS 与 Linux 个人 CLI
+
+`finsafe prepare` 仅用于 Windows。在 macOS 和 Linux 上，受支持的修改入口是下一次启动所选择的 wrapper YAML：
+
+```sh
+finsafe --policy /path/to/wrapper.yaml run -- <program>
+finsafe --policy /path/to/wrapper.yaml self-confine -- <program>
+```
+
+`program_mode: short-lived` 对应 `run`，`interactive` 对应 `self-confine`。从策略允许写入的工作目录启动；工作目录不在策略内时，macOS 上 `getcwd` 会返回 `Operation not permitted`。wrapper 在启动时打印 `digest=`。变更后比较该值。文件存在和 YAML 哈希都不是运行时摘要。
+
+### 已测的 macOS 序列
+
+与 [macOS 验证记录](../reference/macos-verification-2026-12-03.md) 同一主机：2026-12-03，Asia/Shanghai，macOS 26.6.1（25G76）arm64，`/usr/bin/sandbox-exec` 存在，公开 [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) 包 `finshield-0.11.85-macos-arm64.tar.zst`（SHA-256 `38fbe079…2169a`）内为可执行文件 `finsafe 0.11.48`（SHA-256 `2f42e9f4…deb978`）。`doctor` 报告 Seatbelt；`fallback_used=false`。自有夹具不放在 `/tmp`。
+
+1. 把自有目标目录写入 `filesystem.read_write_paths`，启动 `finsafe --policy <file> run`。
+2. 源文件读取、工作区写入和目标写入均完成（inner 0）。wrapper digest 为 `61dff4ee17ce6421d329c583e278ca6172c136c7b6123a2dc5c88330121bd8e0`。
+3. 保留该进程。只把目标路径从 `read_write_paths` 改为 `read_only_paths` 并保存。仍在运行的进程再次写入了目标（inner 0）。保存没有重新加载 Seatbelt。
+4. 用同一文件路径重新 `run`，digest 为 `77d0972cc8d143bf8a0ebf92f73ed8f44919ca219cdee08b7c942489efbfbfb5`。目标可读。目标写入失败，错误为 `Operation not permitted`；原始标记的 SHA-256 未变。工作区仍可写。
+5. 读取未声明的已有夹具失败，错误为 `Operation not permitted`。若把该夹具的父目录列为只读，同一文件可读；“未声明”是指所选策略未列出该路径，而不是仅仅未使用。
+6. 一份隔离的无效 YAML 在程序启动前失败：wrapper 退出码 2，`YAML syntax error: did not find expected ',' or ']'`。没有子进程输出文件。用上一份有效策略重新启动后恢复（`recovered-ok`）；标记仍未变。
+7. `self-confine` 另行测试。可写策略启动写入了目标（digest `fd81937fd6cbfc0ab01033f62bcb3634c5477804282d0f4640ee8c4101ff98c1`）。新的只读策略 `self-confine` 拒绝写入，错误为 `Operation not permitted`（digest `546599f16e381d9a0b507d0d1a45e0f4c96e177b66ad7f2c77f91fe1a1743e97`），读取仍成功。未测试的模式不得沿用另一模式的结果。
+
+已登录的 Codex CLI 0.152.0（`codex login status` 报告 ChatGPT 登录）通过 `finsafe --policy` host-network `run` 包装 `codex exec --model gpt-5.6-luna`，完成了同一文件变更。调用使用了 Codex 文档中的 `--dangerously-bypass-approvals-and-sandbox`，使工具在 FinShield 边界内执行，而不是 Codex 自带沙箱。该标志不是 FinShield 设置，也不表示可以普遍关闭 Agent 确认。可写策略下 Agent 写入了 `FINSHIELD102-R1-OK` 和 `FINSHIELD102-TARGET-OK`。只读策略新启动后，`cat` 标记成功，`printf … > marker.txt` 退出码 1 且报 `Operation not permitted`，工作区文件以 `FINSHIELD102-RO-WS-OK` 结尾。主机侧标记哈希未变。wrapper digest 与 shell `run` 两次启动一致。
+
+这条个人 CLI 路径没有出现操作系统／FinShield 授权提示。host-network `run` 没有出现请求／内容审批界面。公开的 `finsafe codex` privacy-guard 入口仍是此前的 TLS 失败（`UnknownIssuer`），本次未使用。Hermes 仍未登录。
+
+### Linux Docker `run`
+
+不要把 macOS Seatbelt 结果抄到 Linux。公开包是 x86_64。复用 [Linux 验证记录](../reference/linux-verification-2026-12-03.md) 的同一宿主：特权 Docker Desktop 29.7.2，Ubuntu 24.04.5，内核 7.0.12-linuxkit，Apple Silicon 上的 linux/amd64，bubblewrap 0.9.0，`finshield-0.11.85-linux-x64.tar.zst` 中的 `finsafe 0.11.48`。`doctor` 仍报告 `landlock_unavailable`。`fully_enforced` 仍为 `false`。客体内没有 Linux Agent CLI。
+
+1. 可写策略 `run` 读取源文件并写入工作区和目标（inner 0）。wrapper digest `c905699d83f545078147652c7b8e4b4a7e028d391b25ee054e57d5b5f7031478`。配置为 `linux-desktop-isolated`。
+2. 只把目标路径保存为 `read_only_paths` 后，已运行的 `run` 仍能写入目标（inner 0）。
+3. 新的 `run` 编译 digest `703495d0cc95240016df171f488bd9f87392daed8f57e3a90791b34d227deb6e`。目标可读。目标写入失败，错误为 `Read-only file system`（inner 2）；原始标记 SHA-256 未变。工作区仍可写。
+4. 未声明的已有夹具**读取成功**（`FINSHIELD102-DENY-ok`，inner 0）。这与此前文件检查相同，是 linuxkit 限制，不是 deny-read 通过。
+5. 隔离的无效 YAML：wrapper 退出码 2，`YAML syntax error: did not find expected ',' or ']'`。没有子进程文件。用上一份有效策略重新启动后恢复。
+6. 每一次 `self-confine` 都在 broker 之前 fail-closed：wrapper 退出码 3，`landlock policy was only partially enforced`。此客体内没有 `self-confine` 生效结果。
+
+原生 Landlock／seccomp 和 Linux Agent CLI 仍未执行。此前 Lima 镜像下载失败后，这台 Mac 安装了 Lima x86_64 guest-agent 包，但本次序列未使用它。
 
 ## 每个状态能证明什么
 
@@ -64,6 +104,7 @@ FinShield 授权与 Agent 自身的确认是两个决定。配置好沙箱后，
 | Inspector 刷新失败或报告未运行 | 保存、物化可能已分别成功。按 PII 示例处理实际刷新错误。“未运行”不会启动 Inspector，也不证明已授权；完成必要准备后再走正常受保护启动 |
 | 设置已保存，旧会话没有改变 | 检查所选实例和进程，完成对应的重启／退出重开或 Inspector 刷新，不靠反复保存或新建聊天使其生效 |
 | Agent 再次确认，或 macOS／Linux 启动失败 | 正常处理 Agent 自身审批。启动错误保留策略路径与诊断，解决该平台文档要求的前置条件；本页不提供减弱约束的回退方式 |
+| macOS／Linux wrapper YAML 无法解析 | 程序不会启动。2026-12-03 隔离的无效副本返回 wrapper 退出码 2 和 `YAML syntax error: did not find expected ',' or ']'`；没有子进程文件。修正该副本，或用上一份有效策略重新启动。不要把 `allow_fallback: true` 当作启动手段 |
 
 [Issue #63](https://github.com/finogeeks/finsafe/issues/63) 记录了 Windows 撤销授权后保存 PII，仍提示“下次启动智能体时生效”的问题。其证据来自历史版本，没有完成 v0.11.85 复测。不要据此提示认定授权已就绪。无法确定恢复步骤时，保留脱敏后的版本、路径、各阶段结果与错误以便[求助](../getting-started/install.md#获取帮助)。
 
