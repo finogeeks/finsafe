@@ -4,6 +4,10 @@
 
 This page explains DSH and OpenCode Windows plugin defaults from the public FinSAFE configurations checked on 2026-11-26. It describes bundled configuration, not a substitute for your installed version's effective settings and actual authorization.
 
+For the dated **0.11.85** configuration snapshot and separate macOS/Linux results, use the [platform evidence table](README.md#compare-protection-by-platform). This page's original November 26 baseline is not a new installed-0.11.85 test. Follow [configuration activation](configuration.md) to distinguish saved settings, effective policy, authorization and the running process; then use [owned-fixture checks](verify.md). Unsupported editing entries and unverified combinations stay subject to their guide's limits.
+
+To see how these defaults affect a task, follow the [execution map](../architecture/README.md#execution-boundaries) and [data/credential map](../architecture/README.md#data-flows). A path denial, an outbound content decision and remote-service authorization happen at different boundaries.
+
 ## Which processes are protected
 
 The DSH and OpenCode plugins protect their Agent execution Host and the relevant controlled execution paths. Desktop Main, ordinary updaters and other applications do not all enter the same sandbox. Installation, completed authorization, a required reopen, and actual current-process protection are different states.
