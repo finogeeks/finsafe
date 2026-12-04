@@ -50,7 +50,15 @@ finsafe --policy /absolute/path/interactive.yaml self-confine -- /absolute/path/
 
 `run` 要求 `program_mode: short-lived`；`self-confine` 要求 `interactive` 和宿主支持。macOS 使用新编译的 Seatbelt 配置。Linux `self-confine` 在已有记录中的公共 x64 客户机上未启动。Windows Candidate／Effective 与准备命令不适用于这个 wrapper 流程。见[配置生效](../protection/configuration.md#macos-与-linux-个人-cli)和[文件访问检查](../protection/file-access.md)。
 
-成功的 macOS Codex 记录使用显式 host 网络 wrapper、已登录 CLI 和账号可用模型。它不证明隐私检查、`finsafe codex` 快捷入口、所有审批配置或其他 Agent 账号可用。复现那条具体流程时，查阅[带日期结果](../reference/macos-verification-2026-12-03.md)。
+[12 月 3 日 macOS 记录](../reference/macos-verification-2026-12-03.md)明确了下列前提和失败。测试受保护任务前，先在自己的普通环境中检查；这些是当时的结果，不代表当前模型可用性，也不要求修改全局设置。
+
+| Agent／版本 | 已记录的前提或失败 | 重试前检查什么 |
+| --- | --- | --- |
+| Codex 0.152.0 | 普通 `codex login status` 返回 `Logged in using ChatGPT`。成功的 host 网络任务使用 `gpt-5.6-luna`；`gpt-6.2-sol`、`gpt-4o` 和 `o4-mini` 尝试返回 `model_not_in_accessible_catalog` | 用普通任务确认已登录且模型可用。模型不可用不能检验文件保护 |
+| Hermes 0.21.0 | bash wrapper 因 `libreadline` 失败。通过已安装的 Python 解释器可打印版本，但 oneshot 返回 `No access token found for Nous Portal login` | 分别处理运行时启动和普通账号访问；版本成功不证明已登录或工具任务成功 |
+| Claude Code 2.1.212 | `--version` 成功；oneshot 返回 `Not logged in · Please run /login` | 先完成 Agent 自身的普通登录流程与文件任务，再判断受保护任务失败是否由 FinShield 导致 |
+
+成功的 Codex host 网络路径不证明隐私检查、`finsafe codex` 快捷入口、所有审批配置或其他 Agent 账号可用。快捷入口的 `invalid peer certificate: UnknownIssuer` 是另一项 TLS 失败；按所选检查路径满足信任前提，不要关闭证书验证。
 
 ## 找到实际执行工具的进程
 

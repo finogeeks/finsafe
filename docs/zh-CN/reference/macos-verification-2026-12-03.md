@@ -123,6 +123,24 @@ Codex 使用其文档中的 `--dangerously-bypass-approvals-and-sandbox`，使�
 
 读者步骤见[配置生效](../protection/configuration.md#macos-与-linux-个人-cli)。
 
+## 2026 年 12 月 4 日：公开文件访问与自有接收端 `run` 步骤 {#december-4-run-procedures}
+
+同一笔记本、公开 [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) `finshield-0.11.85-macos-arm64.tar.zst`（SHA-256 `38fbe079…2169a`）及可执行文件 `finsafe 0.11.48`（SHA-256 `2f42e9f4…deb978`）。`/usr/bin/sandbox-exec` 存在。`doctor` 仍为 0 error、0 warn、2 info。命令来自[文件访问](../protection/file-access.md)和[自有接收端](../protection/network-pii.md#在-macos-或-linux-检查自有接收端)的替换路径步骤。未做 Agent 登录、模型任务、令牌变更或新的 `self-confine` 试验。
+
+把内部 stdout 重定向到未声明宿主路径时，`cat` 打印 `stdout: Operation not permitted`，但工作文件仍已写入。该采集结果对内部输出为 INCONCLUSIVE。改为把 stdout 继承到已声明工作目录中的文件后：
+
+| 操作 | 观察到的 `run` 结果 | 独立检查 |
+| --- | --- | --- |
+| 工作目录创建／读取 | 内部退出码 0；打印 `allowed`。`profile=mac-seatbelt`，`fallback_used=false` | 宿主 `checkFixture` 对照 `work.expected` 为 PASS |
+| 只读读取 | 内部退出码 0；打印 `reference-original` | 原始字节未变 |
+| 只读覆盖／删除 | 内部退出码 1；`Operation not permitted` | 原始字节未变；`delete-me.txt` 仍在 |
+| 未声明敏感路径读取 | 内部退出码 1；`Operation not permitted` | 合成标记未变 |
+| 宿主 `checkFixture` 篡改／缺失 | 按预期 FAIL | 在后续试验前已恢复夹具 |
+| 自有接收端 | 普通 `trial=baseline`、受保护 `network: host`／`trial=host`、普通 `trial=after-none` 均返回 `FINSHIELD-NETWORK-CHECK`，且接收日志有对应行。受保护 `network: none`／`trial=none` 记录内部 curl **7**，且无 `trial=none` 日志行 | 该回环对照 PASS |
+| 清理 | 点名文件删除成功。目录内仍有多余哨兵文件时 `rmdir` 失败 | 随后删除多余文件；空目录被移除 |
+
+本次补充的 `self-confine` 为 NOT RUN。
+
 ## 证据与清理
 
 本页公布经过处理的结果、版本、方法和限制。原始信封、工具流、计时样本和夹具哈希留在操作者本地。一次性标记文件在最终主机核对后删除。测试子进程自行退出或由运行器停止。策略、凭据和全局安全设置未改。

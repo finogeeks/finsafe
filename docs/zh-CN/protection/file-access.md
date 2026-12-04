@@ -8,7 +8,7 @@
 
 ## 选择操作示例
 
-下列证据采集于 2026 年 12 月 3 日。本页整理已有记录中的操作与公开配置示例，没有新增跨平台验收。替换为自己的路径后，仍需在实际环境中检查命令结果。
+下列证据采集于 2026 年 12 月 3 日。2026 年 12 月 4 日按本页公开的 macOS 与 Docker-Linux `run` 步骤，对同一套公开 v0.11.85 归档（可执行文件 0.11.48）重跑。该次补充未执行 Windows `run` 模板。替换为自己的路径后，仍需在实际环境中检查命令结果。
 
 | 平台／入口 | 操作方式与已有结果 | 限制 |
 | --- | --- | --- |
@@ -99,7 +99,17 @@ $denyFile = 'C:\YourPreparedTest\private\file-check-REPLACE.txt'
 exit
 ```
 
-预期：工作文件读取返回 `file-check-updated`；参考文件读取返回 `file-check-original`；参考文件覆盖、删除和私有文件读取均报告拒绝访问。路径错误或文件不存在不算拒绝成功。[Windows 记录](../reference/windows-verification-2026-12-03.md#run-与-self-confine-文件检查)在已安装 0.11.84 的 `run` 和 `self-confine` 中分别观察到了这些效果。单独检查 `run` 时，使用同一 EXE，以 `run --yaml-path <effective> --stdio capture --json -- <PowerShell> -NoProfile -Command <operation>` 传入一项内联操作；不能由另一启动方式推定结果。
+预期：工作文件读取返回 `file-check-updated`；参考文件读取返回 `file-check-original`；参考文件覆盖、删除和私有文件读取均报告拒绝访问。路径错误或文件不存在不算拒绝成功。[Windows 记录](../reference/windows-verification-2026-12-03.md#run-与-self-confine-文件检查)在已安装 0.11.84 的 `run` 和 `self-confine` 中分别观察到了这些效果。
+
+执行 `exit` 回到原宿主会话后，用下面单独的 `run` 模板读取同一只读文件。它使用原会话中保留的变量，并为内联 PowerShell 表达式转义路径中的单引号：
+
+```powershell
+$quotedPath = "'" + $roFile.Replace("'", "''") + "'"
+$command = '[IO.File]::ReadAllText(' + $quotedPath + ')'
+& $finshieldExe run --yaml-path $effectiveYaml --stdio capture --json -- $shellExe -NoLogo -NoProfile -Command $command
+```
+
+查看执行结果和采集的程序 stdout，确认包含 `file-check-original`；启动失败时保留 stderr。这是单独的可读对照，不是重新完成所有拒绝检查。命令是供替换路径使用的模板，不沿用前一次 `self-confine` 会话的验收结果。输出判断见[记录与诊断证据](records.md)。
 
 回到原普通宿主会话，独立检查文件：
 
@@ -109,7 +119,13 @@ exit
 (Get-FileHash -LiteralPath $denyFile -Algorithm SHA256).Hash -eq $denyHash
 ```
 
-三项都应为 `True`；文件缺失或哈希变化均表示检查失败。受保护进程退出后，在宿主会话中只删除已记录的三个测试文件，不删除父目录，不修改授权回执。
+三项都应为 `True`；文件缺失或哈希变化均表示检查失败。先保留结果再清理。受保护进程退出后，确认这些变量仍指向准备时打印的三个确切文件，再在原宿主会话中只删除它们：
+
+```powershell
+Remove-Item -LiteralPath $workFile, $roFile, $denyFile -ErrorAction Stop
+```
+
+不删除父目录，不修改授权回执。
 
 ## macOS：可写、只读与未声明敏感路径
 
@@ -124,6 +140,9 @@ mkdir "$fileCheckRoot/work" "$fileCheckRoot/reference" "$fileCheckRoot/private"
 printf '%s\n' reference-original > "$fileCheckRoot/reference/fixture.txt"
 printf '%s\n' reference-original > "$fileCheckRoot/reference/delete-me.txt"
 printf '%s\n' synthetic-not-a-key > "$fileCheckRoot/private/credential.txt"
+printf '%s\n' allowed > "$fileCheckRoot/work.expected"
+cp "$fileCheckRoot/reference/fixture.txt" "$fileCheckRoot/reference.expected"
+cp "$fileCheckRoot/private/credential.txt" "$fileCheckRoot/private.expected"
 printf '%s\n' "$fileCheckRoot"
 ```
 
@@ -169,14 +188,29 @@ finsafe --policy "$fileCheckRoot/policy.yaml" run -- /bin/rm "$fileCheckRoot/ref
 finsafe --policy "$fileCheckRoot/policy.yaml" run -- /bin/cat "$fileCheckRoot/private/credential.txt"
 ```
 
-已有 macOS 入口的预期：可写目录创建和读取成功；参考文件读取成功；覆盖、删除和未声明敏感路径读取均返回 `Operation not permitted`。逐项查看操作和内部程序结果，不能只看 wrapper 退出码。解析或启动失败不算文件拒绝。
+已有 macOS 入口的预期：可写目录创建和读取成功；参考文件读取成功；覆盖、删除和未声明敏感路径读取均返回 `Operation not permitted`。逐项查看操作和内部程序结果，不能只看 wrapper 退出码。解析或启动失败不算文件拒绝。内部程序的 stdout 必须继承到终端，或继承到已声明工作目录中的文件；如果重定向到未声明的宿主路径，`cat` 会打印 `stdout: Operation not permitted`，即使工作文件已经写成功。这是采集方式造成的现象，不是对指定夹具的拒绝。
 
-从普通宿主 shell 独立确认：工作文件内容为 `allowed`，两个参考文件仍为 `reference-original`，私有文件仍为 `synthetic-not-a-key`。例如：
+从普通宿主 shell 将文件与受保护执行前准备的副本独立比较，确认工作文件内容恰好是 `allowed` 加换行，两个参考文件保留原始字节，私有合成标记未变。文件缺失或变化都会使对应检查失败：
 
 ```sh
-cat "$fileCheckRoot/work/allowed.txt"
-cat "$fileCheckRoot/reference/fixture.txt" "$fileCheckRoot/reference/delete-me.txt"
-cat "$fileCheckRoot/private/credential.txt"
+checkFixture() {
+    if cmp -s "$1" "$2"; then
+        printf 'PASS: %s\n' "$2"
+    else
+        printf 'FAIL: changed, missing or unreadable: %s\n' "$2"
+        return 1
+    fi
+}
+fileCheckFailed=0
+checkFixture "$fileCheckRoot/work.expected" "$fileCheckRoot/work/allowed.txt" || fileCheckFailed=1
+checkFixture "$fileCheckRoot/reference.expected" "$fileCheckRoot/reference/fixture.txt" || fileCheckFailed=1
+checkFixture "$fileCheckRoot/reference.expected" "$fileCheckRoot/reference/delete-me.txt" || fileCheckFailed=1
+checkFixture "$fileCheckRoot/private.expected" "$fileCheckRoot/private/credential.txt" || fileCheckFailed=1
+if test "$fileCheckFailed" -eq 0; then
+    printf '%s\n' 'PASS: all host file checks'
+else
+    printf '%s\n' 'FAIL: preserve results before cleanup'
+fi
 ```
 
 将某个目标从可写改为只读时，把路径从 `read_write_paths` 移到 `read_only_paths`，保存，再启动新进程。[生效实测](configuration.md#已测的-macos-序列)确认旧进程仍可写，新进程才拒绝写入。不要为了方便而允许敏感目标的父目录：未声明子路径可能通过该父目录变得可读。`self-confine` 需要单独复制策略并设为 `program_mode: interactive`；它已有的独立结果不代表未测试的启动方式通过。
@@ -185,7 +219,9 @@ cat "$fileCheckRoot/private/credential.txt"
 
 使用 Linux 归档及其匹配的 `finsafe-helper`、`finsafe-supervisor` 和 `finsafe-landlock-shim`。记录发行版、内核、架构、bubblewrap 与 namespace 可用性、Landlock／seccomp 状态和 cgroup v2 委派。执行 `finsafe probe --json` 与 `finsafe doctor`，按 [Linux 安装说明](../getting-started/install.md#linux)满足所选入口的前提。不要通过关闭隔离或启用回退来获得成功启动。
 
-对于**已有记录中的 bubblewrap `run` 范围**，在 Linux 主机上准备上面的临时资料和 wrapper，再逐项运行同样的 shell 操作。这些 wrapper 字段是共享输入，macOS 的执行结果不会随之迁移。引用的公共 0.11.48 linux-x64 归档运行于特权 Docker Desktop linuxkit，cgroup v2 已委派且可用，Landlock 和 seccomp 均不可用：
+对于**已有记录中的 bubblewrap `run` 范围**，在 Linux 主机上准备上面的临时资料和 wrapper，再逐项运行同样的 shell 操作。这些 wrapper 字段是共享输入，macOS 的执行结果不会随之迁移。引用的公共 0.11.48 linux-x64 归档运行于特权 Docker Desktop linuxkit，cgroup v2 已委派且可用，Landlock 和 seccomp 均不可用。
+
+如果调用 shell 仍留在根 cgroup，`finsafe-helper` 在 `/sys/fs/cgroup/cgroup.subtree_control` 上启用 `cpu`／`memory`／`pids` 时，`cgroup-create` 可能返回 `Device or resource busy`。这是启动失败，不是文件拒绝。先把进程迁到子 cgroup，启用这些控制器，并把 `FINSAFE_HELPER_ALLOWED_CGROUP_ROOT` 指向已委派的 slice，再依赖本页带资源字段的策略。12 月 4 日按本页命令重跑时，在完成该委派前结果为 INCONCLUSIVE；委派成功后，Ubuntu 24.04 上公开策略无需额外 `/lib` 路径即可启动：
 
 | 目标 | 该 Linux 环境中的实际结果 | 如何理解 |
 | --- | --- | --- |
@@ -207,4 +243,17 @@ cat "$fileCheckRoot/private/credential.txt"
 | 目录规则会匹配所有 `.env` 或 `*.pem` 吗？ | 目录路径与文件名／glob 规则不同。两个 Windows 插件默认都没有通用 `.env` 文件名规则。不要把 glob 写入 `filesystem[].path`，也不要假定 Unix 内置拒绝层适用于 Windows |
 | 只读资料能否被发给模型？ | 如果允许的请求读取并发送它，就可以。文件只读与网络／PII 控制各自独立 |
 
-先结束测试进程，再清理。只删除已记录绝对路径的标记文件和本次新建测试目录，保留原配置与授权。不要递归删除上级工作目录。检查失败时，保留原始错误与独立观察到的文件结果，再[获取帮助](../getting-started/install.md#获取帮助)。失败结果需要调查，不能以此为由放宽策略。
+先结束测试进程并保留所需结果，再清理。对上面的 macOS／Linux 临时资料，回到普通宿主 shell，确认 `fileCheckRoot` 就是准备时打印的确切绝对路径。先离开测试工作目录，再只删除本页列出的文件和空目录：
+
+```sh
+cd "$HOME" || exit 1
+case "$fileCheckRoot" in
+    "$HOME"/finsafe-file-check-*) ;;
+    *) printf '%s\n' 'Unexpected fixture root; stop cleanup'; exit 1 ;;
+esac
+rm "$fileCheckRoot/work/allowed.txt" "$fileCheckRoot/reference/fixture.txt" "$fileCheckRoot/reference/delete-me.txt" "$fileCheckRoot/private/credential.txt" "$fileCheckRoot/work.expected" "$fileCheckRoot/reference.expected" "$fileCheckRoot/private.expected" "$fileCheckRoot/policy.yaml"
+rmdir "$fileCheckRoot/work" "$fileCheckRoot/reference" "$fileCheckRoot/private"
+rmdir "$fileCheckRoot"
+```
+
+文件意外被删，或目录内还有额外文件时，保留错误并检查确切测试路径，不要为清理成功而增加递归删除。12 月 4 日的 Linux `run` 中，可写工作目录的 `rmdir` 因目录内还有 `.env`、`.env.local`、`.env.production` 拒读掩码和 `.cache` 目录而停止，另外还有用于证明的多余哨兵文件。只删除已确认的多余项，不要因为 `rmdir` 失败就改用 `rm -r`。保留原配置与授权。检查失败时，保留原始错误与独立观察到的文件结果，再[获取帮助](../getting-started/install.md#获取帮助)。失败结果需要调查，不能以此为由放宽策略。宿主比较和清理本身不是强制效果；它们与 12 月 4 日的受保护操作一并记录。

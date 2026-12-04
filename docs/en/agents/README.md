@@ -50,7 +50,15 @@ finsafe --policy /absolute/path/interactive.yaml self-confine -- /absolute/path/
 
 `run` requires `program_mode: short-lived`; `self-confine` requires `interactive` and host support. macOS uses a newly compiled Seatbelt profile. Linux `self-confine` did not start on the recorded public x64 guest. Windows Candidate/Effective and preparation commands do not apply to this wrapper workflow. See [configuration activation](../protection/configuration.md#personal-cli-on-macos-and-linux) and [file-access checks](../protection/file-access.md).
 
-The successful macOS Codex record used an explicit host-network wrapper, an already authenticated CLI and an accessible model. It does not establish privacy inspection, the `finsafe codex` shortcut, every approval configuration or other Agent accounts. Consult the [dated result](../reference/macos-verification-2026-12-03.md) when reproducing that particular workflow.
+The [December 3 macOS record](../reference/macos-verification-2026-12-03.md) identifies the prerequisites and failures below. Check them in your own ordinary environment before testing a protected task; these are recorded outcomes, not current model availability or instructions to change global settings.
+
+| Agent / version | Recorded prerequisite or failure | What to check before retrying |
+| --- | --- | --- |
+| Codex 0.152.0 | Ordinary `codex login status` reported `Logged in using ChatGPT`. The successful host-network task used `gpt-5.6-luna`; `gpt-6.2-sol`, `gpt-4o` and `o4-mini` attempts returned `model_not_in_accessible_catalog` | Confirm login and an accessible model with an ordinary task. An unavailable model does not test file protection |
+| Hermes 0.21.0 | The bash wrapper failed on `libreadline`. Launching its installed Python interpreter printed the version, but oneshot returned `No access token found for Nous Portal login` | Resolve runtime startup and ordinary account access separately. A version result does not establish login or a tool task |
+| Claude Code 2.1.212 | `--version` succeeded; oneshot returned `Not logged in · Please run /login` | Complete the Agent's ordinary login workflow and file task before attributing a protected-task failure to FinShield |
+
+The successful Codex host-network route does not establish privacy inspection, the `finsafe codex` shortcut, every approval configuration or other Agent accounts. The shortcut's `invalid peer certificate: UnknownIssuer` is a separate TLS failure; resolve the selected inspection route's trust requirements without disabling certificate verification.
 
 ## Locate the tools that actually execute
 

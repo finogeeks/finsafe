@@ -4,7 +4,7 @@
 
 Each result applies to its listed versions, environment and scenario. Use this index to find public evidence, understand what it establishes and identify missing verification. An untested combination remains unverified.
 
-This inventory was reviewed on December 3, 2026 (Asia/Shanghai). The latest public release observed was [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85). The Windows record contains installed-0.11.84 file/Agent/performance trials and separate 0.11.85 Inspector-demo trials. The macOS pages distinguish #110 personal-CLI measurements from a later Codex complete-Agent and performance record on the same archive's reused 0.11.48 binary, plus same-day wrapper YAML `--version` suites. The Linux page records Docker Desktop linuxkit personal-CLI results for public **0.11.48 x64** (undeclared-read success without Landlock; overlay-tmpfs later passed) and, separately, unix CLI **0.9.105** aarch64 Landlock ABI 8. Package tags and actual platform binary versions are recorded separately; one entry's result does not establish another entry's acceptance.
+This inventory was reviewed on December 3, 2026 (Asia/Shanghai) and extended on December 4, 2026 with published file-access and owned-receiver `run` procedures. The latest public release observed was [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85). The Windows record contains installed-0.11.84 file/Agent/performance trials and separate 0.11.85 Inspector-demo trials. The macOS pages distinguish #110 personal-CLI measurements from a later Codex complete-Agent and performance record on the same archive's reused 0.11.48 binary, plus same-day wrapper YAML `--version` suites and the December 4 shell-procedure rerun. The Linux page records Docker Desktop linuxkit personal-CLI results for public **0.11.48 x64** (undeclared-read success without Landlock; overlay-tmpfs later passed; December 4 cgroup EBUSY then delegated-slice rerun) and, separately, unix CLI **0.9.105** aarch64 Landlock ABI 8. Package tags and actual platform binary versions are recorded separately; one entry's result does not establish another entry's acceptance.
 
 ## Read the evidence by scope
 
@@ -109,6 +109,8 @@ A same-day follow-up on the same 0.11.48 archive added wrapper-YAML `--version` 
 
 A later trial on that host measured configuration activation: saving a wrapper YAML did not change an already running `run` process; a new `run` or `self-confine` compiled a new `digest=` and then denied the target write with `Operation not permitted`. Authenticated Codex 0.152.0 host-network `exec` produced the same Agent-visible result. Isolated invalid YAML returned wrapper exit 2. See the [macOS record](macos-verification-2026-12-03.md#configuration-activation) and [CLI activation](../protection/configuration.md#personal-cli-on-macos-and-linux).
 
+On December 4, 2026 the published shell file-access and owned-receiver `run` procedures were rerun on that host and archive. Workspace create/read and read-only read succeeded; overwrite/delete and omitted sensitive-path read returned `Operation not permitted`. Host `checkFixture` passed on unchanged bytes and failed when a disposable comparison target was changed or missing. Ordinary baseline, protected `network: host` and ordinary after-none each returned `FINSHIELD-NETWORK-CHECK`; `network: none` recorded inner curl 7 with no `trial=none` request. `self-confine` was not repeated. See the [macOS record](macos-verification-2026-12-03.md#december-4-run-procedures).
+
 ### Linux personal-CLI on Docker Desktop linuxkit
 
 The [December 3 Linux verification record](linux-verification-2026-12-03.md) used privileged Docker Desktop 29.7.2, Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon, public v0.11.85 linux-x64 archive containing `finsafe 0.11.48`. A Lima Ubuntu image download did not finish; this is not native Landlock acceptance for that archive.
@@ -126,6 +128,8 @@ Same-day follow-up on that **public 0.11.48 x64** guest: overlay helper passed w
 
 A later trial on the **public 0.11.48 x64** guest measured configuration activation: saving a wrapper YAML did not change an already running `run` process; a new `run` denied the target write with `Read-only file system`. Undeclared reads still succeeded. Every `self-confine` launch fail-closed with `landlock policy was only partially enforced`. Isolated invalid YAML returned wrapper exit 2. That activation sequence used no Agent CLI. See the [Linux record](linux-verification-2026-12-03.md#configuration-activation).
 
+On December 4, 2026 the published shell procedures were rerun in the same class of privileged linuxkit guest. The first `run` failed with cgroup `Device or resource busy` while the shell remained in the root cgroup (INCONCLUSIVE). After delegating `/sys/fs/cgroup/finsafe.slice`, workspace write/read and read-only read succeeded; overwrite/delete returned `Read-only file system`; an undeclared custom sensitive-path **read succeeded**; owned-receiver baseline/host/after-none returned `FINSHIELD-NETWORK-CHECK` and none-mode inner curl 7 with no `trial=none` line. Cleanup `rmdir` stopped on leftover `.env*` masks and `.cache`. `self-confine` was not repeated. See the [Linux record](linux-verification-2026-12-03.md#december-4-run-procedures).
+
 ### Remaining platform and managed-entry checks
 
 | Entry | Evidence status in this inventory | Remaining gap |
@@ -135,7 +139,7 @@ A later trial on the **public 0.11.48 x64** guest measured configuration activat
 | Desktop/plugin combinations on either platform | No acceptance inferred from Windows or generic CLI examples | Identify the delivered entry first; record unsupported combinations with a source, and unknown combinations as unverified |
 | Managed / SaaS | No service-specific acceptance record included here | Establish delivered administration, execution and evidence interfaces before selecting tests |
 
-#110 stays open while native Linux Landlock and remaining Agent entries are unexecuted. #107 owns this shared guide and index. Documentation build success does not close those issues.
+[#110 was closed at the maintainer's request](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698), with the remaining platform limits retained in the dated records. That closure is not a new test result. This guide and index were delivered through #107; neither documentation delivery nor a successful build completes the unexecuted tests below.
 
 ## Resource-control evidence
 
@@ -162,11 +166,11 @@ The dated records preserve each sample set's summary and method. This inventory 
 | Windows Agent compatibility beyond the measured entry | The installed 0.11.84 file and performance trials have results; the measured protected Codex task failed at authentication before tool work. Any different entry/version requires its own outcome | [Measured Windows record](windows-verification-2026-12-03.md); platform execution acceptance is tracked through the PR handoff |
 | macOS Agents other than measured Codex | Hermes login still missing; Claude not logged in; `finsafe codex` privacy-guard TLS failed | [macOS record](macos-verification-2026-12-03.md); [#110](https://github.com/finogeeks/finsafe/issues/110) |
 | Linux native Landlock host and Agent CLI | Public 0.11.48 x64 on amd64 linuxkit still has no Landlock. Native aarch64 **0.9.105** recorded ABI 8 and `--version` only | [Linux record](linux-verification-2026-12-03.md); [#110](https://github.com/finogeeks/finsafe/issues/110) |
-| Advertised destination / PII recipe | Local rewrite and host-network original forwarding are recorded per platform; `finsafe codex` did not inspect ChatGPT requests | #107; host-mode defaults are not a PII recipe |
-| Records, resources, desktop and lifecycle claims | macOS audit/explain gap recorded; public 0.11.48 SIGTERM child survival on `network: host`, child reaped on `network: none`; Linux `self-confine` fail-closed on that archive; Windows Job/UI unavailable on both | Coordinate related guides under #100–#106 through #107 |
+| Advertised destination / PII recipe | Local rewrite and host-network original forwarding are recorded per platform; `finsafe codex` did not inspect ChatGPT requests | [#101](https://github.com/finogeeks/finsafe/issues/101); host-mode defaults are not a PII recipe |
+| Records, resources, desktop and lifecycle claims | macOS audit/explain gap recorded; public 0.11.48 SIGTERM child survival on `network: host`, child reaped on `network: none`; Linux `self-confine` fail-closed on that archive; Windows Job/UI unavailable on both | [Platform verification handoff](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198); guide delivery does not resolve these product limits |
 | Performance beyond the defined 1 MiB workload | Windows, macOS and Docker-Linux each have that workload; additional metrics need their own method | Dated platform records; no ranking inferred |
 
-A platform owner must supply the version-specific recipe, outcome and accessible evidence. Documentation build success does not complete a product test. Keep native Linux Landlock and remaining Agent entries open, or link an explicit follow-up with a host owner and acceptance criteria.
+A platform owner must supply the version-specific recipe, outcome and accessible evidence. Documentation build success does not complete a product test. Native Linux Landlock and the remaining Agent entries stay unverified until that evidence is available, regardless of the documentation issues' status. The [platform handoff](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198) lists the requested runs and result fields.
 
 ## Record a result
 

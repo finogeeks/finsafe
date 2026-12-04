@@ -56,7 +56,7 @@ finsafe demo inspector
 
 ## 在 macOS 或 Linux 检查自有接收端
 
-本手动对照沿用已记录的 0.11.48 个人 CLI `run` 入口及 host／none 模式；这次文档编辑没有重新执行下列替换路径后的原样命令。它检查网络可达性，不需要模型、凭据或敏感数据，也不检查 HTTPS、PII 或按目标过滤。
+本手动对照沿用已记录的 0.11.48 个人 CLI `run` 入口及 host／none 模式。2026 年 12 月 4 日在 macOS 26.6.1 arm64 以及特权 Docker Desktop linuxkit（Ubuntu 24.04.5，模拟 amd64）上重跑了下面含 after-none 对照的替换路径序列。它检查网络可达性，不需要模型、凭据或敏感数据，也不检查 HTTPS、PII 或按目标过滤。
 
 普通宿主上需要 Python 3，受保护环境中需要 `/usr/bin/curl`，并准备此前已正常运行的 wrapper，例如[文件访问 shell 策略](file-access.md#macos可写只读与未声明敏感路径)。Linux 需保留匹配的 helper／supervisor／shim，并满足所选入口的 bubblewrap、namespace 与 cgroup 前提。本流程不安装软件或修改系统信任。选择未占用的回环端口；改变 `18767` 时同步修改所有 URL。
 
@@ -82,8 +82,14 @@ finsafe demo inspector
    finsafe --policy /ABSOLUTE/none.yaml run -- /usr/bin/curl --noproxy '*' --fail --max-time 3 'http://127.0.0.1:18767/ordinary.txt?trial=none'
    ```
 
-4. 同时查看程序输出与接收端控制台。host 模式应返回标记，并记录 `trial=host`；none 模式应报告连接失败，且没有新增 `trial=none` 请求。Linux 记录中的回环请求返回 curl 7；macOS 的 network-none 套件记录了 curl 6 或 7。基线失败、解析错误或无法启动，不算网络限制生效；也不能只看 wrapper 退出码。
-5. 用 **Ctrl+C** 停止接收端，只删除 `ordinary.txt` 和已记录绝对路径的空临时目录。清理前保留结果与错误。
+4. none 模式尝试结束后，立即在第二个普通宿主终端检查同一接收端是否仍可用。直接执行下面的对照，不经过 FinShield：
+
+   ```sh
+   /usr/bin/curl --noproxy '*' --fail --max-time 3 'http://127.0.0.1:18767/ordinary.txt?trial=after-none'
+   ```
+
+5. 同时查看程序输出与接收端控制台。基线、host 模式与 after-none 对照都必须返回 `FINSHIELD-NETWORK-CHECK`，并在接收日志中有对应请求。只有受保护 curl 确实运行并报告连接失败，且该日志没有 `trial=none` 请求时，才将 none 模式计为限制生效。12 月 4 日 macOS 与 Docker-Linux 重跑中，基线、host 和 after-none 均返回该标记且接收日志有对应行；none 模式内部 curl 7，且没有 `trial=none` 请求。如果 after-none 对照失败，接收端可能已经停止，本次结果不能证明策略拒绝。基线失败、解析错误、无法启动或仅有 wrapper 退出码，也均不足以证明。当天 Linux 第一次尝试因 cgroup 创建返回 `Device or resource busy` 而未能启动 `run`，该组结果为 INCONCLUSIVE，不是 none 模式通过。
+6. 用 **Ctrl+C** 停止接收端，只删除 `ordinary.txt` 和已记录绝对路径的空临时目录。清理前保留结果与错误。
 
 此处改变的是整个启动程序的网络模式。检查真正的目标白名单时，应保持相同有效模式与内容检查设置，使用一个允许和一个排除的自有目标，并核对两处接收记录。由于公开材料没有建立完整匹配语义，本页不提供通用、可执行的 `endpoints` 配方；按具体交付的受支持配置契约操作。
 

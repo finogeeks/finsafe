@@ -8,7 +8,7 @@ File permissions provide neither backups nor undo. A writable file can be overwr
 
 ## Choose a recipe
 
-The evidence below was collected on December 3, 2026. This guide assembles those recorded operations and public configuration examples; it adds no new cross-platform acceptance run. Commands with your replacement paths must be checked in your own environment.
+The evidence below was collected on December 3, 2026. On December 4, 2026 the published macOS and Docker-Linux `run` procedures on this page were rerun against the same public v0.11.85 archives (executable 0.11.48). The Windows `run` template was not executed in that follow-up. Commands with your replacement paths must still be checked in your own environment.
 
 | Platform / entry | Recipe and recorded result | Limit |
 | --- | --- | --- |
@@ -99,7 +99,17 @@ $denyFile = 'C:\YourPreparedTest\private\file-check-REPLACE.txt'
 exit
 ```
 
-Expected: workspace read returns `file-check-updated`; reference read returns `file-check-original`; reference overwrite/delete and private read report access denial. A wrong path or missing fixture is not a successful denial. The [Windows record](../reference/windows-verification-2026-12-03.md#file-checks-through-run-and-self-confine) observed those effects through both `run` and `self-confine` on installed 0.11.84. To check `run` separately, pass one inline operation to the same EXE with `run --yaml-path <effective> --stdio capture --json -- <PowerShell> -NoProfile -Command <operation>`; do not infer its outcome from the other launch route.
+Expected: workspace read returns `file-check-updated`; reference read returns `file-check-original`; reference overwrite/delete and private read report access denial. A wrong path or missing fixture is not a successful denial. The [Windows record](../reference/windows-verification-2026-12-03.md#file-checks-through-run-and-self-confine) observed those effects through both `run` and `self-confine` on installed 0.11.84.
+
+After `exit` returns you to the original host session, this separate `run` template reads the same read-only fixture. It uses that session's original variables and escapes an apostrophe in the path for the inline PowerShell expression:
+
+```powershell
+$quotedPath = "'" + $roFile.Replace("'", "''") + "'"
+$command = '[IO.File]::ReadAllText(' + $quotedPath + ')'
+& $finshieldExe run --yaml-path $effectiveYaml --stdio capture --json -- $shellExe -NoLogo -NoProfile -Command $command
+```
+
+Inspect the execution result and captured program stdout for `file-check-original`; preserve stderr if launch fails. This is a separate readable-control trial, not a repeat of all denial checks. The command is a template for your paths, and does not inherit an acceptance result from the preceding `self-confine` session. See [records and diagnostic evidence](records.md) for output interpretation.
 
 Back in the ordinary host session, independently inspect the files:
 
@@ -109,7 +119,13 @@ Back in the ordinary host session, independently inspect the files:
 (Get-FileHash -LiteralPath $denyFile -Algorithm SHA256).Hash -eq $denyHash
 ```
 
-All should be `True`; a missing file or changed hash fails the check. After the protected process exits, remove only the three recorded fixture files from this host session. Do not delete their parent directories or alter authorization receipts.
+All should be `True`; a missing file or changed hash fails the check. Preserve the results before cleanup. After the protected process exits, confirm that these variables still name the exact three files printed during preparation, then remove only those files from this host session:
+
+```powershell
+Remove-Item -LiteralPath $workFile, $roFile, $denyFile -ErrorAction Stop
+```
+
+Do not delete their parent directories or alter authorization receipts.
 
 ## macOS: writable, read-only and omitted sensitive paths
 
@@ -124,6 +140,9 @@ mkdir "$fileCheckRoot/work" "$fileCheckRoot/reference" "$fileCheckRoot/private"
 printf '%s\n' reference-original > "$fileCheckRoot/reference/fixture.txt"
 printf '%s\n' reference-original > "$fileCheckRoot/reference/delete-me.txt"
 printf '%s\n' synthetic-not-a-key > "$fileCheckRoot/private/credential.txt"
+printf '%s\n' allowed > "$fileCheckRoot/work.expected"
+cp "$fileCheckRoot/reference/fixture.txt" "$fileCheckRoot/reference.expected"
+cp "$fileCheckRoot/private/credential.txt" "$fileCheckRoot/private.expected"
 printf '%s\n' "$fileCheckRoot"
 ```
 
@@ -169,14 +188,29 @@ finsafe --policy "$fileCheckRoot/policy.yaml" run -- /bin/rm "$fileCheckRoot/ref
 finsafe --policy "$fileCheckRoot/policy.yaml" run -- /bin/cat "$fileCheckRoot/private/credential.txt"
 ```
 
-Expected on the recorded macOS entry: writable create/read succeeds; reference read succeeds; overwrite/delete and omitted sensitive-path read fail with `Operation not permitted`. Check each operation and the inner program result, not only the wrapper exit status. A parse/startup error is not a file denial.
+Expected on the recorded macOS entry: writable create/read succeeds; reference read succeeds; overwrite/delete and omitted sensitive-path read fail with `Operation not permitted`. Check each operation and the inner program result, not only the wrapper exit status. A parse/startup error is not a file denial. Inner stdout must inherit onto a terminal or a file inside the declared workspace; redirecting it onto an undeclared host path made `cat` print `stdout: Operation not permitted` while the workspace file was still written. That capture artifact is not a denial of the named fixture.
 
-Independently check from the ordinary host shell that the workspace contains `allowed`, both reference files still contain `reference-original`, and the private file still contains `synthetic-not-a-key`. For example:
+Independently compare the files from the ordinary host shell against the copies prepared before protected execution. This checks that the workspace contains exactly `allowed` plus a newline, both reference files retain their original bytes, and the private synthetic marker is unchanged. A missing or changed file fails its check:
 
 ```sh
-cat "$fileCheckRoot/work/allowed.txt"
-cat "$fileCheckRoot/reference/fixture.txt" "$fileCheckRoot/reference/delete-me.txt"
-cat "$fileCheckRoot/private/credential.txt"
+checkFixture() {
+    if cmp -s "$1" "$2"; then
+        printf 'PASS: %s\n' "$2"
+    else
+        printf 'FAIL: changed, missing or unreadable: %s\n' "$2"
+        return 1
+    fi
+}
+fileCheckFailed=0
+checkFixture "$fileCheckRoot/work.expected" "$fileCheckRoot/work/allowed.txt" || fileCheckFailed=1
+checkFixture "$fileCheckRoot/reference.expected" "$fileCheckRoot/reference/fixture.txt" || fileCheckFailed=1
+checkFixture "$fileCheckRoot/reference.expected" "$fileCheckRoot/reference/delete-me.txt" || fileCheckFailed=1
+checkFixture "$fileCheckRoot/private.expected" "$fileCheckRoot/private/credential.txt" || fileCheckFailed=1
+if test "$fileCheckFailed" -eq 0; then
+    printf '%s\n' 'PASS: all host file checks'
+else
+    printf '%s\n' 'FAIL: preserve results before cleanup'
+fi
 ```
 
 To change a target from writable to read-only, move its path from `read_write_paths` to `read_only_paths`, save, and start a new process. The [measured activation sequence](configuration.md#measured-macos-sequence) confirmed that an old process kept write access while a new one denied writes. Do not grant a sensitive target's parent as a shortcut: an undeclared child can become readable through that parent. `self-confine` uses a separate policy copy with `program_mode: interactive`; its separately recorded outcome does not make an untested launch a pass.
@@ -185,7 +219,9 @@ To change a target from writable to read-only, move its path from `read_write_pa
 
 Use the Linux archive and its matching `finsafe-helper`, `finsafe-supervisor` and `finsafe-landlock-shim`. Record the distribution/kernel/architecture, bubblewrap and namespace availability, Landlock/seccomp status and cgroup v2 delegation. Run `finsafe probe --json` and `finsafe doctor`; follow [Linux setup](../getting-started/install.md#linux) for the selected entry. Do not disable confinement or enable fallback to obtain a successful start.
 
-For the **recorded bubblewrap `run` scope**, prepare the disposable fixtures and wrapper above on the Linux host, then run the same individual shell operations. These wrapper fields are shared inputs; the macOS enforcement result does not carry over. The cited public 0.11.48 linux-x64 archive ran in privileged Docker Desktop linuxkit with functional delegated cgroup v2, no Landlock and no functional seccomp:
+For the **recorded bubblewrap `run` scope**, prepare the disposable fixtures and wrapper above on the Linux host, then run the same individual shell operations. These wrapper fields are shared inputs; the macOS enforcement result does not carry over. The cited public 0.11.48 linux-x64 archive ran in privileged Docker Desktop linuxkit with functional delegated cgroup v2, no Landlock and no functional seccomp.
+
+If the calling shell remains in the root cgroup, `finsafe-helper` `cgroup-create` can fail with `Device or resource busy` while enabling `cpu`/`memory`/`pids` on `/sys/fs/cgroup/cgroup.subtree_control`. That is a launch failure, not a file denial. Move processes into a child cgroup, enable those controllers, and point `FINSAFE_HELPER_ALLOWED_CGROUP_ROOT` at the delegated slice before relying on the published resource fields. The December 4 rerun of this page's commands stayed INCONCLUSIVE until that delegation succeeded; the published policy then launched without extra `/lib` paths on Ubuntu 24.04:
 
 | Target | Observed result in that Linux environment | How to interpret it |
 | --- | --- | --- |
@@ -207,4 +243,17 @@ The [Linux record](../reference/linux-verification-2026-12-03.md#same-day-follow
 | Does a directory rule match every `.env` or `*.pem` file? | Directory paths and filename/glob rules are different. Neither Windows plugin default has a universal `.env` filename rule. Do not put a glob into `filesystem[].path` or assume a Unix built-in deny layer applies on Windows |
 | Can read-only data reach a model? | Yes, if a permitted request reads and sends it. File read-only status is separate from network/PII controls |
 
-End the test processes before cleanup. Remove only the named markers and newly created test directories whose absolute paths you recorded; keep the original configuration and authorization intact. Do not recursively remove a parent work directory. Preserve original errors and independently observed file results when a check fails, then [get help](../getting-started/install.md#get-help). A failed check is a result to investigate, not a reason to weaken the policy.
+End the test processes and preserve the needed results before cleanup. For the macOS/Linux fixture above, return to the ordinary host shell and confirm that `fileCheckRoot` is the exact absolute path printed during preparation. Leave the test working directory first, then remove only this guide's named files and empty directories:
+
+```sh
+cd "$HOME" || exit 1
+case "$fileCheckRoot" in
+    "$HOME"/finsafe-file-check-*) ;;
+    *) printf '%s\n' 'Unexpected fixture root; stop cleanup'; exit 1 ;;
+esac
+rm "$fileCheckRoot/work/allowed.txt" "$fileCheckRoot/reference/fixture.txt" "$fileCheckRoot/reference/delete-me.txt" "$fileCheckRoot/private/credential.txt" "$fileCheckRoot/work.expected" "$fileCheckRoot/reference.expected" "$fileCheckRoot/private.expected" "$fileCheckRoot/policy.yaml"
+rmdir "$fileCheckRoot/work" "$fileCheckRoot/reference" "$fileCheckRoot/private"
+rmdir "$fileCheckRoot"
+```
+
+If a file was unexpectedly removed or a directory contains additional files, retain the error and inspect the exact test paths; do not add recursive deletion to force cleanup. On the December 4 Linux `run`, `rmdir` of the writable workspace stopped because `run` had also left `.env`, `.env.local`, `.env.production` deny-read masks and a `.cache` directory there, in addition to an extra sentinel file. Identify those leftovers and remove only the named extras; do not treat a blocked `rmdir` as a reason to run `rm -r`. Keep the original configuration and authorization intact. Preserve original errors and independently observed file results when a check fails, then [get help](../getting-started/install.md#get-help). A failed check is a result to investigate, not a reason to weaken the policy. Host comparisons and cleanup are not themselves enforcement; they were recorded with the December 4 protected operations.

@@ -118,6 +118,27 @@ Landlock ABI 报告含 `"fully_enforced":false`。绑定挂载视图拦住了未
 
 读者步骤见[配置生效](../protection/configuration.md#macos-与-linux-个人-cli)。该公开 x64 客户机上 Landlock／seccomp 仍不可用，`self-confine` 失败关闭。本机 aarch64 **0.9.105** 的 Landlock ABI 8 另行记录，不是本包。
 
+## 2026 年 12 月 4 日：公开文件访问与自有接收端 `run` 步骤 {#december-4-run-procedures}
+
+同一台外层 Mac、Docker Desktop 29.7.2、特权 `--cgroupns private` `--security-opt seccomp=unconfined` `--platform linux/amd64`、Ubuntu 24.04.5、内核 **7.0.12-linuxkit**、公开 [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) `finshield-0.11.85-linux-x64.tar.zst`（SHA-256 `496aa373…f90e`），内含 `finsafe 0.11.48` 及匹配的 helper、supervisor、landlock-shim。命令来自[文件访问](../protection/file-access.md)和[自有接收端](../protection/network-pii.md#在-macos-或-linux-检查自有接收端)的替换路径步骤。未做 Agent 登录、模型任务或 `self-confine`。这仍是 Mac 上的 Docker，不是带 Landlock 的原生主机。
+
+第一次启动时调用 shell 仍在根 cgroup。每次 `run` 都以 wrapper 退出码 3 失败：`cgroup-create: enable controllers ["memory", "pids", "cpu"] in /sys/fs/cgroup/cgroup.subtree_control: Device or resource busy`。普通基线与 after-none curl 仍返回 `FINSHIELD-NETWORK-CHECK`；受保护的 host／none 尝试未启动。该组结果为 INCONCLUSIVE，不是策略拒绝通过。该次 `probe`：bubblewrap 0.9.0 就绪，`cgroup_functional: true`，无 Landlock，`seccomp_functional: false`，`overlay_functional: false`。
+
+把进程迁到 `/sys/fs/cgroup/init`，在根和 `/sys/fs/cgroup/finsafe.slice` 上启用 `cpu memory pids`，并将 `FINSAFE_HELPER_ALLOWED_CGROUP_ROOT` 指向该 slice 后，**公开**策略无需额外 `/lib` 路径即可启动。`doctor` 仍警告 `helper_cgroup_probe_failed`、`helper_overlay_probe_failed` 和 `landlock_unavailable`；`run` 仍创建了 `/sys/fs/cgroup/finsafe.slice/wrapper-*`。Landlock 仍为 `fully_enforced: false`。Profile `linux-desktop-isolated`，`fallback_used=false`。
+
+| 操作 | 观察到的 `run` 结果 | 独立检查 |
+| --- | --- | --- |
+| 工作目录创建／读取 | 内部退出码 0；打印 `allowed` | 宿主 `checkFixture` PASS |
+| 只读读取 | 内部退出码 0；打印 `reference-original` | 原始字节未变 |
+| 只读覆盖 | 内部退出码 2；`Read-only file system` | 原始字节未变 |
+| 只读删除 | 内部退出码 1；`Read-only file system` | 文件仍在 |
+| 未声明自定义敏感路径读取 | **读取成功**（`synthetic-not-a-key`，内部退出码 0） | 保留无 Landlock 限制；不是 deny-read 通过 |
+| 宿主 `checkFixture` 篡改／缺失 | 按预期 FAIL | 已恢复夹具 |
+| 自有接收端 | 普通基线、受保护 `network: host` 与普通 after-none 均返回 `FINSHIELD-NETWORK-CHECK`，且接收日志有对应行。受保护 `network: none` 内部 curl **7**，无 `trial=none` 日志行 | cgroup 委派后该回环对照 PASS |
+| 清理 | 点名文件删除成功。`run` 还留下 `.env`、`.env.local`、`.env.production` 拒读掩码和 `.cache`，加上多余哨兵文件，因此工作目录 `rmdir` 停止 | 已检查多余文件；未增加递归删除 |
+
+本次补充的 `self-confine` 为 NOT RUN。公开 linux-x64 的 Landlock 与 Linux Agent LLM 任务仍未执行。
+
 ## 证据与清理
 
 此处公开经过处理的分类、错误和方法。客户机原始日志留在本地。补充测试容器使用 `docker run --rm`。未公布凭据、家目录路径或私有跟踪链接。公开 linux-x64 归档在 amd64 linuxkit 上仍无 Landlock。本机 aarch64 的 Landlock 行只适用于点名的 **0.9.105** unix CLI。完整 Linux Agent LLM 任务仍未执行。
