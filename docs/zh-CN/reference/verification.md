@@ -137,7 +137,7 @@
 | 两个平台上的桌面／插件组合 | 不从 Windows 或通用 CLI 示例推断验收通过 | 先确认交付入口；不支持需附依据，未知组合记为未验证 |
 | 托管／SaaS | 本页未收录服务专属验收记录 | 选择测试前确认已交付的管理、执行及证据接口 |
 
-原生 Linux Landlock 与其余 Agent 入口未执行期间，#110 保持开放。#107 负责共同指南与索引。文档构建成功不能关闭这些问题。
+[#110 已按维护者要求关闭](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698)，剩余平台限制仍保留在带日期记录中。关闭不代表新增测试结果。共同指南与索引通过 #107 交付；文档交付或构建成功都不能完成下表尚未执行的测试。
 
 ## 资源控制证据
 
@@ -164,11 +164,11 @@
 | 被测入口之外的 Windows Agent 兼容性 | 已安装 0.11.84 的文件与性能测试已有结果；被测受保护 Codex 任务在工具执行前因鉴权失败。其他入口／版本需有各自结果 | [Windows 实测记录](windows-verification-2026-12-03.md)；平台执行验收通过 PR 交接跟踪 |
 | 被测 Codex 之外的 macOS Agent | Hermes 仍未登录；Claude 未登录；`finsafe codex` privacy-guard TLS 失败 | [macOS 记录](macos-verification-2026-12-03.md)；[#110](https://github.com/finogeeks/finsafe/issues/110) |
 | Linux 原生 Landlock 主机与 Agent CLI | 公开 0.11.48 x64 在 amd64 linuxkit 上仍无 Landlock。本机 aarch64 **0.9.105** 仅记录 ABI 8 与 `--version` | [Linux 记录](linux-verification-2026-12-03.md)；[#110](https://github.com/finogeeks/finsafe/issues/110) |
-| 已宣传的目标限制／PII 方案 | 各平台已记录本地改写与 host 网络原文转发；`finsafe codex` 未检查 ChatGPT 请求 | #107；host 默认值不是 PII 方案 |
-| 记录、资源、桌面与生命周期声明 | 已记录 macOS audit／explain 缺口；公开 0.11.48 在 `network: host` 下 SIGTERM 后子进程存活，在 `network: none` 下子进程被收掉；该归档上 Linux `self-confine` 失败关闭；两平台均无 Windows Job／UI | 经 #107 协调 #100–#106 相关指南 |
+| 已宣传的目标限制／PII 方案 | 各平台已记录本地改写与 host 网络原文转发；`finsafe codex` 未检查 ChatGPT 请求 | [#101](https://github.com/finogeeks/finsafe/issues/101)；host 默认值不是 PII 方案 |
+| 记录、资源、桌面与生命周期声明 | 已记录 macOS audit／explain 缺口；公开 0.11.48 在 `network: host` 下 SIGTERM 后子进程存活，在 `network: none` 下子进程被收掉；该归档上 Linux `self-confine` 失败关闭；两平台均无 Windows Job／UI | [平台验证交接](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198)；指南交付没有解决这些产品限制 |
 | 明确定义的 1 MiB 任务之外的性能 | Windows、macOS 和 Docker-Linux 各有该任务；其他指标需各自方法 | 带日期平台记录；不推断排名 |
 
-平台执行者需提供具体版本的操作方案、结果及可访问证据。文档构建成功不能完成产品测试。原生 Linux Landlock 与其余 Agent 入口保持开放，或链接明确的平台执行者和验收条件的后续任务。
+平台执行者需提供具体版本的操作方案、结果及可访问证据。文档构建成功不能完成产品测试。无论文档 issue 是否关闭，在取得这些证据前，原生 Linux Landlock 与其余 Agent 入口仍属未验证。[平台交接清单](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198)列出了所需测试和结果字段。
 
 ## 记录一项结果
 

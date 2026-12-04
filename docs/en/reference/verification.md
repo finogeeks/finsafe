@@ -135,7 +135,7 @@ A later trial on the **public 0.11.48 x64** guest measured configuration activat
 | Desktop/plugin combinations on either platform | No acceptance inferred from Windows or generic CLI examples | Identify the delivered entry first; record unsupported combinations with a source, and unknown combinations as unverified |
 | Managed / SaaS | No service-specific acceptance record included here | Establish delivered administration, execution and evidence interfaces before selecting tests |
 
-#110 stays open while native Linux Landlock and remaining Agent entries are unexecuted. #107 owns this shared guide and index. Documentation build success does not close those issues.
+[#110 was closed at the maintainer's request](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698), with the remaining platform limits retained in the dated records. That closure is not a new test result. This guide and index were delivered through #107; neither documentation delivery nor a successful build completes the unexecuted tests below.
 
 ## Resource-control evidence
 
@@ -162,11 +162,11 @@ The dated records preserve each sample set's summary and method. This inventory 
 | Windows Agent compatibility beyond the measured entry | The installed 0.11.84 file and performance trials have results; the measured protected Codex task failed at authentication before tool work. Any different entry/version requires its own outcome | [Measured Windows record](windows-verification-2026-12-03.md); platform execution acceptance is tracked through the PR handoff |
 | macOS Agents other than measured Codex | Hermes login still missing; Claude not logged in; `finsafe codex` privacy-guard TLS failed | [macOS record](macos-verification-2026-12-03.md); [#110](https://github.com/finogeeks/finsafe/issues/110) |
 | Linux native Landlock host and Agent CLI | Public 0.11.48 x64 on amd64 linuxkit still has no Landlock. Native aarch64 **0.9.105** recorded ABI 8 and `--version` only | [Linux record](linux-verification-2026-12-03.md); [#110](https://github.com/finogeeks/finsafe/issues/110) |
-| Advertised destination / PII recipe | Local rewrite and host-network original forwarding are recorded per platform; `finsafe codex` did not inspect ChatGPT requests | #107; host-mode defaults are not a PII recipe |
-| Records, resources, desktop and lifecycle claims | macOS audit/explain gap recorded; public 0.11.48 SIGTERM child survival on `network: host`, child reaped on `network: none`; Linux `self-confine` fail-closed on that archive; Windows Job/UI unavailable on both | Coordinate related guides under #100–#106 through #107 |
+| Advertised destination / PII recipe | Local rewrite and host-network original forwarding are recorded per platform; `finsafe codex` did not inspect ChatGPT requests | [#101](https://github.com/finogeeks/finsafe/issues/101); host-mode defaults are not a PII recipe |
+| Records, resources, desktop and lifecycle claims | macOS audit/explain gap recorded; public 0.11.48 SIGTERM child survival on `network: host`, child reaped on `network: none`; Linux `self-confine` fail-closed on that archive; Windows Job/UI unavailable on both | [Platform verification handoff](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198); guide delivery does not resolve these product limits |
 | Performance beyond the defined 1 MiB workload | Windows, macOS and Docker-Linux each have that workload; additional metrics need their own method | Dated platform records; no ranking inferred |
 
-A platform owner must supply the version-specific recipe, outcome and accessible evidence. Documentation build success does not complete a product test. Keep native Linux Landlock and remaining Agent entries open, or link an explicit follow-up with a host owner and acceptance criteria.
+A platform owner must supply the version-specific recipe, outcome and accessible evidence. Documentation build success does not complete a product test. Native Linux Landlock and the remaining Agent entries stay unverified until that evidence is available, regardless of the documentation issues' status. The [platform handoff](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198) lists the requested runs and result fields.
 
 ## Record a result
 

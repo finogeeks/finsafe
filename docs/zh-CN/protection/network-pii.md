@@ -82,8 +82,14 @@ finsafe demo inspector
    finsafe --policy /ABSOLUTE/none.yaml run -- /usr/bin/curl --noproxy '*' --fail --max-time 3 'http://127.0.0.1:18767/ordinary.txt?trial=none'
    ```
 
-4. 同时查看程序输出与接收端控制台。host 模式应返回标记，并记录 `trial=host`；none 模式应报告连接失败，且没有新增 `trial=none` 请求。Linux 记录中的回环请求返回 curl 7；macOS 的 network-none 套件记录了 curl 6 或 7。基线失败、解析错误或无法启动，不算网络限制生效；也不能只看 wrapper 退出码。
-5. 用 **Ctrl+C** 停止接收端，只删除 `ordinary.txt` 和已记录绝对路径的空临时目录。清理前保留结果与错误。
+4. none 模式尝试结束后，立即在第二个普通宿主终端检查同一接收端是否仍可用。直接执行下面的对照，不经过 FinShield：
+
+   ```sh
+   /usr/bin/curl --noproxy '*' --fail --max-time 3 'http://127.0.0.1:18767/ordinary.txt?trial=after-none'
+   ```
+
+5. 同时查看程序输出与接收端控制台。基线、host 模式与 after-none 对照都必须返回 `FINSHIELD-NETWORK-CHECK`，并在接收日志中有对应请求。只有受保护 curl 确实运行并报告连接失败，且该日志没有 `trial=none` 请求时，才将 none 模式计为限制生效。Linux 记录中的回环请求返回 curl 7；macOS 的 network-none 套件记录了 curl 6 或 7。如果 after-none 对照失败，接收端可能已经停止，本次结果不能证明策略拒绝。基线失败、解析错误、无法启动或仅有 wrapper 退出码，也均不足以证明。
+6. 用 **Ctrl+C** 停止接收端，只删除 `ordinary.txt` 和已记录绝对路径的空临时目录。清理前保留结果与错误。
 
 此处改变的是整个启动程序的网络模式。检查真正的目标白名单时，应保持相同有效模式与内容检查设置，使用一个允许和一个排除的自有目标，并核对两处接收记录。由于公开材料没有建立完整匹配语义，本页不提供通用、可执行的 `endpoints` 配方；按具体交付的受支持配置契约操作。
 

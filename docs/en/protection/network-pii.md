@@ -82,8 +82,14 @@ Use Python 3 on the ordinary host, `/usr/bin/curl` in the protected environment,
    finsafe --policy /ABSOLUTE/none.yaml run -- /usr/bin/curl --noproxy '*' --fail --max-time 3 'http://127.0.0.1:18767/ordinary.txt?trial=none'
    ```
 
-4. Inspect the program output **and** receiver console. Host mode should return the marker and log `trial=host`; none mode should report a connection failure and add no `trial=none` request. The Linux record observed curl 7 for loopback; macOS recorded curl 6 or 7 in its network-none suite. A missing baseline, parse error or failure to launch is not network enforcement. A wrapper exit code alone is insufficient.
-5. Stop the receiver with **Ctrl+C**. Remove only `ordinary.txt` and the empty temporary directory whose absolute path you recorded. Keep results and errors before cleanup.
+4. Immediately after the none-mode attempt, use the second ordinary host terminal to check that the same receiver is still available. Run this control directly, outside FinShield:
+
+   ```sh
+   /usr/bin/curl --noproxy '*' --fail --max-time 3 'http://127.0.0.1:18767/ordinary.txt?trial=after-none'
+   ```
+
+5. Inspect the program output **and** receiver console. Baseline, host mode and the after-none control must each return `FINSHIELD-NETWORK-CHECK` and have their corresponding request in the receiver log. Count the none-mode result as a successful restriction only if the protected curl actually ran and reported a connection failure, with no `trial=none` request in that log. The Linux record observed curl 7 for loopback; macOS recorded curl 6 or 7 in its network-none suite. If the after-none control fails, the receiver may have stopped; that trial does not establish a policy denial. A failed baseline, parse error, failure to launch or wrapper exit code alone is also insufficient.
+6. Stop the receiver with **Ctrl+C**. Remove only `ordinary.txt` and the empty temporary directory whose absolute path you recorded. Keep results and errors before cleanup.
 
 This changes the network mode for the whole launched program. To test an actual destination allowlist, retain the same effective mode and inspection settings, use one permitted and one excluded destination you own, and confirm both receiver logs. No universal executable `endpoints` recipe is provided here because the public material does not establish all matching semantics; use your delivery's supported configuration contract.
 
