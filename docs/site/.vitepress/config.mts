@@ -25,6 +25,7 @@ function sections(language: 'en' | 'zh-CN') {
       activeMatch: `^${prefix}(?:getting-started/|agents/|protection/)`, items: [
       item('Install & verify', '安装与验证', 'getting-started/install'),
       item('Try the protection', '动手体验防护', 'getting-started/demos'),
+      item('Troubleshoot first use', '首次使用排错', 'getting-started/install#troubleshoot'),
       item('Agent integration', 'Agent 接入', 'agents/'),
       item('Compatibility', '兼容范围', 'agents/compatibility'),
       { text: zh ? '防护与配置' : 'Protection settings', collapsed: true, items: [
@@ -32,7 +33,7 @@ function sections(language: 'en' | 'zh-CN') {
         item('Protection self-check', '防护自检', 'protection/verify'),
         item('Plugin defaults', '插件默认防护', 'protection/defaults'),
         item('Configuration & activation', '配置项作用与生效', 'protection/configuration'),
-        item('File access', '文件访问权限', 'protection/file-access'),
+        item('Task permissions & files', '任务权限与文件访问', 'protection/file-access'),
         item('Resource limits', '运行时限与资源限制', 'protection/resource-limits'),
         item('Windows protection', 'Windows 系统与桌面防护', 'protection/windows-security'),
         item('Network & PII', '网络访问、外泄与 PII', 'protection/network-pii'),
