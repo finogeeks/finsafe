@@ -31,6 +31,7 @@ function sections(language: 'en' | 'zh-CN') {
       { text: zh ? '防护与配置' : 'Protection settings', collapsed: true, items: [
         item('Protection guide', 'FinShield 防护什么', 'protection/'),
         item('Protection self-check', '防护自检', 'protection/verify'),
+        item('Evaluation & evidence', '评测与证据规范', 'protection/verify#evaluation-plan'),
         item('Plugin defaults', '插件默认防护', 'protection/defaults'),
         item('Configuration & activation', '配置项作用与生效', 'protection/configuration'),
         item('Task permissions & files', '任务权限与文件访问', 'protection/file-access'),
@@ -71,6 +72,7 @@ function sections(language: 'en' | 'zh-CN') {
       activeMatch: `^${prefix}reference/(?!faq(?:\\.html)?$|cli-configuration(?:\\.html)?$)`, items: [
       item('Reference', '参考资料', 'reference/'),
       item('Verification evidence', '验证与性能证据', 'reference/verification'),
+      item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
       item('Release history', '版本记录', 'reference/changelog'),
       item('Technical archive', '产品机制与测评资料（历史）', 'reference/whitepaper'),
       item('Contributing', '参与贡献', 'reference/contributing'),
