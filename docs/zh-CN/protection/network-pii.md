@@ -80,7 +80,9 @@ network:
 Linux/macOS 高层策略 YAML 也把同一对象放在 `network` 下，与该格式的 `allowlist`、
 `denied_hosts` 和 `denied_ip_cidrs` 并列。上面的 Windows 片段不适用于底层 wrapper
 策略。Unix 首期请求规则覆盖 HTTP 正向代理和经过检查的 HTTPS CONNECT；SOCKS 和
-透明转接入口会明确拒绝这些规则。macOS 原生环境和 Windows 安装后路由仍需单独验收。
+透明转接入口会明确拒绝这些规则。启用规则后，经过检查的 Unix HTTPS 请求须使用
+`/api` 这样的路径；内层请求若使用 `https://api.example.com/api` 这样的绝对 URI，
+会在提交前返回 HTTP 400。macOS 原生环境和 Windows 安装后路由仍需单独验收。
 Windows 本地回环中继保持现有覆盖限制。
 
 启用请求规则不会启用 PII/DLP 检测器或原文留存。文件和内容控制保留各自配置与处理

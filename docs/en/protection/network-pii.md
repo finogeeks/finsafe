@@ -88,7 +88,10 @@ Linux/macOS high-level policy YAML places the same object under `network`,
 alongside that format's `allowlist`, `denied_hosts` and `denied_ip_cidrs`.
 The Windows fragment is not a lower-level wrapper policy. Initial Unix request
 rules cover HTTP forward-proxy and inspected HTTPS CONNECT; SOCKS and transparent
-handoff reject these rules as unsupported. Native macOS and installed Windows
+handoff reject these rules as unsupported. With these rules enabled, inspected
+Unix HTTPS requests must use a path such as `/api`; an inner absolute URI such as
+`https://api.example.com/api` is rejected with HTTP 400 before submission.
+Native macOS and installed Windows
 routing still require separate acceptance. Windows loopback relays retain their
 existing coverage limits.
 
