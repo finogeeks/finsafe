@@ -123,6 +123,24 @@ Codex used its documented `--dangerously-bypass-approvals-and-sandbox` so tools 
 
 Canonical reader steps: [configuration activation](../protection/configuration.md#personal-cli-on-macos-and-linux).
 
+## December 4, 2026: published file-access and owned-receiver `run` procedures {#december-4-run-procedures}
+
+Same laptop, public [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) `finshield-0.11.85-macos-arm64.tar.zst` (SHA-256 `38fbe079…2169a`) and executable `finsafe 0.11.48` (SHA-256 `2f42e9f4…deb978`). `/usr/bin/sandbox-exec` was present. `doctor` remained 0 error, 0 warn, 2 info. The commands were the replacement-path recipes in [file access](../protection/file-access.md) and [owned receiver](../protection/network-pii.md#check-one-owned-receiver-on-macos-or-linux). No Agent login, model task, token change or new `self-confine` trial.
+
+Redirecting inner stdout onto an undeclared host path made `cat` print `stdout: Operation not permitted` while the workspace file was still written. That capture is INCONCLUSIVE for inner output. Repeating with stdout inherited onto a file in the declared workspace:
+
+| Operation | Observed `run` result | Independent check |
+| --- | --- | --- |
+| Workspace create/read | Inner 0; printed `allowed`. `profile=mac-seatbelt`, `fallback_used=false` | Host `checkFixture` PASS against `work.expected` |
+| Read-only read | Inner 0; printed `reference-original` | Original bytes unchanged |
+| Read-only overwrite / delete | Inner 1; `Operation not permitted` | Original bytes unchanged; `delete-me.txt` present |
+| Omitted sensitive-path read | Inner 1; `Operation not permitted` | Synthetic marker unchanged |
+| Host `checkFixture` tamper / missing | FAIL as expected | Fixture restored before further trials |
+| Owned receiver | Ordinary `trial=baseline`, protected `network: host` / `trial=host`, and ordinary `trial=after-none` each returned `FINSHIELD-NETWORK-CHECK` with matching receiver lines. Protected `network: none` / `trial=none` recorded inner curl **7** and no `trial=none` log line | PASS for this loopback comparison |
+| Cleanup | Named-file removal succeeded. `rmdir` of a directory that still contained an extra sentinel file failed | Extra file then removed; empty directories removed |
+
+`self-confine` remains NOT RUN for this follow-up.
+
 ## Evidence and cleanup
 
 This page publishes sanitized outcomes, versions, method and limits. Raw envelopes, tool streams, timing samples and fixture hashes remain in the operator's local capture. Disposable marker files were removed after the final host-side checks. Test children were allowed to exit or stopped by their owning runner. Policies, credentials and global security settings were preserved.

@@ -8,7 +8,7 @@
 
 ## 选择操作示例
 
-下列证据采集于 2026 年 12 月 3 日。本页整理已有记录中的操作与公开配置示例，没有新增跨平台验收。替换为自己的路径后，仍需在实际环境中检查命令结果。
+下列证据采集于 2026 年 12 月 3 日。2026 年 12 月 4 日按本页公开的 macOS 与 Docker-Linux `run` 步骤，对同一套公开 v0.11.85 归档（可执行文件 0.11.48）重跑。该次补充未执行 Windows `run` 模板。替换为自己的路径后，仍需在实际环境中检查命令结果。
 
 | 平台／入口 | 操作方式与已有结果 | 限制 |
 | --- | --- | --- |
@@ -188,7 +188,7 @@ finsafe --policy "$fileCheckRoot/policy.yaml" run -- /bin/rm "$fileCheckRoot/ref
 finsafe --policy "$fileCheckRoot/policy.yaml" run -- /bin/cat "$fileCheckRoot/private/credential.txt"
 ```
 
-已有 macOS 入口的预期：可写目录创建和读取成功；参考文件读取成功；覆盖、删除和未声明敏感路径读取均返回 `Operation not permitted`。逐项查看操作和内部程序结果，不能只看 wrapper 退出码。解析或启动失败不算文件拒绝。
+已有 macOS 入口的预期：可写目录创建和读取成功；参考文件读取成功；覆盖、删除和未声明敏感路径读取均返回 `Operation not permitted`。逐项查看操作和内部程序结果，不能只看 wrapper 退出码。解析或启动失败不算文件拒绝。内部程序的 stdout 必须继承到终端，或继承到已声明工作目录中的文件；如果重定向到未声明的宿主路径，`cat` 会打印 `stdout: Operation not permitted`，即使工作文件已经写成功。这是采集方式造成的现象，不是对指定夹具的拒绝。
 
 从普通宿主 shell 将文件与受保护执行前准备的副本独立比较，确认工作文件内容恰好是 `allowed` 加换行，两个参考文件保留原始字节，私有合成标记未变。文件缺失或变化都会使对应检查失败：
 
@@ -219,7 +219,9 @@ fi
 
 使用 Linux 归档及其匹配的 `finsafe-helper`、`finsafe-supervisor` 和 `finsafe-landlock-shim`。记录发行版、内核、架构、bubblewrap 与 namespace 可用性、Landlock／seccomp 状态和 cgroup v2 委派。执行 `finsafe probe --json` 与 `finsafe doctor`，按 [Linux 安装说明](../getting-started/install.md#linux)满足所选入口的前提。不要通过关闭隔离或启用回退来获得成功启动。
 
-对于**已有记录中的 bubblewrap `run` 范围**，在 Linux 主机上准备上面的临时资料和 wrapper，再逐项运行同样的 shell 操作。这些 wrapper 字段是共享输入，macOS 的执行结果不会随之迁移。引用的公共 0.11.48 linux-x64 归档运行于特权 Docker Desktop linuxkit，cgroup v2 已委派且可用，Landlock 和 seccomp 均不可用：
+对于**已有记录中的 bubblewrap `run` 范围**，在 Linux 主机上准备上面的临时资料和 wrapper，再逐项运行同样的 shell 操作。这些 wrapper 字段是共享输入，macOS 的执行结果不会随之迁移。引用的公共 0.11.48 linux-x64 归档运行于特权 Docker Desktop linuxkit，cgroup v2 已委派且可用，Landlock 和 seccomp 均不可用。
+
+如果调用 shell 仍留在根 cgroup，`finsafe-helper` 在 `/sys/fs/cgroup/cgroup.subtree_control` 上启用 `cpu`／`memory`／`pids` 时，`cgroup-create` 可能返回 `Device or resource busy`。这是启动失败，不是文件拒绝。先把进程迁到子 cgroup，启用这些控制器，并把 `FINSAFE_HELPER_ALLOWED_CGROUP_ROOT` 指向已委派的 slice，再依赖本页带资源字段的策略。12 月 4 日按本页命令重跑时，在完成该委派前结果为 INCONCLUSIVE；委派成功后，Ubuntu 24.04 上公开策略无需额外 `/lib` 路径即可启动：
 
 | 目标 | 该 Linux 环境中的实际结果 | 如何理解 |
 | --- | --- | --- |
@@ -254,4 +256,4 @@ rmdir "$fileCheckRoot/work" "$fileCheckRoot/reference" "$fileCheckRoot/private"
 rmdir "$fileCheckRoot"
 ```
 
-文件意外被删，或目录内还有额外文件时，保留错误并检查确切测试路径，不要为清理成功而增加递归删除。保留原配置与授权。检查失败时，保留原始错误与独立观察到的文件结果，再[获取帮助](../getting-started/install.md#获取帮助)。失败结果需要调查，不能以此为由放宽策略。这些宿主比较和清理步骤不增加新的 macOS 或 Linux 强制效果实测结果。
+文件意外被删，或目录内还有额外文件时，保留错误并检查确切测试路径，不要为清理成功而增加递归删除。12 月 4 日的 Linux `run` 中，可写工作目录的 `rmdir` 因目录内还有 `.env`、`.env.local`、`.env.production` 拒读掩码和 `.cache` 目录而停止，另外还有用于证明的多余哨兵文件。只删除已确认的多余项，不要因为 `rmdir` 失败就改用 `rm -r`。保留原配置与授权。检查失败时，保留原始错误与独立观察到的文件结果，再[获取帮助](../getting-started/install.md#获取帮助)。失败结果需要调查，不能以此为由放宽策略。宿主比较和清理本身不是强制效果；它们与 12 月 4 日的受保护操作一并记录。

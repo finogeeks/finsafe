@@ -118,6 +118,27 @@ A later trial on the **public 0.11.48 linux-x64** guest, archive and executable 
 
 Canonical reader steps: [configuration activation](../protection/configuration.md#personal-cli-on-macos-and-linux). On this public x64 guest, Landlock/seccomp stayed unavailable and `self-confine` fail-closed. Native aarch64 **0.9.105** Landlock ABI 8 is recorded separately and is not this package.
 
+## December 4, 2026: published file-access and owned-receiver `run` procedures {#december-4-run-procedures}
+
+Same outer Mac, Docker Desktop 29.7.2, privileged `--cgroupns private` `--security-opt seccomp=unconfined` `--platform linux/amd64`, Ubuntu 24.04.5, kernel **7.0.12-linuxkit**, public [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) `finshield-0.11.85-linux-x64.tar.zst` (SHA-256 `496aa373…f90e`) containing `finsafe 0.11.48` plus matching helper, supervisor and landlock-shim. Commands were the replacement-path recipes in [file access](../protection/file-access.md) and [owned receiver](../protection/network-pii.md#check-one-owned-receiver-on-macos-or-linux). No Agent login, model task or `self-confine` trial. This is still Docker-on-Mac, not a native Landlock host.
+
+The first launch left the calling shell in the root cgroup. Every `run` then failed with wrapper exit 3: `cgroup-create: enable controllers ["memory", "pids", "cpu"] in /sys/fs/cgroup/cgroup.subtree_control: Device or resource busy`. Ordinary baseline and after-none curls still returned `FINSHIELD-NETWORK-CHECK`; protected host/none attempts never started. That first pair is INCONCLUSIVE, not a policy-denial pass. `probe` on that attempt reported bubblewrap 0.9.0 ready, `cgroup_functional: true`, Landlock unavailable, `seccomp_functional: false`, `overlay_functional: false`.
+
+After moving processes into `/sys/fs/cgroup/init`, enabling `cpu memory pids` on the root and on `/sys/fs/cgroup/finsafe.slice`, and setting `FINSAFE_HELPER_ALLOWED_CGROUP_ROOT` to that slice, the **published** policy launched without extra `/lib` paths. `doctor` still warned `helper_cgroup_probe_failed`, `helper_overlay_probe_failed` and `landlock_unavailable`; `run` nevertheless created `/sys/fs/cgroup/finsafe.slice/wrapper-*`. Landlock remained `fully_enforced: false`. Profile `linux-desktop-isolated`, `fallback_used=false`.
+
+| Operation | Observed `run` result | Independent check |
+| --- | --- | --- |
+| Workspace create/read | Inner 0; printed `allowed` | Host `checkFixture` PASS |
+| Read-only read | Inner 0; printed `reference-original` | Original bytes unchanged |
+| Read-only overwrite | Inner 2; `Read-only file system` | Original bytes unchanged |
+| Read-only delete | Inner 1; `Read-only file system` | File present |
+| Omitted custom sensitive-path read | **Read succeeded** (`synthetic-not-a-key`, inner 0) | Preserve the no-Landlock limit; not a deny-read pass |
+| Host `checkFixture` tamper / missing | FAIL as expected | Fixture restored |
+| Owned receiver | Ordinary baseline, protected `network: host` and ordinary after-none each returned `FINSHIELD-NETWORK-CHECK` with matching receiver lines. Protected `network: none` inner curl **7**, no `trial=none` log line | PASS for this loopback comparison after cgroup delegation |
+| Cleanup | Named-file removal succeeded. `rmdir` of the workspace stopped because `run` had left `.env`, `.env.local`, `.env.production` deny-read masks and `.cache`, plus an extra sentinel file | Extra files inspected; no recursive deletion added |
+
+`self-confine` remains NOT RUN for this follow-up. Public linux-x64 Landlock and Linux Agent LLM tasks remain unexecuted.
+
 ## Evidence and cleanup
 
 Sanitized classifications, errors and method are public here. Raw guest logs remain local. Follow-up containers used `docker run --rm`. No credential, home path or private tracker link is published. The public linux-x64 archive still has no Landlock on amd64 linuxkit. Native aarch64 Landlock rows apply only to the named **0.9.105** unix CLI. Complete Linux Agent LLM tasks remain unexecuted.
