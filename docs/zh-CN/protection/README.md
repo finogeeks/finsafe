@@ -4,6 +4,12 @@
 
 FinShield 为受保护的执行环境提供文件访问、系统、网络与内容检查、资源控制等能力。具体支持情况取决于操作系统、产品版本、执行模式和主机前提。本页说明这些产品能力；[Agent 兼容矩阵](../agents/compatibility.md)说明哪些应用能够接入，以及接入后覆盖哪些进程或请求。
 
+## 从任务找到实际生效的控制
+
+先按[任务选择方案](../overview/README.md#choose-controls)，再沿[执行边界与数据流](../architecture/README.md#execution-boundaries)确认范围。对每项所需控制，通过下表的能力指南找到设置与前提，核对选定入口的[默认值](defaults.md)，并按[配置生效流程](configuration.md)操作。可配置字段、随包默认值和实测结果分别回答不同问题。
+
+用本页带日期的平台表查找证据及未验证组合。Windows 插件的宿主网络不能证明启用了检查；macOS 本地检测器结果不能证明模型请求覆盖；Linux Docker 结果不能证明原生服务器或完整 Agent 验收。[证据索引](../reference/verification.md)保留这些限制。本次串联指南不声称新增产品实测。
+
 ## 产品能力
 
 | 你想控制什么 | 能力说明 | 需要确认的条件 |

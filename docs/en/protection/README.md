@@ -4,6 +4,12 @@
 
 FinShield provides file-access, system, network/content-inspection and resource controls for protected execution. Availability depends on the operating system, product version, execution mode and host prerequisites. This guide explains those capabilities; [Agent compatibility](../agents/compatibility.md) explains which applications can connect to them and which processes or requests an integration covers.
 
+## Connect the task to its effective controls
+
+Start with the [task-based selection guide](../overview/README.md#choose-controls), then trace the [execution boundary and data flow](../architecture/README.md#execution-boundaries). For each required control, use the capability guide below to identify its setting and prerequisites, check the selected entry's [defaults](defaults.md), and follow [configuration activation](configuration.md). A configurable field, a bundled default and an observed result answer different questions.
+
+Use the dated platform table on this page to locate evidence, including unverified combinations. Windows plugin host networking does not establish inspection; macOS local detector results do not establish model-request coverage; Linux Docker results do not establish native-server or complete-Agent acceptance. The [evidence index](../reference/verification.md) owns those limits. No new product trial is claimed by this connected guide.
+
 ## Product capabilities
 
 | What you want to control | Capability guide | Conditions to check |
