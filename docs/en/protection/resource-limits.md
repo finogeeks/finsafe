@@ -121,6 +121,8 @@ The macOS report used `resources.timeout_ms: 1500` with `/bin/sleep 5`. Linux re
 
 ## Stopping and cleanup
 
+Use [Sessions, stopping and cleanup](lifecycle.md) for normal exit, interruption, parallel work and retained authorization. This section keeps the resource-test outcomes beside their limit settings.
+
 Windows `run` with a 1500 ms timeout stopped a five-second parent/child test; the captured child PID was no longer running after return. Job queries showed kill-on-close. This covers that Job and launch, not independent services or every desktop/plugin lifecycle.
 
 macOS/Linux records confirm timeout stopped the named `run`; they do not establish that every descendant was reaped. Separate interruption tests left a child alive after macOS SIGTERM. Public Linux 0.11.48 with `network: host` left a child alive; `network: none` reaped it. Timeout, interruption and application exit are distinct events.

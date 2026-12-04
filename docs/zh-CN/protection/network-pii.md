@@ -2,7 +2,23 @@
 
 [English](../../en/protection/network-pii.md) · [防护说明](README.md)
 
-防止数据外泄需要分清三件事：**Agent 能读到什么、能连接哪里、实际发送的内容会怎样处理**。只保护文件，不能证明用户输入的敏感文本也会被阻止；只限制网站，也不能证明发往获准模型的内容已经脱敏。
+允许连接某个目标、检查内容、授权在该目标执行操作，是分别配置的控制。选择平台支持的入口，再验证实际请求路径。文件权限决定 Agent 能读到什么，不能保护用户直接输入到请求中的敏感文本。
+
+## 先选择平台与入口
+
+下表结合公开配置审阅与 2026 年 12 月 3 日的实测记录，没有新增已安装产品测试。v0.11.85 的 macOS 和 Linux 归档内是可执行文件 **0.11.48**；下方 Windows Inspector 演示使用 **0.11.85**。已有 Windows 外部处理器示例另有匹配构建要求。
+
+| 平台／入口 | 网络与目标范围 | HTTP／HTTPS 内容检查 | 凭据与 API 控制配置 |
+| --- | --- | --- | --- |
+| Windows DSH Desktop 插件 | 随包 `mode: host`；该默认值不启用 FinShield 目标限制 | 默认排除代理／TLS／PII 处理；Host 已受保护不等于请求被检查 | 该入口尚无公开的凭据替换或 HTTP 方法／路径编辑器依据 |
+| Windows OpenCode Desktop 插件 | 随包 `mode: host`；该默认值不建立目标白名单 | 不由默认值推定代理／TLS／PII 已验收 | 该入口尚无公开的凭据替换或 HTTP 方法／路径编辑器依据 |
+| Windows 个人 CLI／桌面版，支持 PII 的配置 | 所选 Candidate／Effective 可使用 `policy.network.mode: proxy` 与 `endpoints`；保留已有更窄的目标范围 | 需要匹配产品支持、所需授权、受信任检查证书和支持的载荷。外部处理器单独交付 | 公开 PII 流程说明检测器和命中策略，不建立凭据注入或业务资源授权 |
+| Windows `demo inspector` | 本机模拟模型接收端；不是目标过滤或真实 Agent 方案 | 0.11.85 已记录普通文本／告警／阻止的接收结果；询问是已交付 UI 流程，但该记录没有执行 | 不需要凭据；不建立凭据替换或 API 授权控制 |
+| macOS 个人 CLI，0.11.48 | 显式 `network: host` 到达自有接收端；`network: none` 和 Seatbelt 端口拒绝阻止了各自测试请求。不推定所有 Agent 的共同默认值 | 本地 `privacy verify` 报告改写；host 网络 Codex 发送了原始合成 PII。广告入口 `finsafe codex` 以 `UnknownIssuer` 发生 TLS 失败 | 这些入口尚无已验证的凭据替换或方法／路径配置；本地检测成功不建立模型请求覆盖 |
+| Linux 个人 CLI，公共 0.11.48 linux-x64，Docker linuxkit | 显式 host 网络 POST 到达自有接收端；`network: none` 阻止了所测回环请求。不是按目标白名单 | 本地 PII 检查是组件结果；该容器没有已认证 Agent 请求链路验收 | 该入口尚无已验证的凭据替换或方法／路径配置；不能借用 macOS Seatbelt 选项 |
+| macOS／Linux 桌面插件；各平台托管／SaaS | 选择实际交付的接入或管理契约 | 个人 CLI 和本机演示结果不建立这些入口的检查范围 | 本页没有建立公开操作方案或授权资格；配置前确认具体部署的接口 |
+
+确切主机、版本、失败和独立接收检查见 [Windows](../reference/windows-verification-2026-12-03.md)、[macOS](../reference/macos-verification-2026-12-03.md) 与 [Linux](../reference/linux-verification-2026-12-03.md) 记录。缺少公开配置依据时，本指南不提供该操作方案；不能由此断定所有企业交付都没有此能力。按[配置生效流程](configuration.md#选择生效流程)操作，不移用另一安装的配置。
 
 ## 先在本机体验 Inspector 与 PII
 
@@ -15,6 +31,8 @@ finsafe demo inspector
 先发送普通消息预设，再发送合成身份证号预设。“**告警**”允许原始请求发送，“**询问**”弹出原生发送确认窗口，“**阻止**”拦截敏感请求。页面显示实际检测与本机接收结果，可以展开请求 JSON，并切换简体中文与英文。
 
 无需模型账号、API Key、用户 YAML 或证书安装。演示复用已有 Inspector 内容检查链路，由本机模拟模型接收；不会修改已安装策略，不演示样例脱敏、HTTPS 解密或真实 Agent 的流量接入。具体操作见[动手体验指南](../getting-started/demos.md#敏感信息发送前先过-inspector)。
+
+[已有 Windows 试验](../reference/windows-verification-2026-12-03.md#本机-inspector-组件)中，Block 模式下普通 `Hello, FinShield.` 到达了接收端，合成身份证号预设没有到达；Warn 发送了原始样例。这是在自有接收端进行的允许／阻断**内容**对照，不证明另一个主机名被阻止。操作员在发送 Ask 请求前停止，因此该记录不声称审批／取消已经验收。
 
 ## 当前插件默认有没有网站或 PII 防护
 
@@ -35,6 +53,55 @@ finsafe demo inspector
 本页不提供“所有危险网站”“所有网盘”或“所有社交网站”的内置分类拦截清单。公开示例没有完整定义 `endpoints` 对裸域名、子域名、IP、端口及 URL 路径的匹配语法，因此本页不编造通配符规则或保证某种写法有效。
 
 需要缩小外发范围时，先列出业务必需的模型、代码仓库和 API 目的地，再通过所用产品已支持的入口配置，分别测试允许目标与范围外目标。保留已有更严格的范围，不直接用 `"*.*"` 覆盖。Linux／macOS 等 CLI 的旧版策略示例使用另一种格式，不能直接贴进 Windows Candidate。
+
+## 在 macOS 或 Linux 检查自有接收端
+
+本手动对照沿用已记录的 0.11.48 个人 CLI `run` 入口及 host／none 模式；这次文档编辑没有重新执行下列替换路径后的原样命令。它检查网络可达性，不需要模型、凭据或敏感数据，也不检查 HTTPS、PII 或按目标过滤。
+
+普通宿主上需要 Python 3，受保护环境中需要 `/usr/bin/curl`，并准备此前已正常运行的 wrapper，例如[文件访问 shell 策略](file-access.md#macos可写只读与未声明敏感路径)。Linux 需保留匹配的 helper／supervisor／shim，并满足所选入口的 bubblewrap、namespace 与 cgroup 前提。本流程不安装软件或修改系统信任。选择未占用的回环端口；改变 `18767` 时同步修改所有 URL。
+
+1. 在普通宿主终端创建只含合成响应的目录，并让服务在前台运行：
+
+   ```sh
+   receiverRoot=$(mktemp -d) || exit 1
+   printf '%s\n' FINSHIELD-NETWORK-CHECK > "$receiverRoot/ordinary.txt"
+   printf '%s\n' "$receiverRoot"
+   python3 -m http.server 18767 --bind 127.0.0.1 --directory "$receiverRoot"
+   ```
+
+2. 在第二个普通终端确认接收端可达，响应必须包含 `FINSHIELD-NETWORK-CHECK`：
+
+   ```sh
+   /usr/bin/curl --noproxy '*' --fail --max-time 3 'http://127.0.0.1:18767/ordinary.txt?trial=baseline'
+   ```
+
+3. 复制两份已正常运行的 wrapper，保持 `degrade.allow_fallback: false` 和其他控制不变。`host.yaml` 使用顶层 `network: host`，`none.yaml` 使用 `network: none`。从该 wrapper 的可写工作目录启动，并替换两处策略路径：
+
+   ```sh
+   finsafe --policy /ABSOLUTE/host.yaml run -- /usr/bin/curl --noproxy '*' --fail --max-time 3 'http://127.0.0.1:18767/ordinary.txt?trial=host'
+   finsafe --policy /ABSOLUTE/none.yaml run -- /usr/bin/curl --noproxy '*' --fail --max-time 3 'http://127.0.0.1:18767/ordinary.txt?trial=none'
+   ```
+
+4. 同时查看程序输出与接收端控制台。host 模式应返回标记，并记录 `trial=host`；none 模式应报告连接失败，且没有新增 `trial=none` 请求。Linux 记录中的回环请求返回 curl 7；macOS 的 network-none 套件记录了 curl 6 或 7。基线失败、解析错误或无法启动，不算网络限制生效；也不能只看 wrapper 退出码。
+5. 用 **Ctrl+C** 停止接收端，只删除 `ordinary.txt` 和已记录绝对路径的空临时目录。清理前保留结果与错误。
+
+此处改变的是整个启动程序的网络模式。检查真正的目标白名单时，应保持相同有效模式与内容检查设置，使用一个允许和一个排除的自有目标，并核对两处接收记录。由于公开材料没有建立完整匹配语义，本页不提供通用、可执行的 `endpoints` 配方；按具体交付的受支持配置契约操作。
+
+## 凭据与服务端授权
+
+PII 脱敏本身不会向 Agent 隐藏身份认证凭据。分别检查以下边界：
+
+| 控制 | 能证明什么 | 不能证明什么 |
+| --- | --- | --- |
+| 凭据文件访问 | 受保护进程能否读取指定路径 | `.ssh` 被拒绝不证明自定义凭据位置被覆盖；可读文件仍可能被复制或发送 |
+| 凭据替换／注入 | 支持此能力的受信任组件向请求提供凭据，工作负载不获得原始值 | 本次审阅没有建立上列入口的受支持配置；PII 替换文本不是凭据注入 |
+| 目标许可 | 可尝试连接已允许的服务 | 服务允许使用哪个账号、仓库、收件人或远程操作 |
+| 请求方法／URL 路径限制 | 支持此能力的交付可按 HTTP 请求形式限制操作 | 完整业务资源权限模型；本页没有建立所列本地入口的公开设置器或分版本验收 |
+| 远程服务授权 | 服务决定认证主体能做什么 | FinShield 是否隐藏了 token、限制本地文件访问或检查每个载荷 |
+
+例如，允许连接 `api.github.com` 不会把 token 限制在一个仓库。仅按方法／路径过滤也不建立仓库或邮件收件人授权：远程身份、token 权限和请求内容仍然相关。使用目标服务的管理工具核对最小权限。本页不引入凭据代理、token 注入 YAML 或内部 L7 接口。
+
+开发外部 PII 插件时，[开发包发布元数据](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/release.json)标识匹配版本，示例需要支持外部处理器的产品构建。[开发包许可](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE)要求：开发包或基于它开发的插件用于商业用途前，须取得书面许可。公开字段或安装个人版不代表已取得托管凭据／L7 能力的使用资格；先确认实际交付的接口与条款。
 
 ## PII 实际检查什么
 
