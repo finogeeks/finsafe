@@ -20,6 +20,21 @@ This table combines public configuration review with the dated December 3, 2026 
 
 Read the [Windows](../reference/windows-verification-2026-12-03.md), [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md) records for exact hosts, versions, failures and independently checked receipt. An absent public setup is unavailable as a recipe in this guide; it does not prove that every enterprise delivery lacks the capability. Follow [configuration activation](configuration.md#choose-the-activation-workflow), rather than transferring another installation's configuration.
 
+## Follow one request through the controls {#request-checks}
+
+Use this order to locate a failure. Each row needs its own observation; passing an earlier row does not prove a later one. The [execution and data maps](../architecture/README.md#data-flows) identify components outside the local boundary.
+
+| Stage | Check | Evidence limit or next action |
+| --- | --- | --- |
+| Destination | Record the actual scheme, hostname, port and any redirect; check the selected mode and permitted targets | Host networking is not a destination policy. For an allowlist, test permitted and excluded owned destinations under the same policy; host/none is only a mode comparison |
+| HTTPS / request path | Confirm the actual client reaches the supported proxy and trusts its inspection certificate, then check the supported API format | A TLS failure happens before content acceptance. Resolve the matching entry's trust setup; do not disable verification. The local Inspector demo needs no certificate and cannot validate this stage |
+| Detection | Send an ordinary control, then a supported synthetic finding through the same path; test user text and tool results separately | No finding does not prove safe content. Detector-only output does not prove interception of the Agent request |
+| Finding action | Check warning, approval and blocking separately against receipt | Warn can send original text. Approval permits only the held request after the decision; Ask acceptance remains missing from the cited Windows demo record |
+| Redaction | Check valid edits, `allow_rewrite` and a sending policy; compare the receiver's body with the original | A local rewrite preview or unchanged editor is insufficient. A block policy still blocks; the Windows built-in demo does not redact |
+| Retention and remote action | Check local retention separately from forwarding, and remote account permissions separately from connection permission | Redaction does not erase retained originals or restrict what the authenticated remote account may do |
+
+If an excluded request or original sensitive text arrives contrary to the intended rule, stop using that configuration for sensitive work and preserve a sanitized result. If nothing arrives, first confirm the receiver is still live with an ordinary control. Use [troubleshooting](../getting-started/install.md#troubleshoot) for startup, certificates and network errors. Entry-specific HTTPS/PII combinations without a tested recipe remain **unverified**, including Linux Agent requests and the failed macOS privacy-guard shortcut.
+
 ## Try Inspector and PII locally
 
 On a Windows build with the demo (**v0.11.85+**), run:

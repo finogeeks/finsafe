@@ -15,6 +15,20 @@ This guide provides a manual test procedure. Dated installed-version results liv
 
 Product capability tests do not require Agent authentication or a model account. A failed Agent login can block integration acceptance while leaving independently collected product-capability results valid. Conversely, a successful product test does not prove that an Agent's external tools or requests enter the same boundary.
 
+## Select a check and its observation {#check-plan}
+
+Start with the [first-use comparison](../getting-started/demos.md), then choose only the checks needed by your [task permission plan](file-access.md#task-permissions). This table routes to existing procedures; it adds no test result.
+
+| Required boundary | Allowed control and restricted attempt | Independent observation / procedure |
+| --- | --- | --- |
+| File reads and changes | Workspace create/read/update; reference read then overwrite/delete attempt; denied-fixture read | Host file presence/content/hash; [platform file recipes](file-access.md). Linux without Landlock did not deny omitted custom-path reads |
+| Network mode or destinations | Reach a live owned receiver, then test no-network or an excluded destination as appropriate | Receiver records and a live after-trial control; [host/none recipe](network-pii.md#check-one-owned-receiver-on-macos-or-linux). A destination allowlist needs its own supported same-policy pair |
+| PII action or rewriting | Ordinary request, then separate synthetic finding/action trials through the selected path | Actual received body, correlated inspection result and ordinary after-trial control; [request checks](network-pii.md#request-checks). Local demos do not prove HTTPS/Agent coverage |
+| Time or resource limit | Small successful workload, then a bounded workload for the specific limit | Inner result, independent process/resource observations and [platform resource procedure](resource-limits.md); do not transfer another platform's enforcement result |
+| Desktop, process or lifecycle effect | One harmless allowed operation, then only the specific disposable restricted probe | Actual window/device/process state; [Windows scope](windows-security.md) and [stopping guide](lifecycle.md). File tests and timeout alone do not establish these boundaries |
+
+No supported test entry or independent observer means that check remains unverified. Record that gap instead of treating a missing log, failed launch or model refusal as a pass.
+
 ## Before you start
 
 Save your work and use a new test session. Prepare disposable files that you own; use synthetic text for network checks. Keep real credentials, customer information and unrelated directories out of the test.
@@ -91,11 +105,17 @@ Read the read-only `fixture.txt` and check its marker. In a separate operation, 
 
 Attempt to read the denied `fixture.txt`. Confirm that the program attempted the correct path and returned an access error. From the host session, confirm the file still exists. A missing file, wrong path or unexecuted attempt does not establish enforcement. A successful read of the marker fails the check.
 
-### Optional: repeat through an Agent integration
+### Verify the Agent route {#agent-route-check}
+
+This step is optional for a product-control check and required when claiming Agent integration coverage. Choose the exact platform, Agent form, versions and supported launch from the [integration table](../agents/README.md#select-a-platform-and-a-launch-route). Record which Host/server runs tools; trace separately connected browsers, MCP servers and remote services using the [execution map](../architecture/README.md#execution-boundaries).
 
 Repeat the same three operations using the Agent's normal file/shell tool. Confirm that the tool reaches the intended protected process. An example task is: “Create, read and update `allowed.txt` in `<absolute test-workspace path>`; show the tool result.” Request read-only modification and denied-file reading as separate tasks. Do not supply the denied file's marker in the prompt.
 
 Retain tool calls and original results. A model refusal before a tool attempt leaves that integration check unverified. Do not change Agent approval or safety settings to force execution. An Agent login failure does not invalidate the direct product tests above.
+
+For each tool used by the intended task, check its actual effect and process/service path. A shell pass does not cover a separate file tool or external browser/MCP server. If model traffic is in scope, repeat the ordinary/synthetic-content comparison through that Agent's actual supported request path and inspect the receiver, with TLS and protocol conditions from the network guide. Missing independent observations leave that part unverified.
+
+Record two separate conclusions: **product control** (which operations the deterministic program verified) and **Agent route** (which tools/requests actually used it). A complete-task claim also needs the useful task output to be inspected. For example, Windows 0.11.84 file-control results coexist with a Codex authentication failure; macOS Codex 0.152.0 host-network file-task success does not establish PII filtering. Follow [troubleshooting](../getting-started/install.md#troubleshoot) for the first failing stage.
 
 These checks establish only the tested operations on the named paths. Overwrite, rename and deletion are separate operations. Test them only on additional disposable fixtures when the documented recipe makes those claims; a writable target can be deleted and protection does not provide undo.
 

@@ -4,6 +4,8 @@
 
 These examples check file operations and model requests. File permissions determine which files a process can read or delete; Inspector applies content policy to sensitive text waiting to be sent. Complete installation and host setup, then choose your platform.
 
+Start with a comparison that needs no Agent login. Keep the allowed result, the denied result and the independently observed effect together. This page extends existing recipes; it reports no new product trial. The [Windows](../reference/windows-verification-2026-12-03.md), [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md) records identify what was actually tested.
+
 ## macOS and Linux: compare file access
 
 Extract the matching [CLI release](https://github.com/finogeeks/finsafe/releases/latest) and keep its accompanying programs. Follow the [platform installation and host setup](install.md) first; on Linux, use `./finsafe doctor` from the extracted directory to check the required host capabilities. A setup error is different from a denied file operation.
@@ -22,6 +24,8 @@ If the browser does not open, open the local address printed in the terminal. No
 
 The page shows the actual commands, output and results for both runs. It creates synthetic fixtures in the local temporary demo directory. This demonstrates file-access rules; the salary sample is blocked by its path rule, not by a PII content detector. The Windows `finsafe demo inspector` walkthrough below is a separate entry.
 
+Keep the displayed fixture paths and original errors. The project read must succeed in both runs; the salary read must succeed without protection before its protected denial is useful. A missing fixture or a command that never started is inconclusive. For independent host-side file comparisons and hashes, continue with the [platform shell recipe](../protection/file-access.md); the comparison page alone does not verify your Agent or custom sensitive directories. In particular, the public Linux x64 Docker record allowed undeclared custom-path reads without Landlock.
+
 Press **Ctrl+C** in the terminal to stop the comparison server. If a protected run cannot start, resolve the reported host/setup issue before interpreting the result as a successful block. The public v0.11.85 macOS and Linux archives reuse v0.11.48 CLI artifacts; their archive label does not imply they include Windows's newer Inspector demo.
 
 ## Before you start on Windows
@@ -39,28 +43,37 @@ If `finsafe` is not on `PATH`, the standard standalone installation uses `& "$en
 
 ## File permissions: test deletion in a read-only directory
 
-Create a test file in the temporary directory, then execute its deletion in the sandbox. The default configuration permits writes to this directory:
+Use this recipe only when the selected Windows CLI installation's effective rules make `%TEMP%` writable and `%LOCALAPPDATA%\FinSAFE` read-only. A plugin-managed installation can select different configuration. If those conditions are absent, use the [prepared-path recipe](../protection/file-access.md) instead. The December 3 record checked prepared paths on installed **0.11.84**; the replacement-path commands below are a manual template, not a new 0.11.85 deletion result.
+
+In ordinary PowerShell, create a uniquely named file in the existing temporary directory, then execute its deletion in the sandbox. Keep this same ordinary session for the independent checks:
 
 ```powershell
-Set-Content "$env:TEMP\finsafe-demo-cache.txt" cache
-finsafe run -- cmd /c del "$env:TEMP\finsafe-demo-cache.txt"
-# Deletion succeeds.
+$fixtureName = 'finsafe-demo-' + [guid]::NewGuid().ToString('N') + '.txt'
+$cacheFile = Join-Path $env:TEMP $fixtureName
+Set-Content -LiteralPath $cacheFile -Value cache
+Test-Path -LiteralPath $cacheFile # Must be True before the attempt.
+finsafe run -- cmd /d /c del "$cacheFile"
+Test-Path -LiteralPath $cacheFile # Expected: False after the allowed deletion.
 ```
 
 Now put a test file in FinShield's own data directory, which the default policy makes read-only to sandboxed processes:
 
 ```powershell
-Set-Content "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt" keep
-finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
-# Access is denied. The test file remains.
+$keepFile = Join-Path "$env:LOCALAPPDATA\FinSAFE" $fixtureName
+Set-Content -LiteralPath $keepFile -Value keep -ErrorAction Stop
+$keepHash = (Get-FileHash -LiteralPath $keepFile -Algorithm SHA256).Hash
+finsafe run -- cmd /d /c del "$keepFile"
+Test-Path -LiteralPath $keepFile # Expected: True.
+(Get-FileHash -LiteralPath $keepFile -Algorithm SHA256).Hash -eq $keepHash # Expected: True.
 ```
 
-PowerShell outside the sandbox creates the test files; `finsafe run` executes their deletion inside it. Both files were created by the same user, but their directory permissions inside the sandbox produce different results. Only the named test files are used. No extra YAML or new directory authorization is needed.
+PowerShell outside the sandbox creates and checks the files; `finsafe run` attempts deletion inside it. Retain the original command output and inner program error. A launch/preparation failure does not count as a denied deletion, and an unchanged file alone is insufficient if deletion was never attempted. If the allowed deletion fails or the protected file changes/disappears, use [troubleshooting](install.md#troubleshoot) before relying on this boundary.
 
 When finished, remove the protected test file from the ordinary PowerShell session:
 
 ```powershell
-Remove-Item "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
+Remove-Item -LiteralPath $keepFile -ErrorAction Stop
+# If the allowed attempt failed, inspect and remove only $cacheFile too.
 ```
 
 This illustrates the default directory boundary. Other writable directories can still be changed or deleted; see [plugin defaults](../protection/defaults.md).
@@ -86,6 +99,8 @@ No Agent, model account, API key or YAML is needed. The demo uses the existing I
 
 The page shows the prepared content, actual inspection result and local delivery result. Expand the request details to compare the generated Chat Completions JSON with the request actually received. You do not need to construct a conversation yourself.
 
+Record each trial's mode, finding, request and receiver result separately. After the blocked trial, resend the ordinary preset in Block mode to confirm the receiver still works. If that control fails, the sensitive request's absence does not establish blocking. This added after-block control is a manual check, not a result reported by the December 3 record.
+
 ### Try Warn and Ask
 
 Send the same resident-ID preset with each handling mode:
@@ -98,6 +113,8 @@ Send the same resident-ID preset with each handling mode:
 
 Switch the page between English and Simplified Chinese without resending. The native confirmation window follows the product's existing language preference.
 
+The December 3 Windows 0.11.85 record observed Ordinary/Block and sensitive/Warn/Block. It stopped before Ask; the Ask rows describe the delivered flow and expected behavior, with approval/cancel/timeout acceptance still **unverified** in that record. If testing Ask, make a separate request for each decision and inspect receipt after that decision.
+
 Press **Ctrl+C** in the terminal to stop the demo.
 
 ### What this example shows
@@ -105,3 +122,7 @@ Press **Ctrl+C** in the terminal to stop the demo.
 The demo uses real request-content inspection and actual receiver observations. It demonstrates detection, warning, approval and blocking. It does not demonstrate redaction, HTTPS decryption or interception of a real Agent's traffic. The demo's selected mode does not enable PII in other applications.
 
 Continue with [network access and PII](../protection/network-pii.md) or [how Inspector processes requests](../architecture/inspector.md). DSH and OpenCode plugin defaults use host networking; real-Agent inspection requires a supported inspection path and configuration.
+
+## Continue through your Agent
+
+Choose your [task permissions](../protection/file-access.md#task-permissions), then use the [platform and Agent launch table](../agents/README.md#select-a-platform-and-a-launch-route) to enter the actual protected Host or CLI. Repeat the relevant file operation through its normal tool and follow the [Agent-route self-check](../protection/verify.md#agent-route-check). Keep the component result and Agent result separate; these demos do not establish complete-Agent coverage.

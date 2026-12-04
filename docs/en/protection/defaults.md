@@ -26,6 +26,19 @@ Install through the normal plugin entry, reopen as instructed, check actual prot
 
 See [Configuration explained](configuration.md) for resource fields and configuration entry limits. These defaults are not instructions to weaken an existing stricter configuration.
 
+## What needs a separate decision {#enable-separately}
+
+Installed files do not establish an active boundary. First verify the matching configuration, authorization and newly protected Host. The following choices go beyond the Windows plugin baseline; use the selected entry's supported workflow, not a guessed settings switch.
+
+| Requirement | Additional setup and verification |
+| --- | --- |
+| Only the project may be changed | Choose [task permissions](file-access.md#task-permissions) and an entry that can configure them. A single workspace grant does not narrow the broad writable baseline |
+| Restrict destinations or inspect outgoing text | Configure the supported network/inspection path, TLS trust and detector/action separately; [check actual receipt](network-pii.md#verify-that-original-content-was-not-sent). Host mode leaves these capabilities inactive |
+| Stop after a finite time or resource budget | Select supported finite [resource fields](resource-limits.md) and verify their platform-specific effects. `max` is not a spending limit |
+| Keep operation or conversation records | Select a delivered [record interface](records.md) and retention policy. Protected status does not enable complete auditing or conversation retention |
+
+Readable files, environment variables, existing authenticated sessions and permitted remote actions still need their own scope review. Default path rules do not remove credentials already supplied through another channel. For macOS/Linux, inspect the selected wrapper and dated platform evidence above; do not treat these Windows plugin values as installed defaults there.
+
 ## Data directories denied by default
 
 Both configurations declare the same Windows sensitive-directory rules. The table groups them by purpose. Environment variables refer to the current Windows user or system locations, and rules cover the specified directory and descendants. Check non-default locations separately.
