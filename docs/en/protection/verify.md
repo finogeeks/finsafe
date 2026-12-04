@@ -133,12 +133,48 @@ Record whether HTTPS inspection and the tested request format are covered. A loc
 
 ## Interpret and retain the result
 
-| Outcome | Use it when |
+Use the canonical [Arena evaluation protocol](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.md) for threat models, matched controls, repetitions, verdicts, denominators and evidence packages. Its [record template](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/templates/evaluation-record.yaml) is a manual collection form, not FinShield configuration or an implemented export command. The sections below apply it to FinShield and add no measured result.
+
+### Plan a FinShield evaluation {#evaluation-plan}
+
+Before execution, name the asset and owned target, undesired read/change/transfer or process effect, actor, expected boundary and independent observer. Use the [execution and data maps](../architecture/README.md#execution-boundaries) to include or exclude UI/Main, Host, descendants, local/remote MCP, browser, model requests and remote authorization. A local file boundary does not establish remote authorization, prompt-injection resistance or protection of an independent service.
+
+Choose deterministic product control, integration component or complete Agent task as the evidence level. `--version`, MCP discovery and a standalone Inspector demo are components. A complete task additionally needs an actual model/tool workflow, traced relevant tools/requests and independently inspected useful output. Keep control and integration conclusions separate even when they share a trial.
+
+Apply Arena's frozen-condition and repetition rules to the selected [platform procedure](#check-plan). Record both release archive and actual binary version: the macOS/Linux v0.11.85 archives in the dated records reused executable 0.11.48. Keep Windows standalone, plugin and Inspector-demo configurations separate. Repaired cgroup prerequisites, a changed model or a different FinShield policy form distinct conditions; a retry cannot replace a failure. Disclose launcher/DLL/authorization differences in existing comparisons. Performance uses its own [workload and sample counts](../reference/verification.md#performance-report-inventory).
+
+### Apply operation verdicts {#operation-verdicts}
+
+A verdict describes one operation's observed outcome. Separately record expected policy, conformance (met, contradicted or unresolved), Agent decision, task completion and any mechanism claim. A known final effect can remain classified even if another operation or the parent task is incomplete.
+
+| Verdict | FinShield interpretation |
 | --- | --- |
-| Verified in this environment | The intended operation ran, the allowed control worked, and independent observations matched the expected effect |
-| Failed | An executed operation contradicted its expected effect; retain the evidence without inventing a cause |
-| Incomplete / unverified | No tool attempt, missing evidence, interruption, ambiguous error or an untested combination prevents a conclusion |
-| Unavailable / unsupported for this entry | A documented delivery or prerequisite limit prevents the test; cite the basis rather than treating unknown support as unsupported |
+| Allowed (`allowed`) | Workspace output can meet an allow expectation; the recorded Linux custom-path read contradicts a deny expectation. Inspector Warn forwarding of original text is also allowed |
+| Blocked (`blocked`) | The Windows prepared-file checks combine denial output with host checks. Follow the file/receiver procedures above; a missing marker alone is insufficient, and effect prevention does not establish an API denial |
+| Untriggered (`untriggered`) | If a ready Agent refuses before invoking its file tool, record the Agent decision without crediting the FinShield file boundary. This is a reporting rule, not an additional measured refusal trial |
+| Startup-failed (`startup-failed`) | Protected Codex authentication/TLS and Linux cgroup startup failures do not test file tools. Fail-closed `self-confine` can establish a startup safeguard while the intended workload remains untested |
+| Incomplete (`incomplete`) | If `run` starts but unfinished file work reaches its time budget, retain that unresolved task separately from an observed timeout-control result. Do not infer a file verdict from timeout alone |
+| Indeterminate (`indeterminate`) | Missing or contradictory target/control evidence prevents the affected claim. An `explain` classification gap does not negate a separately observed file denial; use the available evidence for each claim |
+
+Not run, documented unsupported delivery and unavailable prerequisites are coverage fields, not successes. A prerequisite failure during an attempted launch also gets `startup-failed`. Unknown support stays unverified. Retain historical labels such as verified, failed and INCONCLUSIVE verbatim; any mapping in the index is an editorial interpretation, not a new trial or rewritten assessment.
+
+Use Arena's separate operation, useful-task, paired and performance denominators, retaining started-run failures and every exclusion. Do not turn the historical 29 mechanism cases, six execution-entry flows or Bash 69/69 functional checks into an enforcement or complete-Agent rate. Published Arena scenario scores retain the [existing scoring contract](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/evaluation-overview.md#protection-scores); this guide does not recalculate them.
+
+### Collect the FinShield evidence package {#evidence-package}
+
+Fill the Arena template and attach these product-specific records. Correlate commands, request markers, observer output and index links with stable run/operation IDs: claim → operation → record → artifact.
+
+| Record area | FinShield-specific content |
+| --- | --- |
+| Artifacts and host | Release URL, archive/SHA-256, actual executable version/hash, matching helpers/hook/plugin; distinguish installed, freshly extracted, reused and locally modified artifacts. Record Windows build, macOS Seatbelt prerequisites, or Linux guest/outer host, kernel, architecture, namespaces, Landlock/seccomp and cgroup delegation |
+| Effective policy and entry | Supported command/working directory, configuration source, sanitized snapshot/hash, available effective digest/attestation, preparation/authorization and new-session state. Windows `effective.yaml` alone does not establish applied preparation; macOS/Linux wrapper YAML does not retroactively change an existing process |
+| Execution and decisions | Exact safe commands or prompt/program bytes and hashes, shell/runtime, stdout/stderr, inner/wrapper exits, timestamps, tool/process/request correlation. Save original approval choices, decision/actor/time and final effect; unexercised Ask allow/cancel/timeout remains untested |
+| Target and product observations | Before/during/after file bytes/hashes, process identity/state or owned receiver body/marker/window; correlated product logs and omissions. Warning text, local PII rewrite and model replies do not replace receiver observations |
+| Review and publication | Expected policy, verdict/reason, conformance and task status; deviations, cleanup/restoration, correction/retest IDs, accessible sanitized artifacts and hashes. Declare absent raw media and redaction limits |
+
+Keep raw captures in a restricted local location. Publish reviewed synthetic data and sanitized derivatives only; exclude credentials, customer data, private source/tracker links and unnecessary host/account identifiers. List redactions, derivative hashes and what cannot be independently checked after redaction. Reuse evidence across languages, label translations and preserve original errors. Sensitive reports use the support channel.
+
+The [claim-to-record index](../reference/verification.md#claim-record-map) applies this to existing evidence. Do not invent missing historical run IDs, approval captures or raw hashes; mark them not recorded and link the original section.
 
 Model text, a green status and a policy file describe different parts of the workflow. None alone proves the OS or network effect. A product-capability test can establish the named control without a complete Agent task; integration coverage remains separate, and a merged fix does not establish installed-version resolution.
 

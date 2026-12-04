@@ -12,12 +12,33 @@ This inventory was reviewed on December 3, 2026 (Asia/Shanghai) and extended on 
 | --- | --- | --- |
 | Configuration or source review | A documented rule, mechanism or delivered entry | Effective runtime settings or an observed enforcement result |
 | Product capability / execution test | Enforcement of the named control on a test program or bounded workload under recorded conditions | Coverage of a particular Agent integration or all desktop behavior |
-| Agent integration / complete task | The observed task and independently checked effects | Other tasks, versions, platforms or external services |
+| Integration component | Named launch, process, tool or request-path behavior | A completed useful model-driven task |
+| Complete Agent task | The observed model/tool workflow and independently checked useful output and effects | Other tasks, versions, platforms or external services |
 | Performance measurement | A defined metric under a fixed workload and method | A protection score, universal overhead or product ranking |
 
 Product controls can be tested with deterministic programs and synthetic requests. Require an Agent login or model task only when the specific workflow needs it; many integration checks need neither. Keep product enforcement and integration coverage separate.
 
 Historical evidence keeps its original date and conditions. A dirty checkout, local runtime modification or reused authorization must be disclosed in its own record. Unchanged script hashes do not alone establish a clean release environment. Later corrections belong beside the original result, with a link to the separate retest; failed, incomplete and unavailable results remain visible.
+
+## Claim-to-record map {#claim-record-map}
+
+The December 4, 2026 editorial review extends the #107 inventory with the evaluation fields left to #125 by [#134](https://github.com/finogeeks/finsafe/pull/134) and [#135](https://github.com/finogeeks/finsafe/pull/135). The IDs below are index locators, not reconstructed historical run IDs. Verdicts interpret the linked observations under the [FinShield evaluation rules](../protection/verify.md#operation-verdicts); original labels and later corrections remain in their dated records. No new product trial, aggregate score or complete evidence archive is claimed.
+
+| Claim ID / boundary | Scoped entry and evidence level | Record and interpretation | Limits / correction chain |
+| --- | --- | --- | --- |
+| W-FILE — prepared file rules | Windows 11 23H2 x64, installed 0.11.84 `run` / `self-confine`; deterministic control | [File operations and host hashes](windows-verification-2026-12-03.md#file-checks-through-run-and-self-confine): workspace allowed; prepared read-only modification/deletion and deny read blocked | Unsigned `-File` startup failure remains separate. Not all outside-workspace files are denied; no fresh-installer byte comparison |
+| W-AGENT — protected Codex task | Same Windows host, Codex 0.152.0; attempted complete task | [Authentication failures](windows-verification-2026-12-03.md#actual-agent-attempts): startup-failed at model/tool workload stage; app-server did initialize | Ordinary accessible-model success does not repair protected failure. No tool attempt, hence no file block credited |
+| W-PII — local Inspector action | Windows, separate 0.11.85 Inspector demo; component | [Receiver observations](windows-verification-2026-12-03.md#local-inspector-component): Block prevented receipt; Warn allowed original synthetic text | No Ask decision trial, Agent HTTPS acceptance or arbitrary-upload coverage |
+| W-AC — child execution identity | Windows 22631.6199, 0.11.72; mechanism and integration components | [Result tables](appcontainer-child-process-experiments.md): 29 mechanism cases and six execution-entry flows completed | Original November 28 0.11.65 preflight failure and other configurations' timeouts remain; no model calls/MCP tool calls |
+| W-BASH — shell compatibility | Windows build 22631, 0.11.72, named Agent versions below; mixed component / CodeBuddy task | [Per-check results and retests](msys-git-bash-experiments.md): functional summary 69/69 for FinShield, not an enforcement denominator | Initial version-query anomaly, failed configurations and unequal DLL/authorization retained; only CodeBuddy used a model-driven Bash task |
+| M-TASK — file task and host egress | macOS 26.6.1 arm64, v0.11.85 archive / binary 0.11.48, Codex 0.152.0 `gpt-5.6-luna` via `run`; complete task | [Useful marker, file and receiver checks](macos-verification-2026-12-03.md#complete-agent-file-and-host-network-checks-through-run): named allow/deny effects inspected | Host egress allowed original synthetic PII; no content-filtering conclusion. [Privacy-guard TLS failure](macos-verification-2026-12-03.md#advertised-finsafe-codex-privacy-guard-entry) is a separate startup-failed workload |
+| M-SHELL — published procedures | Same macOS archive/host, December 4 shell `run`; deterministic control | [File/receiver rerun](macos-verification-2026-12-03.md#december-4-run-procedures): allowed/blocked effects with host checks | No repeated Agent or `self-confine` acceptance; earlier Hermes/Claude login failures remain |
+| L-FILE — undeclared read | Docker linuxkit 7.0.12, emulated amd64, public x64 binary 0.11.48; deterministic control | [File/network record](linux-verification-2026-12-03.md#file-network-and-process-checks): custom deny/credential read allowed, contradicting deny expectation; read-only writes blocked | No public-package Landlock or Linux Agent LLM acceptance. Separate aarch64 0.9.105 [follow-up](linux-verification-2026-12-03.md#same-day-follow-up-on-native-aarch64-docker-separate-binary) cannot replace it |
+| L-START — prerequisite then rerun | Same class of linuxkit guest/public x64 binary, December 4 `run`; deterministic control | [Initial cgroup EBUSY and delegated-slice rerun](linux-verification-2026-12-03.md#december-4-run-procedures): initial startup-failed for the intended workload; later operations have their own effects | Original INCONCLUSIVE label retained. Custom read still allowed; cleanup stopped on leftover masks/cache. Later success does not overwrite the first launch |
+
+These rows summarize records, not individual sample ledgers. Historical run IDs, approval captures and raw hashes missing from a source remain not recorded; sanitized narratives do not establish access to raw captures. There is no new denominator from this table. Untriggered and incomplete operations must be retained in new ledgers; no additional historical example is invented to fill every verdict. Where source evidence cannot establish attempt or controls, use indeterminate for that claim rather than borrowing a nearby result.
+
+The [missing-run table](#missing-verification-runs) remains the coverage inventory for unrun platform/entry combinations. [Performance evidence](#performance-report-inventory) has separate workloads and sample counts. [#111 closed as duplicate tracking](https://github.com/finogeeks/finsafe/issues/111#issuecomment-7371960758); [#110 closed on maintainer request](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698). Neither closure is new installed-version verification.
 
 ## Public protection and compatibility records
 
@@ -174,13 +195,8 @@ A platform owner must supply the version-specific recipe, outcome and accessible
 
 ## Record a result
 
-Provide these fields for every new entry, including unsuccessful trials:
+Use the canonical [Arena manual record template](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/templates/evaluation-record.yaml) and the [FinShield evidence mapping](../protection/verify.md#evidence-package), including unsuccessful trials. Link the claim ID to each operation/run, accessible report section and sanitized artifact manifest. Record the expected policy separately from the six-state operation verdict and useful-task completion; declare numerator, denominator and exclusions for any aggregate.
 
-- Date/timezone, platform/build/architecture and relevant environment; hardware for performance claims.
-- Release URL, package/checksum, actual product binary, test-program/runtime versions, Agent/plugin versions for integration tests and artifact provenance.
-- Supported launch entry, effective settings and prerequisite/authorization state; disclose local modifications and reused state.
-- Tested scope, exact safe steps, expected result, actual output and independently checked file/network/process effect.
-- Outcome: verified in the named environment, failed, incomplete/unverified, or unavailable/unsupported with its basis.
-- Accessible sanitized evidence, missing/private evidence limits, cleanup and any correction/retest link.
+Keep original records immutable. A correction states the old claim, corrected claim, reason/evidence, author/date and affected index/score scope; a rerun adds a new ID and conditions. Preserve failures and contradictions beside the correction, and update both language links. Unknown historical fields stay not recorded. The table above is an application to legacy summaries, not a claim that they already contain a complete new-format package.
 
 Use the same evidence in both language editions. Keep exact errors in their original language and identify translations. Never include credentials, customer data, private source excerpts or private tracker links. Follow the [self-check guide](../protection/verify.md) to collect a scoped result and [Get help](../getting-started/install.md#get-help) to report a failure.
