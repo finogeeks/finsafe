@@ -16,7 +16,7 @@ export async function downloadInstaller(version,cdnBaseUrl,options={}) {
   const name=`finshield-${version}-x64-setup.exe`;
   async function download(url,format) {
     try {
-      const response=await fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(30_000)])});
+      const response=await fetch(url,{signal});
       if(!response.ok)throw new Error(`HTTP ${response.status}`);
       return await response[format]();
     } catch(error) {

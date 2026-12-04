@@ -491,6 +491,7 @@ function nativeAdapter(root2, {
     request: request.action === "stage_configuration" ? { ...request, candidate: join2(root2, "policy", "candidate.yaml") } : request
   });
   call2.watchMain = (request, onExit) => native2.watchMain({ module: "app_seam.opencode", request }, onExit);
+  call2.watchProcess = (request, onExit) => native2.watchMain({ module: "execution", request }, onExit);
   call2.buildInfo = native2.buildInfo;
   call2.libraryPath = native2.libraryPath;
   call2.sdkRoot = native2.sdkRoot;
@@ -661,7 +662,7 @@ async function downloadInstaller(version2, cdnBaseUrl, options2 = {}) {
   const name = `finshield-${version2}-x64-setup.exe`;
   async function download(url, format) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(3e4)]) });
+      const response = await fetch(url, { signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return await response[format]();
     } catch (error) {
@@ -837,34 +838,35 @@ async function launchHost(binding, { replace, confirm, record: record2 = () => {
   record2("main-host-connected", { mainKey: result.mainKey, hostPid: result.host_pid });
   return result;
 }
-function createConnectionConfirmation({ timeout = 45e3 } = {}) {
+function createConnectionConfirmation() {
   const attempts = /* @__PURE__ */ new Map();
   return {
     begin(mainKey) {
       if (attempts.has(mainKey)) throw Error("OpenCode Host handoff is already active");
-      let resolve2, reject, timer, expected;
+      let resolve2, reject, expected;
       const completion = new Promise((yes, no) => {
         resolve2 = yes;
         reject = no;
       }), seen = /* @__PURE__ */ new Set();
-      const attempt = { seen, observe(pid) {
+      completion.catch(() => {
+      });
+      const attempt = { seen, cancel: reject, observe(pid) {
         seen.add(pid);
         if (pid === expected) resolve2();
       } };
       attempts.set(mainKey, attempt);
       return { async wait(result) {
         expected = result.host_pid;
-        if (seen.has(expected)) return;
-        timer = setTimeout(() => reject(Error("OpenCode Main did not confirm its business connection to the protected Host")), timeout);
-        try {
-          await completion;
-        } finally {
-          clearTimeout(timer);
-        }
+        if (seen.has(expected)) resolve2();
+        await completion;
+      }, cancel(error) {
+        reject(error);
       }, dispose() {
-        clearTimeout(timer);
         attempts.delete(mainKey);
       } };
+    },
+    cancelAll(error) {
+      for (const attempt of attempts.values()) attempt.cancel(error);
     },
     observe(binding) {
       if (binding.protected && binding.context?.connectedHostPid === binding.pid)
@@ -888,7 +890,7 @@ var build = { version };
 await call({ action: "select_slot", installation: process.argv[2], configuration: process.argv[3] });
 var startup = await call({ action: "retain_startup_main", pid: Number(process.argv[4]), created: process.argv[5] });
 process.env.OPENCODE_INSTALL_DIR = dirname2(startup.image);
-await call({ action: "initialize_session_job", deadline: Number(process.argv[6]) });
+await call({ action: "initialize_session_job" });
 var clients = /* @__PURE__ */ new Map();
 var roots = /* @__PURE__ */ new Map();
 var confirmations = createConnectionConfirmation();
@@ -913,6 +915,7 @@ var ports = {
     mainWait = void 0;
     await previous?.();
     mainWait = call.watchMain(b.native ? { native: b.native } : { startup: startup.startup }, () => {
+      confirmations.cancelAll(Error("OpenCode Main exited during Host handoff"));
       void updater.observeMainExits().catch((error) => {
         report(error);
         void exit(1);
@@ -933,13 +936,21 @@ var ports = {
   },
   async wrap(b, observeReplacement, onStopped) {
     const confirmation = confirmations.begin(b.mainKey);
+    let stopHostObservation;
     try {
       return await launchHost(b, {
         record,
         observeReplacement,
         onStopped,
         confirm: confirmation.wait,
-        replace: () => native(b, "replace_host"),
+        replace: async () => {
+          const result = await native(b, "replace_host");
+          stopHostObservation = call.watchProcess(
+            { pid: result.host_pid, created: result.host_created },
+            () => confirmation.cancel(Error("The protected OpenCode Host exited during handoff"))
+          );
+          return result;
+        },
         listen: async () => {
           protectedEndpoint ??= call({ action: "server", container: true }).then((server) => {
             void serve(server.server).catch((error) => {
@@ -951,6 +962,7 @@ var ports = {
         }
       });
     } finally {
+      await stopHostObservation?.();
       confirmation.dispose();
     }
   },
