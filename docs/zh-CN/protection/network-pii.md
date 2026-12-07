@@ -119,12 +119,80 @@ PII 脱敏本身不会向 Agent 隐藏身份认证凭据。分别检查以下边
 | 凭据文件访问 | 受保护进程能否读取指定路径 | `.ssh` 被拒绝不证明自定义凭据位置被覆盖；可读文件仍可能被复制或发送 |
 | 凭据替换／注入 | 支持此能力的受信任组件向请求提供凭据，工作负载不获得原始值 | 本次审阅没有建立上列入口的受支持配置；PII 替换文本不是凭据注入 |
 | 目标许可 | 可尝试连接已允许的服务 | 服务允许使用哪个账号、仓库、收件人或远程操作 |
-| 请求方法／URL 路径限制 | 支持此能力的交付可按 HTTP 请求形式限制操作 | 完整业务资源权限模型；本页没有建立所列本地入口的公开设置器或分版本验收 |
+| 请求方法／URL 路径限制 | 支持此能力的交付可按 HTTP 请求形式限制操作 | 业务资源权限；下方的方法／正文设置不定义 URL 路径规则，也不建立安装后路由验收 |
 | 远程服务授权 | 服务决定认证主体能做什么 | FinShield 是否隐藏了 token、限制本地文件访问或检查每个载荷 |
 
 例如，允许连接 `api.github.com` 不会把 token 限制在一个仓库。仅按方法／路径过滤也不建立仓库或邮件收件人授权：远程身份、token 权限和请求内容仍然相关。使用目标服务的管理工具核对最小权限。本页不引入凭据代理、token 注入 YAML 或内部 L7 接口。
 
 开发外部 PII 插件时，[开发包发布元数据](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/release.json)标识匹配版本，示例需要支持外部处理器的产品构建。[开发包许可](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE)要求：开发包或基于它开发的插件用于商业用途前，须取得书面许可。公开字段或安装个人版不代表已取得托管凭据／L7 能力的使用资格；先确认实际交付的接口与条款。
+
+## 可选 HTTP 请求规则 {#http-request-rules}
+
+`network.request_rules` 已在产品策略编译器和 HTTP/HTTPS 请求路径中实现，
+用于限制 HTTP 方法和请求正文大小，与 PII 独立。不配置该对象时保持现有流量和
+TLS 处理，不自动限制为 GET/HEAD，也不自动开启 TLS 解密。
+
+2026 年 12 月 7 日核对的交付状态：
+
+| 平台／制品 | 实现与交付范围 |
+| --- | --- |
+| Windows 0.11.87 | 用于公开发布的源码版本已包含实现。源码包含不能证明安装后路由或完整 Agent 任务已验收。 |
+| Linux x64 | 当前产品源码已包含实现，但公开 v0.11.87 压缩包复用 **0.11.48** 可执行文件，没有交付新的请求规则实现。 |
+| macOS arm64 | 当前产品源码已包含实现，但公开 v0.11.87 压缩包复用 **0.11.48** 可执行文件，没有交付新的请求规则实现。 |
+
+参见[公开发布页](https://github.com/finogeeks/finsafe/releases/tag/v0.11.87)及其
+[制品清单](https://github.com/finogeeks/finsafe/releases/download/v0.11.87/release.json)
+中的 `artifact_version`、`reused_from`。仅凭发布标签不能确定每个压缩包内的版本。
+已有实现记录包括 Windows、Linux 代理回归及原生 macOS 启动器回归；这些是源码构建检查，
+不是旧版公开 Unix 压缩包或所有安装后路由的验收。本次文档更新没有新增产品或 Agent 试验。
+只通过支持该能力的具体交付配置并激活这些字段。
+
+下面是 Windows 来源 YAML 的片段：默认允许不带正文的 GET/HEAD；一个精确 API
+目标允许所有受支持的 HTTP 方法，请求负载最多 1 MiB。替换示例域名，再通过现有
+配置与授权流程应用。
+
+```yaml
+network:
+  mode: proxy
+  tls_terminate: true
+  endpoints: ["docs.example.com", "api.example.com"]
+  denied_hosts: ["blocked.example.com"]
+  denied_ip_cidrs: ["10.0.0.0/8"]
+  request_rules:
+    protocols: [http, https]
+    default:
+      methods: [GET, HEAD]
+      max_body_bytes: 0
+    targets:
+      - target: https://api.example.com:443
+        methods: all
+        max_body_bytes: 1048576
+```
+
+目标规则仅替换默认的方法和正文上限，不能覆盖目标黑名单、已有请求禁止、内容控制
+或资源上限。将目标写入规则不会自动把它加入 `endpoints`。包括 LLM 在内的任何服务
+都使用同一规则，没有服务会自动获得访问许可。
+
+目标按协议、规范化主机和端口精确匹配；HTTP 和 HTTPS 省略端口时分别使用 80 和 443。
+重复的等价目标会导致配置错误。目标不接受通配符或 URL 路径。删除目标规则后恢复
+默认规则；空的方法或协议列表会禁止对应范围。正文上限统计去除传输分块、内容解码
+前的负载字节；`0` 表示禁止正文。上限不能超过 16 MiB，也不能提高已有保护上限。
+
+明文 HTTP 不需要 TLS 解密。HTTPS 检查使用现有 TLS Inspector 及证书信任；实际 TLS
+或 HTTP 处理失败时不能改为透传放行。`all` 仅表示受支持的 HTTP 方法，不表示允许
+任意 CONNECT 隧道、Upgrade/WebSocket、SSH、UDP 或 HTTP/3。
+
+Linux/macOS 高层策略 YAML 也把同一对象放在 `network` 下，与该格式的 `allowlist`、
+`denied_hosts` 和 `denied_ip_cidrs` 并列。上面的 Windows 片段不适用于底层 wrapper
+策略。Unix 首期请求规则覆盖 HTTP 正向代理和经过检查的 HTTPS CONNECT；SOCKS 和
+透明转接入口会明确拒绝这些规则。启用规则后，经过检查的 Unix HTTPS 请求须使用
+`/api` 这样的路径；内层请求若使用 `https://api.example.com/api` 这样的绝对 URI，
+会在提交前返回 HTTP 400。各平台的安装后路由及完整 Agent 任务仍需单独验收；
+原生 macOS 启动器回归不能证明端到端代理路由。Windows 本地回环中继保持现有覆盖限制。
+
+启用请求规则不会启用 PII/DLP 检测器或原文留存。文件和内容控制保留各自配置与处理
+结果。允许的 URL、查询参数、请求头和提交内容仍可能携带数据；方法限制不等于所有
+远端服务只读，也不表示能阻止所有数据外发。
 
 ## PII 实际检查什么
 
