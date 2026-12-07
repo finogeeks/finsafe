@@ -18,8 +18,9 @@ const boundaryArticles = ['pii-detection-and-delivery', 'file-permissions-and-co
   'website-restrictions-and-disclosure']
 const executionArticles = ['plugin-operation-coverage', 'worktree-protection-boundaries', 'built-in-sandbox-boundaries']
 const authorizationArticles = ['script-approval', 'agent-credential-custody', 'task-stage-network-permissions']
+const evidenceArticles = ['sandbox-block-evidence', 'agent-task-completion', 'enterprise-protection-readiness']
 const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
-  ...executionArticles, ...authorizationArticles]
+  ...executionArticles, ...authorizationArticles, ...evidenceArticles]
 
 function sidebarStructure(html) {
   const sidebar = /<aside\b[^>]*>[\s\S]*?<\/aside>/.exec(html)?.[0] ?? ''
@@ -68,8 +69,8 @@ for (const locale of locales) {
   const blogIndex = await read(`${locale}/blog/index.html`)
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
     ['index', ...blogArticles].map((slug) => `${locale}/blog/${slug}.html`).sort(),
-    'Keep the approved compatibility, execution, data-boundary and authorization articles and blog index in each language')
-  for (const slug of [...boundaryArticles, ...executionArticles, ...authorizationArticles]) {
+    'Keep the approved compatibility, execution, data-boundary, authorization and evidence articles and blog index in each language')
+  for (const slug of [...boundaryArticles, ...executionArticles, ...authorizationArticles, ...evidenceArticles]) {
     const route = `${locale}/blog/${slug}.html`
     const article = await read(route)
     const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
@@ -86,9 +87,30 @@ for (const locale of locales) {
       'Boundary articles must distinguish analysis from new measurements')
     assert.ok(metadata[route].description.includes(locale === 'en' ? 'Public-source analysis' : '公开源码分析'),
       'Discovery summaries must preserve the analysis status')
-    if (boundaryArticles.includes(slug) || authorizationArticles.includes(slug)) {
+    if (boundaryArticles.includes(slug) || authorizationArticles.includes(slug) || evidenceArticles.includes(slug)) {
       for (const verdict of ['indeterminate', 'unresolved']) {
         assert.ok(main.includes(verdict), 'Preserve the corrected D03/D09 evidence limits')
+      }
+    }
+    if (evidenceArticles.includes(slug)) {
+      assert.ok(main.includes('class="documentation-diagram"'), 'Evidence articles must retain their conceptual relationships')
+      assert.ok(main.includes(locale === 'en' ? 'Hypothetical example' : '假设示例'),
+        'Keep unexecuted synthetic examples distinct from recorded results')
+      for (const guide of ['protection/verify', 'reference/verification', 'reference/pii-delivery-2026-12-07',
+        'reference/execution-boundaries-2026-12-07']) {
+        assert.ok(main.includes(`../${guide}.html`), 'Link formal procedures and existing scoped evidence')
+      }
+      for (const related of evidenceArticles.filter((entry) => entry !== slug)) {
+        assert.ok(main.includes(`${related}.html`), 'Connect enforcement, useful output and adoption decisions')
+      }
+      assert.ok(main.includes('智安演示'), 'Preserve the actual D08 application name')
+      assert.ok(main.includes('block') && main.includes('rejected'), 'Retain original D03/D09 returns beside the limits')
+      assert.ok(main.includes('github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol'),
+        'Generic evaluation remains with its canonical public owner')
+      if (slug === 'enterprise-protection-readiness') {
+        for (const guide of ['enterprise/acceptance', 'enterprise/governance', 'protection/lifecycle']) {
+          assert.ok(main.includes(`../${guide}.html`), 'Link canonical enterprise worksheets and recovery scope')
+        }
       }
     }
     if (authorizationArticles.includes(slug)) {

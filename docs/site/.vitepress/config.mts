@@ -71,6 +71,9 @@ function sections(language: 'en' | 'zh-CN') {
       item('Script approval', '脚本审批的范围', 'blog/script-approval'),
       item('Agent credential custody', 'Agent 凭据保管', 'blog/agent-credential-custody'),
       item('Task-stage network permissions', '任务阶段网络权限', 'blog/task-stage-network-permissions'),
+      item('Evidence for a sandbox block', '沙箱阻止证据', 'blog/sandbox-block-evidence'),
+      item('Verify Agent task completion', '核实 Agent 任务完成', 'blog/agent-task-completion'),
+      item('Enterprise protection readiness', '企业防护准入', 'blog/enterprise-protection-readiness'),
     ] },
     { ...item('Enterprise', '企业方案', 'enterprise/'),
       activeMatch: `^${prefix}enterprise/`, items: [

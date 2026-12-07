@@ -8,7 +8,7 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-阅读 Agent 执行实测，以及防护边界的解释。审批、凭据、任务阶段、插件、worktree、内置沙箱、PII、文件与网站文章使用公开资料、合成示例及已有记录，没有新增产品试验。
+阅读 Agent 执行实测，以及防护边界的解释。证据、完成核实、企业决策、审批、凭据、任务阶段、插件、worktree、内置沙箱、PII、文件与网站文章使用公开资料、合成示例及已有记录，没有新增产品试验。
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
@@ -16,6 +16,20 @@ aside: false
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/msys-git-bash-compatibility.html">
   <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>FinShield如何让GitBash在Windows沙箱中正常工作</h3><p>从Bash初始化、管道与命令组合，到WorkBuddy内核CodeBuddy和Hermes的实际执行入口，对照原生AC、MXC与FinShield的结果。</p><span class="blog-read">阅读全文</span></div>
+</a>
+</div>
+
+## 证据、任务完成与企业决策
+
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/sandbox-block-evidence.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样判断沙箱真的阻止了一次操作？</h3><p>关联正常对照、实际尝试与目标观察，保留 D03/D09 更正后的证据限制。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-task-completion.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样核实 Agent 所说的“任务已完成”？</h3><p>对照 Agent 陈述、工具返回、目标状态和评估记录，区分文件、外部服务及异步任务。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/enterprise-protection-readiness.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>企业怎样判断 Agent 防护可以投入使用？</h3><p>依据安全、有用输出、有效策略、例外及恢复责任，分别决定试点准入、扩大使用和持续复核。</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
