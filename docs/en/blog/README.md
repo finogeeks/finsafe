@@ -8,7 +8,7 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-Read recorded Agent execution experiments and explanations of data-protection boundaries. The PII, file and website articles use public sources, synthetic examples and existing records; they add no product trials.
+Read recorded Agent execution experiments and explanations of protection boundaries. The plugin, worktree, built-in sandbox, PII, file and website articles use public sources, synthetic examples and existing records; they add no product trials.
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
@@ -16,6 +16,20 @@ Read recorded Agent execution experiments and explanations of data-protection bo
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/msys-git-bash-compatibility.html">
   <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>How FinShield makes Git Bash work in a Windows sandbox</h3><p>Bash initialization, pipelines and real CodeBuddy and Hermes entries: compare native AC, MXC and FinShield, with code and recorded results.</p><span class="blog-read">Read article</span></div>
+</a>
+</div>
+
+## Plugin, worktree and built-in sandbox boundaries
+
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/en/blog/plugin-operation-coverage.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Which operations are protected after installing a FinShield plugin?</h3><p>Follow the DSH and OpenCode execution Hosts, native file tools, Shell children, MCP, browsers and request routes without treating a status indicator as tool acceptance.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/worktree-protection-boundaries.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Does a separate worktree protect the main repository?</h3><p>Use Git's official sharing rules to distinguish separate checkouts from permissions on refs, objects, config and hooks. FinShield cross-worktree isolation remains unverified.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/built-in-sandbox-boundaries.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>What protection may still be needed with an Agent built-in sandbox?</h3><p>Compare task boundaries with Claude Code's documented local Shell sandbox, separating platform mechanisms, defaults, credentials and outside services.</p><span class="blog-read">Read article</span></div>
 </a>
 </div>
 

@@ -8,7 +8,7 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-阅读 Agent 执行实测，以及数据防护边界的解释。PII、文件与网站三篇文章使用公开资料、合成示例及已有记录，没有新增产品试验。
+阅读 Agent 执行实测，以及防护边界的解释。插件、worktree、内置沙箱、PII、文件与网站文章使用公开资料、合成示例及已有记录，没有新增产品试验。
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
@@ -16,6 +16,20 @@ aside: false
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/msys-git-bash-compatibility.html">
   <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>FinShield如何让GitBash在Windows沙箱中正常工作</h3><p>从Bash初始化、管道与命令组合，到WorkBuddy内核CodeBuddy和Hermes的实际执行入口，对照原生AC、MXC与FinShield的结果。</p><span class="blog-read">阅读全文</span></div>
+</a>
+</div>
+
+## 插件、worktree 与内置沙箱边界
+
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/plugin-operation-coverage.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>安装 FinShield 插件后，哪些操作受到保护？</h3><p>沿 DSH、OpenCode 执行 Host、原生文件工具、Shell 子进程、MCP、浏览器与请求路径，区分保护状态与工具验收。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/worktree-protection-boundaries.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>独立 worktree 能保护主仓库吗？</h3><p>依据 Git 官方共享规则，区分独立检出目录与 refs、objects、config、hooks 权限；FinShield 跨 worktree 隔离仍未验证。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/built-in-sandbox-boundaries.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 已有内置沙箱，还可能需要哪些保护？</h3><p>以 Claude Code 官方本地 Shell 沙箱为例，按任务比较平台机制、默认值、凭据与边界外服务。</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
