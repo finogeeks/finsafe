@@ -66,6 +66,8 @@ function sections(language: 'en' | 'zh-CN') {
     { ...item('Enterprise', '企业方案', 'enterprise/'),
       activeMatch: `^${prefix}enterprise/`, items: [
       item('Solutions & pilots', '方案介绍与试点', 'enterprise/'),
+      item('Pilot acceptance worksheet', '试点验收表', 'enterprise/acceptance'),
+      item('Authorization & policy governance', '授权与策略治理', 'enterprise/governance'),
       item('Contact us', '联系我们', `enterprise/#${zh ? '联系我们' : 'contact-us'}`),
     ] },
     { ...item('Resources', '资源与支持', 'reference/'),
