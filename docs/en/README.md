@@ -106,7 +106,7 @@ PII plugins extend sensitive-information processing and serve a different purpos
 
 ## Enterprise solutions and further reading
 
-[Enterprise solutions](enterprise/README.md) explains assessment, pilots and engagement. [Contact Finogeeks](mailto:contact@finogeeks.com) to discuss your environment and delivery scope.
+[Enterprise solutions](enterprise/README.md) provides a pilot plan, a [fillable acceptance worksheet](enterprise/acceptance.md) and [authorization and policy governance records](enterprise/governance.md), with delivery and evidence limits. [Contact Finogeeks](mailto:contact@finogeeks.com) to discuss your environment and delivery scope.
 
 The [mechanisms and evaluation archive](reference/whitepaper.md) covers product capabilities, integration, implementation and the edition’s Safety Arena Windows results, including the 38-scenario matrix and scoring methods. Use the enterprise governance whitepaper above for the formal publication; start installation with the relevant Agent guide.
 
