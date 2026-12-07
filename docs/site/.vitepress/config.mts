@@ -28,6 +28,7 @@ function sections(language: 'en' | 'zh-CN') {
       item('Compatibility', '兼容范围', 'agents/compatibility'),
       { text: zh ? '防护与配置' : 'Protection settings', collapsed: true, items: [
         item('Protection guide', 'FinShield 防护什么', 'protection/'),
+        item('Protection self-check', '防护自检', 'protection/verify'),
         item('Plugin defaults', '插件默认防护', 'protection/defaults'),
         item('Configuration', '配置项作用与生效', 'protection/configuration'),
         item('Windows protection', 'Windows 系统与桌面防护', 'protection/windows-security'),
@@ -38,7 +39,7 @@ function sections(language: 'en' | 'zh-CN') {
     { ...item('Developers', '开发与集成', 'development/'),
       activeMatch: `^${prefix}(?:development/|reference/cli-configuration(?:\\.html)?$)`, items: [
       item('Integration overview', '集成概览', 'development/'),
-      item('Integration examples', '接入方式与最小示例', 'development/integration-guide'),
+      item('Integration routes & CLI example', '接入方式与 CLI 示例', 'development/integration-guide'),
       item('Integrate with AI', '使用 AI 完成集成', 'development/ai-integration'),
       item('CLI reference', '高级配置与 CLI 参考', 'reference/cli-configuration'),
       { text: zh ? 'PII 插件开发' : 'PII plugin development', collapsed: true, items: [
@@ -52,7 +53,7 @@ function sections(language: 'en' | 'zh-CN') {
     { ...item('Technical blog', '技术博客', 'blog/'),
       activeMatch: `^${prefix}blog/`, items: [
       item('All articles', '全部文章', 'blog/'),
-      item('AppContainer agent toolchains', 'AppContainer中的Agent工具链', 'blog/appcontainer-child-processes'),
+      item('AppContainer compatibility tests', 'AppContainer 工具链兼容实测', 'blog/appcontainer-child-processes'),
       item('Git Bash compatibility', 'GitBash兼容实测', 'blog/msys-git-bash-compatibility'),
     ] },
     { ...item('Enterprise', '企业方案', 'enterprise/'),
@@ -63,6 +64,7 @@ function sections(language: 'en' | 'zh-CN') {
     { ...item('Resources', '资源与支持', 'reference/'),
       activeMatch: `^${prefix}reference/(?!faq(?:\\.html)?$|cli-configuration(?:\\.html)?$)`, items: [
       item('Reference', '参考资料', 'reference/'),
+      item('Verification evidence', '验证与性能证据', 'reference/verification'),
       item('Release history', '版本记录', 'reference/changelog'),
       item('Technical archive', '产品机制与测评资料（历史）', 'reference/whitepaper'),
       item('Contributing', '参与贡献', 'reference/contributing'),

@@ -81,7 +81,7 @@ See Microsoft's [AppContainer isolation overview](https://learn.microsoft.com/en
 
 | Subject | Evidence to record |
 | --- | --- |
-| Process coverage | FinSAFE, Agent and Windows versions, protected entry point, actual execution process and descendants |
+| Process coverage | FinSAFE, test-program and Windows versions; Agent details for integration tests, protected entry point, actual execution process and descendants |
 | Job/UI | Effective restrictions; test clipboard read / write separately and interaction with an owned host test window |
 | Files and registry | Owned test directories / keys, allowed and denied controls, actual contents or resulting changes and original errors |
 | Cross-process access | A disposable target process, requested rights, API return and error code, then independent target-survival / memory checks |

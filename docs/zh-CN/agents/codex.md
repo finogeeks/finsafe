@@ -13,14 +13,16 @@ Arena 记录的 Codex 版本为 `0.166.0`，包裹实现说明采用 Windows Fin
 3. 在 FinShield 控制台确认工作区、Codex 程序及所需配置／状态目录的访问范围。取得该安装实际使用、已准备的 `effective.yaml` 路径。不要把 DSH 插件专用配置直接当作通用 Agent 配置，也不要直接编辑生成的 `effective.yaml`。
 4. 修改授权范围时，通过产品配置流程重新生成配置并完成准备，再启动新会话。FinShield 不代办 Codex 账号或模型服务配置。
 
+独立安装默认使用 `%ProgramFiles%\FinSAFE\finsafe.exe` 和 `%ProgramData%\FinSAFE\config\effective.yaml`。先按[配置获取、准备与验证步骤](../development/integration-guide.md#最小-windows-cli-接入)核对安装器生成的配置，并确认准备结果为 `same`。下方命令采用这组默认值；自定义安装需改成实际路径，不能换用插件专用配置。工作区路径仍需替换。
+
 ## 启动受保护的服务
 
-在普通 PowerShell 终端中设置实际路径。下面配置和工作区路径是示例，必须替换；`Get-Command` 需要找到实际的 `codex.exe`，不能将 npm 的 `.cmd`／`.ps1` 启动脚本直接替代 EXE。
+在普通 PowerShell 终端中设置实际路径。核对下面的安装路径，并替换工作区路径；`Get-Command` 需要找到实际的 `codex.exe`，不能将 npm 的 `.cmd`／`.ps1` 启动脚本直接替代 EXE。
 
 ```powershell
-$finshieldExe = 'C:\Program Files\FinSAFE\finsafe.exe'
+$finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
 $codexExe = (Get-Command codex.exe -CommandType Application -ErrorAction Stop).Source
-$effectiveYaml = 'C:\YourFinShieldConfig\effective.yaml'
+$effectiveYaml = Join-Path $env:ProgramData 'FinSAFE\config\effective.yaml'
 $workspace = 'C:\YourAuthorizedWorkspace'
 
 foreach ($file in @($finshieldExe, $codexExe, $effectiveYaml)) {
@@ -34,7 +36,7 @@ if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw "Works
 & $finshieldExe prepare check --yaml-path $effectiveYaml --json
 ```
 
-检查准备结果；未准备、配置不匹配或诊断报错时，先在产品中解决，不继续启动。选择未被使用的本机端口，例如 `8765`，然后在同一终端运行：
+读取 JSON 的 `result`，只有 `same` 才继续；退出码 0 只说明查询成功。未准备、配置不匹配或诊断报错时，先在产品中解决，不继续启动。选择未被使用的本机端口，例如 `8765`，然后在同一终端运行：
 
 ```powershell
 Set-Location -LiteralPath $workspace

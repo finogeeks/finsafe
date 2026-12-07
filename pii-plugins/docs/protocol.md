@@ -121,7 +121,12 @@ The public developer page treats the entered text as a user message. It creates
 a one-segment plugin request and displays the returned result and preview. It
 does not test the model API parser or forward a request to a model.
 
-The private Core integration page wraps the entered user/tool text in a real
-Chat Completions request, sends it through the production parser and proxy,
-then shows the payload received by an owned local receiver. No external model
-service is contacted. This stage checks selection, mapping and actual delivery.
+The [public integration walkthrough](integration.md) supplies a standard-library
+receiver and synthetic Chat Completions requests. Its direct control checks the
+fixture. Its Windows product procedure uses a prepared explicit-proxy Effective
+configuration, public `self-confine`, and the `HTTP_PROXY` supplied to that child
+session. The procedure was checked against the fixed publication source of
+[v0.11.84](https://github.com/finogeeks/finsafe/releases/tag/v0.11.84); it is not
+a report of a completed redaction/blocking trial. Actual received bytes establish
+current-input selection, mapping and delivery. Agent acceptance follows as a
+separate check of the application's real request path.

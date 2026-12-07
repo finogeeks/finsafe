@@ -4,6 +4,30 @@
 
 Exfiltration controls address three questions: **what the Agent can read, where it can connect, and how outbound content is handled**. File protection does not establish blocking of sensitive text entered by the user. Destination restrictions do not establish redaction of content sent to an approved model.
 
+## Local walkthrough (Windows development builds)
+
+In a Windows development build that includes the demo entry, run:
+
+```powershell
+finsafe demo inspector
+```
+
+The browser opens automatically and the terminal prints the local URL. Send the
+ordinary-message preset, then the resident-ID test preset. The default **Block**
+shows a `cn.resident_id` finding and no received request. **Warn** forwards the
+original text. **Ask** opens the existing confirmation window and forwards only
+after **Send once**. Expand the request JSON views to compare generated and
+actually received content. Press Ctrl+C to stop the demo.
+The page supports Simplified Chinese and English. **Page language** changes
+the page only; the native confirmation keeps the existing product language.
+
+This demonstrates existing content-inspection and action capabilities; it adds
+no protection mode. It uses the built-in detector and a local mock model. No
+Agent, model account, API key, YAML, elevation or CA installation is needed, and
+the shared configuration is unchanged. This does not establish arbitrary-app
+interception, HTTPS decryption or real-Agent end-to-end coverage. Release
+publication is separate; other platforms do not currently expose this command.
+
 ## Do plugin defaults restrict websites or inspect PII?
 
 The public DSH and OpenCode Windows plugins use `host` networking. DSH operations explicitly exclude proxying, TLS inspection, PII and outbound-content filtering. OpenCode's public documentation likewise does not establish complete network isolation.
@@ -20,7 +44,7 @@ A default plugin's “protected” status therefore does not establish website a
 | A permitted destination | Destination permission alone does not establish that an upload or model payload is safe |
 | Search pages, redirects, downloads, APIs or CDNs use other hostnames | Check every actual destination; permitting a page address does not establish permission for all subsequent requests |
 
-This guide does not claim a built-in category list of all dangerous websites, file-sharing services or social networks. Public examples do not fully specify `endpoints` matching for apex domains, subdomains, IPs, ports or URL paths. This guide therefore does not invent wildcard rules or promise unverified syntax.
+The public examples provide neither a complete category list for dangerous websites, file-sharing services or social networks nor a full specification of `endpoints` matching for apex domains, subdomains, IPs, ports and URL paths. Check the syntax supported by your version, then test actual destinations. A hostname that looks like a match does not establish that the rule is active.
 
 To narrow outbound scope, first list required model, repository and API destinations. Configure them through an entry supported by your product, then test both permitted and out-of-scope destinations. Preserve existing narrower rules rather than replacing them with `"*.*"`. Older CLI policy examples for Linux / macOS and other routes use a different format; do not paste them directly into a Windows Candidate.
 
@@ -49,7 +73,7 @@ HTTPS inspection also requires a supported proxy path, effective certificate tru
 | `block` | Rejects the matching request | Verify that an owned receiver did not receive that request |
 | `approval_required` | Waits for the existing approval flow | Approval can permit sending; rejection, cancellation or timeout stops it. This is not permanent permission for all later requests |
 
-Scope: supported model-content inspection. Input: selected current text and detector policy. Output: permitted forwarding, pending approval or blocking. Unparseable content, plugin failures and invalid results are errors, not clean findings. This diagram does not define network internals.
+The diagram shows how the finding policy handles a request after detection returns a valid result. A detector failure, timeout or non-applicable check may allow forwarding of the original text; `on_finding: block` does not guarantee that these cases are blocked. Unparseable content and invalid results are not clean findings either. See [Inspector failure handling and verification](../architecture/inspector.md#how-can-you-verify-the-path-and-diagnose-failures).
 
 ```mermaid
 flowchart TD
@@ -75,6 +99,8 @@ The public ID example uses a format regex to change synthetic `11010119900101123
 Only the first `plugins` entry runs. Later entries are not tried after a clean result or failure. Multiple configured entries are not a chain of active detectors. An external EXE runs outside AppContainer as a trusted extension; installing it is a separate trust decision.
 
 ## Verify that original content was not sent
+
+For reproducible steps, start with [PII integration verification](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/integration.md): test the plugin component, then use the Python receiver to save synthetic request bodies and digests. The Windows explicit-proxy procedure uses a prepared `mode: proxy` configuration, reads the actual proxy address inside the protected terminal, then runs the sender. The direct control should preserve the originals; assess rewriting or blocking on the inspected route from receiver results. Transparent routing and HTTPS require their own checks. The workbench URL is not a product inspection entry.
 
 1. Record the actual Agent, FinShield version, configuration source and integration. A default `host` plugin is not a PII-enabled test configuration.
 2. In a supporting configuration, confirm destinations, proxy / TLS, effective settings and the selected first detector.

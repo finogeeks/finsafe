@@ -2,24 +2,24 @@
 
 [中文](../../zh-CN/architecture/inspector.md) · [Architecture and diagrams](README.md) · [Network access, exfiltration, and PII](../protection/network-pii.md)
 
-**Inspector provides proxying and content inspection for requests routed through a supported integration. Whether it sees a particular transmission depends on the actual traffic path, TLS settings, request format, and effective configuration.** A running Inspector process or a protected status alone does not confirm that the request was redacted.
+Inspector sits between the application and upstream service, proxies routed requests and inspects supported text according to configuration. It can allow, block, wait for approval or forward a request after valid edits. The request must pass through the proxy, and HTTPS content also requires TLS inspection. Traffic from other programs on the computer is not automatically inspected.
 
-Scope: delivered Windows product configurations that support proxying, TLS inspection, and content inspection. Before integrating, check the [compatibility matrix](../agents/compatibility.md), release notes for your version, and the selected entry point. The public DSH and OpenCode Windows plugins use `host` networking by default. This page does not establish that those plugins enable Inspector, website allowlisting, or PII by default. It explains existing configuration and the public PII integration workflow; it adds no plugin settings entry point.
+The following describes Windows configurations that support proxying, TLS and content inspection. The public DSH and OpenCode Windows plugins default to `host` networking, which does not enable Inspector content inspection. For configuration steps, see the [Windows PII integration example](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md); for Agent request coverage, see the [compatibility matrix](../agents/compatibility.md).
 
 ## What conditions must a request meet?
 
-Suppose you ask an agent to read a sample customer file and send it to a model. File permissions determine whether it can read the sample. Network policy determines whether it can connect to the destination. Content inspection determines what happens when selected text matches a rule. This is a hypothetical example of responsibilities, not a new evaluation result.
+Consider an Agent reading a sample customer file and sending the text to a model. The process involves three kinds of control: file access, connections and content:
 
-| Layer | Question it addresses | What it does not establish |
+| Layer | Question it addresses | Coverage |
 | --- | --- | --- |
-| File permissions | Which files may the agent read or write? | That content from a readable file cannot be sent |
-| Network fencing and destination policy | Does the connection meet the actual network permissions and destination scope? | That an allowed destination receives no sensitive content |
-| Inspector proxying and TLS inspection | Can the routed request enter supported HTTP content processing? | Coverage of all device traffic, arbitrary protocols, or every upload |
-| Content detection and action policy | How is selected current text checked, allowed, approved, blocked, or validly rewritten? | That no finding means no sensitive data, or that a warning means redaction |
+| File permissions | Which files may the Agent read or write? | Readable content may still be sent |
+| Network fencing and destination policy | Is the connection to the destination allowed? | Restricts destinations, not sensitive payload content |
+| Inspector proxying and TLS inspection | Can a routed request enter HTTP content processing? | Handles only routed, supported traffic and formats |
+| Content detection and action policy | How is selected text checked and handled? | Depends on detection categories, finding actions and valid edits |
 
 Windows WFP network fencing and Inspector address network access constraints and inspection of routed requests respectively. The presence of WFP does not prove that HTTPS is decrypted. Proxy configuration alone does not prove that direct connections outside the allowed scope are blocked. Verify both parts for the product you use.
 
-Scope: one request on a configured inspection path. Level: processing components. Input: a supported application request. Output: a request sent upstream, or a visible denial or error. The diagram excludes traffic outside the integration and does not describe default plugin configuration.
+A request routed through Inspector follows this processing path:
 
 ```mermaid
 flowchart LR
@@ -74,7 +74,7 @@ See the [redactor integration example](https://github.com/finogeeks/finsafe/blob
 
 ## How can you verify the path and diagnose failures?
 
-Use a destination you control and synthetic text. Record FinShield, agent, platform, versions, and configuration source:
+Use a destination you control and synthetic text. Record FinShield, test-client and platform versions, execution mode and configuration source. For Agent integration coverage, also record the Agent and its actual request path:
 
 | Check | Result to observe |
 | --- | --- |
@@ -89,4 +89,4 @@ Use a destination you control and synthetic text. Record FinShield, agent, platf
 
 Detector failure, invalid results, certificate errors, and Inspector unavailability are not clean inspection results. A request format or path outside the scope is not a request checked and found safe. A detector failure, timeout or non-applicable check may allow forwarding to continue; without a valid replacement, the original text may reach the upstream service. **`on_finding: block` specifies the action after a finding; it does not guarantee blocking on every detector failure, timeout, or non-applicable check.** If a use case requires requests to stop on inspection failure too, verify the delivered version's actual failure handling. In the public integration workflow, recompression failures return an HTTP error rather than recovering by discarding edits and sending the original body.
 
-A standalone plugin test establishes its result for the supplied text. A successful website build does not establish installed traffic inspection either. Real application coverage, restart, and recovery need verification with the delivered version and actual configuration. Continue with [configuration effects and activation](../protection/configuration.md), the [PII developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md), and [installation and verification](../getting-started/install.md).
+A standalone plugin test checks the detector’s result for the supplied text. After integrating an application, use the table above to check real requests, restart and recovery. See [Configuration explained](../protection/configuration.md) for fields and the [network and content self-check](../protection/verify.md#check-network-and-sensitive-content-handling) for test methods.

@@ -31,6 +31,8 @@ The PII kit's `pii-plugins/release.json` identifies its matching product release
 
 ## Protection and platforms
 
+This matrix describes Agent integration: supported forms and versions, launch routes, and which processes or requests reach FinShield. Product capabilities such as resource limits are documented in the [protection guide](../protection/README.md) by platform, version and execution mode. A missing Agent task test does not invalidate an independently verified product control; it leaves that integration's coverage unverified.
+
 | Capability | What to check |
 | --- | --- |
 | File and workspace permissions | Effective policy and authorization; test both allowed and denied operations in test directories |
@@ -41,6 +43,8 @@ The PII kit's `pii-plugins/release.json` identifies its matching product release
 Windows uses AppContainer, macOS uses Seatbelt, and Linux depends on host capabilities such as bubblewrap and cgroup. Their permission, desktop, and resource controls differ. See the [Windows introduction](../overview/windows.md) and [Linux/macOS introduction](../overview/linux-macos.md).
 
 ## Evidence and updates
+
+The [verification and performance evidence index](../reference/verification.md) records dated environments, tested scope and missing platform runs. Follow the [self-check guide](../protection/verify.md) for independent allowed/denied results after an upgrade.
 
 - [Codex wrapping implementation](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md) and [evaluation version profile](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/codex/evaluation.json).
 - [Claude wrapping implementation](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md) and [evaluation version profile](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/claude/evaluation.json).

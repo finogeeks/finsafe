@@ -1,46 +1,48 @@
-# FinShield Windows product introduction
+# Choose FinShield integration and controls on Windows
 
-[中文](../../zh-CN/overview/windows.md) · [Documentation](../README.md) · [Agent Safety Evaluation](https://agent-safety-arena.finogeeks.club/index.html) ([中文](https://agent-safety-arena.finogeeks.club/zh-CN.html))
+<span id="finshield-windows-product-introduction"></span>
 
-FinShield helps enterprises use Agents on Windows computers with greater control: protect computers and business information, and collect operational data produced during work so the enterprise can build its own data assets.
+[中文](../../zh-CN/overview/windows.md) · [Product overview](README.md)
 
-- **Security:** keep Agent actions within granted permissions and reduce accidental changes and information disclosure.
-- **Data value:** collect operational data that business work already produces, preserving information that would otherwise be lost.
+FinShield on Windows uses AppContainer and related system access rules to constrain execution processes. First distinguish the desktop UI from the process that runs commands and tools, then check the file, desktop and network settings applied by your integration.
 
-## Security
+## Choose an application entry point
 
-The protection model has **three areas and two methods**: the areas define what to protect; the methods define how.
+| Application form | Entry point and scope |
+| --- | --- |
+| DSH and OpenCode Desktop | Released Windows x64 plugins; the execution Host is protected and the desktop Main remains an ordinary process |
+| WorkBuddy and Hermes Desktop | FinShield desktop routes; Hermes connects to a protected Host through native configuration, while its UI remains outside isolation |
+| Codex CLI and Claude Code CLI | Their respective CLI guides; Codex TUI connects to a protected app-server, while Claude CLI starts through self-confine |
+| Kilo CLI | Test plugin for the local interactive TUI; session recovery and exit acceptance remain incomplete |
+| Your own command or application | CLI with a prepared configuration, or SDK integration requiring matching versions and application adaptation |
 
-**Three areas: interaction security, system security, and information security.**
+See the [compatibility matrix](../agents/compatibility.md) for versions and delivery status, then start with [Windows installation](../getting-started/install.md#windows). An ordinary terminal, updater or existing external service does not automatically enter the same protection scope as the execution Host.
 
-- **Interaction security:** restrict unnecessary desktop interaction and reduce interference with other applications and daily work.
-- **System security:** restrict unauthorized system changes and control resource use to reduce the effect of mistakes and runaway tasks.
-- **Information security:** define which information can be read or changed and which services can be reached. For detected sensitive content, record, block, or request approval according to settings.
+## File, desktop and resource controls {#security}
 
-**Two methods: permission enforcement and behavioral guidance.**
+| Target | What the control does | Key condition |
+| --- | --- | --- |
+| Files and directories | Allows reads, reads/writes or denies access according to effective path rules | DSH/OpenCode plugins use a broad read/write baseline with selected sensitive paths denied; they do not deny every path outside a workspace |
+| Windows and clipboard | Job/UI restrictions constrain the corresponding desktop interactions | Clipboard reads and writes are separate restrictions; allowing one group does not change other file or system permissions |
+| Processes, registry and system objects | AppContainer identity, object ACLs and applicable system rules restrict access | Results depend on the target object and requested access; Job/UI does not intercept every low-level API |
+| Runtime, memory, process count and CPU | Configuration fields specify resource requirements | The first three published plugin values are `max`; a CPU field does not prove enforcement. Verify finite quotas for the version and execution mode |
 
-- **Permission enforcement:** refuse unauthorized operations so the Agent follows its assigned permissions.
-- **Behavioral guidance:** explain the permission boundary and guide the Agent toward authorized work rather than repeated attempts to bypass restrictions.
+Writable files can still be overwritten or deleted; FinShield does not replace backups. AppContainer or Job/UI status alone also cannot establish screen-capture protection: the current Job/UI mask does not prevent same-desktop screen reads through `GetDC(NULL)`. See [Windows system and desktop protection](../protection/windows-security.md) for operations and exceptions, and [protection defaults](../protection/defaults.md) and [configuration](../protection/configuration.md) for default rules and resource evidence.
 
-Enforcement stops unauthorized operations; guidance helps the Agent adjust its approach. Together they can reduce unnecessary attempts.
+## Configure network inspection and records separately {#data-value}
 
-## Data value
+DSH/OpenCode plugins default to `network.mode: host`, without a destination allowlist, HTTPS inspection or PII redaction. Read-only files can still be read; if network access permits it, their text can still be sent to a model.
 
-Agents produce trace data while working: conversations, tool calls, and results. These records contain real business requirements and processing steps, but can be overlooked or lost when a task ends.
+With a supported inspection configuration, requests must pass through the configured proxy and content-inspection path, and their content must be parseable. HTTPS requests also require TLS inspection and certificate trust. On a PII finding, `warning` permits transmission, `block` stops it, and `approval_required` waits for approval. An external detector can return redacted text when rewriting is allowed; a separate setting controls original-text retention. See [network access and PII](../protection/network-pii.md) for setup and failure handling.
 
-FinShield collects and retains supported business records so enterprises can build data assets while completing their work.
+Content records and system-denial logs cover different events. Windows file-denial logs cover integrated events and attributable processes; this does not promise a log for every Job/UI, registry or other denied operation. Keep operation results alongside available records during verification. No log does not establish that no attempt occurred.
 
-- **Collect existing data:** retain conversations and their supported tool calls and results.
-- **Preserve context:** associate sources and sessions so records have an identifiable origin and their business context can be reviewed.
-- **Build enterprise assets:** use encrypted local retention and queries to accumulate operational data that the enterprise can save, manage, and use.
+## Verify installation with actual operations {#enterprise-benefits}
 
-## Enterprise benefits
-
-**Help Agents work safely and keep business data under enterprise control.** During normal Agent use, preserve the operational records that could otherwise be lost.
+After installation and authorization, confirm that the execution Host or CLI process is protected. Use your own fixtures to test allowed, read-only and denied directories. Test clipboard or network restrictions separately when needed. Follow [protection verification](../protection/verify.md), or the [application integration guide](../development/integration-guide.md) for your own command.
 
 ## Further reading
 
-- [Windows system and desktop protection](../protection/windows-security.md): Job/UI, clipboard and window limits, low-level APIs, process / registry access and practical boundaries.
-- [Windows illustrated overview](windows.html): security, data value, architecture, and comparisons.
-- [Sensitive information handling](windows.html#data): findings, blocking, and approval.
-- [Enterprise integration and validation (historical reference)](../reference/whitepaper.md#6-enterprise-integration-and-validation): business needs, deployment considerations, and acceptance.
+- [Windows illustrated overview](windows.html): platform components and relationships.
+- [Network inspection diagrams](windows.html#data): inspection paths; use the guides above for effective defaults and setup steps.
+- [Enterprise guide](../enterprise/README.md): establish organization, pilot and delivery requirements.

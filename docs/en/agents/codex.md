@@ -13,14 +13,16 @@ Arena records Codex `0.166.0`; its wrapping specification uses Windows FinShield
 3. In the FinShield Console, confirm access to the workspace, Codex executable, and required configuration / state directories. Obtain the actual prepared `effective.yaml` path for that installation. Do not reuse a DSH-plugin-specific configuration as a generic Agent configuration or edit generated `effective.yaml` directly.
 4. If permissions change, regenerate the configuration through the product workflow and complete preparation before starting a new session. FinShield does not set up Codex accounts or model providers.
 
+The standalone installation defaults to `%ProgramFiles%\FinSAFE\finsafe.exe` and `%ProgramData%\FinSAFE\config\effective.yaml`. Follow the [configuration, preparation and verification steps](../development/integration-guide.md#minimal-windows-cli-integration) to locate the installer-generated configuration and confirm a preparation result of `same`. The commands below use those defaults. For a custom installation, use its actual paths; do not substitute a plugin-specific configuration. Replace the workspace placeholder.
+
 ## Start the protected server
 
-Set actual paths in an ordinary PowerShell terminal. The configuration and workspace paths below are placeholders and must be replaced. `Get-Command` must find the actual `codex.exe`; an npm `.cmd` / `.ps1` launcher cannot directly replace that EXE.
+Set actual paths in an ordinary PowerShell terminal. Confirm the installation paths below and replace the workspace placeholder. `Get-Command` must find the actual `codex.exe`; an npm `.cmd` / `.ps1` launcher cannot directly replace that EXE.
 
 ```powershell
-$finshieldExe = 'C:\Program Files\FinSAFE\finsafe.exe'
+$finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
 $codexExe = (Get-Command codex.exe -CommandType Application -ErrorAction Stop).Source
-$effectiveYaml = 'C:\YourFinShieldConfig\effective.yaml'
+$effectiveYaml = Join-Path $env:ProgramData 'FinSAFE\config\effective.yaml'
 $workspace = 'C:\YourAuthorizedWorkspace'
 
 foreach ($file in @($finshieldExe, $codexExe, $effectiveYaml)) {
@@ -34,7 +36,7 @@ if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw "Works
 & $finshieldExe prepare check --yaml-path $effectiveYaml --json
 ```
 
-Read the preparation result. Resolve missing preparation, configuration mismatches, and diagnostic errors through the product before continuing. Choose an unused local port, for example `8765`, and run in the same terminal:
+Read JSON `result` and continue only when it is `same`; exit code 0 means only that the query succeeded. Resolve missing preparation, configuration mismatches, and diagnostic errors through the product before continuing. Choose an unused local port, for example `8765`, and run in the same terminal:
 
 ```powershell
 Set-Location -LiteralPath $workspace

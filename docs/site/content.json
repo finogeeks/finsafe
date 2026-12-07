@@ -13,7 +13,6 @@
       "source": "docs/site/guides/dsh/README.md",
       "destination": "en/agents/dsh.md",
       "title": "DSH Desktop (Windows)",
-      "lead": "Read [what FinShield protects by default, configuration effects, and network / PII limits](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/README.md) before choosing protection settings.",
       "linkSource": "integrations/dsh/windows/README.md"
     },
     {
@@ -36,7 +35,6 @@
       "source": "docs/site/guides/dsh/README-zh.md",
       "destination": "zh-CN/agents/dsh.md",
       "title": "DSH 桌面版（Windows）",
-      "lead": "先阅读[默认防护、配置项作用与网络／PII 范围](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/README.md)，确认当前接入方式实际保护什么。",
       "linkSource": "integrations/dsh/windows/README-zh.md"
     },
     {
@@ -56,11 +54,12 @@
       "destination": "zh-CN/development/pii-redactor.md"
     },
     {
-      "source": "integrations/dsh/windows/DESIGN.md",
-      "destination": "en/architecture/dsh.md"
+      "source": "docs/site/guides/dsh/architecture.md",
+      "destination": "en/architecture/dsh.md",
+      "linkSource": "integrations/dsh/windows/DESIGN.md"
     },
     {
-      "source": "docs/site/translations/dsh/DESIGN-zh.md",
+      "source": "docs/site/guides/dsh/architecture-zh.md",
       "destination": "zh-CN/architecture/dsh.md",
       "translationOf": "integrations/dsh/windows/DESIGN.md",
       "linkSource": "integrations/dsh/windows/DESIGN-zh.md"
@@ -92,7 +91,7 @@
     {
       "source": "docs/site/guides/opencode/README.md",
       "destination": "en/agents/opencode.md",
-      "lead": "Read [what FinShield protects by default, configuration effects, and network / PII limits](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/README.md) before choosing protection settings.",
+      "lead": "Install the FinShield plugin with the CLI bundled in OpenCode Desktop, prepare permissions, restart the app and check protection.",
       "linkSource": "integrations/opencode/windows/README.md"
     },
     {
@@ -100,14 +99,15 @@
       "destination": "zh-CN/agents/opencode.md",
       "translationOf": "integrations/opencode/windows/README.md",
       "linkSource": "integrations/opencode/windows/README-zh.md",
-      "lead": "先阅读[默认防护、配置项作用与网络／PII 范围](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/README.md)，确认当前接入方式实际保护什么。"
+      "lead": "使用 OpenCode Desktop 自带 CLI 安装 FinShield 插件，完成权限准备、重启应用并检查保护状态。"
     },
     {
-      "source": "integrations/opencode/windows/DESIGN.md",
-      "destination": "en/architecture/opencode.md"
+      "source": "docs/site/guides/opencode/architecture.md",
+      "destination": "en/architecture/opencode.md",
+      "linkSource": "integrations/opencode/windows/DESIGN.md"
     },
     {
-      "source": "docs/site/translations/opencode/DESIGN-zh.md",
+      "source": "docs/site/guides/opencode/architecture-zh.md",
       "destination": "zh-CN/architecture/opencode.md",
       "translationOf": "integrations/opencode/windows/DESIGN.md",
       "linkSource": "integrations/opencode/windows/DESIGN-zh.md"

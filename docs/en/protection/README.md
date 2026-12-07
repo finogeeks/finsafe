@@ -2,22 +2,28 @@
 
 [中文](../../zh-CN/protection/README.md) · [Documentation](../README.md)
 
-FinShield adds file, system, device-privacy and desktop-interaction boundaries to protected Agent execution processes. This guide explains **what is protected by default, what remains allowed, what configuration changes, and how to check the result**. Installation is covered by each [Agent integration guide](../agents/README.md).
+FinShield limits which files a protected process can read or change, and which system, desktop and network operations it can perform. Configurations that support content inspection can also detect or process sensitive text sent to a model. It does not automatically protect every program on the computer or provide file backups or undo.
 
-> **Check your integration first.** The public DSH and OpenCode Windows plugins default to `network.mode: host`. A “protected” plugin status does not establish website restrictions, HTTPS content inspection or PII redaction. See [Network access, exfiltration and PII](network-pii.md) for their separate configuration requirements.
+Use the table below to find the control you need. For an existing Agent, then check the [compatibility matrix](../agents/compatibility.md) for its platform, version and integration route.
 
-## Start with your product entry
+## Product capabilities
 
-| Integration | How this guide describes protection |
-| --- | --- |
-| DSH / OpenCode Desktop Windows integration plugins | Default file boundaries and system / desktop protection from the public bundled configurations; networking defaults to `host` |
-| Windows FinShield configurations with content inspection and PII developer integration | Check the effective proxy, TLS, permitted destinations and detector settings; a developer example is not an integration-plugin default |
-| WorkBuddy, Hermes, Codex, Claude and other entries | Check their own [compatibility scope](../agents/compatibility.md); do not apply DSH / OpenCode defaults to them |
-| Linux / macOS CLI | Use the platform's policy and host capabilities; Windows plugin configuration and desktop results do not transfer directly |
+| What you want to control | Capability guide | Conditions to check |
+| --- | --- | --- |
+| File reads and changes | [Configuration](configuration.md#file-permission-fields) | Effective path rules, preparation and platform enforcement |
+| System and desktop operations | [Windows system and desktop protection](windows-security.md) | Windows version, execution mode and effective Job/UI permissions |
+| Destinations and sensitive outgoing content | [Network access, exfiltration and PII](network-pii.md) | Network mode, supported protocol, TLS trust and actual inspection path |
+| Runtime, memory, process count and CPU | [Resource fields and platform tests](configuration.md#resource-fields) | Platform, product version, execution mode and host prerequisites |
 
-## What default protection provides
+## Integration defaults
 
-These examples require a FinShield protected launch and depend on the actual version, effective configuration and authorization.
+The DSH and OpenCode Windows plugins bundle file rules and default to `network.mode: host`, retaining host networking. A protected plugin status therefore does not mean that FinShield website restrictions, HTTPS inspection or PII redaction are enabled by default. These defaults describe the two integrations, not the full set of FinShield capabilities.
+
+For other applications, follow the [Agent integration guide](../agents/README.md) to establish execution-process and request coverage. For platform conditions, see [Windows](../overview/windows.md) and [Linux/macOS](../overview/linux-macos.md). Windows plugin configuration and desktop results do not transfer directly to macOS or Linux.
+
+## What Windows plugin defaults provide
+
+The table applies to DSH / OpenCode Windows plugins prepared and launched through their protected entry as documented. See [Plugin defaults](defaults.md) for the bundled versions and complete directory list.
 
 | Concern | Protection | Boundary to understand |
 | --- | --- | --- |
@@ -27,7 +33,7 @@ These examples require a FinShield protected launch and depend on the actual ver
 | Terminating other processes or changing system settings | Windows permission boundaries constrain the protected process | A successful evaluation scenario is not a guarantee for every system operation |
 | Visiting websites or sending text to a model | Default integration plugins retain host networking | Their default configuration enables neither a FinShield website blacklist nor PII inspection |
 
-See [Plugin defaults](defaults.md) for directory coverage, compatibility exceptions and allowed operations. The [mechanisms and evaluation archive](../reference/whitepaper.md) records public evaluation versions and conditions; scenario counts do not establish PII detection accuracy.
+The [mechanisms and evaluation archive](../reference/whitepaper.md) records conditions and results for tested scenarios. Scenario pass counts do not establish PII detection accuracy.
 
 ## Three common questions
 
@@ -50,18 +56,8 @@ Content inspection must first cover the actual request. After a finding, `warnin
 - [Windows system and desktop protection](windows-security.md): Job/UI groups, low-level APIs, process and registry access, compatibility tradeoffs and verification limits.
 - [Network access, exfiltration and PII](network-pii.md): permitted destinations, inspection, warnings, blocking, approval and redaction.
 
-A field in a file, an editable control, and an effective setting are different facts. Configuration entry points that are not available are not presented as current user features.
-
 ## Verify your protection
 
-Scope: user verification of current protection. Input: the current Agent, version and test configuration. Output: actual allowed and denied results, preserving original errors. This flow does not change product authorization.
+Start with a file test: create and read a file in an authorized test directory, then check that changing a read-only fixture you own is denied. Inspect the actual file contents and tool result, rather than the model's claim of success or refusal. The [protection self-check](verify.md) explains prerequisites, allowed and denied operations, and result interpretation. If your entry has no way to set up a read-only test directory, record that check as incomplete.
 
-```mermaid
-flowchart TD
-    A[Identify Agent and integration] --> B[Check actual protection and effective configuration]
-    B --> C[Test allowed and denied operations with owned fixtures]
-    C --> D[Check actual file results and forwarded content]
-    D --> E[Record versions, configuration and results]
-```
-
-Save tasks first. Use owned test directories for writable, read-only and denied targets. Use synthetic text and an owned receiver for network and PII checks; do not test with real credentials or customer data. Editor text, a model's verbal refusal, or success in a standalone developer tool cannot replace actual file results or forwarded payloads. See [Installation checks](../getting-started/install.md#verify-permission-scope).
+You can test product controls with a protected program without a model account. To confirm that an Agent uses those controls, repeat the operations through its tools. For network and PII checks, inspect the synthetic text actually received by a destination you control. See the [evidence index](../reference/verification.md) for recorded version-specific results.

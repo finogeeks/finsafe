@@ -1,45 +1,55 @@
-# 智安盾Linux/macOS产品提要
+# Linux 与 macOS：平台条件和控制差异
 
-[English](../../en/overview/linux-macos.md) · [文档目录](../README.md) · [Agent 安全测评](https://agent-safety-arena.finogeeks.club/zh-CN.html) ([English](https://agent-safety-arena.finogeeks.club/index.html))
+<span id="智安盾linuxmacos产品提要"></span>
 
-智安盾（FinShield）帮助企业在Linux与Mac电脑上更放心地使用智能体（Agent）：保护电脑和业务资料，同时收集业务过程中产生的运行数据，帮助企业积累数据资产。
+[English](../../en/overview/linux-macos.md) · [产品概览](README.md)
 
-- **安全保障**：让智能体按授权做事，降低误操作和资料泄露的风险。
-- **数据价值**：把业务中已经产生、却容易散失的运行数据收集下来，积累企业可掌握的数据资产。
+在 Linux 或 macOS 上运行受保护命令，先检查平台包、主机能力和实际采用的策略。两者都有 CLI 入口，但隔离机制和资源限制效果不同，不能把 Windows 插件的配置与测评结果直接用于验收。
 
-## 安全保障
+## 先检查平台条件 {#安全保障}
 
-安全防护分为“三纵两横”：**三纵讲保护什么，两横讲怎么保护。**
+| 项目 | macOS | Linux |
+| --- | --- | --- |
+| 公开安装指南中的构建目标 | Apple Silicon arm64 | x86_64 GNU/Linux |
+| 隔离机制与主机条件 | 原生 Seatbelt；按版本检查支持的执行入口 | bubblewrap、cgroup、内核能力与授权配置共同影响执行 |
+| 安装时保留的内容 | 对应 macOS 发行包及其目录结构 | 完整发行包，尤其是 `finsafe-helper`、`finsafe-supervisor`、`finsafe-landlock-shim` |
+| 安装后先做什么 | 检查版本、`probe`、`doctor` 和命令帮助 | 检查版本、`probe`、`doctor` 和命令帮助，再按诊断准备主机 |
 
-**三纵：交互安全、系统安全、资料安全。**
+按 [macOS 安装](../getting-started/install.md#macos)或 [Linux 安装](../getting-started/install.md#linux)下载匹配的包。不要只复制 Linux 主程序，也不要把 Windows Candidate 或 Effective 配置当作这两个平台的策略文件。
 
-- **交互安全，减少工作干扰**：通过受控命令与工具执行任务，减少对其他工作和业务资料的影响。
-- **系统安全，降低误操作风险**：限制未经授权的系统修改，按平台控制资源使用与任务时限，减少误操作和任务失控对电脑的影响。
-- **资料安全，控制访问与外发**：明确哪些资料可以读取、修改，以及允许访问哪些服务；通过受控出口，按策略处理可检查的敏感内容。
+## 选择 CLI 与 Agent 入口
 
-**两横：权限约束、行为引导。**
+通用 `run`／`self-confine` 和[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox)提供命令行接入参考。[兼容矩阵](../agents/compatibility.md)列出 Codex、Hermes、OpenCode、agy CLI 等样例的范围；样例可能沿用旧参数，应对照已安装 Agent 版本调整。先查看本机命令帮助，再选择该版本支持的入口。
 
-- **权限约束，拦住越权操作**：直接拒绝未经授权的操作，让智能体遵守设定的权限。
-- **行为引导，减少无谓尝试**：向智能体说明权限要求，引导它放弃反复绕过限制的尝试，按授权继续任务。
+保护对象是实际进入受控执行路径的负载。连接到已有外部服务、浏览器或其他宿主时，应单独确认其权限；Windows 上的 Job/UI、桌面插件默认值及桌面测评不适用于这些进程。
 
-权限约束拦住越权操作，行为引导帮助智能体调整做法，两者配合，减少无谓尝试。
+## 资源限制已有怎样的结果
 
-## 数据价值
+2026-12-03 的公开 [macOS 报告](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261)与 [Linux 报告](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7373101907)均使用 v0.11.85 归档中的 0.11.48 可执行文件，运行个人 CLI `run`。下表引用已有结果，本页没有重新测试。
 
-智能体处理业务时，会产生任务执行、网络访问和策略处理结果等运行过程数据（Trace Data）。这些数据记录着真实的业务需求和处理过程，却容易在任务结束后被忽略或散失。
+| 控制项 | macOS 26.6.1 arm64，Seatbelt | Linux 特权容器，cgroup v2 可用 |
+| --- | --- | --- |
+| 超时 | `timeout_ms: 1500` 结束了 `sleep 5` | 同样结束了 `sleep 5` |
+| 内存 | `memory_max: 32M` 下仍分配了 80 MiB | 同一负载的内部退出码为 137 |
+| 进程数 | `pids_max: 2` 下仍启动了三个额外进程 | `pids_max: 2` 阻止 fork |
+| CPU | 演示健康接口报告未强制执行；未测量配额 | `cpu_max: 10000 100000` 降低了有界忙循环计数 |
 
-智安盾把这些业务“副产物”收集并保存下来，让企业在完成工作的同时，也能积累自己的数据资产。
+Linux 环境是 Docker Desktop linuxkit、Ubuntu 24.04.5、Apple Silicon 上模拟 amd64，并非所有 Linux 主机。需要有限资源配额时，按[资源字段与平台证据](../protection/configuration.md#资源字段)核对自己的模式，用有界负载验证有效值；这类测试无需 Agent 或模型账号。
 
-- **收集已有数据**：记录任务执行、网络访问与策略处理结果，把日常业务自然产生的数据留下来。
-- **保留业务上下文**：关联任务、执行标识与处理记录，让数据有来处、过程可回看，保留业务背景与联系。
-- **积累企业资产**：持续保存运行记录，让数据随着业务开展积累，成为企业可以保存、管理和利用的数据资源。
+## 文件、网络和记录怎样核对 {#数据价值}
 
-## 企业收益
+文件权限需要对照所用策略中的真实路径验证。给资料目录只读权限可以限制修改，但内容仍可被读取；若需要限制外发，还要核对网络出口。可写工作区也仍需要备份。
 
-**让智能体更安全地工作，让业务数据成为企业可掌握的资产。** 企业在日常使用智能体的同时，收集和保存运行记录，把原本容易散失的过程数据留在自己手中。
+需要网络或敏感内容检查时，确认当前平台、交付版本和策略提供的入口，再验证真实请求是否经过该路径。Windows PII 开发包与插件设置不能直接当作 Linux/macOS 的启用步骤。相关配置的区别见[配置说明](../protection/configuration.md)；组织环境的交付要求可通过[企业方案](../enterprise/README.md)确认。
+
+排查任务时，保留产品版本、所选策略、执行标识、退出结果及实际产生的记录。任务执行记录、网络记录与对话内容是不同范围；只启动受保护命令，不能证明完整对话已被留存。
+
+## 先验证控制，再运行业务任务 {#企业收益}
+
+先用自有文件验证允许读取、允许写入与拒绝访问，再检查需要的超时或资源配额。把程序交给 Agent 后，另外确认它的工具进程确实经过同一受控入口，并检查任务退出后是否还有遗留进程。具体方法见[防护验证](../protection/verify.md)和[应用接入指南](../development/integration-guide.md)。
 
 ## 进一步了解
 
-- [Linux/macOS图解介绍](linux-macos.html)：安全保障、数据价值、技术架构、应用接入与企业部署。
-- [隐私防护说明](linux-macos.html#data)：平台差异与检测范围。
-- [企业接入与验证（历史参考）](../reference/whitepaper.md#六企业接入与验证)：单机与集中管理的部署选择。
+- [Linux/macOS 图解介绍](linux-macos.html)：平台组件、应用接入与部署关系。
+- [检查路径图解](linux-macos.html#data)：平台差异和内容检查范围。
+- [高级 CLI 与配置](../reference/cli-configuration.md)：参数、配置生效与验证记录。

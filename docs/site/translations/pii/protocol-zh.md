@@ -90,4 +90,4 @@ Anthropic Messages 的 `tool_result` 文本也会归一化为工具片段。简�
 
 公开开发者页面将输入文本视为用户消息，创建只有一个片段的插件请求，并显示返回结果及预览。它不验证模型 API 解析器，也不向模型转发请求。
 
-私有 Core 集成页面将输入的用户／工具文本封装为真实 Chat Completions 请求，经生产解析器与代理处理，再显示自有本地接收端收到的载荷。它不联系外部模型服务。此阶段检查输入选择、源字段映射及实际交付。
+[公开集成演练](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/integration.md)提供标准库接收端与合成 Chat Completions 请求。直连对照验证样例；Windows 产品流程使用已准备的显式代理 Effective、公开 `self-confine` 命令，以及该子会话得到的 `HTTP_PROXY`。该流程依据 [v0.11.84](https://github.com/finogeeks/finsafe/releases/tag/v0.11.84) 的固定发布源核对，不是已完成脱敏／阻断实测的报告。应以实际收到的字节验证当前输入选择、回填和送达，再单独检查 Agent 的真实请求路径。

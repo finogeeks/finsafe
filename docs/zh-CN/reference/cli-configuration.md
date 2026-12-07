@@ -2,35 +2,35 @@
 
 [English](../../en/reference/cli-configuration.md) · [参考资料](README.md) · [配置项作用与生效](../protection/configuration.md)
 
-界面没有某个设置，不代表 CLI 一定没有该能力；CLI 接受一个值，也不证明该值已经改变当前进程。本页说明怎样选择公开入口、理解参数位置，并确认配置真正生效。它是现有公开命令与字段的入口，不是所有平台所有子命令的完整参数清单。
+本页整理 Windows 有效配置启动、Job/UI 参数与 PII 配置的常用入口。需要从头运行一个命令时，先阅读[Windows 配置与 CLI 步骤](../development/integration-guide.md#最小-windows-cli-接入)；需要安装 Agent 插件时，使用[接入指南](../agents/README.md)。
 
-**适用范围：** Windows 个人版有效配置入口、已公开的 Windows Job/UI 参数及 PII 集成配置。Linux／macOS 的 YAML 结构和运行要求另见[平台与 Agent 范围](../agents/compatibility.md)。参数是否存在，以所安装版本的帮助为准；帮助不能替代对应入口的支持说明和实际验证。
+Linux／macOS 的策略和运行要求见[平台条件](../overview/linux-macos.md)及[安装指南](../getting-started/install.md)。使用所选版本的总帮助核对选项。
 
 ## 先确认参数属于哪一类
 
-| 状态 | 使用依据 | 应怎样处理 |
-| --- | --- | --- |
-| 正式支持 | 当前交付有公开入口、版本范围和操作说明 | 按该说明使用，并验证目标实例 |
-| 实验性 | 文档明确标为测试版或实验范围 | 固定所列版本，在专用环境验证；不推广成全平台保证 |
-| 内部或未完成 | 只有源码、解析器字段、旧文档或原型 | 不把它列为正式配置，也不凭名称猜测效果 |
+启动参数、配置字段和应用自己的参数放在不同位置。例如，`--yaml-path` 选择本次使用的有效配置；文件规则写在配置中；`--` 后的参数交给被启动程序。下表按这个顺序说明。
 
-“只有 CLI，没有界面”是一种操作方式；“尚未实现”是一种能力状态。两者必须分别判断。当前公开范围见[配置入口说明](../protection/configuration.md#当前哪些入口已经公开)。
+使用文档标为测试版的入口时，固定所列版本。旧文档或源码中的字段不一定是当前可用接口；配置来源及现有操作入口见[配置说明](../protection/configuration.md#当前哪些入口已经公开)。
 
 ## 确认命令、版本与配置目标
 
 先记录 `finsafe --version`，再阅读该子命令的帮助。Windows 接入常用：
 
 ```powershell
-finsafe help
-finsafe run --help
-finsafe self-confine --help
-finsafe prepare check --help
+$finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
+& $finshieldExe --version
+& $finshieldExe help
 ```
 
-在多套安装、插件和配置并存时，使用真实 EXE 的完整路径，避免 PATH 选中另一版本。使用该安装实际选择的有效配置，不把 DSH、OpenCode、独立个人版的同名文件视为同一实例。
+0.11.84 的 `config --help`、`prepare --help` 和 `self-confine --help` 返回参数错误；使用上面的 `help`，按 `CONFIG OPTIONS`、`PREPARE`、`RUN OPTIONS` 等区块查找参数。新版本以其实际帮助为准。
+
+在多套安装、插件和配置并存时，使用真实 EXE 的完整路径，避免 PATH 选中另一版本。`--yaml-path` 需要该安装已经准备好的 `effective.yaml`，不能只按文件名选择。如何准备示例所需路径见[运行示例的前提表](../development/integration-guide.md#最小-windows-cli-接入)。
 
 | 入口或参数 | 作用与参数位置 | 默认与生效边界 |
 | --- | --- | --- |
+| `config materialize --candidate <path> --output <path> --on-conflict replace` | 将选定 Candidate 生成为明确的 Effective | 会替换输出文件；不会完成 Windows 权限授权。先按[配置步骤](../protection/configuration.md#edit-windows-candidate)备份并检查修改 |
+| `prepare plan --yaml-path <path> --json` | 查看这份配置的权限计划 | 授权前检查目标和变更 |
+| `prepare apply --yaml-path <path> --json` | 应用这份配置的准备计划 | 会修改权限；同账号及所需管理员权限、通用 AppContainer ACL 影响见[准备步骤](../protection/configuration.md#prepare-windows-configuration) |
 | `self-confine --yaml-path <path>` | 选择 Windows 本次执行的已准备有效配置 | 示例显式选择，避免依赖安装默认目标；文件存在不证明已授权 |
 | `prepare check --yaml-path <path> --json` | 查询所选配置的准备结果 | 读取 JSON 的 `result` 与 `differences`，匹配状态为 `same`；退出码 0 不等于匹配。不生成新授权，也不单独证明运行时限制已生效 |
 | `--stdio inherit` | 放在 `run`／`self-confine` 后，选择继承输入输出 | 交互示例显式指定；其他模式与默认以该命令版本为准；不决定文件或网络权限 |
@@ -46,7 +46,7 @@ finsafe prepare check --help
 
 例如 `--windows-ui-clipboard read` 表示移除剪贴板读取限制，写入仍受限；它不表示“仅用户点击时可读”。`--windows-ui-isolation desktop` 与 `--windows-desktop inherit` 属于不同维度。允许一组操作只改变相应限制，AppContainer 和其他对象权限继续生效。
 
-调整前记录默认值和原因，调整后分别验证需要兼容的操作与仍需拒绝的操作。不要用 GUI 插件的实际行为倒推通用 CLI 默认，也不要因为 CLI 有参数就声称插件设置页面已开放该选项。
+调整前记录默认值，调整后分别检查需要允许的操作与仍需拒绝的操作。上述选项是 CLI 启动参数，插件设置页面的操作范围见对应插件指南。
 
 ## YAML 字段与 CLI 参数怎样配合
 
@@ -62,7 +62,7 @@ finsafe prepare check --help
 
 ## 保存配置到运行生效
 
-以下图只描述公开 PII 配置流程的配置阶段；输入是选定 Candidate，输出是之后请求采用的内容设置。它不代替文件权限、TLS 信任或网络范围变更所需的原授权流程。
+公开 PII 示例先保存期望配置（Candidate），再生成运行时使用的有效配置（Effective）并刷新检查器。网络范围或 TLS 设置发生变化时，还可能需要授权：
 
 ```mermaid
 flowchart LR
@@ -71,7 +71,7 @@ flowchart LR
     A --> V[验证后续真实操作]
 ```
 
-PII 示例脚本备份并替换完整网络配置，调用既有配置物化与 Inspector 刷新。保存失败、物化失败和刷新失败是不同结果；不能统一显示为成功。刷新影响之后处理的请求，已在处理中的请求保持原设置。完整步骤及恢复限制见[脱敏示例](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md)。
+PII 示例脚本备份并替换完整网络配置，调用配置生成与 Inspector 刷新。失败时查看出错阶段：保存、生成有效配置和刷新需要分别成功。刷新影响之后处理的请求，已在处理中的请求保持原设置。完整步骤及恢复限制见[脱敏示例](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md)。
 
 不要手工修改生成的 `effective.yaml` 代替正常配置流程。也不要把示例的宽泛端点范围覆盖到现有更窄配置上。
 
@@ -79,4 +79,4 @@ PII 示例脚本备份并替换完整网络配置，调用既有配置物化与 
 
 记录产品与平台版本、真实 EXE、所选配置、修改项及前后值、授权/激活结果、测试输入、原始结果和最终状态。对输入输出、文件、桌面与网络分别验证，不由一个“已受保护”状态推导全部能力。
 
-本页整理公开接口，没有重新执行 Windows 安装后验收。最新产品包以[发行页](https://github.com/finogeeks/finsafe/releases/latest)为准；公开测评只证明其记录的平台、版本和场景。遇到未记载的参数或版本冲突，保留脱敏错误并[获取帮助](../getting-started/install.md#获取帮助)。
+遇到未记载的参数、配置路径不明或版本冲突，附上命令帮助、实际版本和脱敏错误并[获取帮助](../getting-started/install.md#获取帮助)。已有版本的测试记录见[验证证据](verification.md)。

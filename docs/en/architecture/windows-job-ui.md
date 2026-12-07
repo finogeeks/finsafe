@@ -44,8 +44,6 @@ FinShield checks host support for the applicable restrictions. The current imple
 
 Matching numeric masks on different machines is insufficient to establish equivalent protection. Record the Windows build, explicit requests and effective restrictions. If Windows rejects the restrictions, handle the original error rather than reporting success or silently launching with weaker restrictions.
 
-Scope: one launch that creates a new Job with UI options. Inputs: launch options and Windows support. Outputs: a process under effective restrictions or a launch error. An already running Job is not reconfigured.
-
 ```mermaid
 flowchart LR
     A[Receive launch options] --> B[Resolve each group and its default]
@@ -58,7 +56,7 @@ These options apply when creating a new sandbox Job. A nested call already insid
 
 ## How to verify actual interaction
 
-Use disposable test programs, a test window and synthetic clipboard content. Record FinShield, Agent and Windows versions, including the build and launch entry.
+Use disposable test programs, a test window and synthetic clipboard content. Record FinShield, test-program and Windows versions, including the build and execution entry. Add Agent details when testing integration compatibility.
 
 | Subject | Method and evidence |
 | --- | --- |
@@ -66,7 +64,7 @@ Use disposable test programs, a test window and synthetic clipboard content. Rec
 | Clipboard write | Write different test text from the protected process and read it independently from the host; a read test does not replace a write test |
 | External-window interaction | Use a host test window you own; record the operation, API result and independently observed effect |
 | Effective restrictions | If the installed output provides `windows_job_ui_limits`, record it with the options and Windows build; the field alone does not establish behavioral testing of every restriction |
-| Application compatibility | Verify input, copy / paste, ordinary tasks and exit in the final Agent version, rather than only testing a standalone executable |
+| Application compatibility (separate integration test) | Verify input, copy / paste, ordinary tasks and exit in the final Agent version; a standalone program verifies its tested control, while Agent compatibility needs this additional check |
 
 No visible change can also mean the program never ran, its input was wrong or a dependency was missing. Missing denial logs do not prove permission; the current file-denial journal is not a complete Job UI audit.
 

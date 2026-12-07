@@ -31,6 +31,8 @@ PII 开发包以 `pii-plugins/release.json` 标识配套产品版本。独立调
 
 ## 防护能力与平台
 
+本矩阵说明 Agent 接入：支持的形态与版本、启动方式，以及哪些进程或请求进入 FinShield。资源限制等产品能力在[防护指南](../protection/README.md)中按平台、版本和执行模式说明。缺少某个 Agent 的任务测试，不会否定已独立验证的产品控制，但该接入的覆盖情况仍未验证。
+
 | 能力 | 使用前需确认 |
 | --- | --- |
 | 文件与工作区权限 | 当前生效策略及授权；在测试目录验证允许与拒绝两种操作 |
@@ -41,6 +43,8 @@ PII 开发包以 `pii-plugins/release.json` 标识配套产品版本。独立调
 Windows 使用 AppContainer；macOS 使用 Seatbelt；Linux 依赖 bubblewrap、cgroup 等主机能力。三者的权限、桌面与资源限制不完全相同，见 [Windows 产品介绍](../overview/windows.md)及 [Linux/macOS 产品介绍](../overview/linux-macos.md)。
 
 ## 证据与更新
+
+[验证与性能证据索引](../reference/verification.md)记录测试日期、环境、范围及待补的平台实测。升级后按[自检指南](../protection/verify.md)独立核对允许与拒绝操作结果。
 
 - [Codex 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/codex/evaluation.json)。
 - [Claude 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/claude/evaluation.json)。
