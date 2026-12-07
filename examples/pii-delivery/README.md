@@ -20,9 +20,11 @@ needed. Screenshot bytes were not saved as a public artifact; native-window
 observations are operator/tool observations, separately labeled.
 
 The ten numbered trials are not ten successes or an accuracy sample. D04–D07
-and D10 retain unresolved decisions. There was no captured after-block ordinary
-control; the demo receiver is not an independent observer. Never use missing
-`received` events to claim complete network non-delivery outside that scope.
+and D10 retain unresolved decisions. D03/D09 retain the demo's `block`/`rejected`
+statuses and missing `received` events, but delivery verdict is `indeterminate`
+and conformance is `unresolved`: neither an after-trial ordinary control nor an
+independent receiver record was captured. The demo receiver is not an independent
+observer. These action statuses do not establish delivery prevention.
 
 For a future authorized reproduction, use an installed Windows release that
 advertises `demo inspector` in `help`, record its version/hash, and start it with

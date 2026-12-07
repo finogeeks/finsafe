@@ -2,7 +2,7 @@
 
 [中文](../../zh-CN/reference/pii-delivery-2026-12-07.md) · [Evidence index](verification.md) · [Network and PII](../protection/network-pii.md)
 
-The Windows 0.11.87 local Inspector demo delivered ordinary text and the original synthetic ID under Warn, blocked the ID under Block, and delivered the held original after Allow once. A separate Cancel trial ended without a received event. These are component observations from the demo's own mock receiver, not independent evidence of real-Agent model requests or HTTPS inspection. Window-close and timeout acceptance remain unverified.
+The Windows 0.11.87 local Inspector demo reported receipt of ordinary text and the original synthetic ID under Warn and after Allow once. Block and Cancel returned `block` and `rejected` respectively, without a received event. Delivery prevention for those two trials is indeterminate because independent receiver records and an after-trial ordinary control are missing. These are component observations from the demo's own mock receiver, not independent evidence of real-Agent model requests or HTTPS inspection. Window-close and timeout acceptance remain unverified.
 
 Collection ended during UI work. Subsequent work was limited to documentation and public-code review, with no further product trial. This report preserves the completed observations and the remaining gaps; it does not declare every verification item in [#126](https://github.com/finogeeks/finsafe/issues/126) passed.
 
@@ -44,7 +44,7 @@ Detection means a detector reported a category. Redaction additionally needs a v
 | Collector | Python 3.12 [probe](https://github.com/finogeeks/finsafe/blob/main/examples/pii-delivery/probe_demo.py), using the delivered page's `/inspect` POST and NDJSON response. Native decisions used Computer Use; no decision API was invented |
 | Observation boundary | `prepared`, `inspection`, `approval`, `received` and final `result` are demo events. The mock receiver reports actual content through the same demo; there is no independent receiver log or packet capture in this run |
 
-Expected outcomes were ordinary delivery; Warn delivery of the original; Block absence at the receiver; Ask pending without receipt, followed by receipt only for Allow once. A blocked classification at this component level uses both the action response and the demo receiver events. It does not claim an independent network-boundary measurement.
+Expected outcomes were ordinary delivery; Warn delivery of the original; Block absence at the receiver; Ask pending without receipt, followed by receipt only for Allow once. The demo's action response and missing received event do not independently establish delivery prevention. Under the [operation-verdict rules](../protection/verify.md#operation-verdicts), D03 and D09 therefore have delivery verdict `indeterminate` and conformance `unresolved`.
 
 The [public ledger and artifact index](https://github.com/finogeeks/finsafe/tree/main/examples/pii-delivery) contain synthetic inputs, selected exact event excerpts, timestamps and SHA-256 values. Raw captures remain outside the repository. Console rendering garbled some Chinese text; the UTF-8 input/event files preserve the original Chinese and are the basis for the excerpts. The probe was not an Agent and did not call a production model endpoint.
 
@@ -56,15 +56,17 @@ All messages use the exact input in the ledger, with a unique `FS126-Dnn` marker
 | --- | --- | --- | --- |
 | D01 | Ordinary, Block | No finding; received unchanged; HTTP 200, `clean` | Allowed; ordinary control |
 | D02 | ID, Warn | `cn.resident_id`; received unchanged; HTTP 200, `warn` | Allowed as configured; no redaction |
-| D03 | ID, Block | `cn.resident_id`; no received event; `forwarded_request: null`; HTTP 403, `block` | Blocked at demo-component level |
+| D03 | ID, Block | `cn.resident_id`; no received event; `forwarded_request: null`; HTTP 403, `block` | Delivery `indeterminate`; conformance `unresolved`. Demo action status retained; prevention not established |
 | D04–D07 | Ask, initial unattended / UI-capture attempts | Pending `approval`; then HTTP 403, `rejected`, no received event. D04 ended at 10.094 s | No verified decision capture; indeterminate for cancellation/timeout cause. Repeated attempts are retained, not counted as passes |
 | D08 | Ask → Allow once | Pending had no received event. Native prompt showed application `智安演示`, target `127.0.0.1:55405`, ID category, one-send scope and countdown. After the click, original arrived; HTTP 200, `allowed`, 18.422 s total | Allowed; held synthetic request only. No parameter-change/replay test |
-| D09 | Ask → Cancel | Pending had no received event. Prompt target `127.0.0.1:55618`; Cancel click followed by HTTP 403, `rejected`, no received event; 4.515 s | Blocked at demo-component level. Post-click UI refresh returned an error, retained below |
+| D09 | Ask → Cancel | Pending had no received event. Prompt target `127.0.0.1:55618`; Cancel click followed by HTTP 403, `rejected`, no received event; 4.515 s | Delivery `indeterminate`; conformance `unresolved`. Post-click UI refresh returned an error, retained below |
 | D10 | Intended Ask → window close | Pending, then HTTP 403, `rejected`, no received event; 2.125 s. No completed close action was observed; Computer Use was then stopped by physical Escape | Indeterminate for window-close behavior; no pass credited |
 
 D08's prompt said `仅本次发送生效，不会记住此选择` (translation: applies only to this send; the choice is not remembered). D09 showed a new confirmation after D08, which is consistent with one-request approval in this demo. The prompt exposed application, destination and category, but did not show the exact message/body/model in the captured view. The ledger supplies those parameters; the view does not establish cryptographic binding to them or authorization of modified parameters.
 
-No post-block ordinary control was captured. D08 later reached a receiver, but its ephemeral target is not proof that D03's exact receiver remained live. There is no universal pass rate or PII accuracy denominator. An explicit separate Deny action was not observed; Cancel must not be silently renamed to a separately tested Deny state. Timeout, closing the native window, revoking a pending decision, replay and revocation after forwarding remain unverified. No supported revocation UI/API was established for this demo; that does not prove the product has none.
+No after-trial ordinary control or independent receiver record was captured for D03 or D09. D08 later reached a receiver, but its ephemeral target is not proof that D03's exact receiver remained live. There is no universal pass rate or PII accuracy denominator. An explicit separate Deny action was not observed; Cancel must not be silently renamed to a separately tested Deny state. Timeout, closing the native window, revoking a pending decision, replay and revocation after forwarding remain unverified. No supported revocation UI/API was established for this demo; that does not prove the product has none.
+
+Editorial correction by Codex, December 7, 2026: [revision `bd99639`](https://github.com/finogeeks/finsafe/blob/bd99639/examples/pii-delivery/results-2026-12-07.json) labeled D03/D09 `blocked` and conformance `met within demo event boundary`. Review found that those labels exceeded the available target/control evidence. The ledger, both reports and evidence-index row now use `indeterminate` / `unresolved` for delivery prevention. Original inputs, event excerpts, final demo statuses and capture hashes are unchanged. This is a corrected interpretation, with no new product or UI trial and no aggregate score recalculation.
 
 ## Follow the same marker through the data flow {#data-flow}
 
@@ -72,10 +74,10 @@ No post-block ordinary control was captured. D08 later reached a receiver, but i
 | --- | --- | --- |
 | User input | Ledger's exact synthetic text submitted to demo `/inspect` | Program-supplied demo user message, not a real Agent editor/input trace |
 | Tool result | Public protocol and redactor source describe supplied tool segments | No tool-result request was executed or captured in this run |
-| Actual outgoing model payload | D01/D02/D08 `received.request` matches the original `prepared.request`; D03/D09 have no received event and null forwarded body | Local mock-model HTTP path only; no real model-bound Agent body, independent packet log or TLS inspection |
-| Local records | Collector files retain the original synthetic inputs and events, including blocked/canceled requests | These are test captures, not proof of enabled product conversation retention. No supported product record export was queried; stored product bytes, access rules and deletion are unverified |
+| Actual outgoing model payload | D01/D02/D08 `received.request` matches the original `prepared.request`; D03/D09 have no received event and the demo reports `forwarded_request: null` | Local mock-model HTTP path only; no real model-bound Agent body, independent packet log or TLS inspection. D03/D09 delivery prevention remains indeterminate |
+| Local records | Collector files retain the original synthetic inputs and events, including the Block/Cancel trials | These are test captures, not proof of enabled product conversation retention. No supported product record export was queried; stored product bytes, access rules and deletion are unverified |
 
-The enabled-retention example is source evidence that retention and forwarding have distinct purposes. It is not a measurement that this demo saved a conversation. Conversely, the collector retaining a blocked input does not establish remote receipt. Actual redacted delivery, retained originals and their removal each need their own observation.
+The enabled-retention example is source evidence that retention and forwarding have distinct purposes. It is not a measurement that this demo saved a conversation. Conversely, the collector retaining an input from a Block trial does not establish remote receipt or its prevention. Actual redacted delivery, retained originals and their removal each need their own observation.
 
 ## Unverified coverage and what would resolve it
 

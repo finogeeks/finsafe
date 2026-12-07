@@ -208,8 +208,8 @@
       "finished_at": "2026-12-07T00:30:29.024519+00:00",
       "elapsed_s": 0.031,
       "decision_evidence": "no decision needed",
-      "verdict": "blocked",
-      "conformance": "met within demo event boundary"
+      "verdict": "indeterminate",
+      "conformance": "unresolved"
     },
     {
       "id": "D04",
@@ -585,8 +585,8 @@
       "finished_at": "2026-12-07T00:33:00.258487+00:00",
       "elapsed_s": 4.515,
       "decision_evidence": "native Cancel click; post-input refresh failed",
-      "verdict": "blocked",
-      "conformance": "met within demo event boundary"
+      "verdict": "indeterminate",
+      "conformance": "unresolved"
     },
     {
       "id": "D10",
