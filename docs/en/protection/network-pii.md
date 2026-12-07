@@ -119,20 +119,36 @@ PII redaction does not by itself hide an authentication credential from the Agen
 | Credential-file access | Whether the protected process can read the named path | Denial at `.ssh` says nothing about a custom credential location; a readable file may be copied or sent |
 | Credential substitution / injection | A supporting trusted component supplies a credential without giving its original value to the workload | No supported setup for the entries above was established by this review. PII replacement text is not credential injection |
 | Destination permission | A connection to the permitted service can be attempted | Which account, repository, recipient or remote action the service authorizes |
-| Request-method / URL-path restriction | On a delivery that supports it, an HTTP operation can be limited by its request shape | A complete business-resource permission model; no public setter or versioned acceptance is established here for the listed local entries |
+| Request-method / URL-path restriction | On a delivery that supports it, an HTTP operation can be limited by its request shape | Business-resource permissions; the method/body settings below do not define URL-path rules or establish installed-route acceptance |
 | Remote-service authorization | The service decides what the authenticated principal can do | That FinShield has hidden the token, limited local file access or inspected every payload |
 
 For example, permitting `api.github.com` does not limit a token to one repository. Method/path filtering alone does not establish repository or email-recipient authorization: the remote identity, token permissions and request contents still matter. Check least-privilege settings at the destination using that service's administration tools. This guide introduces no credential broker, token-injection YAML or internal L7 endpoint.
 
 For external PII development, the [kit release metadata](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/release.json) identifies its matching version; the sample requires an external-processor-capable product build. Commercial use of the kit or plugins developed with it requires prior written permission under the [kit license](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE). Neither a public field nor a personal-edition installation establishes a managed credential/L7 entitlement. Confirm those interfaces and terms for the actual delivery before using them.
 
-## Optional HTTP request rules (not yet released)
+## Optional HTTP request rules {#http-request-rules}
 
-`network.request_rules` limits HTTP methods and request-body size independently
-of PII. This feature is under development; the example does not mean an installed
-release accepts these fields. Check the applicable release notes before applying
-it. Omitting the object preserves existing traffic and TLS handling. There is
+`network.request_rules` is implemented in the product policy compiler and the
+HTTP/HTTPS request paths. It limits HTTP methods and request-body size independently
+of PII. Omitting the object preserves existing traffic and TLS handling. There is
 no automatic GET/HEAD restriction or TLS decryption.
+
+Availability reviewed on December 7, 2026:
+
+| Platform / artifact | Implementation and delivery scope |
+| --- | --- |
+| Windows 0.11.87 | The source revision used for public publication includes the implementation. Source inclusion does not establish installed-product routing or complete Agent-task acceptance. |
+| Linux x64 | Current product source includes the implementation, but the public v0.11.87 archive reuses executable **0.11.48**. It does not deliver the new request-rule implementation. |
+| macOS arm64 | Current product source includes the implementation, but the public v0.11.87 archive reuses executable **0.11.48**. It does not deliver the new request-rule implementation. |
+
+See the [public release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.87)
+and its [artifact manifest](https://github.com/finogeeks/finsafe/releases/download/v0.11.87/release.json),
+including `artifact_version` and `reused_from`. A release tag alone does not identify
+the version inside every archive. Existing implementation records include Windows
+and Linux proxy regressions and native macOS launcher regressions; these are source-build
+checks, not acceptance of the older public Unix archives or every installed routing path.
+This documentation update runs no new product or Agent trial. Apply the fields only
+through a supporting delivery's configuration and activation workflow.
 
 This Windows authoring-YAML fragment permits default GET/HEAD requests with no
 body. One exact API origin permits all supported HTTP methods and up to 1 MiB
@@ -166,7 +182,7 @@ Targets match exact scheme, canonical host and port; omitted ports mean 80 for
 HTTP and 443 for HTTPS. Equivalent duplicate origins reject. Target entries do
 not accept wildcards or URL paths. Removing an entry restores the default.
 An empty method or protocol list denies that scope. Body limits count payload
-bytes after transfer framing and before content decoding; zero forbids a body.
+bytes after transfer framing and before content decoding; `0` forbids a body.
 A limit cannot exceed 16 MiB or raise an existing protection limit.
 
 Plain HTTP needs no TLS decryption. HTTPS checks use the existing TLS Inspector
@@ -181,9 +197,9 @@ rules cover HTTP forward-proxy and inspected HTTPS CONNECT; SOCKS and transparen
 handoff reject these rules as unsupported. With these rules enabled, inspected
 Unix HTTPS requests must use a path such as `/api`; an inner absolute URI such as
 `https://api.example.com/api` is rejected with HTTP 400 before submission.
-Native macOS and installed Windows
-routing still require separate acceptance. Windows loopback relays retain their
-existing coverage limits.
+Installed-product routing and complete Agent tasks still require separate
+acceptance on each platform. Native macOS launcher regressions do not establish
+end-to-end proxy routing. Windows loopback relays retain their existing coverage limits.
 
 Enabling these rules does not enable PII/DLP detectors or retention. File and
 content controls retain their separate settings and results. Allowed URL/query/
