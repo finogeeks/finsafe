@@ -86,6 +86,7 @@ function sections(language: 'en' | 'zh-CN') {
       activeMatch: `^${prefix}reference/(?!faq(?:\\.html)?$|cli-configuration(?:\\.html)?$)`, items: [
       item('Reference', '参考资料', 'reference/'),
       item('Verification evidence', '验证与性能证据', 'reference/verification'),
+      item('Collection & public sources', '合集与公开来源', 'reference/collection'),
       item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
         item('PII delivery and approval evidence', 'PII 交付与审批证据', 'reference/pii-delivery-2026-12-07'),
       item('Tool boundaries and activation review', '工具边界与生效审阅', 'reference/execution-boundaries-2026-12-07'),
