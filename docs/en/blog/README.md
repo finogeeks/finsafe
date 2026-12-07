@@ -8,7 +8,7 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-Read recorded Agent execution experiments and explanations of protection boundaries. The plugin, worktree, built-in sandbox, PII, file and website articles use public sources, synthetic examples and existing records; they add no product trials.
+Read recorded Agent execution experiments and explanations of protection boundaries. The approval, credential, task-stage, plugin, worktree, built-in sandbox, PII, file and website articles use public sources, synthetic examples and existing records; they add no product trials.
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
@@ -16,6 +16,20 @@ Read recorded Agent execution experiments and explanations of protection boundar
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/msys-git-bash-compatibility.html">
   <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>How FinShield makes Git Bash work in a Windows sandbox</h3><p>Bash initialization, pipelines and real CodeBuddy and Hermes entries: compare native AC, MXC and FinShield, with code and recorded results.</p><span class="blog-read">Read article</span></div>
+</a>
+</div>
+
+## Approval, credentials and task-stage permissions
+
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/en/blog/script-approval.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>What do you approve when you approve a script?</h3><p>Separate business authorization, preparation, tool confirmation and content approval; relate the prompt to operations and preserve the limits of Allow once.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/agent-credential-custody.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Where should Agent credentials live?</h3><p>Compare files, environment variables, stores, short-lived access and reference proxy injection, with named custodians, service permissions and residual risks.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/task-stage-network-permissions.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Do dependency setup and task execution need the same network permissions?</h3><p>Compare actual stage needs and supported activation points, separating existing Hosts, children, connections and remote work from saved settings.</p><span class="blog-read">Read article</span></div>
 </a>
 </div>
 
