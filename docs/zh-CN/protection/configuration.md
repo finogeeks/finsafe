@@ -73,6 +73,20 @@ finsafe --policy /path/to/wrapper.yaml self-confine -- <program>
 
 [CLI 参考](../reference/cli-configuration.md#确认命令版本与配置目标)中的 Windows 准备检查会比较准备状态与所选 Effective。读取 `result` 和 `differences`：`same` 才是匹配结果，退出码 0 不够。这仍不能识别旧运行进程实际加载的内容。本页不提供跨平台通用的“查询当前 Agent 策略版本”命令。
 
+## 已有进程、新进程与连接 {#activation-scope}
+
+按上方流程应用对应设置。重启指执行 Host／服务端或所选 CLI 进程，不只是 UI 或聊天。下表区分已交付契约与已有公开观察；[12 月 7 日审阅](../reference/execution-boundaries-2026-12-07.md#activation-evidence)没有新增生效实验。
+
+| 修改／受支持入口 | 已有工作 | 何时选择新设置 | 证据状态 |
+| --- | --- | --- | --- |
+| `--policy` 选择的 macOS wrapper YAML | 记录中的旧 `run` 在文件保存后仍能写目标 | 新 `run`／`self-confine` 编译策略；对比记录的摘要与实际效果 | 上文记录了可执行文件 0.11.48 的 macOS `run`、另起的 `self-confine` 和 Codex host-network `run` |
+| `--policy` 选择的 Linux wrapper YAML | 记录中的旧 `run` 仍能写目标 | 新 `run` 构建挂载／策略边界 | 仅 Docker linuxkit 上公开 x64 0.11.48；`self-confine` fail-closed；没有 Linux Agent 生效验收 |
+| Windows Console／插件设置，以及受支持的文件／启动设置修改 | 保存或生成文件不能识别旧 Host 加载了什么；没有通用即时撤权结果 | 完成必要物化／准备／授权，再按所选指南退出重开或重启受保护服务端 | 已公开流程，不是新的 0.11.87 新旧进程测试；没有建立任意插件 YAML 编辑入口 |
+| Windows 外部 PII 内容设置 | 示例说明已在处理中的请求保留原设置 | 物化后，`app tls-inspector --refresh` 将内容设置应用到运行中 Inspector 的后续请求；未运行时，完成必要授权后走下一次正常受保护启动 | [公开脚本与契约](https://github.com/finogeeks/finsafe/blob/530f8c4bcec2894c146a04086527a2b80b027bb9/pii-plugins/examples/redactor/README-zh.md)，不是刷新延迟测量或产品测试 |
+| 目标权限、TLS 授权、已有 socket 或远端任务 | 内容刷新不能证明已有连接关闭或远端已接收任务停止 | 使用所选入口的权限／授权流程，按该入口要求重连／重启 | 审阅记录没有对比已有与新建 TCP、keep-alive、WebSocket 和 HTTP MCP 连接；即时撤权及确切生效延迟仍未验证 |
+
+旧长驻 Host 启动一个新子进程，不等于按修改后的配置新建受保护 Host；已有记录没有证明这种子进程会加载新保存的策略。新 UI 连接同样可能接到旧服务端。Inspector 文档中的“后续请求”规则，本身不能建立每种协议在已有 socket 上的行为。保存／刷新成功提示不能推导出操作系统限制热替换、网络重新授权或有上限的传播时间。托管／SaaS 分发与运行中 worker 生效仍依赖具体部署，本页未验证。
+
 ## 每次确认是在批准什么
 
 FinShield 授权与 Agent 自身的确认是两个决定。配置好沙箱后，Agent 仍可能要求确认。

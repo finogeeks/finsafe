@@ -115,6 +115,8 @@ Switch the page between English and Simplified Chinese without resending. The na
 
 The December 3 Windows 0.11.85 record observed Ordinary/Block and sensitive/Warn/Block. It stopped before Ask; the Ask rows describe the delivered flow and expected behavior, with approval/cancel/timeout acceptance still **unverified** in that record. If testing Ask, make a separate request for each decision and inspect receipt after that decision.
 
+The later [December 7 report](../reference/pii-delivery-2026-12-07.md#trials) records 0.11.87 Allow once and Cancel observations and preserves the incomplete close/timeout coverage. It remains a local component result.
+
 Press **Ctrl+C** in the terminal to stop the demo.
 
 ### What this example shows

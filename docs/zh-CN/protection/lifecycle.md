@@ -78,6 +78,24 @@ ps -p 12345 -o pid=,ppid=,etime=,comm=
 
 公开记录未证明所有并行任务组合、跨会话依赖隔离或托管租户边界。依赖任务间隔离前，使用可丢弃数据检查具体共享资源。
 
+## Git worktree 共享仓库元数据 {#worktree-metadata}
+
+工作目录分开不能建立隔离边界。Git [worktree 手册](https://git-scm.com/docs/git-worktree#_details)说明，关联检出的 `.git` 文件指向各自管理目录，`commondir` 再指向共享仓库。`HEAD` 和 index 按 worktree 分开，objects 和大部分 refs 共享。仓库配置默认共享，`extensions.worktreeConfig` 可增加 worktree 专用设置。[仓库布局说明](https://git-scm.com/docs/gitrepository-layout)还列出了公共 hooks 和对象存储。
+
+```mermaid
+flowchart LR
+    A[Worktree A：文件与 .git 指针] --> PA[管理目录 A：HEAD 与 index]
+    B[Worktree B：文件与 .git 指针] --> PB[管理目录 B：HEAD 与 index]
+    PA --> C[公共仓库：objects、共享 refs、config 与 hooks]
+    PB --> C
+```
+
+任务若能访问公共仓库，获准的 Git 操作可能影响共享 refs 或配置，即使另一检出的普通文件不在可写工作区内。这是 Git 布局带来的影响，不是已经观察到的 FinShield 逃逸。文件规则需覆盖解析后的元数据路径和各检出目录；限制公共目录也可能阻止正常 Git 操作。worktree 专用配置与 `git worktree lock` 都不会创建操作系统访问控制。
+
+本次审阅的 [AppContainer、Git Bash 与平台记录](../reference/execution-boundaries-2026-12-07.md#worktree-evidence)没有 FinShield 下成对的无害 worktree 元数据测试，只支持各自指定的进程／文件结果。Windows、macOS 和 Linux 的跨 worktree 元数据隔离均为**未验证**，共享身份的插件默认配置也不例外。本次没有新增 worktree 演示或产品测试。
+
+今后若要支持隔离声明，需另行授权，在一次性仓库和两个 worktree 中记录解析后的 Git／公共目录、实际进程身份和有效策略，使用无害共享 ref／配置夹具，同时验证正常 Git 工作与预期拒绝的元数据操作，并从主机检查结果、保留失败。独立 clone 可消除这种关联 worktree 元数据结构，但本身不隔离凭据、服务或操作系统权限。
+
 ## 停止、禁用、撤销、删除与卸载
 
 | 操作 | 改变什么 | 可能保留什么／后续能否启动 |

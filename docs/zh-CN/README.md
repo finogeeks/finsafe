@@ -50,7 +50,9 @@ finsafe demo inspector
 
 ## 技术博客
 
-<div class="blog-section-lead"><p>Python、Node.js 在 AppContainer 中的子进程兼容实测与代码讲解。</p><a href="/zh-CN/blog/">博客目录</a></div>
+<div class="blog-section-lead"><p>AppContainer、Git Bash 兼容实测，以及数据、执行、授权和证据边界的十二篇文章。</p><a href="/zh-CN/blog/">博客目录</a></div>
+
+可以先读[怎样判断一次阻止](blog/sandbox-block-evidence.md)、[插件覆盖哪些操作](blog/plugin-operation-coverage.md)或[企业防护准入](blog/enterprise-protection-readiness.md)。这些解释使用公开来源和已有记录，没有新增试验。[合集清单](reference/collection.md)将全部问题对应到指南、来源与证据限制。
 
 <div class="blog-feature-wrap">
 <a class="blog-feature" href="/zh-CN/blog/appcontainer-child-processes.html">
@@ -106,7 +108,7 @@ PII 插件扩展敏感信息处理规则，与 Agent 接入插件用途不同。
 
 ## 企业方案与深入阅读
 
-[企业方案](enterprise/README.md)介绍需求评估、试点与合作方式。[联系 Finogeeks](mailto:contact@finogeeks.com)讨论具体环境和交付范围。
+[企业方案](enterprise/README.md)提供试点计划、[可填写的验收表](enterprise/acceptance.md)及[授权与策略治理记录](enterprise/governance.md)，并说明交付与证据限制。[联系 Finogeeks](mailto:contact@finogeeks.com)讨论具体环境和交付范围。
 
 [产品机制与测评资料（历史）](reference/whitepaper.md)：产品能力、接入方式、技术实现与该版Safety Arena Windows测评，附38项场景清单和统计方法。正式出版物请阅读前面的企业治理白皮书，实际安装先从对应 Agent 指南开始。
 

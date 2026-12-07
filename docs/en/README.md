@@ -50,7 +50,9 @@ Windows **v0.11.85+** builds with this command open a local Inspector + PII walk
 
 ## Technical blog
 
-<div class="blog-section-lead"><p>Recorded Python and Node.js child-process experiments in AppContainer, with code explanations.</p><a href="/en/blog/">Blog index</a></div>
+<div class="blog-section-lead"><p>Recorded AppContainer and Git Bash experiments, plus twelve articles on data, execution, authorization and evidence boundaries.</p><a href="/en/blog/">Blog index</a></div>
+
+Start with [how to judge a block](blog/sandbox-block-evidence.md), [which plugin operations are covered](blog/plugin-operation-coverage.md) or [enterprise readiness](blog/enterprise-protection-readiness.md). These explanations use public sources and existing records, with no new trials. The [collection inventory](reference/collection.md) links all questions to their guides, sources and evidence limits.
 
 <div class="blog-feature-wrap">
 <a class="blog-feature" href="/en/blog/appcontainer-child-processes.html">
@@ -106,7 +108,7 @@ PII plugins extend sensitive-information processing and serve a different purpos
 
 ## Enterprise solutions and further reading
 
-[Enterprise solutions](enterprise/README.md) explains assessment, pilots and engagement. [Contact Finogeeks](mailto:contact@finogeeks.com) to discuss your environment and delivery scope.
+[Enterprise solutions](enterprise/README.md) provides a pilot plan, a [fillable acceptance worksheet](enterprise/acceptance.md) and [authorization and policy governance records](enterprise/governance.md), with delivery and evidence limits. [Contact Finogeeks](mailto:contact@finogeeks.com) to discuss your environment and delivery scope.
 
 The [mechanisms and evaluation archive](reference/whitepaper.md) covers product capabilities, integration, implementation and the edition’s Safety Arena Windows results, including the 38-scenario matrix and scoring methods. Use the enterprise governance whitepaper above for the formal publication; start installation with the relevant Agent guide.
 
