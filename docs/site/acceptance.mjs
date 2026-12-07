@@ -16,7 +16,8 @@ const locales = ['zh-CN', 'en']
 const agents = ['workbuddy', 'dsh', 'codex', 'claude', 'opencode', 'hermes', 'kilo']
 const boundaryArticles = ['pii-detection-and-delivery', 'file-permissions-and-content-inspection',
   'website-restrictions-and-disclosure']
-const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles]
+const executionArticles = ['plugin-operation-coverage', 'worktree-protection-boundaries', 'built-in-sandbox-boundaries']
+const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles, ...executionArticles]
 
 function sidebarStructure(html) {
   const sidebar = /<aside\b[^>]*>[\s\S]*?<\/aside>/.exec(html)?.[0] ?? ''
@@ -65,8 +66,8 @@ for (const locale of locales) {
   const blogIndex = await read(`${locale}/blog/index.html`)
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
     ['index', ...blogArticles].map((slug) => `${locale}/blog/${slug}.html`).sort(),
-    'Keep the approved compatibility and data-boundary articles and blog index in each language')
-  for (const slug of boundaryArticles) {
+    'Keep the approved compatibility, execution and data-boundary articles and blog index in each language')
+  for (const slug of [...boundaryArticles, ...executionArticles]) {
     const route = `${locale}/blog/${slug}.html`
     const article = await read(route)
     const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
@@ -83,8 +84,22 @@ for (const locale of locales) {
       'Boundary articles must distinguish analysis from new measurements')
     assert.ok(metadata[route].description.includes(locale === 'en' ? 'Public-source analysis' : '公开源码分析'),
       'Discovery summaries must preserve the analysis status')
-    for (const verdict of ['indeterminate', 'unresolved']) {
-      assert.ok(main.includes(verdict), 'Preserve the corrected D03/D09 evidence limits')
+    if (boundaryArticles.includes(slug)) {
+      for (const verdict of ['indeterminate', 'unresolved']) {
+        assert.ok(main.includes(verdict), 'Preserve the corrected D03/D09 evidence limits')
+      }
+    }
+    if (executionArticles.includes(slug)) {
+      assert.ok(main.includes('class="documentation-diagram"'), 'Execution articles must retain their boundary diagrams')
+      assert.ok(main.includes('../agents/'), 'Keep canonical Agent setup linked from the articles')
+      assert.ok(main.includes('../reference/execution-boundaries-2026-12-07.html'),
+        'Keep existing #127 evidence attribution instead of inventing new results')
+      for (const related of ['appcontainer-child-processes', 'msys-git-bash-compatibility',
+        'file-permissions-and-content-inspection']) {
+        assert.ok(main.includes(`${related}.html`), 'Preserve links to existing explanatory articles')
+      }
+      assert.ok(main.includes(locale === 'en' ? 'Hypothetical example' : '假设示例'),
+        'Synthetic illustrations must not appear as new measured results')
     }
   }
   for (const slug of ['appcontainer-child-processes', 'msys-git-bash-compatibility']) {
