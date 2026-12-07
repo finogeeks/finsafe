@@ -8,7 +8,7 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-Follow Agent program execution through AppContainer compatibility experiments, runtime code explanations and verification of actual Agent execution entries.
+Read recorded Agent execution experiments and explanations of data-protection boundaries. The PII, file and website articles use public sources, synthetic examples and existing records; they add no product trials.
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
@@ -16,6 +16,20 @@ Follow Agent program execution through AppContainer compatibility experiments, r
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/msys-git-bash-compatibility.html">
   <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>How FinShield makes Git Bash work in a Windows sandbox</h3><p>Bash initialization, pipelines and real CodeBuddy and Hermes entries: compare native AC, MXC and FinShield, with code and recorded results.</p><span class="blog-read">Read article</span></div>
+</a>
+</div>
+
+## PII, files and outbound data
+
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/en/blog/pii-detection-and-delivery.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Does a PII detection hit mean the original value was not sent?</h3><p>Separate findings, warnings, approvals, blocking, effective rewrites, receipt and retention, with the corrected Windows demo verdicts.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/file-permissions-and-content-inspection.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>How do file permissions and sensitive-content inspection work together?</h3><p>Follow direct input, file reads, tool results and model requests, with the separate Windows, macOS and Linux evidence limits.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/website-restrictions-and-disclosure.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Can website restrictions prevent sensitive-data disclosure?</h3><p>Distinguish destination permission, payload checks and receiving-service account permissions, including host defaults and HTTPS gaps.</p><span class="blog-read">Read article</span></div>
 </a>
 </div>
 

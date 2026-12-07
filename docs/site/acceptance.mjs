@@ -14,6 +14,9 @@ const metadata = JSON.parse(await readFile(join(site, '.generated/metadata.json'
 const whitepapers = JSON.parse(await readFile(join(site, 'whitepapers.json'), 'utf8'))
 const locales = ['zh-CN', 'en']
 const agents = ['workbuddy', 'dsh', 'codex', 'claude', 'opencode', 'hermes', 'kilo']
+const boundaryArticles = ['pii-detection-and-delivery', 'file-permissions-and-content-inspection',
+  'website-restrictions-and-disclosure']
+const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles]
 
 function sidebarStructure(html) {
   const sidebar = /<aside\b[^>]*>[\s\S]*?<\/aside>/.exec(html)?.[0] ?? ''
@@ -48,7 +51,7 @@ for (const locale of locales) {
   for (const route of ['resources/agent-security-governance', 'reference/whitepaper',
     'resources/agent-security-governance-full', 'reference/index', 'enterprise/index',
     'development/index', 'architecture/index', 'overview/windows', 'getting-started/install', 'reference/faq',
-    'blog/index', 'blog/appcontainer-child-processes', 'blog/msys-git-bash-compatibility']) {
+    'blog/index', ...blogArticles.map((slug) => `blog/${slug}`)]) {
     assert.deepEqual(sidebarStructure(await read(`${locale}/${route}.html`)), sidebarStructure(home),
       `Sidebar navigation must keep its structure: ${locale}/${route}.html`)
   }
@@ -61,8 +64,29 @@ for (const locale of locales) {
   assert.ok(sidebar.includes(`href="/${locale}/blog/"`), 'The blog has an independent sidebar entry')
   const blogIndex = await read(`${locale}/blog/index.html`)
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
-    [`${locale}/blog/appcontainer-child-processes.html`, `${locale}/blog/index.html`, `${locale}/blog/msys-git-bash-compatibility.html`],
-    'Keep the approved compatibility articles and blog index in each language')
+    ['index', ...blogArticles].map((slug) => `${locale}/blog/${slug}.html`).sort(),
+    'Keep the approved compatibility and data-boundary articles and blog index in each language')
+  for (const slug of boundaryArticles) {
+    const route = `${locale}/blog/${slug}.html`
+    const article = await read(route)
+    const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
+    const main = article.split('<main')[1].split('</main>')[0]
+    assert.ok(blogIndex.includes(`href="/${route}"`), 'The blog index must link to every boundary article')
+    assert.ok(sidebar.includes(`href="/${route}"`), 'Boundary articles must be discoverable from the sidebar')
+    assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`),
+      'Boundary articles must appear in the machine-readable blog topic')
+    assert.ok(article.includes(`hreflang="${otherLocale}" href="https://finshield.finogeeks.club/${otherLocale}/blog/${slug}.html"`),
+      'Boundary articles must advertise their corresponding translation')
+    assert.ok(main.includes(`../../${otherLocale}/blog/${slug}.html`),
+      'The visible language link must open the matching article')
+    assert.ok(main.includes(locale === 'en' ? 'No new product trials' : '未新增产品试验'),
+      'Boundary articles must distinguish analysis from new measurements')
+    assert.ok(metadata[route].description.includes(locale === 'en' ? 'Public-source analysis' : '公开源码分析'),
+      'Discovery summaries must preserve the analysis status')
+    for (const verdict of ['indeterminate', 'unresolved']) {
+      assert.ok(main.includes(verdict), 'Preserve the corrected D03/D09 evidence limits')
+    }
+  }
   for (const slug of ['appcontainer-child-processes', 'msys-git-bash-compatibility']) {
     assert.ok(blogIndex.includes(`href="/${locale}/blog/${slug}.html"`), 'The blog index must link to every article outline')
     assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`), 'Blog outlines must appear in the machine-readable topic')
