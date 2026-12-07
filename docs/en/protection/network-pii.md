@@ -4,6 +4,8 @@
 
 Allowing a destination, inspecting content and authorizing an action at that destination are separate controls. Choose the entry supported by your platform, then verify the actual request path. File permissions determine what the Agent can read; they do not protect sensitive text that a user types directly into a request.
 
+The [December 7 PII delivery and approval report](../reference/pii-delivery-2026-12-07.md) adds public-code analysis and installed Windows 0.11.87 demo observations, including Allow once and Cancel. Close, timeout, real-Agent model payloads, HTTPS and product retention remain unverified; the earlier platform results below retain their original scope.
+
 ## Choose the platform and entry
 
 This table combines public configuration review with the dated December 3, 2026 records. It adds no new installed-product test. The v0.11.85 macOS and Linux archives contain executable **0.11.48**; the Windows Inspector demo below uses **0.11.85**. The existing Windows external-processor example has its own matching-build prerequisite.
@@ -29,7 +31,7 @@ Use this order to locate a failure. Each row needs its own observation; passing 
 | Destination | Record the actual scheme, hostname, port and any redirect; check the selected mode and permitted targets | Host networking is not a destination policy. For an allowlist, test permitted and excluded owned destinations under the same policy; host/none is only a mode comparison |
 | HTTPS / request path | Confirm the actual client reaches the supported proxy and trusts its inspection certificate, then check the supported API format | A TLS failure happens before content acceptance. Resolve the matching entry's trust setup; do not disable verification. The local Inspector demo needs no certificate and cannot validate this stage |
 | Detection | Send an ordinary control, then a supported synthetic finding through the same path; test user text and tool results separately | No finding does not prove safe content. Detector-only output does not prove interception of the Agent request |
-| Finding action | Check warning, approval and blocking separately against receipt | Warn can send original text. Approval permits only the held request after the decision; Ask acceptance remains missing from the cited Windows demo record |
+| Finding action | Check warning, approval and blocking separately against receipt | Warn can send original text. [0.11.87 demo observations](../reference/pii-delivery-2026-12-07.md#trials) include Allow once and Cancel; window-close, timeout and real-Agent approval acceptance remain unverified |
 | Redaction | Check valid edits, `allow_rewrite` and a sending policy; compare the receiver's body with the original | A local rewrite preview or unchanged editor is insufficient. A block policy still blocks; the Windows built-in demo does not redact |
 | Retention and remote action | Check local retention separately from forwarding, and remote account permissions separately from connection permission | Redaction does not erase retained originals or restrict what the authenticated remote account may do |
 

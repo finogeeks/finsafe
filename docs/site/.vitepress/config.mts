@@ -73,6 +73,7 @@ function sections(language: 'en' | 'zh-CN') {
       item('Reference', '参考资料', 'reference/'),
       item('Verification evidence', '验证与性能证据', 'reference/verification'),
       item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
+        item('PII delivery and approval evidence', 'PII 交付与审批证据', 'reference/pii-delivery-2026-12-07'),
       item('Release history', '版本记录', 'reference/changelog'),
       item('Technical archive', '产品机制与测评资料（历史）', 'reference/whitepaper'),
       item('Contributing', '参与贡献', 'reference/contributing'),

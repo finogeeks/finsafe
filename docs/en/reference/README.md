@@ -20,6 +20,8 @@ For an operation that failed or produced no record, use [Records, denials and di
 
 ## Child-process compatibility experiments
 
+The [December 7 PII delivery and approval report](pii-delivery-2026-12-07.md) connects public code contracts with local-demo observations. It distinguishes real-Agent, HTTPS, tool-result and retention gaps from the completed component trials.
+
 For dated results across protection and compatibility, start with the [verification and performance evidence index](verification.md). It identifies version/environment limits, dated Windows/macOS/Linux records and remaining native-Linux / other-Agent gaps. To check your own installation, use the [protection self-check](../protection/verify.md).
 
 The [AppContainer child-process experiment record](appcontainer-child-process-experiments.md) contains complete native AC, MXC and FinShield comparisons, environment details, public sources and verification scope. Read the [companion article](../blog/appcontainer-child-processes.md) for the narrative and code explanations.

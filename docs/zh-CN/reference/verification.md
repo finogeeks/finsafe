@@ -4,7 +4,9 @@
 
 每条结果只适用于列出的版本、环境和场景。通过本索引查找公开证据、理解结论范围，并确认缺少哪些验证。未测试的组合仍为未验证。
 
-本清单于 2026 年 12 月 3 日（Asia/Shanghai）核对，并于 2026 年 12 月 4 日补充公开文件访问与自有接收端 `run` 步骤。最新公开版本为 [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85)。Windows 记录包含已安装 0.11.84 文件／Agent／性能测试，以及独立的 0.11.85 Inspector 演示测试。macOS 页面区分 #110 个人 CLI 测量与同一归档复用 0.11.48 二进制上后续的 Codex 完整 Agent 与性能记录，以及同日 wrapper YAML `--version` 套件和 12 月 4 日 shell 步骤重跑。Linux 页面记录 Docker Desktop linuxkit 上公开 **0.11.48 x64** 个人 CLI（无 Landlock 时未声明读取成功；随后 overlay-tmpfs 通过；12 月 4 日先出现 cgroup EBUSY，再在委派 slice 上重跑），以及另用 unix CLI **0.9.105** aarch64 的 Landlock ABI 8。发行包标签和实际平台二进制版本分别记录，某一入口的结果不能代表其他入口验收。
+[12 月 7 日 PII 交付与审批报告](pii-delivery-2026-12-07.md)在核对公开 v0.11.87 后扩展本索引，新增已安装 Windows 0.11.87 演示试次和公开源码分析，保留未完成界面尝试及未验证的真实 Agent／HTTPS／留存范围。本次扩展没有重跑旧平台记录。
+
+本清单于 2026 年 12 月 3 日（Asia/Shanghai）核对，并于 2026 年 12 月 4 日补充公开文件访问与自有接收端 `run` 步骤。该次 12 月 3–4 日盘点观察到的最新公开版本为 [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85)。Windows 记录包含已安装 0.11.84 文件／Agent／性能测试，以及独立的 0.11.85 Inspector 演示测试。macOS 页面区分 #110 个人 CLI 测量与同一归档复用 0.11.48 二进制上后续的 Codex 完整 Agent 与性能记录，以及同日 wrapper YAML `--version` 套件和 12 月 4 日 shell 步骤重跑。Linux 页面记录 Docker Desktop linuxkit 上公开 **0.11.48 x64** 个人 CLI（无 Landlock 时未声明读取成功；随后 overlay-tmpfs 通过；12 月 4 日先出现 cgroup EBUSY，再在委派 slice 上重跑），以及另用 unix CLI **0.9.105** aarch64 的 Landlock ABI 8。发行包标签和实际平台二进制版本分别记录，某一入口的结果不能代表其他入口验收。
 
 ## 按范围理解证据
 
@@ -31,6 +33,7 @@
 | W-FILE — 已准备的文件规则 | Windows 11 23H2 x64，已安装 0.11.84 `run`／`self-confine`；确定性控制 | [文件操作与主机哈希](windows-verification-2026-12-03.md#run-与-self-confine-文件检查)：工作区已允许，已准备的只读修改／删除和禁止读取已阻止 | 未签名 `-File` 启动失败单列。不代表所有工作区外文件均被拒绝；未与新解包安装器逐字节比较 |
 | W-AGENT — 受保护 Codex 任务 | 同一 Windows 主机，Codex 0.152.0；尝试完整任务 | [鉴权失败](windows-verification-2026-12-03.md#真实-agent-尝试)：模型／工具负载阶段启动失败；app-server 确实初始化 | 普通可用模型成功不修复受保护失败。无工具尝试，不计文件阻止 |
 | W-PII — 本地 Inspector 动作 | Windows，独立 0.11.85 Inspector 演示；组件 | [接收端观察](windows-verification-2026-12-03.md#本机-inspector-组件)：Block 阻止接收，Warn 允许原合成文本 | 无 Ask 决策试验、Agent HTTPS 验收或任意上传覆盖 |
+| W-PII-1207 — 交付与决定 | Windows 22631 x64，已安装 0.11.87 演示；组件与源码审阅 | [D01–D10 台账](pii-delivery-2026-12-07.md#trials)：普通／告警／允许一次交付原文，阻止／取消结束时无演示接收事件 | 同一演示接收端，没有独立抓包或阻止后的普通对照；保留界面尝试，关闭／超时／撤销、真实 Agent 模型正文、HTTPS 和产品留存未验证 |
 | W-AC — 子进程身份 | Windows 22631.6199，0.11.72；机制与接入组件 | [结果表](appcontainer-child-process-experiments.md)：29 项机制用例和六条执行入口流程完成 | 11 月 28 日原 0.11.65 前置失败及其他配置超时继续保留；无模型调用／MCP 工具调用 |
 | W-BASH — shell 兼容 | Windows build 22631，0.11.72，下文列明的 Agent 版本；组件与 CodeBuddy 任务混合 | [逐项结果与复测](msys-git-bash-experiments.md)：FinShield 功能汇总 69/69，不是执行防护分母 | 保留初始版本查询异常、失败配置及 DLL／授权差异；只有 CodeBuddy 使用模型驱动 Bash 任务 |
 | M-TASK — 文件任务与 host 出站 | macOS 26.6.1 arm64，v0.11.85 包／0.11.48 二进制，Codex 0.152.0 `gpt-5.6-luna` 经 `run`；完整任务 | [有用标记、文件与接收端检查](macos-verification-2026-12-03.md#通过-run-完成的-agent-文件与-host-network-检查)：核对了指定允许／拒绝效果 | host 出站允许原合成 PII；不能得出内容过滤结论。[privacy-guard TLS 失败](macos-verification-2026-12-03.md#广告入口-finsafe-codexprivacy-guard)是独立的启动失败负载 |

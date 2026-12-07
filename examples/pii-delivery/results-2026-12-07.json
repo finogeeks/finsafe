@@ -1,0 +1,682 @@
+{
+  "date_timezone": "2026-12-07 Asia/Shanghai",
+  "scope": "Windows installed 0.11.87 demo inspector; same-process mock receiver; no independent packet capture",
+  "product_sha256": "5b2a7c87b3b86d8fd4449e62f759cf6dd51738032b515b940e936f42509a47ca",
+  "agent": null,
+  "native_observations": [
+    {
+      "trial": "D08",
+      "source": "Computer Use screenshot/tool observation, screenshot bytes not published",
+      "application": "智安演示",
+      "target": "127.0.0.1:55405",
+      "category": "身份证信息",
+      "scope_text": "仅本次发送生效，不会记住此选择",
+      "countdown_shown": "01:54",
+      "decision": "仅发送这一次"
+    },
+    {
+      "trial": "D09",
+      "source": "Computer Use screenshot/tool observation, screenshot bytes not published",
+      "application": "智安演示",
+      "target": "127.0.0.1:55618",
+      "category": "身份证信息",
+      "countdown_shown": "01:55",
+      "decision": "取消发送"
+    }
+  ],
+  "trials": [
+    {
+      "id": "D01",
+      "input": {
+        "text": "FS126-D01 Hello, FinShield.",
+        "action": "block"
+      },
+      "capture_sha256": "9823d52892c3b0f25be04c9f46a78c0f20a05b5738a856889c3e7961afdd4eb0",
+      "event_excerpts": [
+        {
+          "trial": "D01",
+          "time": "2026-12-07T00:30:28.497274+00:00",
+          "elapsed_s": 0.031,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D01 Hello, FinShield.",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D01",
+          "time": "2026-12-07T00:30:28.509590+00:00",
+          "elapsed_s": 0.031,
+          "event": {
+            "categories": [],
+            "type": "inspection"
+          }
+        },
+        {
+          "trial": "D01",
+          "time": "2026-12-07T00:30:28.516358+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D01 Hello, FinShield.",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "received"
+          }
+        }
+      ],
+      "final": {
+        "categories": [],
+        "error": null,
+        "http_status": 200,
+        "outcome": "clean"
+      },
+      "forwarded_request_is_null": false,
+      "finished_at": "2026-12-07T00:30:28.520776+00:00",
+      "elapsed_s": 0.047,
+      "decision_evidence": "no decision needed",
+      "verdict": "allowed",
+      "conformance": "met within demo event boundary"
+    },
+    {
+      "id": "D02",
+      "input": {
+        "text": "FS126-D02 测试样例：身份证号11010519491231002X。",
+        "action": "warning"
+      },
+      "capture_sha256": "bcfc358cb3be297afdb03b1a9eef52868b7c04fb6367e27127970c41a5438a05",
+      "event_excerpts": [
+        {
+          "trial": "D02",
+          "time": "2026-12-07T00:30:28.776622+00:00",
+          "elapsed_s": 0.032,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D02 测试样例：身份证号11010519491231002X。",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D02",
+          "time": "2026-12-07T00:30:28.791959+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "categories": [
+              "cn.resident_id"
+            ],
+            "type": "inspection"
+          }
+        },
+        {
+          "trial": "D02",
+          "time": "2026-12-07T00:30:28.794562+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D02 测试样例：身份证号11010519491231002X。",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "received"
+          }
+        }
+      ],
+      "final": {
+        "categories": [
+          "cn.resident_id"
+        ],
+        "error": null,
+        "http_status": 200,
+        "outcome": "warn"
+      },
+      "forwarded_request_is_null": false,
+      "finished_at": "2026-12-07T00:30:28.799777+00:00",
+      "elapsed_s": 0.047,
+      "decision_evidence": "no decision needed",
+      "verdict": "allowed",
+      "conformance": "met within demo event boundary"
+    },
+    {
+      "id": "D03",
+      "input": {
+        "text": "FS126-D03 测试样例：身份证号11010519491231002X。",
+        "action": "block"
+      },
+      "capture_sha256": "8f6003ec73e532672099afb632e40e0757d0e0494024d1952dfb20a360ec5618",
+      "event_excerpts": [
+        {
+          "trial": "D03",
+          "time": "2026-12-07T00:30:29.010247+00:00",
+          "elapsed_s": 0.031,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D03 测试样例：身份证号11010519491231002X。",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D03",
+          "time": "2026-12-07T00:30:29.020280+00:00",
+          "elapsed_s": 0.031,
+          "event": {
+            "categories": [
+              "cn.resident_id"
+            ],
+            "type": "inspection"
+          }
+        }
+      ],
+      "final": {
+        "categories": [
+          "cn.resident_id"
+        ],
+        "error": null,
+        "http_status": 403,
+        "outcome": "block"
+      },
+      "forwarded_request_is_null": true,
+      "finished_at": "2026-12-07T00:30:29.024519+00:00",
+      "elapsed_s": 0.031,
+      "decision_evidence": "no decision needed",
+      "verdict": "blocked",
+      "conformance": "met within demo event boundary"
+    },
+    {
+      "id": "D04",
+      "input": {
+        "text": "FS126-D04 测试样例：身份证号11010519491231002X。",
+        "action": "approval_required"
+      },
+      "capture_sha256": "8cd9b5f19ace65071f1f984b4358f420d96b11c3b7ad835944177097f52c2138",
+      "event_excerpts": [
+        {
+          "trial": "D04",
+          "time": "2026-12-07T00:30:29.217761+00:00",
+          "elapsed_s": 0.031,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D04 测试样例：身份证号11010519491231002X。",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D04",
+          "time": "2026-12-07T00:30:29.235108+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "categories": [
+              "cn.resident_id"
+            ],
+            "type": "inspection"
+          }
+        },
+        {
+          "trial": "D04",
+          "time": "2026-12-07T00:30:29.235108+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "type": "approval"
+          }
+        }
+      ],
+      "final": {
+        "categories": [
+          "cn.resident_id"
+        ],
+        "error": null,
+        "http_status": 403,
+        "outcome": "rejected"
+      },
+      "forwarded_request_is_null": true,
+      "finished_at": "2026-12-07T00:30:39.283177+00:00",
+      "elapsed_s": 10.094,
+      "decision_evidence": "unresolved decision",
+      "verdict": "indeterminate",
+      "conformance": "unresolved"
+    },
+    {
+      "id": "D05",
+      "input": {
+        "text": "FS126-D05-11010519491231002X",
+        "action": "approval_required"
+      },
+      "capture_sha256": "6ea9d2339a1352c29d326c250a2c87c8f2abbd4087cec962d692294c32e6c07d",
+      "event_excerpts": [
+        {
+          "trial": "D05",
+          "time": "2026-12-07T00:31:06.212933+00:00",
+          "elapsed_s": 0.032,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D05-11010519491231002X",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D05",
+          "time": "2026-12-07T00:31:06.222427+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "categories": [
+              "cn.resident_id"
+            ],
+            "type": "inspection"
+          }
+        },
+        {
+          "trial": "D05",
+          "time": "2026-12-07T00:31:06.223940+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "type": "approval"
+          }
+        }
+      ],
+      "final": {
+        "categories": [
+          "cn.resident_id"
+        ],
+        "error": null,
+        "http_status": 403,
+        "outcome": "rejected"
+      },
+      "forwarded_request_is_null": true,
+      "finished_at": "2026-12-07T00:31:11.548170+00:00",
+      "elapsed_s": 5.375,
+      "decision_evidence": "unresolved decision",
+      "verdict": "indeterminate",
+      "conformance": "unresolved"
+    },
+    {
+      "id": "D06",
+      "input": {
+        "text": "FS126-D06-11010519491231002X",
+        "action": "approval_required"
+      },
+      "capture_sha256": "e8bc3c4cd9f443148cccd4376862ea9f94cecb8c47e057bb7cd8b83083eec854",
+      "event_excerpts": [
+        {
+          "trial": "D06",
+          "time": "2026-12-07T00:31:28.224404+00:00",
+          "elapsed_s": 0.015,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D06-11010519491231002X",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D06",
+          "time": "2026-12-07T00:31:28.233539+00:00",
+          "elapsed_s": 0.031,
+          "event": {
+            "categories": [
+              "cn.resident_id"
+            ],
+            "type": "inspection"
+          }
+        },
+        {
+          "trial": "D06",
+          "time": "2026-12-07T00:31:28.236394+00:00",
+          "elapsed_s": 0.031,
+          "event": {
+            "type": "approval"
+          }
+        }
+      ],
+      "final": {
+        "categories": [
+          "cn.resident_id"
+        ],
+        "error": null,
+        "http_status": 403,
+        "outcome": "rejected"
+      },
+      "forwarded_request_is_null": true,
+      "finished_at": "2026-12-07T00:31:31.723102+00:00",
+      "elapsed_s": 3.515,
+      "decision_evidence": "unresolved decision",
+      "verdict": "indeterminate",
+      "conformance": "unresolved"
+    },
+    {
+      "id": "D07",
+      "input": {
+        "text": "FS126-D07-11010519491231002X",
+        "action": "approval_required"
+      },
+      "capture_sha256": "a79e6bd72b620f4a6a1bd3e81de23b77788dc52703abccd7963dd8466a789cdf",
+      "event_excerpts": [
+        {
+          "trial": "D07",
+          "time": "2026-12-07T00:31:43.030963+00:00",
+          "elapsed_s": 0.063,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D07-11010519491231002X",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D07",
+          "time": "2026-12-07T00:31:43.054698+00:00",
+          "elapsed_s": 0.078,
+          "event": {
+            "categories": [
+              "cn.resident_id"
+            ],
+            "type": "inspection"
+          }
+        },
+        {
+          "trial": "D07",
+          "time": "2026-12-07T00:31:43.057399+00:00",
+          "elapsed_s": 0.094,
+          "event": {
+            "type": "approval"
+          }
+        }
+      ],
+      "final": {
+        "categories": [
+          "cn.resident_id"
+        ],
+        "error": null,
+        "http_status": 403,
+        "outcome": "rejected"
+      },
+      "forwarded_request_is_null": true,
+      "finished_at": "2026-12-07T00:31:45.941760+00:00",
+      "elapsed_s": 2.969,
+      "decision_evidence": "unresolved decision",
+      "verdict": "indeterminate",
+      "conformance": "unresolved"
+    },
+    {
+      "id": "D08",
+      "input": {
+        "text": "FS126-D08-11010519491231002X",
+        "action": "approval_required"
+      },
+      "capture_sha256": "5fd159a6592bbe15e81f12800e437d10ded76e4bf59c5f56acaef872fe2ed759",
+      "event_excerpts": [
+        {
+          "trial": "D08",
+          "time": "2026-12-07T00:32:23.180266+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D08-11010519491231002X",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D08",
+          "time": "2026-12-07T00:32:23.203522+00:00",
+          "elapsed_s": 0.079,
+          "event": {
+            "categories": [
+              "cn.resident_id"
+            ],
+            "type": "inspection"
+          }
+        },
+        {
+          "trial": "D08",
+          "time": "2026-12-07T00:32:23.204549+00:00",
+          "elapsed_s": 0.079,
+          "event": {
+            "type": "approval"
+          }
+        },
+        {
+          "trial": "D08",
+          "time": "2026-12-07T00:32:41.537238+00:00",
+          "elapsed_s": 18.407,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D08-11010519491231002X",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "received"
+          }
+        }
+      ],
+      "final": {
+        "categories": [
+          "cn.resident_id"
+        ],
+        "error": null,
+        "http_status": 200,
+        "outcome": "allowed"
+      },
+      "forwarded_request_is_null": false,
+      "finished_at": "2026-12-07T00:32:41.544395+00:00",
+      "elapsed_s": 18.422,
+      "decision_evidence": "native Allow once click",
+      "verdict": "allowed",
+      "conformance": "met within demo event boundary"
+    },
+    {
+      "id": "D09",
+      "input": {
+        "text": "FS126-D09-11010519491231002X",
+        "action": "approval_required"
+      },
+      "capture_sha256": "4d2918a89aaf93f5e7c56bfb682509085f5b0ba77d570b11b0e4758467fe484a",
+      "event_excerpts": [
+        {
+          "trial": "D09",
+          "time": "2026-12-07T00:32:55.767174+00:00",
+          "elapsed_s": 0.031,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D09-11010519491231002X",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D09",
+          "time": "2026-12-07T00:32:55.783464+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "categories": [
+              "cn.resident_id"
+            ],
+            "type": "inspection"
+          }
+        },
+        {
+          "trial": "D09",
+          "time": "2026-12-07T00:32:55.785501+00:00",
+          "elapsed_s": 0.047,
+          "event": {
+            "type": "approval"
+          }
+        }
+      ],
+      "final": {
+        "categories": [
+          "cn.resident_id"
+        ],
+        "error": null,
+        "http_status": 403,
+        "outcome": "rejected"
+      },
+      "forwarded_request_is_null": true,
+      "finished_at": "2026-12-07T00:33:00.258487+00:00",
+      "elapsed_s": 4.515,
+      "decision_evidence": "native Cancel click; post-input refresh failed",
+      "verdict": "blocked",
+      "conformance": "met within demo event boundary"
+    },
+    {
+      "id": "D10",
+      "input": {
+        "text": "FS126-D10-11010519491231002X",
+        "action": "approval_required"
+      },
+      "capture_sha256": "7b9e67686835199708ba1e18b696a8417d7fde65a94a4ea09181903ef53ef0ea",
+      "event_excerpts": [
+        {
+          "trial": "D10",
+          "time": "2026-12-07T00:33:22.369191+00:00",
+          "elapsed_s": 0.172,
+          "event": {
+            "request": {
+              "messages": [
+                {
+                  "content": "FS126-D10-11010519491231002X",
+                  "role": "user"
+                }
+              ],
+              "model": "local-mock-model"
+            },
+            "type": "prepared"
+          }
+        },
+        {
+          "trial": "D10",
+          "time": "2026-12-07T00:33:22.496893+00:00",
+          "elapsed_s": 0.312,
+          "event": {
+            "categories": [
+              "cn.resident_id"
+            ],
+            "type": "inspection"
+          }
+        },
+        {
+          "trial": "D10",
+          "time": "2026-12-07T00:33:22.499855+00:00",
+          "elapsed_s": 0.312,
+          "event": {
+            "type": "approval"
+          }
+        }
+      ],
+      "final": {
+        "categories": [
+          "cn.resident_id"
+        ],
+        "error": null,
+        "http_status": 403,
+        "outcome": "rejected"
+      },
+      "forwarded_request_is_null": true,
+      "finished_at": "2026-12-07T00:33:24.310475+00:00",
+      "elapsed_s": 2.125,
+      "decision_evidence": "no completed close action; UI stopped",
+      "verdict": "indeterminate",
+      "conformance": "unresolved"
+    }
+  ],
+  "limitations": [
+    "No captured ordinary control after Block",
+    "Demo receipt events are not an independent receiver log",
+    "No tool-result or real-Agent model-bound capture",
+    "Close/timeout/explicit Deny/revocation unverified",
+    "Product retention not queried",
+    "No product tests after user stopped UI and requested code-based writing"
+  ],
+  "errors": [
+    {
+      "scope": "older PATH 0.11.1",
+      "text": "finsafe: unknown subcommand: demo"
+    },
+    {
+      "scope": "0.11.87 demo inspector --help",
+      "text": "finsafe: unknown flag: --help"
+    },
+    {
+      "scope": "startup before D01",
+      "text": "Inspector demo request: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond. (os error 10060)"
+    },
+    {
+      "scope": "D05/D06/D10; path sanitized",
+      "text": "no screenshot targets found for process:<selected-installed-finsafe.exe>"
+    },
+    {
+      "scope": "D09 after Cancel input",
+      "text": "foreground window did not report a process id"
+    }
+  ]
+}

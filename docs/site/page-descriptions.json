@@ -131,5 +131,7 @@
   "en/protection/records.html": "Find FinShield records by platform and execution entry, capture synthetic results, interpret denial and classification gaps, and collect a sanitized manual support bundle without assuming complete logging.",
   "zh-CN/protection/records.html": "按平台与执行入口查找 FinShield 记录，采集合成操作结果，理解拒绝与分类缺口，并整理脱敏支持资料，不把日志当作完整操作历史。",
   "en/protection/lifecycle.html": "Understand what stops and what remains after a FinShield task. Compare platform exit and timeout behavior, parallel boundaries, retained files, authorization, plugin removal and cleanup.",
-  "zh-CN/protection/lifecycle.html": "按平台与入口确认任务停止后保留什么，区分退出、超时、残留进程、并行边界、文件保留、授权撤销与插件卸载，安全清理自有测试资料。"
+  "zh-CN/protection/lifecycle.html": "按平台与入口确认任务停止后保留什么，区分退出、超时、残留进程、并行边界、文件保留、授权撤销与插件卸载，安全清理自有测试资料。",
+  "en/reference/pii-delivery-2026-12-07.html": "Public-source PII contracts and Windows 0.11.87 local-demo delivery, Allow once and Cancel observations, with unresolved close/timeout, real-Agent, HTTPS and retention coverage.",
+  "zh-CN/reference/pii-delivery-2026-12-07.html": "PII 公开源码契约与 Windows 0.11.87 本机演示交付、允许一次和取消观察；区分关闭／超时、真实 Agent、HTTPS、留存的未验证范围。"
 }
