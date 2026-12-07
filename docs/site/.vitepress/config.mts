@@ -62,6 +62,9 @@ function sections(language: 'en' | 'zh-CN') {
       item('All articles', '全部文章', 'blog/'),
       item('AppContainer agent toolchains', 'AppContainer中的Agent工具链', 'blog/appcontainer-child-processes'),
       item('Git Bash compatibility', 'GitBash兼容实测', 'blog/msys-git-bash-compatibility'),
+      item('PII hits and delivery', 'PII 命中与实际交付', 'blog/pii-detection-and-delivery'),
+      item('Files and content inspection', '文件权限与内容检查', 'blog/file-permissions-and-content-inspection'),
+      item('Website restrictions and disclosure', '网站限制与信息泄露', 'blog/website-restrictions-and-disclosure'),
     ] },
     { ...item('Enterprise', '企业方案', 'enterprise/'),
       activeMatch: `^${prefix}enterprise/`, items: [
