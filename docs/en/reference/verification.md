@@ -4,6 +4,8 @@
 
 Each result applies to its listed versions, environment and scenario. Use this index to find public evidence, understand what it establishes and identify missing verification. An untested combination remains unverified.
 
+For explanations and their canonical guides, see the [collection inventory and public-source map](collection.md) and [blog reading paths](../blog/README.md#reading-paths). This index continues to own claim-to-record interpretation; collection delivery does not change any verdict.
+
 The [December 7 tool-boundary review](execution-boundaries-2026-12-07.md) inventories #104/#106/#107/#110/#111 and the existing experiments without new product trials. It links native file/Shell/MCP boundaries, worktree metadata, old/new-process activation and metric gaps to their canonical explanations. Public v0.11.87 source review does not promote older measured binaries to current-release acceptance.
 
 The [December 7 PII delivery and approval report](pii-delivery-2026-12-07.md) extends this inventory after checking public release v0.11.87. It adds installed Windows 0.11.87 demo trials and public-source analysis, preserving incomplete UI attempts and unverified real-Agent/HTTPS/retention coverage. This extension does not rerun the older platform records.

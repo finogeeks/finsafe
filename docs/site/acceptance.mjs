@@ -55,7 +55,7 @@ for (const locale of locales) {
   for (const route of ['resources/agent-security-governance', 'reference/whitepaper',
     'resources/agent-security-governance-full', 'reference/index', 'enterprise/index',
     'development/index', 'architecture/index', 'overview/windows', 'getting-started/install', 'reference/faq',
-    'blog/index', ...blogArticles.map((slug) => `blog/${slug}`)]) {
+    'reference/collection', 'blog/index', ...blogArticles.map((slug) => `blog/${slug}`)]) {
     assert.deepEqual(sidebarStructure(await read(`${locale}/${route}.html`)), sidebarStructure(home),
       `Sidebar navigation must keep its structure: ${locale}/${route}.html`)
   }
@@ -67,6 +67,24 @@ for (const locale of locales) {
   }
   assert.ok(sidebar.includes(`href="/${locale}/blog/"`), 'The blog has an independent sidebar entry')
   const blogIndex = await read(`${locale}/blog/index.html`)
+  const collectionRoute = `${locale}/reference/collection.html`
+  const collection = await read(collectionRoute)
+  const collectionMain = collection.split('<main')[1].split('</main>')[0]
+  const collectionMarkdown = await read(`${locale}/reference/collection.md`)
+  assert.deepEqual([...collectionMarkdown.matchAll(/^\| (\d+) —/gm)].map((match) => Number(match[1])),
+    Array.from({ length: 50 }, (_, index) => index + 1), 'Keep the complete ordered 50-task inventory')
+  for (const page of [content, blogIndex.split('<main')[1].split('</main>')[0], sidebar]) {
+    assert.ok(page.includes('reference/collection.html'), 'Discover the canonical collection from home, blog and sidebar')
+  }
+  for (const marker of ['public-sources', 'evidence-limits', 'indeterminate', 'unresolved', '智安演示']) {
+    assert.ok(collectionMain.includes(marker), 'Keep sources and corrected evidence limits in the visible inventory')
+  }
+  for (const slug of blogArticles) {
+    assert.ok(collectionMain.includes(`blog/${slug}.html`), 'Every approved article has a canonical owner in the inventory')
+  }
+  assert.ok(blogIndex.includes('id="reading-paths"'), 'Retain question-to-guide-to-record reading paths')
+  assert.ok((await read(`${locale}/reference/llms.txt`)).includes('/reference/collection.md'),
+    'Discover the collection in the machine-readable reference topic')
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
     ['index', ...blogArticles].map((slug) => `${locale}/blog/${slug}.html`).sort(),
     'Keep the approved compatibility, execution, data-boundary, authorization and evidence articles and blog index in each language')

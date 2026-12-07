@@ -10,12 +10,25 @@ aside: false
 
 Read recorded Agent execution experiments and explanations of protection boundaries. The evidence, completion, enterprise, approval, credential, task-stage, plugin, worktree, built-in sandbox, PII, file and website articles use public sources, synthetic examples and existing records; they add no product trials.
 
+The [collection inventory](../reference/collection.md) maps all 50 tasks, canonical owners, public sources, evidence limits and update conditions. It includes twelve new question-led articles below and preserves the two earlier experiment articles.
+
+## Follow a question to guidance and evidence {#reading-paths}
+
+| Reader question / articles | Formal guidance | Existing evidence |
+| --- | --- | --- |
+| PII hits, file access and website restrictions | [Network/PII request checks](../protection/network-pii.md#request-checks), [task permissions](../protection/file-access.md#task-permissions), [Inspector](../architecture/inspector.md) | [PII delivery ledger](../reference/pii-delivery-2026-12-07.md#trials), [platform claim map](../reference/verification.md#claim-record-map) |
+| Plugin, worktree and built-in sandbox boundaries | [Agent routes](../agents/README.md), [defaults](../protection/defaults.md), [shared Git metadata](../protection/lifecycle.md#worktree-metadata), [execution map](../architecture/README.md#execution-boundaries) | [Tool/worktree review](../reference/execution-boundaries-2026-12-07.md), AppContainer and Git Bash records linked from their articles |
+| Script approval, credential custody and task stages | [Activation/approval](../protection/configuration.md), [data flows](../architecture/README.md#data-flows), [governance](../enterprise/governance.md) | [Approval ledger](../reference/pii-delivery-2026-12-07.md#trials), [activation review](../reference/execution-boundaries-2026-12-07.md#activation-evidence) |
+| Block evidence, useful task completion and enterprise readiness | [Self-check and verdicts](../protection/verify.md), [pilot acceptance](../enterprise/acceptance.md) | [Evidence index](../reference/verification.md), [original methods and sources](../reference/collection.md#public-sources) |
+
+The cards retain each article's question and evidence status. Follow the guide for an operation and the dated record for its observed result; no collection-wide product pass is inferred.
+
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
   <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Execution isolation</p><h3>How FinShield makes Agent tool chains work inside AppContainer</h3><p>From a presentation tool chain to real Agent code: where native AC and MXC stall, and how FinShield keeps Python and Node.js execution working.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/msys-git-bash-compatibility.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>How FinShield makes Git Bash work in a Windows sandbox</h3><p>Bash initialization, pipelines and real CodeBuddy and Hermes entries: compare native AC, MXC and FinShield, with code and recorded results.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>How FinShield makes Git Bash work in a Windows sandbox</h3><p>Bash initialization, pipelines, WorkBuddy's CodeBuddy core and Hermes entries: compare native AC, MXC and FinShield, with code and recorded results.</p><span class="blog-read">Read article</span></div>
 </a>
 </div>
 

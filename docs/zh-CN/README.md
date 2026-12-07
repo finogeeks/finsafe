@@ -50,7 +50,9 @@ finsafe demo inspector
 
 ## 技术博客
 
-<div class="blog-section-lead"><p>Python、Node.js 在 AppContainer 中的子进程兼容实测与代码讲解。</p><a href="/zh-CN/blog/">博客目录</a></div>
+<div class="blog-section-lead"><p>AppContainer、Git Bash 兼容实测，以及数据、执行、授权和证据边界的十二篇文章。</p><a href="/zh-CN/blog/">博客目录</a></div>
+
+可以先读[怎样判断一次阻止](blog/sandbox-block-evidence.md)、[插件覆盖哪些操作](blog/plugin-operation-coverage.md)或[企业防护准入](blog/enterprise-protection-readiness.md)。这些解释使用公开来源和已有记录，没有新增试验。[合集清单](reference/collection.md)将全部问题对应到指南、来源与证据限制。
 
 <div class="blog-feature-wrap">
 <a class="blog-feature" href="/zh-CN/blog/appcontainer-child-processes.html">

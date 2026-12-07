@@ -41,6 +41,12 @@ The plugin-coverage, worktree and built-in-sandbox articles are public-source ex
 
 The enforcement-evidence, task-completion and enterprise-readiness articles for #132 explain decisions using existing records and explicitly unexecuted synthetic examples. Keep their six bilingual routes, reciprocal links, discovery summaries and evidence limits in acceptance. Formal procedures remain in the self-check, evidence index and enterprise worksheets; generic evaluation remains with the public Arena protocol. Inspect generated HTML and conceptual diagram relationships statically. No browser, native prompt or product trial is part of this documentation check.
 
+## Collection ownership and review
+
+The bilingual [collection inventory](../en/reference/collection.md) / [合集清单](../zh-CN/reference/collection.md) maps #122's 50 tasks to canonical pages, public original sources, evidence limits and update conditions. Maintain both editions when an owner, source, translation or result changes. The [December 7 review record](../en/reference/collection.md#review) records the #133 integration audit and its unverified scope. Home pages retain one featured experiment card and a few text entry points; the blog index holds the full collection and question-to-guide-to-record paths. Keep the seven primary sections.
+
+For #133, inspect built HTML, navigation structures, reciprocal locale links, summaries and machine exports statically. Product, Agent, sandbox, browser and UI tests are outside the authorized review. Static checks do not establish client interaction, deployed-site behavior or product acceptance.
+
 ## Ownership during product releases
 
 Private engineering documentation and public user documentation have separate owners. Product releases update implementation files, runtime configuration, scripts, binaries, version metadata and required license notices. They preserve public Markdown and HTML guides, including plugin and PII-kit READMEs. Review public usage documentation when released behavior changes; do not restore it from a private snapshot. Do not import private Core, Windows or desktop architecture to repair a link.

@@ -50,7 +50,9 @@ Windows **v0.11.85+** builds with this command open a local Inspector + PII walk
 
 ## Technical blog
 
-<div class="blog-section-lead"><p>Recorded Python and Node.js child-process experiments in AppContainer, with code explanations.</p><a href="/en/blog/">Blog index</a></div>
+<div class="blog-section-lead"><p>Recorded AppContainer and Git Bash experiments, plus twelve articles on data, execution, authorization and evidence boundaries.</p><a href="/en/blog/">Blog index</a></div>
+
+Start with [how to judge a block](blog/sandbox-block-evidence.md), [which plugin operations are covered](blog/plugin-operation-coverage.md) or [enterprise readiness](blog/enterprise-protection-readiness.md). These explanations use public sources and existing records, with no new trials. The [collection inventory](reference/collection.md) links all questions to their guides, sources and evidence limits.
 
 <div class="blog-feature-wrap">
 <a class="blog-feature" href="/en/blog/appcontainer-child-processes.html">
