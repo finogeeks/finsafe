@@ -81,9 +81,9 @@ $openCodeCli = "$env:LOCALAPPDATA\Programs\ai.opencode.desktop\resources\opencod
 | FinShield 原生程序 | `%ProgramFiles%\FinSAFE\opencode-plugin-versions\<version>` |
 | 原生配置 | `%ProgramData%\FinSAFE\opencode-plugin-versions\<version>\config` |
 | 安装包下载 | `%LOCALAPPDATA%\FinSAFE\opencode-plugin\downloads` |
-| 插件实例设置 | `%USERPROFILE%\.config\opencode\finsafe-windows\config.json` |
+| OpenCode 全局插件配置 | `%USERPROFILE%\.config\opencode\opencode.json` 中的 `plugins` |
 
-`<version>` 为配套原生版本，例如 `0.11.50`。如果已选择自定义目录，或设置了 `XDG_CONFIG_HOME`，以实际位置为准。插件包缓存由 OpenCode 管理，与上表的原生安装目录分别存放。安装与更新流程另见[已发布插件指南（英文）](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md)。
+`<version>` 为配套原生版本，例如 `0.11.50`。原生程序和配置目录由插件按配套版本及 Windows 目录确定。OpenCode 使用 `opencode.jsonc` 或自定义配置目录（如 `XDG_CONFIG_HOME`）时，修改实际使用的配置；保留其他设置和插件条目。旧的 `finsafe-windows/config.json` 已不再读写。插件包由 OpenCode 管理，与原生安装目录分别存放。完整步骤见[OpenCode 插件指南](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)。
 
 打开 **Settings → FinShield**，按提示安装原生组件、完成 Windows 授权，并等待准备结束。保存工作，选择 **Exit OpenCode**，再手动打开 OpenCode；在 FinShield 页面确认当前保护状态。准备完成本身不会使当前普通 Host 进入保护。
 

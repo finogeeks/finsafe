@@ -79,9 +79,9 @@ The plugin manages its matching native FinShield installation. You can follow th
 | Native FinShield programs | `%ProgramFiles%\FinSAFE\opencode-plugin-versions\<version>` |
 | Native configuration | `%ProgramData%\FinSAFE\opencode-plugin-versions\<version>\config` |
 | Installer downloads | `%LOCALAPPDATA%\FinSAFE\opencode-plugin\downloads` |
-| Plugin instance settings | `%USERPROFILE%\.config\opencode\finsafe-windows\config.json` |
+| OpenCode global plugin configuration | `plugins` in `%USERPROFILE%\.config\opencode\opencode.json` |
 
-`<version>` is the matching native release, such as `0.11.50`. If you selected custom directories or set `XDG_CONFIG_HOME`, use those actual locations. OpenCode owns plugin-package storage; it is separate from the native installation directories above. The [published plugin guide](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) covers its installation and update flow.
+`<version>` is the matching native release, such as `0.11.50`. The plugin derives native program and configuration directories from that release and Windows folders. If OpenCode uses `opencode.jsonc` or a custom configuration directory such as `XDG_CONFIG_HOME`, edit that configuration and preserve other settings and plugin entries. The old `finsafe-windows/config.json` is no longer read or written. OpenCode owns plugin-package storage separately from the native installation. See the [OpenCode plugin guide](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) for the complete steps.
 
 Open **Settings → FinShield**, follow the native-component installation and Windows authorization prompts, and wait for preparation to finish. Save your work, choose **Exit OpenCode**, then open OpenCode manually. Confirm the current protection status on the FinShield page. Preparation alone does not protect the current ordinary Host.
 

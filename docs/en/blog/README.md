@@ -8,9 +8,9 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-Read recorded Agent execution experiments and explanations of protection boundaries. The evidence, completion, enterprise, approval, credential, task-stage, plugin, worktree, built-in sandbox, PII, file and website articles use public sources, synthetic examples and existing records; they add no product trials.
+Explore how Agent tools run inside a sandbox, which operations plugins protect, and how file permissions and content inspection work together. The articles combine mechanism explanations with separately identified experiment records.
 
-The [collection inventory](../reference/collection.md) maps all 50 tasks, canonical owners, public sources, evidence limits and update conditions. It includes twelve new question-led articles below and preserves the two earlier experiment articles.
+The [collection index](../reference/collection.md) links related guides, public sources and dated records.
 
 ## Follow a question to guidance and evidence {#reading-paths}
 
@@ -25,7 +25,7 @@ The cards retain each article's question and evidence status. Follow the guide f
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Execution isolation</p><h3>How FinShield makes Agent tool chains work inside AppContainer</h3><p>From a presentation tool chain to real Agent code: where native AC and MXC stall, and how FinShield keeps Python and Node.js execution working.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Execution isolation</p><h3>Agent tool chains in AppContainer: compatibility tests</h3><p>Compare native AC, MXC 1.0.1 and FinShield 0.11.72 on Python and Node.js child processes and six real Agent execution entries.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/msys-git-bash-compatibility.html">
   <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>How FinShield makes Git Bash work in a Windows sandbox</h3><p>Bash initialization, pipelines, WorkBuddy's CodeBuddy core and Hermes entries: compare native AC, MXC and FinShield, with code and recorded results.</p><span class="blog-read">Read article</span></div>

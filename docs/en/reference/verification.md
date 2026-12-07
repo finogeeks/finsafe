@@ -158,6 +158,8 @@ A later trial on the **public 0.11.48 x64** guest measured configuration activat
 
 On December 4, 2026 the published shell procedures were rerun in the same class of privileged linuxkit guest. The first `run` failed with cgroup `Device or resource busy` while the shell remained in the root cgroup (INCONCLUSIVE). After delegating `/sys/fs/cgroup/finsafe.slice`, workspace write/read and read-only read succeeded; overwrite/delete returned `Read-only file system`; an undeclared custom sensitive-path **read succeeded**; owned-receiver baseline/host/after-none returned `FINSHIELD-NETWORK-CHECK` and none-mode inner curl 7 with no `trial=none` line. Cleanup `rmdir` stopped on leftover `.env*` masks and `.cache`. `self-confine` was not repeated. See the [Linux record](linux-verification-2026-12-03.md#december-4-run-procedures).
 
+<span id="integration-and-service-coverage"></span>
+
 ### Remaining platform and managed-entry checks
 
 | Entry | Evidence status in this inventory | Remaining gap |
@@ -172,6 +174,17 @@ On December 4, 2026 the published shell procedures were rerun in the same class 
 ## Resource-control evidence
 
 The [resource guide](../protection/resource-limits.md) separates platform controls from Agent coverage and links the scoped results. The [Windows resource record](windows-verification-2026-12-03.md#resource-limits) adds installed 0.11.84 timeout, Job memory and process-count observations, an independently queried inactive CPU cap, and the separate 0.11.85 preflight blocker. Existing macOS/Linux results retain executable 0.11.48 and their host limits. These checks do not establish token, API-count or monetary budgets.
+
+### macOS and Linux product controls
+
+The following entries attribute existing [macOS](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261) and [Linux](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7373101907) reports from December 3, 2026. This documentation edit did not rerun them. Both tested `finsafe 0.11.48` from the v0.11.85 archives; the detailed [resource section](../protection/configuration.md#platform-evidence) preserves the platform conditions and reported limits.
+
+| Product test | Reported outcome | Evidence boundary |
+| --- | --- | --- |
+| macOS personal CLI `run` | Timeout stopped the short task. Memory and process probes exceeded their configured values. The demo health interface reported CPU as unenforced | macOS 26.6.1 arm64, Seatbelt. No CPU-quota measurement or general process-tree cleanup acceptance claimed |
+| Linux personal CLI `run` | Timeout, memory, process-count and CPU probes showed the reported limits | Privileged Docker Desktop linuxkit with functional cgroup v2; emulated amd64 on Apple Silicon. Not native Landlock/seccomp host or Agent integration acceptance |
+
+These results are product-control evidence without requiring a model task. Agent compatibility and request coverage need their own records.
 
 ## Performance report inventory
 

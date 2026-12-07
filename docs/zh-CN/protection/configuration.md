@@ -8,7 +8,7 @@
 
 ## 选择生效流程
 
-本页于 2026-12-03 核对公开指南、[v0.11.85 发布说明](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) 以及已安装 0.11.48 CLI 帮助。该版本交付 Windows 0.11.85，macOS／Linux 复用 **0.11.48** 构建。当天实测了 macOS 个人 CLI／Codex host-network 生效，以及 Linux Docker `run` 生效。Windows 插件、Windows PII、托管／SaaS 和公开 linux-x64 Landlock 未在此生效序列复测。unix CLI **0.9.105** 的 Landlock ABI 8 与 Linux Codex／Claude `--version` 写在 [Linux 验证记录](../reference/linux-verification-2026-12-03.md)，不是本序列。Windows CLI 指南仍保留其 Arena 版本范围；PII 示例要求支持外部检测器的构建。使用这些指南前，核对实际程序、Agent 和插件版本。
+以下生效记录于 2026-12-03 核对公开指南、[v0.11.85 发布说明](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) 以及已安装 0.11.48 CLI 帮助。该版本交付 Windows 0.11.85，macOS／Linux 复用 **0.11.48** 构建。当天实测了 macOS 个人 CLI／Codex host-network 生效，以及 Linux Docker `run` 生效。Windows 插件、Windows PII、托管／SaaS 和公开 linux-x64 Landlock 未在此生效序列复测。unix CLI **0.9.105** 的 Landlock ABI 8 与 Linux Codex／Claude `--version` 写在 [Linux 验证记录](../reference/linux-verification-2026-12-03.md)，不是本序列。Windows CLI 指南仍保留其 Arena 版本范围；PII 示例要求支持外部检测器的构建。使用这些指南前，核对实际程序、Agent 和插件版本。
 
 | 平台与入口 | 修改入口与配置位置 | 应用与启动边界 |
 | --- | --- | --- |
@@ -126,15 +126,136 @@ FinShield 授权与 Agent 自身的确认是两个决定。配置好沙箱后，
 
 ## 当前哪些入口已经公开
 
-| 配置或操作 | 当前公开范围 |
-| --- | --- |
-| 接入插件的安装、授权、保护状态、更新和停用 | 按 [DSH](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)／[OpenCode](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) 指南使用 |
-| 插件的随包文件权限和网络基线 | 已公开 YAML，可用于理解默认值；不能据此认定插件页面提供了任意路径、网站或 PII 编辑器 |
-| Windows PII 外部插件配置 | 已公开匹配版本的开发集成示例、配置脚本及生效步骤；属于单独的集成流程 |
-| 尚未公开或未提供受支持入口的设置 | 不作为当前可操作的开关列出；不能仅凭字段名或原型推断已开放 |
-| OpenCode 手动指定原生程序、YAML 或版本根目录 | 公开说明已停用这些覆盖入口；本页不恢复旧参数 |
+| 你正在做什么 | 从哪里操作或查阅 | 当前说明的范围 |
+| --- | --- | --- |
+| 安装、授权或更新 Agent 插件 | [DSH](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)／[OpenCode](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) 指南 | 插件负责自身的准备和运行状态；目录默认值见[插件默认防护](defaults.md) |
+| 理解插件的文件权限和网络基线 | 本页字段表及[随包配置来源](defaults.md) | 公开 YAML 可以解释默认值；这些资料没有提供任意路径、网站或 PII 的通用插件编辑流程 |
+| 从独立 Windows 安装运行自己的命令 | 本页[找到配置](#windows-cli-configuration)、[添加测试规则](#edit-windows-candidate)和[完成准备](#prepare-windows-configuration)，再用 [CLI 运行示例](../development/integration-guide.md#最小-windows-cli-接入) | 使用安装器提供的个人基线，生成明确的 Effective 并验证允许／拒绝操作 |
+| 配置 Windows PII 外部插件 | [脱敏示例接入](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md) | 使用匹配版本的开发包、配置脚本和生效步骤 |
+| 使用 Linux／macOS 策略 | [平台说明](../overview/linux-macos.md)及[安装指南](../getting-started/install.md) | 按对应平台的包与 CLI 使用，不能套用下文 Windows Candidate |
 
-选择“已安装”“已授权”或“已受保护”，均不能代替检查某一项具体配置是否有效。插件与个人版使用的配置位置和安全域也可能不同，不能只改一份同名文件就认定已修改了当前 Agent。
+Windows 文档中的 `candidate.yaml`（Candidate）保存期望配置；`effective.yaml`（Effective）是生成后供运行时使用的配置。不要直接编辑 Effective。不同插件和个人版可以使用不同目录和安全域，操作前先确定本次启动选择的是哪一份文件。
+
+OpenCode 已停用手动指定原生程序、YAML 或版本根目录的旧覆盖入口。需要调整的设置若没有公开操作步骤，请[提供版本和接入方式获取帮助](../getting-started/install.md#获取帮助)，不要尝试旧参数或直接修改生成文件。
+
+## Windows 独立安装：找到配置 {#windows-cli-configuration}
+
+下面使用 Windows x64 **独立安装的 FinShield**，命令依据 `0.11.84` CLI 帮助核对。它不是 DSH／OpenCode 插件的配置入口，也不要求先安装 Agent。按[Windows 安装指南](../getting-started/install.md#windows)使用安装助手或对应版本的完整 EXE；不要只复制 `finsafe.exe`。
+
+独立安装默认程序为 `%ProgramFiles%\FinSAFE\finsafe.exe`，配置目录为 `%ProgramData%\FinSAFE\config`。这一配置目录也用于公开的[个人版 PII 接入脚本](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/apply_network_policy.py)。在普通 PowerShell 中先检查：
+
+```powershell
+$finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
+$configDir = Join-Path $env:ProgramData 'FinSAFE\config'
+$candidateYaml = Join-Path $configDir 'candidate.yaml'
+$effectiveYaml = Join-Path $configDir 'effective.yaml'
+
+& $finshieldExe --version
+& $finshieldExe help
+Test-Path -LiteralPath $candidateYaml
+Test-Path -LiteralPath $effectiveYaml
+```
+
+若安装时选择了不同位置，先把 `$finshieldExe` 和 `$configDir` 改成该安装实际采用的路径，再运行其余命令。两个 `Test-Path` 应返回 `True`。后文始终显式传入这一份 Effective，不靠 PATH 或同名文件选择实例。`0.11.84` 使用总入口 `help` 查看选项；部分子命令的 `--help` 会报参数错误。
+
+首次使用应从**独立安装器提供的个人 Candidate**开始。若 Candidate 缺失，先完成或重新运行匹配版本的独立安装流程；不要从插件目录复制 Candidate，不要新建空的 Effective。已有 Candidate 而 Effective 缺失时，可以用下文 `config materialize` 明确生成输出文件。
+
+`finsafe init` 生成旧式 wrapper 示例，并非 Windows Candidate 初始化器。`config resolve` 需要作者提供的 manifest；当前公开仓库没有个人版 manifest，不能据此拼出“从空白生成个人配置”的命令。最小可用路线是使用完整独立安装提供的基线，保留其安全域、集成和系统规则，再修改自己的路径规则。
+
+## 为自有测试目录增加规则 {#edit-windows-candidate}
+
+先在**普通终端**创建不含真实资料的测试目录和样本，记下命令输出的三个绝对路径。若默认测试目录已经存在，选择另一个全新的目录名，不复用或覆盖其中的资料：
+
+```powershell
+$testRoot = Join-Path $env:USERPROFILE 'FinShieldCliCheck'
+if (Test-Path -LiteralPath $testRoot) { throw 'Choose a new test directory before continuing.' }
+$workspace = Join-Path $testRoot 'workspace'
+$readOnlyDir = Join-Path $testRoot 'read-only'
+$deniedDir = Join-Path $testRoot 'denied'
+New-Item -ItemType Directory -Path $workspace, $readOnlyDir, $deniedDir | Out-Null
+Set-Content -LiteralPath (Join-Path $readOnlyDir 'fixture.txt') -Value 'read-only-fixture' -ErrorAction Stop
+Set-Content -LiteralPath (Join-Path $deniedDir 'fixture.txt') -Value 'denied-fixture' -ErrorAction Stop
+$workspace
+$readOnlyDir
+$deniedDir
+```
+
+结束由这份安装启动的受保护任务，再备份 Candidate 和 Effective。需要管理员权限才能写配置目录时，使用**同一 Windows 账号**的管理员终端，并重新设置上节的四个路径变量；不要切换到另一个用户来准备授权。
+
+```powershell
+if (-not (Test-Path -LiteralPath $candidateYaml)) { throw 'Complete standalone installation before editing Candidate.' }
+foreach ($path in @($candidateYaml, $effectiveYaml)) {
+    if (-not (Test-Path -LiteralPath $path)) { continue }
+    $backup = "$path.before-cli-check"
+    if (Test-Path -LiteralPath $backup) { throw "Keep the existing backup: $backup" }
+    Copy-Item -LiteralPath $path -Destination $backup -ErrorAction Stop
+}
+```
+
+用文本编辑器打开 `$candidateYaml`，找到已有的 `policy.filesystem` 列表，在列表末尾添加下面三条。**把三个 `path` 替换为刚才输出的实际路径，并让缩进与现有列表项一致。** 这是列表项片段，不是完整 YAML；不要再创建第二个 `policy` 或 `filesystem` 键。
+
+```yaml
+    - id: docs-cli-workspace
+      source: docs_test
+      path: 'C:\Users\YOUR_USER\FinShieldCliCheck\workspace'
+      access: read_write
+      lifecycle: existing
+      inheritance: descendants
+    - id: docs-cli-read-only
+      source: docs_test
+      path: 'C:\Users\YOUR_USER\FinShieldCliCheck\read-only'
+      access: read_only
+      lifecycle: existing
+      inheritance: descendants
+    - id: docs-cli-denied
+      source: docs_test
+      path: 'C:\Users\YOUR_USER\FinShieldCliCheck\denied'
+      access: deny
+      lifecycle: existing
+      inheritance: descendants
+```
+
+保留原有 `security_domain_id`、`integrations`、系统规则、网络和资源字段，不把某个 Agent 名称或自定义标签随意加入 `integrations`。若测试位置落在原有更严格的父目录规则内，换一个自有位置，不删除原规则来让示例通过。
+
+生成 Effective 时，已有的根目录可写范围可能合并掉重复的可写条目。检查生成后的路径和权限即可，不必要求每条 Candidate 规则在输出中都有一条同名记录。字段含义见[文件权限字段](#文件权限字段)。
+
+保存 Candidate 后，用明确输出路径生成 Effective，再查看权限计划：
+
+```powershell
+& $finshieldExe config materialize --candidate $candidateYaml --output $effectiveYaml --on-conflict replace
+if ($LASTEXITCODE -ne 0) { throw 'Materialization failed; do not prepare or launch.' }
+& $finshieldExe prepare plan --yaml-path $effectiveYaml --json
+if ($LASTEXITCODE -ne 0) { throw 'Permission planning failed; do not apply or launch.' }
+```
+
+`--on-conflict replace` 明确允许替换已有、内容不同的输出；没有此选项时默认报冲突。若生成失败，先修复具体 YAML／路径错误，不继续授权或启动。不要手工改 Effective 来绕过错误。权限计划应对应本次选择的配置和测试路径；生成文件本身不修改实际授权。
+
+## 完成准备，再查询结果 {#prepare-windows-configuration}
+
+普通用户使用该独立安装的 Widget／控制台：显示“待准备”时选择“开始准备”，核对权限计划，按页面与 Windows 提示完成授权。如果修改后仍显示旧状态，先检查控制台和 CLI 是否选择同一安装与配置，再处理页面给出的实际结果。
+
+需要直接使用 CLI 的操作者，可在具备所需管理员权限的**同账号终端**中执行下列命令。它会应用权限，不是只读查询；执行前先核对上一节的 `prepare plan`。`0.11.84` 的帮助还注明，`prepare apply` 默认修复冲突的通用 AppContainer ACL；移除通用 Deny 会影响其他 AppContainer，不能把它理解为只修改一个 FinShield 进程。
+
+如果实验结束后必须让整台机器恢复原状，请使用有可恢复快照的 Windows 测试环境。单独复制一份 YAML 不构成环境隔离；恢复 Candidate 和 Effective，或撤销一个安全域的准备，都不等于完整回滚机器状态。
+
+```powershell
+& $finshieldExe prepare apply --yaml-path $effectiveYaml --json
+```
+
+授权成功、失败或取消后，都要通过所选 Effective 的检查结果判断下一步；不要仅凭窗口关闭或退出码判断已准备：
+
+```powershell
+& $finshieldExe prepare check --yaml-path $effectiveYaml --json
+```
+
+| JSON `result` | 下一步 |
+| --- | --- |
+| `same` | 准备记录与这份配置匹配；可以继续启动和实际权限测试 |
+| `unprepared` | 尚无匹配准备结果，返回控制台或明确的 `prepare apply` 流程 |
+| `incomplete` | 准备未完整完成，查看 `differences` 与原始错误后处理 |
+| `different` | 当前配置与准备记录不同，复核变更后重新准备 |
+
+退出码 0 只表示查询成功。`same` 也不证明程序已在 AppContainer 中运行，更不证明每条权限都已生效。下一步按 [Windows CLI 接入](../development/integration-guide.md#最小-windows-cli-接入)在普通终端启动测试 PowerShell，分别核对工作区读写、只读目录拒写和拒绝目录拒读。
 
 ## 文件权限字段
 
@@ -183,6 +304,14 @@ Windows 的 Job/UI 与初始桌面使用受支持版本的 CLI 启动参数，�
 
 运行时限、内存、进程数和 CPU 限制属于 FinSAFE 的能力，应按平台、可执行文件版本、执行模式和主机前提选择。Agent 接入另外决定哪些进程进入受保护边界。
 
+| 字段 | 作用 |
+| --- | --- |
+| `resources.timeout_ms` | 运行时限；有限值以毫秒计 |
+| `resources.memory_max` | 内存上限；接受的单位与执行效果按所选平台／版本确认 |
+| `resources.pids_max` | 进程数上限 |
+| `resources.cpu_max` | CPU 配额；其他平台不能直接套用 Linux 配额语义 |
+
+
 单位、范围、默认值、配置方式、Windows 有界示例、触限结果，以及服务／预算边界，统一见[运行时限与资源限制](resource-limits.md)。
 
 ### 平台证据
@@ -195,12 +324,12 @@ Windows 的 Job/UI 与初始桌面使用受支持版本的 CLI 启动参数，�
 
 ## 保存之后怎样生效
 
-公开 PII 示例区分下面的阶段：
+在[脱敏示例接入](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md)中，配置依次经过以下阶段：
 
 1. `candidate.yaml` 保存期望配置。仅改此文件，不证明运行中的请求处理已改变。
-2. 原有 `config materialize` 命令生成 `effective.yaml`。
-3. 原有 Inspector 刷新操作让之后处理的请求使用新内容设置；已在处理中的请求保留原设置。没有 Inspector 运行时，下次正常受保护启动加载配置。
-4. 需要新授权的网络范围或 TLS 变更，仍需经过原有授权流程。示例脚本不替用户完成授权。
+2. `config materialize` 命令生成 `effective.yaml`。
+3. Inspector 刷新后，后续请求使用新内容设置；已在处理中的请求保留原设置。没有 Inspector 运行时，下次正常受保护启动加载配置。
+4. 扩大网络范围或启用原先未开启的 TLS 检查时，完成产品要求的授权。示例脚本不替用户授权。
 
 示例脚本会备份 Candidate 与 Effective，再应用完整网络配置。生成或刷新失败时按实际错误处理；它没有自动回滚，也不负责把接入插件迁移成另一种网络产品。不要用完整示例覆盖现有更窄的目标范围、其他权限或另一实例的配置。
 

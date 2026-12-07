@@ -13,14 +13,16 @@ Arena records Claude `2.1.314` and uses the same installed FinShield `effective.
 3. In the FinShield Console, confirm access to the workspace, Claude executable, required configuration / state directories, and shell. Obtain the actual prepared `effective.yaml` path for that installation. Do not edit the generated file or reuse a DSH-plugin-specific configuration.
 4. The evaluation underlying this guide uses the PowerShell tool route. Confirm that the installed Claude version's Windows shell configuration works first. A Git Bash startup failure is not evidence of security enforcement. Other shell routes need separate verification.
 
+The standalone installation defaults to `%ProgramFiles%\FinSAFE\finsafe.exe` and `%ProgramData%\FinSAFE\config\effective.yaml`. Follow the [configuration, preparation and verification steps](../development/integration-guide.md#minimal-windows-cli-integration) to locate the installer-generated configuration and confirm a preparation result of `same`. The commands below use those defaults. For a custom installation, use its actual paths; do not substitute a plugin-specific configuration. Replace the workspace placeholder.
+
 ## Start Claude CLI
 
-Replace the configuration and workspace placeholders in an ordinary PowerShell terminal:
+In an ordinary PowerShell terminal, confirm the standalone installation paths and replace the workspace placeholder:
 
 ```powershell
-$finshieldExe = 'C:\Program Files\FinSAFE\finsafe.exe'
+$finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
 $claudeExe = (Get-Command claude.exe -CommandType Application -ErrorAction Stop).Source
-$effectiveYaml = 'C:\YourFinShieldConfig\effective.yaml'
+$effectiveYaml = Join-Path $env:ProgramData 'FinSAFE\config\effective.yaml'
 $workspace = 'C:\YourAuthorizedWorkspace'
 
 foreach ($file in @($finshieldExe, $claudeExe, $effectiveYaml)) {
@@ -32,7 +34,7 @@ if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw "Works
 & $finshieldExe prepare check --yaml-path $effectiveYaml --json
 ```
 
-Read the preparation result. Resolve missing preparation, configuration mismatches, and diagnostic errors through the product and complete authorization before running in the same terminal:
+Read JSON `result` and continue only when it is `same`; exit code 0 means only that the query succeeded. Resolve missing preparation, configuration mismatches, and diagnostic errors through the product and complete authorization before running in the same terminal:
 
 ```powershell
 Set-Location -LiteralPath $workspace

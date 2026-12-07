@@ -13,14 +13,16 @@ Arena 配置记录 Claude `2.1.314`，使用与 Codex 路径相同的已安装 F
 3. 在 FinShield 控制台确认工作区、Claude 程序、所需配置／状态目录及 shell 的访问范围。取得该安装实际使用、已准备的 `effective.yaml` 路径；不要直接编辑生成文件或复用 DSH 插件专用配置。
 4. 本指南的测评依据采用 PowerShell 工具路径。先确认当前 Claude 版本的 Windows shell 配置可用；Git Bash 启动失败不能当作安全拦截证据。其他 shell 路径需要单独验证。
 
+独立安装默认使用 `%ProgramFiles%\FinSAFE\finsafe.exe` 和 `%ProgramData%\FinSAFE\config\effective.yaml`。先按[配置获取、准备与验证步骤](../development/integration-guide.md#最小-windows-cli-接入)核对安装器生成的配置，并确认准备结果为 `same`。下方命令采用这组默认值；自定义安装需改成实际路径，不能换用插件专用配置。工作区路径仍需替换。
+
 ## 启动 Claude CLI
 
-在普通 PowerShell 终端中替换配置和工作区示例路径：
+在普通 PowerShell 终端中核对独立安装路径，并替换工作区路径：
 
 ```powershell
-$finshieldExe = 'C:\Program Files\FinSAFE\finsafe.exe'
+$finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
 $claudeExe = (Get-Command claude.exe -CommandType Application -ErrorAction Stop).Source
-$effectiveYaml = 'C:\YourFinShieldConfig\effective.yaml'
+$effectiveYaml = Join-Path $env:ProgramData 'FinSAFE\config\effective.yaml'
 $workspace = 'C:\YourAuthorizedWorkspace'
 
 foreach ($file in @($finshieldExe, $claudeExe, $effectiveYaml)) {
@@ -32,7 +34,7 @@ if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw "Works
 & $finshieldExe prepare check --yaml-path $effectiveYaml --json
 ```
 
-检查准备结果。未准备、配置不匹配或诊断报错时，先通过产品流程修正并完成授权，再在同一终端运行：
+读取 JSON 的 `result`，只有 `same` 才继续；退出码 0 只说明查询成功。未准备、配置不匹配或诊断报错时，先通过产品流程修正并完成授权，再在同一终端运行：
 
 ```powershell
 Set-Location -LiteralPath $workspace

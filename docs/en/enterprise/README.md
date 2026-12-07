@@ -97,7 +97,7 @@ This inventory was reviewed for [#128](https://github.com/finogeeks/finsafe/issu
 
 ## Engagement process
 
-Scope: enterprise solution discussions. Input: requirements and environment information. Output: an agreed pilot or delivery arrangement. If an incompatibility or scope gap appears, explain it before deciding the next step.
+Start with the Agents and operating systems your team uses, the data to protect and the questions to validate. Both sides can then agree on a pilot environment and acceptance criteria. Representative tasks should check that allowed operations succeed and prohibited operations are blocked. Record incompatibilities or missing features in the pilot findings before agreeing on delivery, licensing and support.
 
 ```mermaid
 flowchart LR

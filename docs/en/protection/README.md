@@ -2,7 +2,7 @@
 
 [中文](../../zh-CN/protection/README.md) · [Documentation](../README.md)
 
-FinShield provides file-access, system, network/content-inspection and resource controls for protected execution. Availability depends on the operating system, product version, execution mode and host prerequisites. This guide explains those capabilities; [Agent compatibility](../agents/compatibility.md) explains which applications can connect to them and which processes or requests an integration covers.
+FinShield limits which files a protected process can read or change, and which system, desktop and network operations it can perform. Configurations that support content inspection can also detect or process sensitive text sent to a model. It does not automatically protect every program on the computer or provide file backups or undo.
 
 ## Connect the task to its effective controls
 
@@ -73,7 +73,7 @@ These DSH / OpenCode Windows examples require a protected launch and the matchin
 | Terminating other processes or changing system settings | Windows permission boundaries constrain the protected process | A successful evaluation scenario is not a guarantee for every system operation |
 | Visiting websites or sending text to a model | Default integration plugins retain host networking | Their default configuration enables neither a FinShield website blacklist nor PII inspection |
 
-See [Plugin defaults](defaults.md) for directory coverage, compatibility exceptions and allowed operations. The [mechanisms and evaluation archive](../reference/whitepaper.md) records public evaluation versions and conditions; scenario counts do not establish PII detection accuracy.
+The [mechanisms and evaluation archive](../reference/whitepaper.md) records conditions and results for tested scenarios. Scenario pass counts do not establish PII detection accuracy.
 
 ## Three common questions
 
@@ -103,8 +103,6 @@ A product capability, the interface used to configure it, and an effective setti
 
 ## Verify your protection
 
-Scope: user verification of current protection. Input: the product/platform versions, execution mode, test program and effective configuration. For integration tests, also record the Agent and launch route. Output: actual allowed and denied results, preserving original errors. This flow does not change product authorization.
-
 ```mermaid
 flowchart TD
     A[Identify capability and execution mode] --> B[Check actual protection and effective configuration]
@@ -113,4 +111,6 @@ flowchart TD
     D --> E[Record versions, configuration and results]
 ```
 
-Save tasks first. Use owned test directories for writable, read-only and denied targets. Use synthetic text and an owned receiver for network and PII checks; do not test with real credentials or customer data. Editor text, a model's verbal refusal, or success in a standalone developer tool cannot replace actual file results or forwarded payloads. Follow the [protection self-check](verify.md) for fixture preparation, separate platform entries, actual-result checks and cleanup. The [evidence index](../reference/verification.md) lists dated results, limits and remaining native-Linux / other-Agent gaps.
+Start with a file test: create and read a file in an authorized test directory, then check that changing a read-only fixture you own is denied. Inspect the actual file contents and tool result, rather than the model's claim of success or refusal. The [protection self-check](verify.md) explains prerequisites, allowed and denied operations, and result interpretation. If your entry has no way to set up a read-only test directory, record that check as incomplete.
+
+You can test product controls with a protected program without a model account. To confirm that an Agent uses those controls, repeat the operations through its tools. For network and PII checks, inspect the synthetic text actually received by a destination you control. See the [evidence index](../reference/verification.md) for recorded version-specific results.

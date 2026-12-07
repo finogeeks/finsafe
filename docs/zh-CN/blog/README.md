@@ -8,9 +8,9 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-阅读 Agent 执行实测，以及防护边界的解释。证据、完成核实、企业决策、审批、凭据、任务阶段、插件、worktree、内置沙箱、PII、文件与网站文章使用公开资料、合成示例及已有记录，没有新增产品试验。
+这些文章解释 Agent 工具怎样在沙箱中运行、插件保护哪些操作，以及文件权限与内容检查如何配合。机制说明与实验记录分别标注，便于按问题阅读。
 
-[合集清单](../reference/collection.md)对应全部 50 项任务、规范归属、公开来源、证据限制与更新条件，包含下列十二篇新问题文章，并保留两篇原有实验文章。
+[合集目录](../reference/collection.md)提供相关指南、公开来源和带日期的记录。
 
 ## 从问题找到指引与证据 {#reading-paths}
 
@@ -25,10 +25,10 @@ aside: false
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · 执行隔离</p><h3>FinShield 如何让 Agent 的工具链在 AppContainer 中正常工作</h3><p>从制作 PPT 的工具链讲起：原生 AC 与 MXC 卡在哪里，FinShield 怎样让 Python、Node.js 和实际 Agent 执行代码继续工作。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · 执行隔离</p><h3>AppContainer 中的 Agent 工具链：兼容性实测</h3><p>对照原生 AC、MXC 1.0.1 与 FinShield 0.11.72，检查 Python、Node.js 子进程及六个实际 Agent 执行入口。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/msys-git-bash-compatibility.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>FinShield如何让GitBash在Windows沙箱中正常工作</h3><p>从Bash初始化、管道与命令组合，到WorkBuddy内核CodeBuddy和Hermes的实际执行入口，对照原生AC、MXC与FinShield的结果。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>Git Bash 与 AppContainer：MSYS 兼容性实测</h3><p>区分 MSYS 初始化错误、MXC 超时与兼容 DLL 复测，检查 CodeBuddy 的模型工具调用和 Hermes 的 Shell 组件。</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 

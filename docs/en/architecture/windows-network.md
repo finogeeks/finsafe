@@ -29,7 +29,7 @@ Completed preparation means the selected authorization workflow completed. Verif
 
 ## How WFP, the proxy and Inspector work together
 
-Scope: network connection paths from a protected process. Inputs: a connection attempt and effective network policy. Outputs: connection rejection or access through a permitted path. This diagram shows component connections; it does not say that every mode enables every path.
+When a protected process opens a connection, Windows checks network access first. A permitted connection can reach the destination directly or pass through a local service or Inspector, depending on the active network mode.
 
 ```mermaid
 flowchart LR

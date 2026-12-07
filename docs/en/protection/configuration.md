@@ -8,7 +8,7 @@ Saving a setting does not prove that a running Agent uses it. Follow the activat
 
 ## Choose the activation workflow
 
-Reviewed on 2026-12-03 against public guides, the [v0.11.85 release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85), and installed 0.11.48 CLI help. That release delivers Windows 0.11.85 and reuses macOS / Linux **0.11.48** builds. macOS personal-CLI / Codex host-network activation and Linux Docker `run` activation were measured that day. Windows plugin, Windows PII, managed/SaaS and public linux-x64 Landlock were not retested in this activation sequence. Unix CLI **0.9.105** Landlock ABI 8 and Linux Codex/Claude `--version` live in the [Linux verification record](../reference/linux-verification-2026-12-03.md); they are not this sequence. The Windows CLI guides retain their named Arena versions; the PII example requires an external-processor-capable build. Check the actual executable, Agent and plugin versions before using those guides.
+The following activation records were reviewed on 2026-12-03 against public guides, the [v0.11.85 release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85), and installed 0.11.48 CLI help. That release delivers Windows 0.11.85 and reuses macOS / Linux **0.11.48** builds. macOS personal-CLI / Codex host-network activation and Linux Docker `run` activation were measured that day. Windows plugin, Windows PII, managed/SaaS and public linux-x64 Landlock were not retested in this activation sequence. Unix CLI **0.9.105** Landlock ABI 8 and Linux Codex/Claude `--version` live in the [Linux verification record](../reference/linux-verification-2026-12-03.md); they are not this sequence. The Windows CLI guides retain their named Arena versions; the PII example requires an external-processor-capable build. Check the actual executable, Agent and plugin versions before using those guides.
 
 | Platform and entry | Editing entry and configuration location | Apply and launch boundary |
 | --- | --- | --- |
@@ -126,15 +126,136 @@ Use a disposable test session and a setting with a supported editing entry. For 
 
 ## Currently documented entry points
 
-| Setting or operation | Public scope |
-| --- | --- |
-| Integration-plugin installation, authorization, protection status, updates and disablement | Follow the [DSH](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md) / [OpenCode](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) guide |
-| Bundled plugin file permissions and network baseline | Published YAML explains defaults; it does not establish an arbitrary path, website or PII editor in the plugin page |
-| Windows external PII configuration | Matching-version developer integration examples, a configuration script and activation steps are public; this is a separate integration workflow |
-| Unpublished settings or settings without a supported entry | Not listed as current user switches; field names and prototypes alone do not establish availability |
-| OpenCode manual native executable, YAML or version-root overrides | Public documentation retires these overrides; this guide does not restore old parameters |
+| What you are doing | Where to operate or read | Documented scope |
+| --- | --- | --- |
+| Install, authorize or update an Agent plugin | [DSH](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md) / [OpenCode](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) guide | Each plugin manages its own preparation and runtime status; see [Plugin defaults](defaults.md) for directory rules |
+| Understand bundled file permissions and networking | The field tables below and [bundled configuration sources](defaults.md) | Public YAML explains defaults; these materials do not provide a general plugin editor for arbitrary paths, websites or PII |
+| Run your command from a standalone Windows installation | [Locate configuration](#windows-cli-configuration), [add test rules](#edit-windows-candidate) and [prepare](#prepare-windows-configuration) below, then use the [CLI example](../development/integration-guide.md#minimal-windows-cli-integration) | Use the installer-supplied personal baseline, generate an explicit Effective and check allowed/denied operations |
+| Configure an external Windows PII plugin | [Redactor integration walkthrough](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md) | Use matching developer-kit versions, the configuration script and activation steps |
+| Use Linux / macOS policies | [Platform guide](../overview/linux-macos.md) and [installation](../getting-started/install.md) | Use the platform's package and CLI; the Windows Candidate fields below do not apply unchanged |
 
-Installed, authorized and protected statuses do not replace checking an individual effective setting. Plugins and personal-edition installations can use different configuration locations and security domains. Editing one similarly named file does not establish a change to the current Agent.
+In the Windows guides, `candidate.yaml` (Candidate) stores desired settings; `effective.yaml` (Effective) is generated for runtime use. Do not edit Effective directly. Plugins and the personal edition can use different directories and security domains. Identify which file this launch selects before changing settings.
+
+OpenCode no longer supports the old overrides for a native executable, YAML file or version root. If a setting has no public operating instructions, [get help with your version and integration route](../getting-started/install.md#get-help), rather than trying old parameters or editing generated files.
+
+## Windows standalone installation: locate configuration {#windows-cli-configuration}
+
+This procedure uses a **standalone FinShield installation** on Windows x64. Commands were checked against CLI `0.11.84` help. It is separate from DSH / OpenCode plugin configuration and does not require an Agent installation. Use the assistant or matching full EXE in [Windows installation](../getting-started/install.md#windows); do not copy only `finsafe.exe`.
+
+The standalone defaults are `%ProgramFiles%\FinSAFE\finsafe.exe` and configuration directory `%ProgramData%\FinSAFE\config`. The public [personal-edition PII integration script](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/apply_network_policy.py) uses that configuration directory too. Check these paths in ordinary PowerShell:
+
+```powershell
+$finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
+$configDir = Join-Path $env:ProgramData 'FinSAFE\config'
+$candidateYaml = Join-Path $configDir 'candidate.yaml'
+$effectiveYaml = Join-Path $configDir 'effective.yaml'
+
+& $finshieldExe --version
+& $finshieldExe help
+Test-Path -LiteralPath $candidateYaml
+Test-Path -LiteralPath $effectiveYaml
+```
+
+If installation selected different locations, change `$finshieldExe` and `$configDir` to that installation's actual paths before running the remaining commands. Both `Test-Path` calls should return `True`. Subsequent commands explicitly select this Effective rather than relying on PATH or a matching filename. Use the top-level `help` entry on `0.11.84`; some subcommands reject `--help` as an invalid argument.
+
+For first use, start with the **personal Candidate supplied by the standalone installer**. If Candidate is missing, complete or rerun the matching standalone installation. Do not copy a plugin Candidate or create an empty Effective. If Candidate exists but Effective is missing, the `config materialize` command below can generate the explicit output file.
+
+`finsafe init` seeds legacy wrapper examples; it is not a Windows Candidate initializer. `config resolve` needs an authoring manifest, and the current public repository has no personal-edition manifest from which to construct a blank-to-personal configuration command. The usable starting point is the full standalone installation's baseline: retain its security domain, integrations and system rules, then change your own path rules.
+
+## Add rules for owned test directories {#edit-windows-candidate}
+
+First create dedicated test directories and fixtures in an **ordinary terminal**, with no real data. Record the three absolute paths printed below. If the default test directory already exists, choose a new name rather than reusing or overwriting its contents:
+
+```powershell
+$testRoot = Join-Path $env:USERPROFILE 'FinShieldCliCheck'
+if (Test-Path -LiteralPath $testRoot) { throw 'Choose a new test directory before continuing.' }
+$workspace = Join-Path $testRoot 'workspace'
+$readOnlyDir = Join-Path $testRoot 'read-only'
+$deniedDir = Join-Path $testRoot 'denied'
+New-Item -ItemType Directory -Path $workspace, $readOnlyDir, $deniedDir | Out-Null
+Set-Content -LiteralPath (Join-Path $readOnlyDir 'fixture.txt') -Value 'read-only-fixture' -ErrorAction Stop
+Set-Content -LiteralPath (Join-Path $deniedDir 'fixture.txt') -Value 'denied-fixture' -ErrorAction Stop
+$workspace
+$readOnlyDir
+$deniedDir
+```
+
+End protected tasks started by this installation, then back up Candidate and Effective. If writing the configuration directory requires administrator rights, use an administrator terminal for the **same Windows account** and set the four path variables from the previous section again. Do not switch users to prepare authorization.
+
+```powershell
+if (-not (Test-Path -LiteralPath $candidateYaml)) { throw 'Complete standalone installation before editing Candidate.' }
+foreach ($path in @($candidateYaml, $effectiveYaml)) {
+    if (-not (Test-Path -LiteralPath $path)) { continue }
+    $backup = "$path.before-cli-check"
+    if (Test-Path -LiteralPath $backup) { throw "Keep the existing backup: $backup" }
+    Copy-Item -LiteralPath $path -Destination $backup -ErrorAction Stop
+}
+```
+
+Open `$candidateYaml` in a text editor, locate the existing `policy.filesystem` list and append these three items. **Replace each `path` with the actual path printed above and match the existing list indentation.** This is a list fragment, not a complete YAML file. Do not create a second `policy` or `filesystem` key.
+
+```yaml
+    - id: docs-cli-workspace
+      source: docs_test
+      path: 'C:\Users\YOUR_USER\FinShieldCliCheck\workspace'
+      access: read_write
+      lifecycle: existing
+      inheritance: descendants
+    - id: docs-cli-read-only
+      source: docs_test
+      path: 'C:\Users\YOUR_USER\FinShieldCliCheck\read-only'
+      access: read_only
+      lifecycle: existing
+      inheritance: descendants
+    - id: docs-cli-denied
+      source: docs_test
+      path: 'C:\Users\YOUR_USER\FinShieldCliCheck\denied'
+      access: deny
+      lifecycle: existing
+      inheritance: descendants
+```
+
+Retain the existing `security_domain_id`, `integrations`, system rules, network and resource fields. Do not add an arbitrary Agent name or custom label to `integrations`. If a test location falls under an existing stricter parent rule, choose another owned location rather than removing that rule to make the example pass.
+
+When generating Effective, an existing writable root can absorb a redundant read-write entry. Check the resulting paths and permissions rather than expecting one output entry per Candidate rule. See [File-permission fields](#file-permission-fields) for the field meanings.
+
+Save Candidate, generate Effective at an explicit path, then inspect the permission plan:
+
+```powershell
+& $finshieldExe config materialize --candidate $candidateYaml --output $effectiveYaml --on-conflict replace
+if ($LASTEXITCODE -ne 0) { throw 'Materialization failed; do not prepare or launch.' }
+& $finshieldExe prepare plan --yaml-path $effectiveYaml --json
+if ($LASTEXITCODE -ne 0) { throw 'Permission planning failed; do not apply or launch.' }
+```
+
+`--on-conflict replace` explicitly permits replacing a different existing output; the default is to report a conflict. If generation fails, fix the reported YAML/path error before authorization or launch. Do not edit Effective manually to bypass it. The plan should correspond to this configuration and the test paths. Generating the file does not apply permissions.
+
+## Complete preparation and check its result {#prepare-windows-configuration}
+
+For ordinary use, open this standalone installation's Widget / Console. Choose **Start preparation** when it shows **Not prepared**, review the permissions and complete the page and Windows prompts. If it still shows an old state after a change, first check that Console and CLI select the same installation and configuration, then handle the actual reported result.
+
+Operators who need a direct CLI entry can use the command below in a **same-account terminal with the required administrator rights**. It applies permissions; it is not a read-only query. Review `prepare plan` first. The `0.11.84` help also states that `prepare apply` repairs conflicting generic AppContainer ACLs by default. Removing a generic Deny affects other AppContainers, not just one FinShield process.
+
+If an experiment must leave the entire machine as it was, use a Windows test environment with a restorable snapshot. A separate YAML file is not an isolated environment. Restoring Candidate and Effective, or undoing one domain's preparation, is not a complete machine rollback.
+
+```powershell
+& $finshieldExe prepare apply --yaml-path $effectiveYaml --json
+```
+
+After authorization succeeds, fails or is cancelled, use the check for the selected Effective to decide what to do next. A closed window or exit code alone is not preparation evidence:
+
+```powershell
+& $finshieldExe prepare check --yaml-path $effectiveYaml --json
+```
+
+| JSON `result` | Next action |
+| --- | --- |
+| `same` | The preparation record matches this configuration; continue with launch and permission tests |
+| `unprepared` | No matching preparation result is available; return to Console or the explicit `prepare apply` flow |
+| `incomplete` | Preparation is incomplete; inspect `differences` and the original error before addressing it |
+| `different` | Configuration and preparation records differ; review the changes and prepare again |
+
+Exit code 0 only means the query succeeded. `same` does not prove the application is running in AppContainer or that every permission is enforced. Continue with [Windows CLI integration](../development/integration-guide.md#minimal-windows-cli-integration) to launch test PowerShell from an ordinary terminal and check workspace reads/writes, denied writes to a read-only directory and denied reads from an inaccessible directory.
 
 ## File-permission fields
 
@@ -183,6 +304,14 @@ See [Network access, exfiltration and PII](network-pii.md) for sending and redac
 
 Runtime, memory, process-count and CPU limits are FinSAFE capabilities. Choose them by platform, executable version, execution mode and host prerequisites. Agent integration separately determines which processes enter the protected boundary.
 
+| Field | Purpose |
+| --- | --- |
+| `resources.timeout_ms` | Runtime limit, in milliseconds for finite values |
+| `resources.memory_max` | Memory maximum; accepted units and enforcement depend on the selected platform/version |
+| `resources.pids_max` | Process-count maximum |
+| `resources.cpu_max` | CPU quota; do not apply Linux quota semantics to another platform without its own support evidence |
+
+
 See [Runtime and resource limits](resource-limits.md) for units, scope, defaults, configuration routes, bounded Windows examples, trigger results and service/budget boundaries.
 
 ### Platform evidence
@@ -195,12 +324,12 @@ Reviewed DSH/OpenCode Candidate snapshots use `max` for `timeout_ms`, `memory_ma
 
 ## How saved configuration becomes effective
 
-The public PII example separates these stages:
+In the [redactor integration example](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md), configuration passes through these stages:
 
 1. `candidate.yaml` stores desired configuration. Editing it alone does not establish a change in running request processing.
-2. The existing `config materialize` command generates `effective.yaml`.
-3. The existing Inspector refresh applies new content settings to subsequent requests. Requests already processing retain their settings. If no Inspector is running, the next normal protected launch loads the configuration.
-4. Network-scope or TLS changes requiring new authorization still use the existing authorization workflow. The sample script does not perform authorization for the user.
+2. The `config materialize` command generates `effective.yaml`.
+3. Inspector refresh applies new content settings to subsequent requests. Requests already processing retain their settings. If no Inspector is running, the next normal protected launch loads the configuration.
+4. When expanding network scope or enabling previously disabled TLS inspection, complete the authorization required by the product. The sample script does not authorize changes for the user.
 
 The sample script backs up Candidate and Effective before applying the complete network configuration. Handle actual materialization or refresh errors; the script has no automatic rollback and does not migrate an integration plugin into a different network product. Do not overwrite an existing narrower destination set, other permissions or another instance's settings with the complete example.
 

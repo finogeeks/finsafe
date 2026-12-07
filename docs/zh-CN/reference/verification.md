@@ -160,6 +160,8 @@
 
 2026 年 12 月 4 日在同类特权 linuxkit 客户机上重跑了公开 shell 步骤。第一次 `run` 因调用 shell 仍在根 cgroup 而出现 cgroup `Device or resource busy`（INCONCLUSIVE）。委派 `/sys/fs/cgroup/finsafe.slice` 后，工作目录读写和只读读取成功；覆盖／删除返回 `Read-only file system`；未声明自定义敏感路径**读取成功**；自有接收端基线／host／after-none 返回 `FINSHIELD-NETWORK-CHECK`，none 模式内部 curl 7 且无 `trial=none` 行。清理时 `rmdir` 因残留 `.env*` 掩码和 `.cache` 停止。未重跑 `self-confine`。见 [Linux 记录](linux-verification-2026-12-03.md#december-4-run-procedures)。
 
+<span id="接入与服务覆盖"></span>
+
 ### 其余平台与托管入口检查
 
 | 入口 | 本次清单中的证据状态 | 剩余缺口 |
@@ -174,6 +176,17 @@
 ## 资源控制证据
 
 [资源指南](../protection/resource-limits.md)区分平台控制与 Agent 覆盖，并链接各项限定结果。[Windows 资源记录](windows-verification-2026-12-03.md#资源限制)补充已安装 0.11.84 的超时、Job 内存、进程数观察、独立查询确认未启用的 CPU 配额，以及另行记录的 0.11.85 前置阻碍。已有 macOS／Linux 结果保留实际 0.11.48 程序和主机条件。这些检查不能证明 Token、API 次数或金额预算。
+
+### macOS 与 Linux 产品控制
+
+下列条目引用 2026-12-03 已有的 [macOS](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261) 和 [Linux](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7373101907) 报告，本次文档修改未重新测试。两者均使用 v0.11.85 归档中的 `finsafe 0.11.48`。[资源字段](../protection/configuration.md#平台证据)保留详细平台条件与已报告限制。
+
+| 产品测试 | 已报告结果 | 证据边界 |
+| --- | --- | --- |
+| macOS 个人 CLI `run` | 超时结束了短任务；内存与进程数探测超过配置值；演示健康接口将 CPU 报告为未强制执行 | macOS 26.6.1 arm64、Seatbelt；未声称测量 CPU 配额或完成通用进程树清理验收 |
+| Linux 个人 CLI `run` | 超时、内存、进程数与 CPU 探测出现了所报告的限制效果 | 特权 Docker Desktop linuxkit、cgroup v2 可用、Apple Silicon 上模拟 amd64；不是原生 Landlock／seccomp 主机或 Agent 接入验收 |
+
+这些是无需模型任务即可采集的产品控制证据。Agent 兼容性与请求覆盖需另行记录。
 
 ## 性能报告清单
 

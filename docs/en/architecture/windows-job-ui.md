@@ -44,8 +44,6 @@ FinShield checks host support for the applicable restrictions. The current imple
 
 Matching numeric masks on different machines is insufficient to establish equivalent protection. Record the Windows build, explicit requests and effective restrictions. If Windows rejects the restrictions, handle the original error rather than reporting success or silently launching with weaker restrictions.
 
-Scope: one launch that creates a new Job with UI options. Inputs: launch options and Windows support. Outputs: a process under effective restrictions or a launch error. An already running Job is not reconfigured.
-
 ```mermaid
 flowchart LR
     A[Receive launch options] --> B[Resolve each group and its default]

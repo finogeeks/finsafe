@@ -2,16 +2,7 @@
 
 [English](../../en/development/ai-integration.md) · [开发与集成](README.md)
 
-让 AI 编程助手先读取与你环境匹配的公开文档，再生成最小接入方案，并用实际操作结果验证。网页、单页 Markdown 和 AI 索引使用同一份内容；AI 生成的命令仍需核对版本、配置目标和执行结果。
-
-一次接入从环境信息开始，以可观察的验证结果结束：
-
-```mermaid
-flowchart LR
-    A[确认环境] --> B[读取匹配文档]
-    B --> C[生成最小方案]
-    C --> D[按已有权限执行并验证]
-```
+把操作系统、产品版本、目标应用和已有配置告诉 AI 编程助手，再让它读取对应指南、给出接入步骤。下方提示可以直接复制；执行后，用文件操作等实际结果核对配置是否生效。
 
 ## 给 AI 哪些文档
 
@@ -24,7 +15,7 @@ flowchart LR
 | [中文全文](https://finshield.finogeeks.club/zh-CN/llms-full.txt) | 需要离线阅读或批量处理时读取 |
 | [机器可读目录](https://finshield.finogeeks.club/docs.json) | 为工具选择文档 URL |
 
-新增的全文、主题索引和 JSON 入口随对应网站版本发布后可用。访问不到时，先使用语言索引和下方单页 Markdown，不猜测缺失内容。长任务优先按需读取，避免把不相关平台的全文一起交给 AI。
+各入口随对应网站版本发布。访问不到时，使用可访问的索引或单页 Markdown，并记录缺失资料。长任务按需读取，避免把不相关平台的全文一起交给 AI。
 
 全文包包含当前文档正文；历史快照只列来源链接，图片和外链仍需网络访问。机器目录标明语言、页面摘要、内容类别、规范网页及对应 Markdown；独立图解没有 Markdown 时标为 `null`。
 
@@ -32,7 +23,7 @@ flowchart LR
 
 提供操作系统与架构、FinShield 和 Agent 版本、CLI／桌面／插件形态、预期任务及现有配置入口。让 AI 先读[兼容矩阵 Markdown](https://finshield.finogeeks.club/zh-CN/agents/compatibility.md)，区分已发布、测试版、测评验证和仅有示例。
 
-Windows CLI 的结果不自动覆盖桌面版、IDE 或 Linux/macOS。源码有字段、帮助接受参数和真实配置生效，也需要分别判断；缺少条件时，先说明缺口。
+Windows CLI 的结果不自动覆盖桌面版、IDE 或 Linux/macOS。使用 Windows CLI 示例还需有已准备的有效配置；如果不知道配置路径，先核对[运行前提](integration-guide.md#最小-windows-cli-接入)。当前公开指南未提供适用于所有安装的配置查询或新建流程，不能让 AI 用猜测的路径补齐步骤。
 
 ## 可以交给 AI 的任务提示
 
@@ -41,7 +32,7 @@ Windows CLI 的结果不自动覆盖桌面版、IDE 或 Linux/macOS。源码有�
 ```text
 请帮助我接入 FinShield。
 环境：[操作系统/架构]；FinShield：[版本]；Agent/应用：[名称、版本、形态]。
-目标：[具体任务]。配置目标：[已有受支持配置入口；不含密钥]。
+目标：[具体任务]。配置目标：[已有受支持配置入口；不含密钥；未知时写“未取得”]。
 
 先读取：
 https://finshield.finogeeks.club/zh-CN/llms.txt
@@ -51,6 +42,7 @@ https://finshield.finogeeks.club/zh-CN/reference/cli-configuration.md
 
 按文档选择匹配入口，列出前置条件、版本范围及证据来源。
 给出最小步骤、需替换的路径、允许/拒绝测试和收尾方法。
+配置尚未取得时，列出缺少的信息与求助入口，不把占位路径当成可执行配置。
 将未执行步骤、实际结果和缺少的条件分别记录。
 不要猜测接口、扩大权限或绕过正常授权；需要权限时说明操作和范围。
 ```
@@ -65,4 +57,4 @@ https://finshield.finogeeks.club/zh-CN/reference/cli-configuration.md
 
 使用合成文本和脱敏诊断，不把真实客户数据、密钥或敏感对话放进提示。公开技术资料介绍受支持的接入；企业部署、管理接口和授权操作按项目交付。需要这些能力时，通过[企业方案](https://finshield.finogeeks.club/zh-CN/enterprise/)联系确认范围。
 
-关键答案直接写在正文中，AI 不必依赖截图或展开控件寻找必要步骤。索引帮助发现内容，不保证搜索收录、模型引用或生成结果正确；升级后仍应重新核对适用范围并验证。
+升级后重新核对适用版本，并重做与本次接入相关的验证。AI 引用了文档，也不代表它生成的命令已经运行成功。

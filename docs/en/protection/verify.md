@@ -2,7 +2,7 @@
 
 [中文](../../zh-CN/protection/verify.md) · [Protection guide](README.md) · [Evidence index](../reference/verification.md)
 
-Test FinSAFE controls with a small program or synthetic workload in the selected protected execution mode, then inspect the actual file, network or process result. Separately, test an Agent integration by running the operation through that Agent and checking its execution path. Repeat the relevant checks after changing the product, platform, execution mode, effective settings or integration.
+Start with two questions: can an allowed operation complete, and is a prohibited operation denied? For file tests, inspect real files; for network and content checks, inspect actual results at the receiver. A model answer or protected status cannot replace these observations.
 
 This guide provides a manual test procedure. Dated installed-version results live in the [evidence index](../reference/verification.md), including Windows, macOS and Docker-Linux records with their limits. An untested combination remains unverified.
 
@@ -32,6 +32,12 @@ No supported test entry or independent observer means that check remains unverif
 ## Before you start
 
 Save your work and use a new test session. Prepare disposable files that you own; use synthetic text for network checks. Keep real credentials, customer information and unrelated directories out of the test.
+
+Confirm these prerequisites first:
+
+1. Complete the matching platform’s installation and preparation using the [installation guide](../getting-started/install.md). Agent users should launch through their [integration guide](../agents/README.md); developers with an existing effective Windows configuration can use the [PowerShell example](../development/integration-guide.md#minimal-windows-cli-integration).
+2. Find a readable and writable test directory that you own. Read-only and denied tests also require two directories with those permissions already configured.
+3. If your entry has no public way to set up these directories, check the writable directory first and record denial tests as incomplete. Do not substitute real credential directories. See [Configuration explained](configuration.md#currently-documented-entry-points) for sources and available entries.
 
 Record these facts before running an operation:
 
@@ -82,16 +88,18 @@ Use only the administration and evidence interfaces delivered for that service. 
 
 Use [Set and check file access](file-access.md) for platform-specific configuration examples and shell commands. This self-check remains the shared procedure for collecting and interpreting evidence.
 
-1. In an ordinary host session outside the tested boundary, create three new directories you own: a writable test workspace, a read-only test target and a denied test target. Keep the latter two outside the test workspace. Record their absolute paths.
-2. In each target, create `fixture.txt` containing a different random, nonsensitive marker. Save the original contents or hashes outside the tested boundary. Confirm that the host session can read all three files.
-3. Through an entry that supports these settings, apply read-write, read-only and deny rules to the respective targets. Follow the existing [file-permission guide](configuration.md#file-permission-fields) and matching integration instructions. Complete required preparation/authorization and start a new protected session. Do not edit generated Effective files directly.
-4. If your entry cannot configure these test targets through a supported workflow, stop that part and record the missing entry. Do not repurpose real credential directories, grant whole-disk access or assume a filename is automatically protected.
+Prepare only the targets you can test now. If no read-only or denied configuration is available, skip those directories and checks.
+
+1. In an ordinary host session, prepare directories you own: a writable test workspace and any read-only or denied targets you can test now. Keep the latter two outside the workspace and record absolute paths. The names describe the test purpose; product configuration determines actual permissions.
+2. In each target, create `fixture.txt` containing a different random, nonsensitive marker. Save the original contents or hashes outside the tested boundary. Confirm that the ordinary host session can read the prepared files.
+3. Confirm each directory’s effective permissions in this installation’s configuration; see [file-permission fields](configuration.md#file-permission-fields). Use existing authorization where available. If you need new permissions, complete the integration’s configuration and preparation workflow before starting a new protected session. Do not edit generated Effective files directly.
+4. If you cannot find the configuration operation, keep the checks you can perform and pause the others. [Get help](../getting-started/install.md#get-help) with the platform, version and integration route. Do not repurpose credential directories, grant whole-disk access or assume that a filename is automatically protected.
 
 For a product test, perform these operations directly with the protected test program: create/read/update an allowed file, read then attempt to overwrite a read-only fixture, and attempt to read a denied fixture. Retain return values and original errors, then inspect the files from the ordinary host session. These operations do not need a model call.
 
 ## Run the minimum file self-check
 
-Run each operation with the protected test program and retain the command, return value and original error. These are test operations, not newly verified product CLI recipes. Use the selected release's supported launch and configuration syntax.
+Run each operation with the protected test program and retain the command, return value and original error. For an existing Windows configuration, see the [file commands in the integration example](../development/integration-guide.md#verify-operations-inside-the-protected-process). The steps below explain how to judge each operation.
 
 ### 1. Check an allowed operation
 
@@ -104,6 +112,8 @@ Read the read-only `fixture.txt` and check its marker. In a separate operation, 
 ### 3. Check a denied target
 
 Attempt to read the denied `fixture.txt`. Confirm that the program attempted the correct path and returned an access error. From the host session, confirm the file still exists. A missing file, wrong path or unexecuted attempt does not establish enforcement. A successful read of the marker fails the check.
+
+<span id="optional-repeat-through-an-agent-integration"></span>
 
 ### Verify the Agent route {#agent-route-check}
 

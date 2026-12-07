@@ -46,7 +46,7 @@ function sections(language: 'en' | 'zh-CN') {
     { ...item('Developers', '开发与集成', 'development/'),
       activeMatch: `^${prefix}(?:development/|reference/cli-configuration(?:\\.html)?$)`, items: [
       item('Integration overview', '集成概览', 'development/'),
-      item('Integration examples', '接入方式与最小示例', 'development/integration-guide'),
+      item('Integration routes & CLI example', '接入方式与 CLI 示例', 'development/integration-guide'),
       item('Integrate with AI', '使用 AI 完成集成', 'development/ai-integration'),
       item('CLI reference', '高级配置与 CLI 参考', 'reference/cli-configuration'),
       { text: zh ? 'PII 插件开发' : 'PII plugin development', collapsed: true, items: [
@@ -60,7 +60,7 @@ function sections(language: 'en' | 'zh-CN') {
     { ...item('Technical blog', '技术博客', 'blog/'),
       activeMatch: `^${prefix}blog/`, items: [
       item('All articles', '全部文章', 'blog/'),
-      item('AppContainer agent toolchains', 'AppContainer中的Agent工具链', 'blog/appcontainer-child-processes'),
+      item('AppContainer compatibility tests', 'AppContainer 工具链兼容实测', 'blog/appcontainer-child-processes'),
       item('Git Bash compatibility', 'GitBash兼容实测', 'blog/msys-git-bash-compatibility'),
       item('Plugin operation coverage', '插件操作覆盖', 'blog/plugin-operation-coverage'),
       item('Worktree protection boundaries', 'Worktree 保护边界', 'blog/worktree-protection-boundaries'),

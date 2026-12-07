@@ -23,6 +23,7 @@
 .vp-doc .configuration-activation td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
 .vp-doc .configuration-activation code { white-space: normal; }
 .vp-doc a { text-underline-offset: 3px; }
+.vp-doc span[id]:empty { scroll-margin-top: calc(var(--vp-nav-height) + 24px); }
 .VPSidebarItem .text { font-size: 14px; }
 .VPNavBarTitle .title { letter-spacing: -.02em; }
 .VPHomeHero .text { max-width: 720px; }

@@ -25,23 +25,20 @@ stable host folder. FinSAFE starts the EXE and supplies IPC.
 
 ## Apply the plugin configuration
 
-Use a FinSAFE build with external PII support. Run from the plugin folder:
+Use a FinSAFE build with external PII support and an existing, prepared configuration. Confirm the actual EXE and configuration directory for that installation; both `candidate.yaml` and `effective.yaml` must exist. The script replaces the complete network mapping, so preserve narrower destination rules and custom content settings in the template first. Keep a separate recovery copy: every run overwrites the two `.bak` files.
+
+From the plugin folder, replace both paths below with your selected installation:
 
 ```powershell
 python -m pip install PyYAML
-python .\apply_network_policy.py
+python .\apply_network_policy.py --finsafe "C:\YourFinSAFE\finsafe.exe" --config-dir "C:\YourFinSAFEConfig"
 ```
 
-The script resolves the template EXE paths, so no manual absolute-path edit is
-needed. For a selected installation or development binary, pass `--finsafe`
-and `--config-dir` explicitly. It requires installed FinSAFE, Python and PyYAML. The script is ordinary Python
-so developers can edit the paths and replacement logic directly.
+The public script accepts these two options and resolves the first external plugin's relative EXE path against its own folder. It does not discover the active configuration, authorize changes, install certificates or start a missing Inspector. Do not apply this network template to an unrelated Agent plugin instance.
 
 ## Replace the complete network configuration
 
-The default active configuration directory is `C:\ProgramData\FinSAFE\config`.
-Use the selected installation's directory if different. Back up its
-`candidate.yaml` and `effective.yaml` before editing.
+The script's fallback directory is `C:\ProgramData\FinSAFE\config`; that is not active-directory discovery. Use the selected installation's actual directory and preserve both original files before editing.
 
 The script replaces `policy.network` in `candidate.yaml` with the complete
 mapping from `network-policy.example.yaml`, shown below. `network:` belongs
@@ -65,11 +62,7 @@ network:
         allow_rewrite: true
 ```
 
-`mode: proxy` routes requests through FinSAFE's proxy; `tls_terminate: true`
-enables inspection of HTTPS model traffic. `endpoints` declares allowed
-destinations; `"*.*"` is the personal edition's default. Keep a narrower existing
-endpoint list if that is your policy. The template keeps retention and the
-16 MiB body limit and selects this external processor.
+`mode: proxy` selects a product proxy configuration; verify that the actual request uses its inspection path. HTTPS inspection additionally needs `tls_terminate: true`, certificate trust and a supported format. HTTP needs no TLS. `endpoints: ["*.*"]` is the template's broad destination scope, not a strict allowlist; preserve a narrower existing policy. The template also enables original-text retention and a 16 MiB body limit. Outgoing redaction does not remove locally retained originals.
 
 Only the first item in `plugins` is selected. If a second item is present,
 it is ignored, even if the first detector finds nothing or fails. No worker or
@@ -106,12 +99,9 @@ The Python script reads the template with PyYAML and replaces only
 
 Errors are raised directly and stop execution. There is no automatic retry,
 rollback, permission change or new FinSAFE configuration API. If materialization
-fails after candidate was saved, effective retains its previous contents;
-fix the cause and rerun, or restore the `.bak` files before retrying.
+fails after Candidate was saved, Candidate has already changed. Check Effective and the original error; do not infer activation from either file's presence. Preserve the backups before retrying. To return to the previous settings, restore the saved configuration through the original installation's materialize/refresh workflow.
 
-The template uses personal network defaults. Keep any narrower endpoint list
-or custom content settings. PII-only changes preserve the Windows permission
-authorization digest when network permissions are unchanged. Enabling TLS
+Keep any narrower endpoint list or custom content settings. PII-only changes preserve the Windows permission authorization digest when network permissions are unchanged. Enabling TLS
 inspection or widening endpoint scope can require authorization through
 FinSAFE's normal workflow; this script does not handle authorization.
 
@@ -123,13 +113,19 @@ the new configuration. Requests already processing retain their configuration.
 
 ## Verify in a protected application
 
-Send `My ID is 11010119900101123X.` from an application protected by FinSAFE.
-Verify the delivered model request contains `My ID is 110XXX123X.`. Also test
-ordinary text and tool-returned text. The user's editor can still display the
-original message: verify the actual intercepted/forwarded payload.
+Use the [public verification walkthrough](../../docs/integration.md), which separates these checks:
+
+1. From the kit root, run `cargo test -p finsafe-pii-redactor --lib --locked`, then the documented developer-host command. Check category `example.cn_resident_id`, edits and the masked preview. The workbench does not test product forwarding.
+2. Copy the standard-library receiver/client examples and run their direct control. Preserve sent JSON, the receiver's original body, headers, test ID and SHA-256. This verifies the fixture, with synthetic originals unchanged.
+3. Activate a prepared Windows Effective with `policy.network.mode: proxy`, the selected external detector and permission for the local receiver endpoint. Follow the walkthrough to launch PowerShell with public `self-confine`, read and validate that session's injected `HTTP_PROXY`, then send all three cases from the same protected session. Do not guess a fixed port or substitute host/transparent mode.
+4. On that confirmed route, test clean text, a current user message, and a tool result with preceding assistant arguments. With `on_finding: warning` and `allow_rewrite: true`, current `11010119900101123X` should arrive as `110XXX123X`; earlier history remains unchanged by this current-input check. Compare receiver fields, not the editor or preview.
+5. Repeat applicable checks in the selected Agent only after the route passes. Record its version and actual request path. Component success is not complete Agent acceptance.
+
+The explicit HTTP procedure was checked against the fixed publication source of [v0.11.84](https://github.com/finogeeks/finsafe/releases/tag/v0.11.84), not executed as a complete redaction/blocking trial here. Check the actual version, preparation result, session proxy and receiver payload. Missing proxy injection or failed clean controls mean this stage has not passed. HTTPS and Agent acceptance remain separate.
+
+For blocking, preserve a corresponding finding, the client's status/error and the absence of that test ID at a working receiver; a clean positive control must still arrive. A missing request alone can also mean a connection or fixture failure. Detector errors/timeouts and unsupported formats are failed or non-applicable checks, not clean results; original text may be forwarded. `on_finding: block` does not promise blocking on every failure. The plugin returns findings and edits; the product handles approval.
 
 To disable this processor, remove its entry from `plugins`, then materialize
 and refresh again. The new first entry becomes selected if any entries remain.
 
-For developers, the full standalone kit includes protocol, SDK, local HTML
-workbench and fixtures. See its `docs/integration.md` for the full workflow.
+For developers, the full standalone kit includes the [protocol](../../docs/protocol.md), SDK, local workbench and fixtures. Stop any document receiver with Ctrl+C. Removing a test plugin does not authorize deleting shared certificate, authorization or retention state.

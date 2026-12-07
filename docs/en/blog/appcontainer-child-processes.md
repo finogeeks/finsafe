@@ -1,30 +1,56 @@
-# How FinShield makes Agent tool chains work inside AppContainer
+# Agent tool chains in AppContainer: compatibility tests
+
+<span id="how-finshield-makes-agent-tool-chains-work-inside-appcontainer"></span>
 
 [中文](../../zh-CN/blog/appcontainer-child-processes.md) · [Technical blog](README.md)
 
 <p class="blog-meta">Recorded experiments · Execution isolation · 2026-11-29</p>
 
-## 1 Why does making a presentation start so many programs?
+Starting Python does not establish that its children can communicate; running Node.js does not establish that `spawn()` will return. On Windows 11, we compared native AppContainer, MXC 1.0.1 and FinShield 0.11.72 across 29 basic cases and six real Agent execution entries. FinShield completed their defined flows, while the MXC and native AC controls failed on some initialization and communication paths.
 
-An Agent completes tasks on a computer by executing programs. Ask it to make a presentation from sales spreadsheets and product materials, for example, and it will typically write and run Python or JavaScript to read the materials, process data, generate charts and use libraries to create slides. To inspect the layout, it may also start document-conversion and page-rendering tools, then revise the code and run it again when it finds problems.
+This article explains where failures occurred and compares results for the same cases. See the [experiment record](../reference/appcontainer-child-process-experiments.md) for complete environments, individual results and collection scope.
 
-Some work stays within Python or JavaScript libraries, such as python-pptx or PptxGenJS. Other steps need external tools for document conversion, page rendering or image processing. When an Agent uses a local MCP service, it must first start the service and then keep exchanging messages over stdin/stdout. **Starting a program is only the first step in this tool chain.** Subsequent programs must start correctly, receive input, return output and exit when the task finishes. A failure anywhere can stop presentation rendering, inspection and delivery.
+<span id="1-why-does-making-a-presentation-start-so-many-programs"></span>
 
-This is the compatibility problem a Windows Agent sandbox must address. Python/Node.js calls that completed in ordinary processes encountered device access failures, named-pipe denial and child-process calls that did not return inside AppContainer. We use these observations to explain the gaps in native AC and Microsoft's MXC, and how FinShield keeps the existing execution code working.
+<span id="2-why-did-finshield-choose-appcontainer"></span>
 
-## 2 Why did FinShield choose AppContainer?
+## 1 Why test child processes and communication?
 
-At this point, you may wonder why we mentioned AppContainer and what it is. AppContainer, or AC, is Windows' native process-isolation mechanism. It combines a process's application identity and capabilities with system access checks to restrict access to files, the registry, networks and other resources. Even if the current user can access a document, a program running inside AC must also satisfy the applicable authorization requirements. [Microsoft's AppContainer permission model](https://learn.microsoft.com/en-us/windows/win32/secauthz/implementing-an-appcontainer)
+When making a presentation, an Agent might use Python or JavaScript to process tables and produce charts, then launch document converters and page renderers to check layout. For a local MCP service, it must start the service and exchange messages through stdin/stdout. These tasks require input delivery, returned output and normal exit as well as program startup. This experiment tests those underlying steps; it did not execute a complete presentation-making task.
 
-**FinShield uses AC as a foundation for Windows protection because it establishes an operating-system-enforced permission boundary while keeping execution local and using existing Windows tools.** AC supports existing desktop programs without starting a separate virtual-machine operating system for each task. We can grant directory read/write access and configure network capabilities according to the task, letting the Agent and its tools work under a restricted identity. For the presentation example, that means authorizing access to source materials and output files while controlling access to other resources. [Microsoft's guidance for legacy applications](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-for-legacy-applications-) · [Resource isolation](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)
+AppContainer (AC) is a Windows process-isolation mechanism. Windows checks access using the process's application identity, capabilities and resource permissions; an object available to the current user may not be available to an AC process. FinShield uses this mechanism on Windows to constrain execution processes while retaining local tools. [AppContainer permissions](https://learn.microsoft.com/en-us/windows/win32/secauthz/implementing-an-appcontainer) · [Legacy application integration](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-for-legacy-applications-) · [Resource isolation](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)
 
-Safety evaluations have already shown strong protective results from FinShield's use of AC and other Windows isolation mechanisms. In camera comparisons involving WorkBuddy, Claude CLI, Codex CLI and DSH, all four programs could previously record video. With FinShield, their capture tools could not connect to the test camera and produced no valid recording. The permission restrictions reached the tool processes that actually accessed the device. [Safety camera comparisons](https://safety.finaios.ai/zh-cn/cases/camera-capture/)
+Runtimes themselves open devices, create pipes and establish local connections, all subject to AC restrictions. Microsoft's [Microsoft eXecution Container (MXC)](https://github.com/microsoft/mxc) wraps several isolation backends in an SDK. We selected its AC backend to compare compatibility with the native AC control and FinShield.
 
-To complete an Agent task, however, the existing tool chain must also work under restricted permissions. Python and Node.js need system resources when starting children, establishing communication and initializing event loops; these operations are also constrained by AC. Microsoft's [Microsoft eXecution Container (MXC)](https://github.com/microsoft/mxc) packages multiple isolation backends behind SDKs to help applications execute programs in restricted environments. Has it already handled these runtime compatibility problems? We first test native AC, then compare it with an MXC version that supports an AC path.
+<span id="6-comparison-from-starting-interpreters-to-completing-execution-chains"></span>
 
-## 3 Start with the simplest child-process calls
+## 2 Experiment conditions and results
 
-Set aside the Agent, model and business task for a moment, and test one basic requirement: **can one program start another, collect its output and confirm that it exits normally?** For example, let Python start another Python that only prints a line, without reading business files or calling external services. We examine synchronous execution, pipe communication, Node children and Python asynchronous children in turn, explaining each failure by the stage it reaches.
+Native AC and MXC results were collected on November 28, 2026; the final FinShield retest completed on November 29.
+
+| Item | Version or configuration |
+| --- | --- |
+| System | Windows 11 23H2 x64, 22631.6199 |
+| Python basic cases / AgentScope | CPython 3.12.10; AgentScope 2.0.12 |
+| Hermes | v0.23.5, installed from its release lockfile; CPython 3.14.7 |
+| Node basic cases / DSH Shell | Node.js 24.22.1, libuv 1.52.1; DSH 0.2.2-rc.5 |
+| DSH Desktop | 0.2.2-rc.5; Electron 44.7.0 / Node 24.21.0 |
+| OpenCode | Windows release files 1.19.6, using that release's runtime |
+| MXC | SDK 1.0.1, appcontainer-dacl backend |
+| FinShield | Public 0.11.72 CLI/runtime, existing shared identity, host networking |
+
+| Cases completing their defined flow | Ordinary process | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
+| --- | --- | --- | --- | --- |
+| Python / Node.js basic cases | 29/29 | 0/29 | 12/29 | 29/29 |
+| Real Agent execution entries | 6/6 | 0/6 | 1/6 | 6/6 |
+
+**The groups did not use equivalent security policies.** They differed in the native group's zero capabilities and directory grants, MXC policy preparation, FinShield's existing shared authorization, directory layout and some dependency installations. The table compares functional completion under these configurations; it cannot independently rank security strength. An entry-initialization failure counts as incomplete and does not mean that the child-process API was reached.
+
+<span id="3-start-with-the-simplest-child-process-calls"></span>
+
+## 3 Four failure types in native AC
+
+The basic cases begin with one printed line: a parent starts a child, collects its output and checks its exit. An ordinary process provides the baseline to rule out script and dependency problems. The same calls then run in restricted environments to locate failures in startup, communication or exit.
 
 ### 3.1 Python starts Python: NUL fails first
 
@@ -171,7 +197,7 @@ The default Windows Proactor loop needs `socket.socketpair()` for its wakeup cha
 
 ### 3.5 These tests come from everyday execution paths in open-source Agents
 
-**These tests were extracted from actual execution code in well-known open-source Agents: AgentScope, Hermes, DSH and OpenCode.** Running commands, starting local MCP services and maintaining background processes are everyday functions. Child creation, standard streams and IPC underpin them:
+These tests were extracted from actual execution code in AgentScope, Hermes, DSH and OpenCode. Running commands, starting local MCP services and maintaining background processes are everyday functions. Child creation, standard streams and IPC underpin them:
 
 | Open-source project | Actual use | Required mechanisms | Source references |
 | --- | --- | --- | --- |
@@ -180,21 +206,33 @@ The default Windows Proactor loop needs `socket.socketpair()` for its wakeup cha
 | DSH | Start the execution Host and run tools through PowerShell | Child creation, standard streams, IPC | [Host lifecycle](https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/apps/desktop/src/host-process.ts#L223-L245), [PowerShell executor](https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/packages/shell/pwsh-local/src/index.ts#L198-L214) |
 | OpenCode | Start local MCP services and exchange protocol messages | Child creation, standard input/output | [MCP transport](https://github.com/anomalyco/opencode/blob/59af60fbf44b6144e1c2e1051e7f8fd576c8d8d9/packages/core/src/mcp/stdio.ts#L100-L113) |
 
-We followed these execution paths to extract the minimal tests above, then separately diagnosed the runtime's NUL access, named pipes and local communication. **Whether these basic calls work directly affects an Agent's ability to execute commands, collect tool results and connect to local services.** Starting Python or Node.js inside AC only begins the execution chain; communication and exit must also work for everyday tasks to continue. Next, we compare Microsoft's MXC to see whether it has resolved these compatibility problems.
+<span id="4-can-microsofts-mxc-run-these-basic-calls"></span>
 
-## 4 Can Microsoft's MXC run these basic calls?
+<span id="41-results-at-a-glance-12-pass-17-do-not"></span>
 
-Native AC exposes the problems. Has Microsoft's own isolated-execution solution already handled them? We execute the basic calls from chapter three through [Microsoft eXecution Container (MXC)](https://github.com/microsoft/mxc), keeping each case's runtime and probe code unchanged, and check child startup, communication and exit.
+<span id="5-how-does-finshield-complete-these-execution-paths"></span>
 
-### 4.1 Results at a glance: 12 pass, 17 do not
+## 4 The same calls under MXC and FinShield
 
-Of the 29 mechanism cases, MXC passes 12 and does not pass 17. The four synchronous Popen stdio configurations, bidirectional stdio, repeated and large output, nested PowerShell, expected errors, timeout and cancellation complete. Multiprocessing, nested cmd execution and Python calling Node do not pass. All 12 Node file-entry cases fail during drive lookup, and both asyncio cases time out.
+MXC completed 12 basic cases: four synchronous Popen standard-stream configurations, bidirectional stdio, multi-part and large output, nested PowerShell calls, and expected-error, timeout and cancellation handling. The 17 incomplete cases involved multiprocessing, nested cmd, Python calling Node, Node file entries and asyncio. The final FinShield retest used the same execution code and completed the defined flows for all 29 basic cases.
 
-Further diagnostics show that pipe and IPC still block after bypassing the Node file entry. Global named pipes return access denied, and the default asynchronous event loop does not finish initialization. We focus below on these unsuccessful paths: what was tested, which errors occurred and where execution stopped.
+<span id="42-python-multiprocessing-and-nested-calls-still-fail"></span>
 
-### 4.2 Python: multiprocessing and nested calls still fail
+<span id="51-python-from-popen-to-multiprocessing-and-nested-calls"></span>
 
-The multiprocessing case starts a worker using `spawn`, sends `ping` over a `Pipe()`, requires the worker to return the same message and confirms normal exit. This tests a common Python worker-communication flow. The collector command below selects that case; its launcher configuration points to the prepared MXC SDK and lab directory:
+### Python multiprocessing and nested calls
+
+The `multiprocessing` case uses `spawn` to create a worker and `Pipe()` to send `ping`, requiring the worker to return the same message and exit. MXC returned `WinError 5`; under FinShield, request/response and exit completed. Related results were:
+
+| Case | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
+| --- | --- | --- | --- |
+| Popen with separate output capture | Failed | Passed | Passed |
+| multiprocessing worker communication | Failed | WinError 5 | Passed |
+| Python → cmd → tool | Failed | Failed | Passed |
+| Python → PowerShell → tool | Failed | Passed | Passed |
+| Python → Node | Failed | Failed | Passed |
+
+Popen success does not resolve compatibility for other calls: multiprocessing requires an additional communication flow, and nested calls pass through another shell or runtime. Use the collector in the public experiment directory to collect individual cases. For example, this MXC multiprocessing command requires `--launcher` to point to a prepared experiment launch configuration:
 
 ```powershell
 python examples/appcontainer-child-processes/run.py `
@@ -203,197 +241,51 @@ python examples/appcontainer-child-processes/run.py `
   --case python.multiprocessing
 ```
 
-The case does not pass. The error in the retained record is:
+<span id="43-named-pipes-nul-opens-but-global-pipes-are-still-denied"></span>
 
-```text
-WinError 5
-```
+<span id="44-node-starts-node-entry-lookup-fails-and-communication-still-blocks-after-bypassing-it"></span>
 
-This means access denied, and the worker-creation and communication flow did not complete. Python starting a tool through cmd and Python calling Node also failed. A successful synchronous Popen establishes that particular path; multiprocessing additionally needs worker communication, while nested execution crosses another Shell or runtime. Compatibility gaps remain in those paths.
+<span id="45-asyncio-starts-python-event-loop-initialization-still-does-not-complete"></span>
 
-### 4.3 Named pipes: NUL opens, but global pipes are still denied
+<span id="52-pipes-the-original-global-names-can-be-created"></span>
 
-We repeat chapter three's direct pipe diagnostic: open NUL, create an anonymous pipe, then create global and LOCAL named pipes with the same parameters. This separates launch-time object access from pipe-namespace restrictions:
+<span id="53-node-file-entry-pipe-and-ipc-all-complete"></span>
 
-| Operation | Native AC control | MXC 1.0.1 |
-| --- | --- | --- |
-| Open NUL | access denied | success |
-| Create anonymous pipe | success | success |
-| Create global named pipe | WinError 5 | WinError 5 |
-| Create LOCAL named pipe | success | success |
+<span id="54-asyncio-enter-the-coroutine-collect-output-and-exit-normally"></span>
 
-Global named pipes still return `WinError 5` under MXC, while LOCAL pipes succeed. This configuration has not removed the access difference between the namespaces, leaving an obstacle for runtime communication that depends on global named pipes. It also explains why passing synchronous Popen does not establish working Node pipe/IPC or Python asynchronous pipes.
+### Pipes, Node and asynchronous initialization
 
-### 4.4 Node starts Node: entry lookup fails, and communication still blocks after bypassing it
+Standalone diagnostics repeated the calls in section 3. They are not additional cases in the 29-case total:
 
-The Node test keeps chapter three's `spawn()` call. We first run through the script-file entry, then use `node -e` to isolate communication. The file entry still fails during loading, with the same recorded error as native AC:
-
-```text
-EPERM: operation not permitted, lstat 'D:\'
-```
-
-To separate entry loading from channel setup, we compare inherited stdio, pipe and IPC again. The evaluated-entry stage summary is:
-
-| Configuration | Before spawn | After spawn returns | MXC 1.0.1 result |
+| Diagnostic | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
 | --- | --- | --- | --- |
-| Inherited stdio | `before_spawn` | `spawn_returned` | pass |
-| Piped stdio | `before_spawn` | no `spawn_returned` | timeout |
-| IPC channel | `before_spawn` | no `spawn_returned` | timeout |
+| Open NUL | Access denied | Succeeded | Succeeded |
+| Create anonymous pipe | Succeeded | Succeeded | Succeeded |
+| Create global named pipe | WinError 5 | WinError 5 | Succeeded |
+| Create LOCAL named pipe | Succeeded | Succeeded | Succeeded |
+| Node evaluation entry, pipe / IPC | Timeout | Timeout | Passed |
+| `asyncio.windows_utils.pipe()` | WinError 5 | WinError 5 | Passed |
 
-**Pipe and IPC calls still do not complete after bypassing entry-file loading.** Inherited stdio passes, showing that the interpreter and child-startup path can work. Adding a communication channel leaves `spawn()` unable to return. Together with global-pipe access denial and the libuv creation/retry behavior discussed in chapter three, these results show that MXC has not completed those communication paths for the tested Node runtime.
-
-### 4.5 asyncio starts Python: event-loop initialization still does not complete
-
-The asynchronous Python cases retain their `asyncio.create_subprocess_exec()` and `communicate()` calls. Direct and Shell execution both time out. We use the empty event loop, socketpair and asynchronous pipe again to distinguish failure stages:
-
-| Diagnostic | MXC 1.0.1 result | Recorded stage or error |
-| --- | --- | --- |
-| Empty event loop | timeout | coroutine not entered |
-| `socket.socketpair()` | timeout | blocked at `accept()` in `_fallback_socketpair()` |
-| `asyncio.windows_utils.pipe()` | fail | WinError 5 |
-
-This matches the key native AC observations: local communication required by the event loop does not complete, leaving the coroutine's child-process code unable to run; the direct asynchronous-pipe diagnostic separately encounters access denial. The main experiment allows outbound traffic and denies inbound traffic. To investigate loopback communication further, we explicitly request inbound and host-loopback access through MXC. Before starting the program, the SDK returns:
-
-```text
-network.ingress.hostLoopback='allow' is not supported by this version of Windows; host-loopback ingress requires native ProcessContainer support
-```
-
-The error says the requested loopback configuration is unavailable for this operating-system/backend combination. AgentScope's command and local MCP entries, which depend on asyncio, also time out before their tool methods begin. Hermes's long-lived Python stdio case passes. Their initialization and communication paths differ, and so do their results.
-
-**In this AC comparison, MXC does not pass 17 of the 29 mechanism cases.** Failures involve Python multiprocessing and nested calls, Node entry loading and pipe/IPC communication, and Python's default asynchronous event loop. These mechanisms support Agent command execution and local-tool connections; a blocked required path can prevent a task from continuing. Next, we examine FinShield's compatibility results using the same cases.
-
-## 5 How does FinShield complete these execution paths?
-
-We next run the same tests inside FinShield. The final campaign uses public version 0.11.72, with Python, Node.js and the Agents retaining their original execution code. **All 29 mechanism cases and all six real Agent execution entries pass.** The previously unsuccessful multiprocessing, nested execution, Node file-entry, pipe/IPC and asyncio cases complete their expected flows. We follow the preceding chapters' problems to examine those results.
-
-### 5.1 Python: from Popen to multiprocessing and nested calls
-
-First, repeat the simplest Popen call. It still uses `DEVNULL` for input and two `PIPE` values to capture stdout/stderr, then waits for the child to exit:
-
-```python
-import subprocess
-import sys
-
-p = subprocess.Popen(
-    [sys.executable, "-c", "import sys; print('AC_PROBE_OK'); print('AC_PROBE_STDERR', file=sys.stderr)"],
-    stdin=subprocess.DEVNULL,
-    stdout=subprocess.PIPE,
-    stderr=subprocess.PIPE,
-    text=True,
-)
-stdout, stderr = p.communicate(timeout=8)
-assert p.returncode == 0
-assert "AC_PROBE_OK" in stdout and "AC_PROBE_STDERR" in stderr
-```
-
-The Popen probe returns the expected output under FinShield, with exit code 0. With identity events omitted, the result organized by output stream is:
-
-```text
-stdout: AC_PROBE_OK
-stderr: AC_PROBE_STDERR
-returncode: 0
-```
-
-The rerun also covers the previously unsuccessful workers and nested execution. Multiprocessing completes the `ping` exchange and exits normally. Python starting tools through cmd and PowerShell, and Python calling Node, also produce the expected results:
-
-| Case | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
-| --- | --- | --- | --- |
-| Popen, separate output capture | fail | pass | pass |
-| Multiprocessing worker communication | fail | WinError 5 | pass |
-| Python → cmd → tool | fail | fail | pass |
-| Python → PowerShell → tool | fail | pass | pass |
-| Python → Node | fail | fail | pass |
-
-### 5.2 Pipes: the original global names can be created
-
-We then run chapter three's direct pipe diagnostic, retaining the program's `CreateNamedPipe()` calls with global and LOCAL names. NUL and anonymous pipes are checked as well:
-
-| Operation | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
-| --- | --- | --- | --- |
-| Open NUL | access denied | success | success |
-| Create anonymous pipe | success | success | success |
-| Create global named pipe | WinError 5 | WinError 5 | success |
-| Create LOCAL named pipe | success | success | success |
-
-The global named pipe no longer returns access denied. **The application keeps its original call and name, and the communication object is created successfully.** An independent diagnostic also confirms that `asyncio.windows_utils.pipe()` completes, providing a working pipe path for subsequent asynchronous children. These direct diagnostics are recorded separately and do not add to the 29 mechanism cases.
-
-### 5.3 Node: file entry, pipe and IPC all complete
-
-The Node rerun starts through the normal file entry, without substituting evaluation for the mechanism cases. All 12 cases previously stopped by drive-metadata lookup pass, covering `spawn`, `exec`, `execFile`, `fork`, bidirectional communication, repeated and large output, Python calls and expected error handling. The core probe calls are below; `collect()` captures output, handles exit and checks timeouts:
-
-```javascript
-const result = await collect(
-  spawn(process.execPath, leafArgs(), {
-    stdio: ['ignore', 'pipe', 'pipe'],
-  }),
-);
-check(result.stdout.includes('AC_PROBE_OK'), 'Missing output');
-
-const ipcResult = await collect(
-  fork(file, ['--child', 'ipc'], { silent: true }),
-  { ipc: true },
-);
-check(ipcResult.message?.reply === 'ping', 'Missing IPC reply');
-```
-
-The pipe case requires output, while the IPC case requires a reply to `ping`; both must also confirm normal child exit. The final report contains the following result events, with the fixed probe identifier omitted:
+FinShield's Node basic cases ran through normal file entries. All 12 passed, covering `spawn`, `exec`, `execFile`, `fork`, bidirectional communication, multi-part and large output, calling Python and expected-error handling. The pipe case received the expected output, the IPC case received a `ping` reply, and process exit was checked afterward. These final-report event excerpts omit fixed probe identifiers:
 
 ```json
 {"event":"result","case":"spawn-pipe","status":"pass","details":{"stdio":"pipe","output_asserted":true}}
 {"event":"result","case":"fork-ipc","status":"pass","details":{}}
 ```
 
-Separately collected evaluation-entry diagnostics also pass for pipe and IPC. Where `spawn()` previously did not return, communication, result validation and exit now complete:
-
-| Execution path | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
-| --- | --- | --- | --- |
-| Node file-entry mechanism cases | drive-lookup failure | drive-lookup failure | 12 pass |
-| Evaluated entry, pipe communication | timeout | timeout | pass |
-| Evaluated entry, IPC round trip | timeout | timeout | pass |
-
-### 5.4 asyncio: enter the coroutine, collect output and exit normally
-
-The asynchronous rerun retains the default event loop and original child-process API. Its core call is:
-
-```python
-import asyncio
-import subprocess
-
-async def main():
-    p = await asyncio.create_subprocess_exec(
-        python_exe, probe_file, "--child", "echo",
-        stdin=subprocess.DEVNULL,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-    )
-    stdout, stderr = await asyncio.wait_for(p.communicate(), timeout=8)
-    assert p.returncode == 0
-    assert b"AC_PROBE_OK" in stdout
-    assert b"AC_PROBE_STDERR" in stderr
-
-asyncio.run(main())
-```
-
-This time, execution enters the coroutine, starts the child, collects stdout/stderr and exits with code 0. The final report's results, organized by output stream, are:
+The MXC and native AC empty-event-loop and `socket.socketpair()` diagnostics timed out in `_fallback_socketpair()` at `accept()`. The main MXC experiment allowed outbound networking and denied inbound traffic. A further explicit request for ingress and host loopback returned this SDK error before program startup:
 
 ```text
-stdout: AC_PROBE_OK
-stderr: AC_PROBE_STDERR
-returncode: 0
-case: asyncio-exec
-status: pass
+network.ingress.hostLoopback='allow' is not supported by this version of Windows; host-loopback ingress requires native ProcessContainer support
 ```
 
-Asynchronous Shell execution also passes. Both mechanism cases that previously stalled during event-loop initialization now complete child execution and output validation. The rerun uses default execution code, without an IPv6 substitution to obtain passes.
+The requested loopback configuration was unavailable for that system/backend combination. FinShield's two asyncio basic cases used the default event loop and original execution code to start children, check stdout/stderr and exit normally, without an IPv6 substitution to obtain a pass.
 
-| Case | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
-| --- | --- | --- | --- |
-| asyncio direct execution | timeout | timeout | pass |
-| asyncio Shell execution | timeout | timeout | pass |
+<span id="55-real-agent-entries-released-code-completes-its-execution-flows"></span>
 
-### 5.5 Real Agent entries: released code completes its execution flows
+## 5 Six real Agent execution entries
 
-After the basic calls, we examine the execution entries actually used by Agents. For example, the AgentScope test still calls the released `LocalBackend.exec_shell`, which performs asyncio child creation and output capture:
+After the basic tests, we called Agent execution code from released packages directly. For AgentScope, `LocalBackend.exec_shell` creates the asyncio child and captures its output:
 
 ```python
 backend = LocalBackend(workdir=workspace)
@@ -406,30 +298,17 @@ assert result.exit_code == 0
 assert b"AC_PROBE_OK" in result.stdout
 ```
 
-The call returns the expected output with exit code 0. Results for all six real execution entries are:
-
 | Real execution entry | MXC 1.0.1 | FinShield 0.11.72 |
 | --- | --- | --- |
-| AgentScope command | timeout before method | pass |
-| AgentScope local MCP | timeout before method | pass |
-| Hermes long-lived process | pass | pass |
-| DSH Desktop Host | drive-metadata failure | pass |
-| DSH PowerShell | drive-metadata failure | pass |
-| OpenCode local MCP | drive-metadata failure | pass |
+| AgentScope command execution | Timeout before method | Passed |
+| AgentScope local MCP | Timeout before method | Passed |
+| Hermes long-lived process | Passed | Passed |
+| DSH Desktop Host | Drive-metadata failure | Passed |
+| DSH PowerShell | Drive-metadata failure | Passed |
+| OpenCode local MCP | Drive-metadata failure | Passed |
 
-These six entries cover command execution, local MCP connections, long-lived process communication, and Host startup/shutdown. In the rerun they complete their respective output-capture, protocol-initialization, request/response and shutdown flows, without the earlier initialization timeouts or entry-loading failures. Identity observations across the 29 mechanism cases and six execution entries also match AC expectations. **The original execution code completes its expected flows, and the observed processes retain their AC identity.**
+These tests do not involve a model. MCP uses a synthetic local service, covering connection, initialization, tool discovery and applicable shutdown, without executing tool calls. The DSH Host test extracts the released `DesktopHostProcess` declaration to run a real Host; the parent test entry also runs inside the tested boundary. The tests verify those execution entries, not the full desktop interface or business tasks.
 
-## 6 Comparison: from starting interpreters to completing execution chains
+Process-identity observations for FinShield's 29 basic cases and six execution entries all matched the expected AC identity. Under the recorded configuration, original execution code completed startup, communication, output collection and exit. This shows the tested tool chain working while retaining its AC identity. Correct enforcement on specific resources needs separate verification; AC identity alone does not establish every protection effect.
 
-Combining the basic calls and real Agent entries gives the following results. Ordinary processes provide a baseline confirming that the tests complete without AC restrictions:
-
-| Cases completing their expected flow | Ordinary | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
-| --- | --- | --- | --- | --- |
-| Python/Node.js mechanisms | 29/29 | 0/29 | 12/29 | 29/29 |
-| Real Agent execution entries | 6/6 | 0/6 | 1/6 | 6/6 |
-
-The native AC control encounters blockers during device access, entry loading and initialization. MXC completes some synchronous calls, but leaves unsuccessful paths in multiprocessing, nested execution, Node communication and the default asynchronous event loop. FinShield completes all 29 mechanism cases and six real execution entries, with identity observations in all 35 matching AC expectations. **The completed flows extend from starting programs through communication, result collection and exit.**
-
-For every case result, environment details, source references and collection scope, see the [AppContainer child-process experiment record](../reference/appcontainer-child-process-experiments.md). Scripts are in the [public experiment directory](https://github.com/finogeeks/finsafe/tree/main/examples/appcontainer-child-processes).
-
-In this comparison, FinShield carries the existing execution code through its expected flows while the observed processes retain their AC identity. Retaining that identity means tools remain subject to permission checks when accessing files, devices and other programs as they perform tasks. Safety evaluations cover camera and microphone capture, screenshots and screen recording, desktop interference, process operations, system-setting changes, and reading, modifying or deleting protected data, demonstrating FinShield's protective effects in these scenarios. [Safety evaluation results](https://safety.finaios.ai/)
+See the [AppContainer child-process experiment record](../reference/appcontainer-child-process-experiments.md) for full results, environment differences, partial authorization updates and untested scope, and the [public experiment directory](https://github.com/finogeeks/finsafe/tree/main/examples/appcontainer-child-processes) for code. Independent device-protection records are available in the [Safety camera comparison](https://safety.finaios.ai/zh-cn/cases/camera-capture/) and [other scenario results](https://safety.finaios.ai/).
