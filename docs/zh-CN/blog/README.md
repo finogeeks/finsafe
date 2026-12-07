@@ -8,7 +8,7 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-阅读 Agent 执行实测，以及防护边界的解释。插件、worktree、内置沙箱、PII、文件与网站文章使用公开资料、合成示例及已有记录，没有新增产品试验。
+阅读 Agent 执行实测，以及防护边界的解释。审批、凭据、任务阶段、插件、worktree、内置沙箱、PII、文件与网站文章使用公开资料、合成示例及已有记录，没有新增产品试验。
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
@@ -16,6 +16,20 @@ aside: false
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/msys-git-bash-compatibility.html">
   <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>FinShield如何让GitBash在Windows沙箱中正常工作</h3><p>从Bash初始化、管道与命令组合，到WorkBuddy内核CodeBuddy和Hermes的实际执行入口，对照原生AC、MXC与FinShield的结果。</p><span class="blog-read">阅读全文</span></div>
+</a>
+</div>
+
+## 审批、凭据与任务阶段权限
+
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/script-approval.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>批准一个脚本时，究竟批准了什么？</h3><p>区分业务授权、准备授权、工具确认与内容审批，把提示对应到操作，保留“允许一次”的证据限制。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-credential-custody.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 的凭据应该放在哪里？</h3><p>比较文件、环境变量、凭据存储、短期访问及参考代理注入，说明保管人、服务权限和残留风险。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/task-stage-network-permissions.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>依赖准备和任务执行，需要相同的网络权限吗？</h3><p>比较各阶段实际需求与受支持激活点，把旧 Host、子进程、连接及远端工作与已保存设置分开。</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 

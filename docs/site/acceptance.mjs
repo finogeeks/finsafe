@@ -17,7 +17,9 @@ const agents = ['workbuddy', 'dsh', 'codex', 'claude', 'opencode', 'hermes', 'ki
 const boundaryArticles = ['pii-detection-and-delivery', 'file-permissions-and-content-inspection',
   'website-restrictions-and-disclosure']
 const executionArticles = ['plugin-operation-coverage', 'worktree-protection-boundaries', 'built-in-sandbox-boundaries']
-const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles, ...executionArticles]
+const authorizationArticles = ['script-approval', 'agent-credential-custody', 'task-stage-network-permissions']
+const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
+  ...executionArticles, ...authorizationArticles]
 
 function sidebarStructure(html) {
   const sidebar = /<aside\b[^>]*>[\s\S]*?<\/aside>/.exec(html)?.[0] ?? ''
@@ -66,8 +68,8 @@ for (const locale of locales) {
   const blogIndex = await read(`${locale}/blog/index.html`)
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
     ['index', ...blogArticles].map((slug) => `${locale}/blog/${slug}.html`).sort(),
-    'Keep the approved compatibility, execution and data-boundary articles and blog index in each language')
-  for (const slug of [...boundaryArticles, ...executionArticles]) {
+    'Keep the approved compatibility, execution, data-boundary and authorization articles and blog index in each language')
+  for (const slug of [...boundaryArticles, ...executionArticles, ...authorizationArticles]) {
     const route = `${locale}/blog/${slug}.html`
     const article = await read(route)
     const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
@@ -84,9 +86,20 @@ for (const locale of locales) {
       'Boundary articles must distinguish analysis from new measurements')
     assert.ok(metadata[route].description.includes(locale === 'en' ? 'Public-source analysis' : '公开源码分析'),
       'Discovery summaries must preserve the analysis status')
-    if (boundaryArticles.includes(slug)) {
+    if (boundaryArticles.includes(slug) || authorizationArticles.includes(slug)) {
       for (const verdict of ['indeterminate', 'unresolved']) {
         assert.ok(main.includes(verdict), 'Preserve the corrected D03/D09 evidence limits')
+      }
+    }
+    if (authorizationArticles.includes(slug)) {
+      assert.ok(main.includes('class="documentation-diagram"'), 'Authorization articles must retain their conceptual diagrams')
+      assert.ok(main.includes(locale === 'en' ? 'Hypothetical example' : '假设示例'),
+        'Keep synthetic illustrations distinct from observed results')
+      for (const guide of ['protection/configuration', 'protection/lifecycle', 'enterprise/governance']) {
+        assert.ok(main.includes(`../${guide}.html`), 'Link canonical activation, lifecycle and governance procedures')
+      }
+      for (const related of authorizationArticles.filter((entry) => entry !== slug)) {
+        assert.ok(main.includes(`${related}.html`), 'Keep the three related authorization questions connected')
       }
     }
     if (executionArticles.includes(slug)) {

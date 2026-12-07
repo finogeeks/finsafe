@@ -68,6 +68,9 @@ function sections(language: 'en' | 'zh-CN') {
       item('PII hits and delivery', 'PII 命中与实际交付', 'blog/pii-detection-and-delivery'),
       item('Files and content inspection', '文件权限与内容检查', 'blog/file-permissions-and-content-inspection'),
       item('Website restrictions and disclosure', '网站限制与信息泄露', 'blog/website-restrictions-and-disclosure'),
+      item('Script approval', '脚本审批的范围', 'blog/script-approval'),
+      item('Agent credential custody', 'Agent 凭据保管', 'blog/agent-credential-custody'),
+      item('Task-stage network permissions', '任务阶段网络权限', 'blog/task-stage-network-permissions'),
     ] },
     { ...item('Enterprise', '企业方案', 'enterprise/'),
       activeMatch: `^${prefix}enterprise/`, items: [
