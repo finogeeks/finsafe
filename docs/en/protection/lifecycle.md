@@ -78,6 +78,24 @@ These guides establish no common local-session TTL or automatic workspace garbag
 
 The public records do not establish every parallel-task combination, cross-session dependency isolation or managed tenant boundary. Test the particular shared resource with disposable data before relying on isolation between tasks.
 
+## Git worktrees share repository metadata {#worktree-metadata}
+
+Separate worktree directories do not establish an isolation boundary. Git's [worktree manual](https://git-scm.com/docs/git-worktree#_details) explains that a linked checkout's `.git` file points to its administrative directory; `commondir` leads to the shared repository. `HEAD` and the index are per-worktree, while objects and most refs are shared. Repository configuration is shared by default; `extensions.worktreeConfig` permits additional worktree-specific settings. The [repository layout](https://git-scm.com/docs/gitrepository-layout) also identifies common hooks and object storage.
+
+```mermaid
+flowchart LR
+    A[Worktree A: files and .git pointer] --> PA[Administrative directory A: HEAD and index]
+    B[Worktree B: files and .git pointer] --> PB[Administrative directory B: HEAD and index]
+    PA --> C[Common repository: objects, shared refs, config and hooks]
+    PB --> C
+```
+
+For a task with access to the common repository, an allowed Git operation can affect shared refs or configuration even when another checkout's ordinary files are outside its writable workspace. This is a consequence of Git's layout, not an observed FinShield escape. File rules must account for the resolved metadata paths as well as each checkout; restricting the common directory can also prevent legitimate Git operations. Per-worktree configuration and `git worktree lock` do not create OS access controls.
+
+The reviewed [AppContainer, Git Bash and platform records](../reference/execution-boundaries-2026-12-07.md#worktree-evidence) contain no paired harmless worktree-metadata trial under FinShield. They support their named process/file results only. Cross-worktree metadata isolation is **unverified** on Windows, macOS and Linux, including shared-identity plugin defaults; no new worktree demonstration or product trial was run for this review.
+
+To support a future isolation claim, a separate authorized run needs a disposable repository, two worktrees, resolved Git/common directories, the actual process identity and effective policy, and harmless shared-ref/config fixtures. It must show both allowed Git work and the expected rejected metadata operation, with host-side checks and retained failures. Separate clones remove this linked-worktree metadata arrangement, but do not themselves isolate credentials, services or OS permissions.
+
 ## Stop, disable, revoke, delete and uninstall
 
 | Action | What it changes | What can remain / subsequent launch |

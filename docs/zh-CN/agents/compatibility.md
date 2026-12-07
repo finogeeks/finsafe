@@ -62,6 +62,8 @@ Windows 使用 AppContainer；macOS 使用 Seatbelt；Linux 依赖 bubblewrap、
 
 ## 证据与更新
 
+[12 月 7 日文档审阅](../reference/execution-boundaries-2026-12-07.md)区分原生文件、Shell、子进程及 MCP 效果、worktree 共享元数据和生效缺口；核对公开 0.11.87 接入源码，没有重跑矩阵中的旧入口。功能计数和组件成功状态仍与有用任务完成、性能分开。
+
 [验证与性能证据索引](../reference/verification.md)记录测试日期、环境、范围及剩余的原生 Linux／其他 Agent 缺口。升级后按[自检指南](../protection/verify.md)独立核对允许与拒绝操作结果。
 
 - [Codex 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/codex/evaluation.json)。

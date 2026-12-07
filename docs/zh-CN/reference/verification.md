@@ -4,6 +4,8 @@
 
 每条结果只适用于列出的版本、环境和场景。通过本索引查找公开证据、理解结论范围，并确认缺少哪些验证。未测试的组合仍为未验证。
 
+本次 [12 月 7 日工具边界审阅](execution-boundaries-2026-12-07.md)盘点 #104／#106／#107／#110／#111 与已有实验，没有新增产品测试；将原生文件／Shell／MCP 边界、worktree 元数据、新旧进程生效及指标缺口链接到规范说明。公开 v0.11.87 源码审阅不会把旧二进制测量提升为当前版本验收。
+
 [12 月 7 日 PII 交付与审批报告](pii-delivery-2026-12-07.md)在核对公开 v0.11.87 后扩展本索引，新增已安装 Windows 0.11.87 演示试次和公开源码分析，保留未完成界面尝试及未验证的真实 Agent／HTTPS／留存范围。本次扩展没有重跑旧平台记录。
 
 本清单于 2026 年 12 月 3 日（Asia/Shanghai）核对，并于 2026 年 12 月 4 日补充公开文件访问与自有接收端 `run` 步骤。该次 12 月 3–4 日盘点观察到的最新公开版本为 [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85)。Windows 记录包含已安装 0.11.84 文件／Agent／性能测试，以及独立的 0.11.85 Inspector 演示测试。macOS 页面区分 #110 个人 CLI 测量与同一归档复用 0.11.48 二进制上后续的 Codex 完整 Agent 与性能记录，以及同日 wrapper YAML `--version` 套件和 12 月 4 日 shell 步骤重跑。Linux 页面记录 Docker Desktop linuxkit 上公开 **0.11.48 x64** 个人 CLI（无 Landlock 时未声明读取成功；随后 overlay-tmpfs 通过；12 月 4 日先出现 cgroup EBUSY，再在委派 slice 上重跑），以及另用 unix CLI **0.9.105** aarch64 的 Landlock ABI 8。发行包标签和实际平台二进制版本分别记录，某一入口的结果不能代表其他入口验收。
@@ -175,7 +177,7 @@
 
 本次核对覆盖双语规范文档、[历史版本](history.md)、公开 AppContainer／Git Bash 实验报告及带日期平台记录。每项测量明确工作负载、主机、版本、计时范围及重复次数。功能报告与这些测量分开保留。
 
-| 平台 | 当前已安装版本性能证据 | 限制 |
+| 平台 | 已记录二进制／性能负载 | 限制 |
 | --- | --- | --- |
 | Windows | 已安装 0.11.84、明确的启动／文件任务 | 每组各测十次：普通中位数 0.167455 秒，受保护 0.576099 秒。既有 256 KiB 输出检查、单次 Bash 耗时和 Arena 分数仍是功能／安全证据，不与本基准混用 |
 | macOS | 可执行 0.11.48、明确的启动／文件任务 | 各测十次：普通中位数 0.016533 秒，受保护 0.040028 秒。#110 超时与资源探测是控制检查，不是本基准 |
@@ -185,10 +187,15 @@
 
 带日期记录保留各样本集的汇总与方法，本清单不作跨平台性能结论。
 
+这些是启动与文件任务合并的墙钟时间，主机和策略范围见[指标审阅](execution-boundaries-2026-12-07.md#metric-scope)。独立启动、纯文件 I/O、持续工具吞吐、固定正常任务完成率和量化操作者投入均未建立。指定有用 Agent 任务与定性设置失败不计入性能分母。
+
 ## 待补验证
 
 | 操作方案或声明 | 最少还需哪些证据 | 跟踪 |
 | --- | --- | --- |
+| 指定任务之外的原生文件与 MCP 工具覆盖 | 将实际 I/O／工具效果归属到受保护进程及策略，初始化／发现本身不够 | [工具覆盖审阅](execution-boundaries-2026-12-07.md#tool-coverage)；保留 Windows Codex 工具前失败与 Linux 未运行任务 |
+| 跨 worktree 元数据隔离 | 一次性仓库中成对的无害公共 ref／配置检查及正常 Git 工作，记录解析后的元数据路径和独立效果 | [Worktree 机制与未验证状态](../protection/lifecycle.md#worktree-metadata)；本次审阅没有新增演示 |
+| 新旧进程与连接的策略变更 | 生效时间实测及按入口的新旧 Host、子进程和连接对照；PII 刷新契约与观察分开 | [生效范围](../protection/configuration.md#activation-scope)；没有通用热更新／撤权结果 |
 | 被测入口之外的 Windows Agent 兼容性 | 已安装 0.11.84 的文件与性能测试已有结果；被测受保护 Codex 任务在工具执行前因鉴权失败。其他入口／版本需有各自结果 | [Windows 实测记录](windows-verification-2026-12-03.md)；平台执行验收通过 PR 交接跟踪 |
 | 被测 Codex 之外的 macOS Agent | Hermes 仍未登录；Claude 未登录；`finsafe codex` privacy-guard TLS 失败 | [macOS 记录](macos-verification-2026-12-03.md)；[#110](https://github.com/finogeeks/finsafe/issues/110) |
 | Linux 原生 Landlock 主机与 Agent CLI | 公开 0.11.48 x64 在 amd64 linuxkit 上仍无 Landlock。本机 aarch64 **0.9.105** 仅记录 ABI 8 与 `--version` | [Linux 记录](linux-verification-2026-12-03.md)；[#110](https://github.com/finogeeks/finsafe/issues/110) |

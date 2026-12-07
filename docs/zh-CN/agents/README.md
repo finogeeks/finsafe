@@ -85,11 +85,16 @@ Linux 有自己的 bubblewrap／内核前提，不采用上面的 macOS Seatbelt
 
 | 工具或依赖 | 需要确认的边界 |
 | --- | --- |
+| 原生文件读取／搜索／编辑工具 | 找到实际打开文件的进程。进程内工具直接使用该进程权限，无需启动 Shell。Shell 包装不会拦截普通 UI、IDE 或外部服务端执行的文件操作 |
 | Shell、Python／Node、构建工具、Git Bash | 检查实际可执行文件与子进程、运行库、工作／缓存路径和文件结果。Shell 初始化失败是兼容性失败，不是文件拒绝成功 |
 | IDE 扩展或 Desktop Main | 属于独立进程／形态；CLI 接入不会把已有 IDE 或 UI 移入沙箱 |
 | 浏览器自动化 | 确认是边界内新启动的浏览器子进程，还是控制已有外部浏览器。控制连接成功不证明该浏览器的权限范围 |
 | stdio MCP | 检查服务端可执行文件／启动器与子进程，不能只看工具发现。历史 [Windows MCP 记录](../reference/appcontainer-child-process-experiments.md)没有执行 MCP 工具调用 |
 | 已有 HTTP MCP、远程构建服务、daemon | 服务有自己的身份、文件和网络权限。本地限制不证明服务端授权或隔离 |
+
+Windows DSH/OpenCode 的公开接入保护执行 Host；这不等于逐项验收了所有 Agent 版本的原生文件工具。[macOS Codex 记录](../reference/macos-verification-2026-12-03.md#通过-run-完成的-agent-文件与-host-network-检查)包含同一选定 `run` 策略下的 Shell 与文件修改效果。[Windows Codex 尝试](../reference/windows-verification-2026-12-03.md#真实-agent-尝试)在文件工具前失败，不能提供原生文件工具验收。本次盘点中的 Linux Agent 模型任务与 MCP 工具调用效果仍未验证。源码版本和覆盖缺口见 [12 月 7 日执行边界审阅](../reference/execution-boundaries-2026-12-07.md)。
+
+边界内启动的子进程仍需归属到实际身份和有效策略。向已有浏览器、MCP 服务端或构建 daemon 发请求，不会让该服务按调用方限制重新启动。服务可能用自己的权限写文件或调用远端 API，因此连接权限、服务端授权与有用任务完成需有各自证据。
 
 ## 检查一次任务并处理失败
 
