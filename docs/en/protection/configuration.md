@@ -73,6 +73,20 @@ On this public x64 guest, Landlock/seccomp stayed unavailable and `self-confine`
 
 Windows preparation checks in the [CLI reference](../reference/cli-configuration.md#identify-the-command-version-and-configuration-target) compare preparation with the selected Effective file. Read `result` and `differences`: `same` is the matching result; exit code 0 alone is insufficient. This does not identify what an older running process loaded. No common cross-platform command is documented here for querying a running Agent's policy version.
 
+## Existing processes, new processes and connections {#activation-scope}
+
+Use the activation workflow above for the setting you changed. Restart means the execution Host/server or selected CLI process, not only its UI or chat. This table separates the delivered contract from the observations already published; the [December 7 review](../reference/execution-boundaries-2026-12-07.md#activation-evidence) adds no activation experiment.
+
+| Change / supported entry | Existing work | When the new setting is selected | Evidence status |
+| --- | --- | --- | --- |
+| macOS wrapper YAML selected by `--policy` | The recorded old `run` still wrote the target after the file was saved | New `run` / `self-confine` compiles a policy; compare the recorded digest and actual effects | Executable 0.11.48: macOS `run`, separate new `self-confine` and Codex host-network `run` recorded above |
+| Linux wrapper YAML selected by `--policy` | The recorded old `run` still wrote the target | New `run` builds its mount/policy boundary | Public x64 0.11.48 on Docker linuxkit only; `self-confine` failed closed; no Linux Agent activation acceptance |
+| Windows Console / plugin setup and supported file/launch changes | Saving or generating a file does not identify what an old Host loaded; no general immediate-revocation result | Complete required materialization/preparation/authorization, then exit/reopen or restart the protected server as the selected guide requires | Published workflow, not a new 0.11.87 old/new-process trial. No arbitrary plugin YAML editor is established |
+| Windows external-PII content settings | The walkthrough says requests already processing retain their settings | After materialization, `app tls-inspector --refresh` applies content settings to subsequent requests in a running Inspector; if stopped, use the next normal protected launch after required authorization | [Public script and contract](https://github.com/finogeeks/finsafe/blob/530f8c4bcec2894c146a04086527a2b80b027bb9/pii-plugins/examples/redactor/README.md#what-the-script-applies), not measured refresh latency or a product test |
+| Destination permissions, TLS authorization, existing sockets or remote jobs | Content refresh is not evidence that an established connection closes or an accepted remote job stops | Use the selected entry's permission/authorization workflow; reconnect/relaunch as required by that entry | Existing versus new TCP, keep-alive, WebSocket and HTTP MCP connections were not compared in the reviewed records; immediate revocation and exact activation delay remain unverified |
+
+A child started by an old long-lived Host is not equivalent to a fresh protected Host launched with the changed configuration. The reviewed records do not establish that such a child loads newly saved policy. Similarly, a new UI connection can reach an old server. Inspector's documented *subsequent request* rule does not by itself establish behavior for every protocol over an existing socket. Do not infer hot replacement of OS confinement, network reauthorization or a bounded propagation time from a successful save/refresh message. Managed/SaaS distribution and running-worker activation remain deployment-specific and unverified here.
+
 ## Which approval am I giving?
 
 FinShield authorization and the Agent's own confirmation are separate decisions. A configured sandbox does not automatically disable confirmations in the Agent.

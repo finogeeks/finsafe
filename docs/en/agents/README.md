@@ -85,11 +85,16 @@ Linux uses its own bubblewrap/kernel prerequisites rather than this macOS Seatbe
 
 | Tool or dependency | Boundary to verify |
 | --- | --- |
+| Native file read/search/edit tool | Locate the process that opens the file. An in-process tool uses that process's permissions without starting a shell. A shell wrapper does not intercept file operations performed by an ordinary UI, IDE or external server |
 | Shell, Python/Node, build tools, Git Bash | Check the actual executable and children, runtime libraries, work/cache paths and resulting file effects. A shell failing to initialize is a compatibility failure, not a successful file denial |
 | IDE extension or Desktop Main | Separate process/form; a CLI integration does not move an existing IDE or UI into the sandbox |
 | Browser automation | Identify whether a new browser child runs within the boundary or the tool controls an existing external browser. A successful control connection alone says nothing about that browser's permissions |
 | MCP over stdio | Inspect the server executable/launcher and child process, not only tool discovery. The historical [Windows MCP records](../reference/appcontainer-child-process-experiments.md) did not perform MCP tool calls |
 | Existing HTTP MCP, remote build service, daemon | The service has its own identity, filesystem and network access. Local restrictions do not prove service-side authorization or containment |
+
+For Windows DSH/OpenCode, the published integration protects the execution Host; it does not independently certify every native file tool in every Agent version. The [macOS Codex record](../reference/macos-verification-2026-12-03.md#complete-agent-file-and-host-network-checks-through-run) contains shell and file-change effects under one selected `run` policy. The [Windows Codex attempt](../reference/windows-verification-2026-12-03.md#actual-agent-attempts) failed before file tools, so it supplies no native-file acceptance. Linux Agent model tasks and MCP tool-call effects remain unverified in the reviewed inventory. See the [December 7 boundary review](../reference/execution-boundaries-2026-12-07.md) for source versions and the remaining coverage gaps.
+
+Children launched inside a boundary must be attributed to their actual identity and effective policy. A request to an already running browser, MCP server or build daemon does not relaunch that service under the caller's confinement. The service may write files or call remote APIs with its own permissions. Connection permission, service-side authorization and useful task completion therefore need separate evidence.
 
 ## Check a task and recover from a failure
 

@@ -62,6 +62,8 @@ Windows uses AppContainer, macOS uses Seatbelt, and Linux depends on host capabi
 
 ## Evidence and updates
 
+The [December 7 documentation review](../reference/execution-boundaries-2026-12-07.md) separates native file, Shell, descendant and MCP effects, shared worktree metadata and activation gaps. It reviews public 0.11.87 integration sources without rerunning the older matrix entries. Functional counts and successful component status remain distinct from useful-task completion and performance.
+
 The [verification and performance evidence index](../reference/verification.md) records dated environments, tested scope and remaining native-Linux / other-Agent gaps. Follow the [self-check guide](../protection/verify.md) for independent allowed/denied results after an upgrade.
 
 - [Codex wrapping implementation](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md) and [evaluation version profile](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/codex/evaluation.json).
