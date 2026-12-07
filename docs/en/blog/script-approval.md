@@ -43,7 +43,7 @@ This is a conceptual relationship map, not a required prompt order or captured e
 
 The [December 7 approval record](../reference/pii-delivery-2026-12-07.md#trials), produced for [#126](https://github.com/finogeeks/finsafe/issues/126), used Windows 11 Pro x64, installed **0.11.87**, `finsafe demo inspector`, built-in PII detection and a loopback mock model. There was **no Agent or external model** and no installed-policy change. The EXE was not byte-compared with an extracted release installer.
 
-In D08, the captured native prompt showed application `交互演示`, destination `127.0.0.1:55405`, an ID category, one-send scope and a countdown. Pending events had no received event; after **Allow once**, the demo reported receipt of the original synthetic text and `allowed`. The captured view did not expose the exact message/body/model. The ledger supplies those parameters, but does not prove that the decision was bound to arbitrary modified parameters. A later D09 prompt is consistent with a one-request choice; it is not a replay-protection test.
+In D08, the captured native prompt showed application `智安演示`, destination `127.0.0.1:55405`, an ID category, one-send scope and a countdown. Pending events had no received event; after **Allow once**, the demo reported receipt of the original synthetic text and `allowed`. The captured view did not expose the exact message/body/model. The ledger supplies those parameters, but does not prove that the decision was bound to arbitrary modified parameters. A later D09 prompt is consistent with a one-request choice; it is not a replay-protection test.
 
 | Record or question | Supported conclusion |
 | --- | --- |
