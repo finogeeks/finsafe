@@ -20,6 +20,8 @@ CLI 参数以所安装版本的 `finsafe help` 为准，文档版本范围见[�
 
 ## 子进程兼容实验
 
+[12 月 7 日 PII 交付与审批报告](pii-delivery-2026-12-07.md)结合公开代码契约与本机演示观察，区分已完成组件试次和真实 Agent、HTTPS、工具结果、留存的证据缺口。
+
 防护与兼容性的带日期结果见[验证与性能证据索引](verification.md)，其中说明版本／环境限制、Windows／macOS／Linux 带日期记录及剩余的原生 Linux／其他 Agent 缺口。检查自己的安装请使用[防护自检](../protection/verify.md)。
 
 [AppContainer子进程实验记录](appcontainer-child-process-experiments.md)保存原生AC、MXC与FinShield的完整对照结果、实验环境、公开源码及验证范围；阅读过程与代码讲解见[配套文章](../blog/appcontainer-child-processes.md)。
