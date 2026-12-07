@@ -27,6 +27,16 @@ flowchart TD
     D --> E
 ```
 
+## Complete your first verification {#first-verification}
+
+After the platform setup below, follow this route before using real project or sensitive data:
+
+1. Run the [no-account file or Inspector comparison](demos.md) for your platform. Keep the allowed result and denied result, and check the actual file or receiver effect. A setup failure is not a successful block.
+2. Choose [permissions for your task](../protection/file-access.md#task-permissions), inspect the selected entry's [defaults and separately enabled controls](../protection/defaults.md#enable-separately), and activate through its supported workflow.
+3. Use the [Agent launch table](../agents/README.md#select-a-platform-and-a-launch-route), then perform the [Agent-route self-check](../protection/verify.md#agent-route-check). Record the actual execution Host and request path; a component demo does not complete this step.
+
+If a step fails, use [troubleshooting](#troubleshoot) and retain the original error. Platform/version evidence stays with each recipe; this route adds no new installed-version acceptance.
+
 ## Windows
 
 These steps cover standalone FinShield installation, preparation, and desktop launch. After installation and preparation, Codex / Claude users continue with their CLI guide; they do not need to find an Agent icon in the desktop Widget.
@@ -139,11 +149,15 @@ The current public build target is x86_64 GNU/Linux.
 ./finsafe --help
 ```
 
-Linux capabilities depend on bubblewrap, cgroup, the kernel, and host authorization. Follow diagnostics and that release's host-setup instructions before using a supported FinShield launch entry. Diagnostic success does not replace an actual task check.
+Linux capabilities depend on bubblewrap, cgroup, the kernel, and host authorization. Follow diagnostics and that release's host-setup instructions before using a supported FinShield launch entry. Diagnostic success does not replace an actual task check. On 2026-12-03, a privileged Docker Desktop Ubuntu 24.04.5 guest (kernel 7.0.12-linuxkit, linux/amd64) running the public linux-x64 archive had bubblewrap 0.9.0 and cgroup, but no Landlock and no functional seccomp. Without Landlock, an undeclared custom credential path stayed readable. Overlay helper later passed with tmpfs scratch; existing `~/.ssh/id_rsa` deny-read passed. Docker-on-Mac is not a native Linux server measurement. A separate aarch64 unix CLI 0.9.105 on the same kernel reported Landlock ABI 8; that is not the public x64 package. Linux Agent LLM tasks remain unexecuted.
+
+## After changing settings
+
+Use the [platform and entry activation table](../protection/configuration.md#choose-the-activation-workflow) to identify the selected configuration, required authorization and restart/refresh. Windows preparation and macOS/Linux launch-selected policies have different workflows. Confirm the actual execution process uses the change before relying on it; saving or opening a new chat is insufficient. The same page explains [which approval a prompt requests](../protection/configuration.md#which-approval-am-i-giving) and [recovery after a failed apply](../protection/configuration.md#if-application-fails).
 
 ## Verify permission scope
 
-For fixture preparation, platform-specific entry checks, network tests and evidence collection, follow [Verify that your protection takes effect](../protection/verify.md). The [evidence index](../reference/verification.md) separates historical results from pending installed-version tests.
+For fixture preparation, platform-specific entry checks, network tests and evidence collection, follow [Verify that your protection takes effect](../protection/verify.md). The [evidence index](../reference/verification.md) lists dated Windows, macOS and Docker-Linux results, including the public 0.11.48 x64 versus unix 0.9.105 Landlock distinction, and remaining Agent LLM gaps.
 
 Use dedicated test directories and files under the effective permissions:
 
@@ -157,13 +171,35 @@ Judge the actual tool result, file contents, and directory state. A model's verb
 
 ## Update and uninstall
 
+Before stopping tasks or removing components, read [Sessions, stopping and cleanup](../protection/lifecycle.md) to distinguish process exit, retained files, plugin disablement and authorization revocation.
+
 Windows `v0.10.1` supports update checks from the Widget or Console. Automatic checks are at least 24 hours apart; manual checks are available at any time. Run the new EXE and follow its instructions for running applications, then check authorization and Agent startup. Uninstall through Windows Settings → Apps → Installed apps; the entry may use FinShield or the earlier FinSafe name.
 
 This version sends basic usage statistics with update requests and has no statistics switch. Installers download from GitHub or CDN. See the [v0.10.1 notes](https://github.com/finogeeks/finsafe/releases/tag/v0.10.1).
 
 On macOS and Linux, end protected tasks before replacing the extracted directory with the complete files from one version. Removing programs is separate from deleting configuration, models, certificates, or records. Follow the matching release's cleanup instructions and keep files still in use.
 
+## Troubleshoot installation and first use {#troubleshoot}
+
+Start at the first failing stage. The checks below connect existing entry-specific procedures; they are not newly tested repairs. Keep the last working configuration, original error, versions and actual process/request result. Change one relevant setting through its supported entry, then repeat the allowed control and affected restriction.
+
+| Symptom | Check and next action | What to verify before continuing |
+| --- | --- | --- |
+| Command missing, wrong version or startup fails | Confirm the selected executable, architecture and complete package. Check Windows preparation; on macOS/Linux run the documented `probe` / `doctor` and preserve their output. Use [platform setup](#windows) and the corresponding macOS/Linux section | The intended test program actually starts. A helper, YAML or cgroup failure before execution is not a denied operation |
+| Authorization repeats, or saved settings seem inactive | Distinguish [FinShield authorization, Agent tool confirmation and content approval](../protection/configuration.md#which-approval-am-i-giving). Check the selected configuration/identity and [activation or failed-apply recovery](../protection/configuration.md#if-application-fails) | A new protected Host/server uses the intended effective settings; a new chat or reopened TUI may reuse an old process |
+| Agent login or model call fails | Check the ordinary Agent's documented login/model route, then compare its protected route. Check only the required account-state paths; see [integration recovery](../agents/README.md#check-a-task-and-recover-from-a-failure) | Ordinary and protected failures are recorded separately. Login failure before a tool attempt leaves Agent coverage unverified; do not copy credentials into fixtures or grant the whole home directory |
+| Certificate or proxy error, including `UnknownIssuer` | Identify the actual inspection path and the selected entry's [TLS prerequisites](../protection/network-pii.md#request-checks). Check its certificate setup and client trust; preserve errors if no supported repair is documented | A normal synthetic request succeeds through the intended path with certificate verification enabled. The recorded macOS shortcut failure is not a PII block |
+| Shell, Git, dependency or MCP tool fails | Identify the actual tool executable, runtime, libraries, work/cache paths and [external-service boundary](../agents/README.md#locate-the-tools-that-actually-execute). Adjust only required paths through supported settings; keep denied sensitive fixtures | The tool performs an allowed operation and the relevant denied control still holds. Discovery, `--version` or a connection to an external daemon is insufficient |
+| Website unavailable, or original PII still arrives | Check [destination → TLS → detection → action → redaction](../protection/network-pii.md#request-checks); inspect actual receiver logs and an ordinary control before and after the trial | Distinguish host mode, policy rejection, DNS/outage, detector error and permitted original forwarding. Preserve an unexpected receipt as a failed result |
+| Update appears inactive or breaks startup | Check plugin and native-runtime versions separately. Use that entry's documented update and full exit/reopen flow; see [update/removal](#update-and-uninstall). Do not mix helpers/configuration from another release | The selected new process reports its actual version; repeat first-use and task-specific checks. This guide supplies no universal downgrade procedure |
+| Exit leaves a process, file or authorization behind | Follow [stopping and cleanup](../protection/lifecycle.md), identify the actual task children and check them independently; distinguish stopping, disabling, revoking and uninstalling | Do not delete in-use programs or assume parent exit stops every child. macOS/Linux host-network records retain surviving children; files and third-party credentials require separate handling |
+| Error occurs but no denial record appears | Save original output and independently check the file/receiver. Use [records and omissions](../protection/records.md#interpret-the-record-and-its-omissions) for the selected entry | Empty records or `No classified sandbox denials found in the attestation` do not reverse an observed OS denial |
+
+If an allowed control still fails or a forbidden effect succeeds, stop that workflow and use [Get help](#get-help). Include the stage reached and what remains unverified; do not broaden global permissions to make a test pass.
+
 ## Get help
+
+Use [Records and diagnostics](../protection/records.md) to find the evidence interface delivered for your platform and collect a small sanitized excerpt. Missing or empty records do not prove that no operation occurred.
 
 When opening a [GitHub Issue](https://github.com/finogeeks/finsafe/issues/new/choose), include the product version, OS and CPU architecture, test-program version (Agent name/version for integration issues), execution entry, reproduction steps, expected and actual results, and redacted errors or logs.
 

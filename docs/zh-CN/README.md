@@ -20,10 +20,16 @@ FinShield（智安盾）通过操作系统沙箱控制 AI 智能体执行进程�
 | 安装并使用现有 Agent | 在下表选择 Agent；[兼容矩阵](agents/compatibility.md)列出支持的平台、形态和版本 |
 | 为自己的应用接入保护 | [开发与集成](development/README.md)与[接入示例](development/integration-guide.md) |
 | 增加敏感信息检测或脱敏规则 | [PII 开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md)与[调试指南](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/debugging-zh.md) |
-| 评估企业部署或讨论试点 | [企业方案](enterprise/README.md) |
+| 评估企业部署或讨论试点 | [企业方案](enterprise/README.md)、[试点验收](enterprise/acceptance.md)和[治理](enterprise/governance.md) |
 
 <span id="快速开始"></span>
 <span id="agent-接入指南"></span>
+
+<span id="继续使用你熟悉的-agent"></span>
+
+![Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot、Kilo、Hermes、OpenCode、DeepSeek Harness、WorkBuddy、千问、豆包及更多 Python／Node.js Agent CLI](../assets/agent-logos/finshield-agent-icons-light.png)
+
+支持 Python／Node.js Agent CLI 及图中标注的桌面接入方式，按实际形态选择 [Agent 指南](agents/README.md)。
 
 ### 安装、启动并检查结果
 
@@ -43,9 +49,31 @@ Windows 用户按 Agent 选择指南。其他平台从 [macOS 安装](getting-st
 
 其他接入方式见 [Agent 接入目录](agents/README.md)，更新和卸载见[安装指南](getting-started/install.md#升级与卸载)。
 
+## 动手体验防护
+
+选择[对应平台的简短案例](getting-started/demos.md)：macOS、Linux 的文件访问对照，或 Windows 的文件删除限制与敏感内容检查。
+
+在 macOS／Linux 的 CLI 解压目录打开本机对照页，选择“**文件保险箱**”：
+
+```sh
+./finsafe --visual
+```
+
+对比“**项目简报**”与“**薪酬数据**”，查看合成样例在沙箱关闭、开启时的实际结果。请先按平台指南完成安装与主机准备。
+
+在 Windows 体验信息检查器＋PII：
+
+```powershell
+finsafe demo inspector
+```
+
+包含该命令的 Windows **v0.11.85+** 版本会打开 Inspector＋PII 本机演示页。先发送普通消息，再用“**阻止**”发送合成身份证号预设；还可以对比“**告警**”“**询问**”“**阻止**”，查看实际检查与接收结果。无需 Agent、API Key 或 YAML，按 **Ctrl+C** 结束。本机演示不会为其他应用开启内容检查。
+
 ## 技术博客
 
-<div class="blog-section-lead"><p>通过代码、错误与对照结果，了解 Agent 工具链的 Windows 沙箱兼容问题。</p><a href="/zh-CN/blog/">博客目录</a></div>
+<div class="blog-section-lead"><p>了解 Agent 沙箱兼容性、文件与网络权限、插件保护范围及企业部署。</p><a href="/zh-CN/blog/">博客目录</a></div>
+
+可以先读[怎样判断一次阻止](blog/sandbox-block-evidence.md)、[插件覆盖哪些操作](blog/plugin-operation-coverage.md)或[企业防护准入](blog/enterprise-protection-readiness.md)。[合集目录](reference/collection.md)提供相关指南与公开来源。
 
 <div class="blog-feature-wrap">
 <a class="blog-feature" href="/zh-CN/blog/appcontainer-child-processes.html">

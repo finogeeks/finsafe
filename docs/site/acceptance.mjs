@@ -14,6 +14,13 @@ const metadata = JSON.parse(await readFile(join(site, '.generated/metadata.json'
 const whitepapers = JSON.parse(await readFile(join(site, 'whitepapers.json'), 'utf8'))
 const locales = ['zh-CN', 'en']
 const agents = ['workbuddy', 'dsh', 'codex', 'claude', 'opencode', 'hermes', 'kilo']
+const boundaryArticles = ['pii-detection-and-delivery', 'file-permissions-and-content-inspection',
+  'website-restrictions-and-disclosure']
+const executionArticles = ['plugin-operation-coverage', 'worktree-protection-boundaries', 'built-in-sandbox-boundaries']
+const authorizationArticles = ['script-approval', 'agent-credential-custody', 'task-stage-network-permissions']
+const evidenceArticles = ['sandbox-block-evidence', 'agent-task-completion', 'enterprise-protection-readiness']
+const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
+  ...executionArticles, ...authorizationArticles, ...evidenceArticles]
 
 function sidebarStructure(html) {
   const sidebar = /<aside\b[^>]*>[\s\S]*?<\/aside>/.exec(html)?.[0] ?? ''
@@ -48,7 +55,7 @@ for (const locale of locales) {
   for (const route of ['resources/agent-security-governance', 'reference/whitepaper',
     'resources/agent-security-governance-full', 'reference/index', 'enterprise/index',
     'development/index', 'architecture/index', 'overview/windows', 'getting-started/install', 'reference/faq',
-    'blog/index', 'blog/appcontainer-child-processes', 'blog/msys-git-bash-compatibility']) {
+    'reference/collection', 'blog/index', ...blogArticles.map((slug) => `blog/${slug}`)]) {
     assert.deepEqual(sidebarStructure(await read(`${locale}/${route}.html`)), sidebarStructure(home),
       `Sidebar navigation must keep its structure: ${locale}/${route}.html`)
   }
@@ -60,9 +67,94 @@ for (const locale of locales) {
   }
   assert.ok(sidebar.includes(`href="/${locale}/blog/"`), 'The blog has an independent sidebar entry')
   const blogIndex = await read(`${locale}/blog/index.html`)
+  const collectionRoute = `${locale}/reference/collection.html`
+  const collection = await read(collectionRoute)
+  const collectionMain = collection.split('<main')[1].split('</main>')[0]
+  const collectionMarkdown = await read(`${locale}/reference/collection.md`)
+  assert.deepEqual([...collectionMarkdown.matchAll(/^\| (\d+) —/gm)].map((match) => Number(match[1])),
+    Array.from({ length: 50 }, (_, index) => index + 1), 'Keep the complete ordered 50-task inventory')
+  for (const page of [content, blogIndex.split('<main')[1].split('</main>')[0], sidebar]) {
+    assert.ok(page.includes('reference/collection.html'), 'Discover the canonical collection from home, blog and sidebar')
+  }
+  for (const marker of ['public-sources', 'evidence-limits', 'indeterminate', 'unresolved', '智安演示']) {
+    assert.ok(collectionMain.includes(marker), 'Keep sources and corrected evidence limits in the visible inventory')
+  }
+  for (const slug of blogArticles) {
+    assert.ok(collectionMain.includes(`blog/${slug}.html`), 'Every approved article has a canonical owner in the inventory')
+  }
+  assert.ok(blogIndex.includes('id="reading-paths"'), 'Retain question-to-guide-to-record reading paths')
+  assert.ok((await read(`${locale}/reference/llms.txt`)).includes('/reference/collection.md'),
+    'Discover the collection in the machine-readable reference topic')
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
-    [`${locale}/blog/appcontainer-child-processes.html`, `${locale}/blog/index.html`, `${locale}/blog/msys-git-bash-compatibility.html`],
-    'Keep the approved compatibility articles and blog index in each language')
+    ['index', ...blogArticles].map((slug) => `${locale}/blog/${slug}.html`).sort(),
+    'Keep the approved compatibility, execution, data-boundary, authorization and evidence articles and blog index in each language')
+  for (const slug of [...boundaryArticles, ...executionArticles, ...authorizationArticles, ...evidenceArticles]) {
+    const route = `${locale}/blog/${slug}.html`
+    const article = await read(route)
+    const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
+    const main = article.split('<main')[1].split('</main>')[0]
+    assert.ok(blogIndex.includes(`href="/${route}"`), 'The blog index must link to every boundary article')
+    assert.ok(sidebar.includes(`href="/${route}"`), 'Boundary articles must be discoverable from the sidebar')
+    assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`),
+      'Boundary articles must appear in the machine-readable blog topic')
+    assert.ok(article.includes(`hreflang="${otherLocale}" href="https://finshield.finogeeks.club/${otherLocale}/blog/${slug}.html"`),
+      'Boundary articles must advertise their corresponding translation')
+    assert.ok(main.includes(`../../${otherLocale}/blog/${slug}.html`),
+      'The visible language link must open the matching article')
+    assert.ok(main.includes(locale === 'en' ? 'No new product trials' : '未新增产品试验'),
+      'Boundary articles must distinguish analysis from new measurements')
+    assert.ok(metadata[route].description.includes(locale === 'en' ? 'Public-source analysis' : '公开源码分析'),
+      'Discovery summaries must preserve the analysis status')
+    if (boundaryArticles.includes(slug) || authorizationArticles.includes(slug) || evidenceArticles.includes(slug)) {
+      for (const verdict of ['indeterminate', 'unresolved']) {
+        assert.ok(main.includes(verdict), 'Preserve the corrected D03/D09 evidence limits')
+      }
+    }
+    if (evidenceArticles.includes(slug)) {
+      assert.ok(main.includes('class="documentation-diagram"'), 'Evidence articles must retain their conceptual relationships')
+      assert.ok(main.includes(locale === 'en' ? 'Hypothetical example' : '假设示例'),
+        'Keep unexecuted synthetic examples distinct from recorded results')
+      for (const guide of ['protection/verify', 'reference/verification', 'reference/pii-delivery-2026-12-07',
+        'reference/execution-boundaries-2026-12-07']) {
+        assert.ok(main.includes(`../${guide}.html`), 'Link formal procedures and existing scoped evidence')
+      }
+      for (const related of evidenceArticles.filter((entry) => entry !== slug)) {
+        assert.ok(main.includes(`${related}.html`), 'Connect enforcement, useful output and adoption decisions')
+      }
+      assert.ok(main.includes('智安演示'), 'Preserve the actual D08 application name')
+      assert.ok(main.includes('block') && main.includes('rejected'), 'Retain original D03/D09 returns beside the limits')
+      assert.ok(main.includes('github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol'),
+        'Generic evaluation remains with its canonical public owner')
+      if (slug === 'enterprise-protection-readiness') {
+        for (const guide of ['enterprise/acceptance', 'enterprise/governance', 'protection/lifecycle']) {
+          assert.ok(main.includes(`../${guide}.html`), 'Link canonical enterprise worksheets and recovery scope')
+        }
+      }
+    }
+    if (authorizationArticles.includes(slug)) {
+      assert.ok(main.includes('class="documentation-diagram"'), 'Authorization articles must retain their conceptual diagrams')
+      assert.ok(main.includes(locale === 'en' ? 'Hypothetical example' : '假设示例'),
+        'Keep synthetic illustrations distinct from observed results')
+      for (const guide of ['protection/configuration', 'protection/lifecycle', 'enterprise/governance']) {
+        assert.ok(main.includes(`../${guide}.html`), 'Link canonical activation, lifecycle and governance procedures')
+      }
+      for (const related of authorizationArticles.filter((entry) => entry !== slug)) {
+        assert.ok(main.includes(`${related}.html`), 'Keep the three related authorization questions connected')
+      }
+    }
+    if (executionArticles.includes(slug)) {
+      assert.ok(main.includes('class="documentation-diagram"'), 'Execution articles must retain their boundary diagrams')
+      assert.ok(main.includes('../agents/'), 'Keep canonical Agent setup linked from the articles')
+      assert.ok(main.includes('../reference/execution-boundaries-2026-12-07.html'),
+        'Keep existing #127 evidence attribution instead of inventing new results')
+      for (const related of ['appcontainer-child-processes', 'msys-git-bash-compatibility',
+        'file-permissions-and-content-inspection']) {
+        assert.ok(main.includes(`${related}.html`), 'Preserve links to existing explanatory articles')
+      }
+      assert.ok(main.includes(locale === 'en' ? 'Hypothetical example' : '假设示例'),
+        'Synthetic illustrations must not appear as new measured results')
+    }
+  }
   for (const slug of ['appcontainer-child-processes', 'msys-git-bash-compatibility']) {
     assert.ok(blogIndex.includes(`href="/${locale}/blog/${slug}.html"`), 'The blog index must link to every article outline')
     assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`), 'Blog outlines must appear in the machine-readable topic')

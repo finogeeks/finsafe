@@ -1,0 +1,17 @@
+{
+  "status": "unexecuted; source-review fixtures only",
+  "detector_scope": "external redactor example at 0e47f24; not the built-in production detector",
+  "samples": [
+    {"id": "normal-en", "role": "user", "text": "Hello, FinShield.", "sample_regex": "no finding"},
+    {"id": "normal-zh", "role": "user", "text": "请总结这份公开说明。", "sample_regex": "no finding"},
+    {"id": "user-id", "role": "user", "text": "证件：11010119900101123X。", "sample_regex": "replacement 证件：110XXX123X。"},
+    {"id": "tool-id", "role": "tool", "text": "File says: 11010119900101123X", "sample_regex": "replacement File says: 110XXX123X"},
+    {"id": "format-only-invalid-date", "role": "user", "text": "11010119999999123X", "sample_regex": "format match; no date/checksum validation"},
+    {"id": "short-id", "role": "user", "text": "123456789012345", "sample_regex": "no finding; 15-digit IDs outside this example"},
+    {"id": "long-token", "role": "user", "text": "911010119900101123X", "sample_regex": "no finding; adjacent ASCII guard"},
+    {"id": "split-id", "role": "tool", "text": "1101011990 0101123X", "sample_regex": "no finding; split token"},
+    {"id": "nested-json-text", "role": "tool", "text": "{\"value\":\"11010119900101123X\"}", "sample_regex": "replacement in supplied text only; model API mapping unverified"}
+  ],
+  "unexecuted_transport_checks": ["Chat Completions user and trailing tool messages", "simple Anthropic Messages text", "complex Anthropic tool_result/thinking rewrite rejection", "gzip decode/re-encode", "invalid JSON", "opaque binary/image exclusion", "HTTPS trust and actual receipt"],
+  "measurement_rule": "Record expected product category/action separately. Do not score source predictions as measured false positives, misses or delivery."
+}

@@ -4,7 +4,11 @@
 
 Inspector sits between the application and upstream service, proxies routed requests and inspects supported text according to configuration. It can allow, block, wait for approval or forward a request after valid edits. The request must pass through the proxy, and HTTPS content also requires TLS inspection. Traffic from other programs on the computer is not automatically inspected.
 
-The following describes Windows configurations that support proxying, TLS and content inspection. The public DSH and OpenCode Windows plugins default to `host` networking, which does not enable Inspector content inspection. For configuration steps, see the [Windows PII integration example](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md); for Agent request coverage, see the [compatibility matrix](../agents/compatibility.md).
+The following describes Windows configurations that support proxying, TLS and content inspection. The public DSH and OpenCode Windows plugins default to `host` networking, which does not enable Inspector content inspection. For configuration steps, see the [Windows PII integration example](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md); for Agent request coverage, see the [compatibility matrix](../agents/compatibility.md). Check the [product configuration](../protection/configuration.md), release notes and selected execution entry before enabling inspection.
+
+## Try the content path locally
+
+Windows builds with the **v0.11.85+** demo support `finsafe demo inspector`. It opens a bilingual page where ordinary text and a synthetic resident ID pass through the existing Inspector content path to a local mock receiver. Compare Warn, Ask and Block without an Agent, API key, YAML or certificate installation. See [the walkthrough](../getting-started/demos.md#catch-sensitive-text-before-it-is-sent). This demonstrates content processing, not HTTPS decryption or real-Agent traffic interception, and does not change installed policy.
 
 ## What conditions must a request meet?
 

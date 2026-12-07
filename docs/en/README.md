@@ -18,11 +18,17 @@ FinShield (智安盾) uses operating-system sandboxes to control access by AI ag
 | Install and use an existing Agent | Choose an Agent below; the [compatibility matrix](agents/compatibility.md) lists supported platforms, forms and versions |
 | Protect your own application | [Development and integration](development/README.md) and the [integration example](development/integration-guide.md) |
 | Add sensitive-information detection or redaction rules | [PII developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md) and [debugging guide](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/debugging.md) |
-| Evaluate enterprise deployment or discuss a pilot | [Enterprise solutions](enterprise/README.md) |
+| Evaluate enterprise deployment or discuss a pilot | [Enterprise solutions](enterprise/README.md), [pilot acceptance](enterprise/acceptance.md) and [governance](enterprise/governance.md) |
 
 <span id="get-started"></span>
 
 <span id="agent-integration-guides"></span>
+
+<span id="use-the-agents-you-already-know"></span>
+
+![Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot, Kilo, Hermes, OpenCode, DeepSeek Harness, WorkBuddy, Qwen, Doubao and more Python / Node.js agent CLIs](../assets/agent-logos/finshield-agent-icons-light.png)
+
+Python / Node.js agent CLIs and the labeled desktop routes. Choose your [integration guide](agents/README.md).
 
 ### Install, launch and check the result
 
@@ -42,9 +48,31 @@ After installation and protected launch, create and read a file in an empty test
 
 See the [Agent integration index](agents/README.md) for other routes and the [installation guide](getting-started/install.md#update-and-uninstall) for updates and removal.
 
+## Try the protection
+
+Choose a [short example for your platform](getting-started/demos.md): file-access comparisons on macOS and Linux, or protected-file deletion and sensitive-text checks on Windows.
+
+From the extracted CLI directory on macOS / Linux, open the local comparison page and choose **File vault**:
+
+```sh
+./finsafe --visual
+```
+
+Compare **Project brief** with **Salary data**, using the synthetic fixtures and actual sandbox-off/on results. Follow your platform's installation and host-setup guide first.
+
+On Windows, try the Inspector + PII walkthrough:
+
+```powershell
+finsafe demo inspector
+```
+
+Windows **v0.11.85+** builds with this command open a local Inspector + PII walkthrough. Send an ordinary message, then the synthetic resident-ID preset with **Block**. Compare **Warn**, **Ask** and **Block**, with actual inspection and local receiver results. No Agent, API key or YAML is needed; press **Ctrl+C** to stop. This local demo does not enable inspection in other applications.
+
 ## Technical blog
 
-<div class="blog-section-lead"><p>Explore Windows sandbox compatibility for Agent tool chains through code, errors and comparison results.</p><a href="/en/blog/">Blog index</a></div>
+<div class="blog-section-lead"><p>Explore Agent sandbox compatibility, file and network permissions, plugin coverage and enterprise deployment.</p><a href="/en/blog/">Blog index</a></div>
+
+Start with [block evidence](blog/sandbox-block-evidence.md), [plugin coverage](blog/plugin-operation-coverage.md) or [enterprise readiness](blog/enterprise-protection-readiness.md). The [collection index](reference/collection.md) links related guides and public sources.
 
 <div class="blog-feature-wrap">
 <a class="blog-feature" href="/en/blog/appcontainer-child-processes.html">

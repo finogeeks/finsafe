@@ -29,6 +29,16 @@ flowchart TD
     D --> E
 ```
 
+## 完成首次验证 {#first-verification}
+
+完成下文的平台准备后，先走通这条路径，再使用真实项目或敏感资料：
+
+1. 运行对应平台[无需账号的文件或 Inspector 对照](demos.md)，保留允许和拒绝结果，核对真实文件或接收效果；准备失败不能算成功拦截。
+2. 选择[任务权限](../protection/file-access.md#task-permissions)，核对该入口的[默认值与需单独启用的控制](../protection/defaults.md#enable-separately)，通过受支持流程生效。
+3. 按 [Agent 启动表](../agents/README.md#选择平台和启动方式)接入，再完成 [Agent 路由自检](../protection/verify.md#agent-route-check)。记录实际执行 Host 和请求路径；组件演示不能完成这一步。
+
+步骤失败时，按[排错入口](#troubleshoot)保留原始错误并处理。各配方保留自己的平台／版本证据；这条路径没有新增已安装版本验收。
+
 ## Windows
 
 以下介绍独立 FinShield 的安装、准备与桌面入口。Codex／Claude 用户完成安装和准备后，转到对应 CLI 指南，不需要在桌面控件中寻找这些 Agent 的启动图标。
@@ -141,11 +151,15 @@ finsafe hermes
 ./finsafe --help
 ```
 
-Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按诊断结果和该版本的发行说明完成主机准备，再通过该版本支持的 FinShield 入口运行 Agent。命令行检查通过不能代替实际任务验证。
+Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按诊断结果和该版本的发行说明完成主机准备，再通过该版本支持的 FinShield 入口运行。命令行检查通过不能代替实际任务验证。2026-12-03 在特权 Docker Desktop 的 Ubuntu 24.04.5 客户机（内核 7.0.12-linuxkit，linux/amd64）上运行公开 linux-x64 归档时，bubblewrap 0.9.0 与 cgroup 可用，但没有 Landlock，seccomp 功能探测失败。没有 Landlock 时，未声明的自定义凭据路径仍可读。随后 Overlay helper 在 tmpfs 暂存上通过；已存在的 `~/.ssh/id_rsa` deny-read 通过。Docker-on-Mac 不是原生 Linux 服务器测量。同一内核上另用 aarch64 unix CLI 0.9.105 报告 Landlock ABI 8；那不是公开 x64 包。Linux Agent LLM 任务仍未执行。
+
+## 修改设置之后
+
+通过[平台与入口生效表](../protection/configuration.md#选择生效流程)确认所选配置、所需授权和重启／刷新操作。Windows 准备流程与 macOS、Linux 启动时选择策略的流程不同。依赖新规则前，确认实际执行进程已采用变更；只保存或新建聊天还不够。同页说明[提示要求批准什么](../protection/configuration.md#每次确认是在批准什么)，以及[应用失败后的恢复](../protection/configuration.md#应用失败后怎样处理)。
 
 ## 验证授权范围
 
-测试文件准备、各平台入口核对、网络测试和证据采集见[验证你的防护是否生效](../protection/verify.md)。[证据索引](../reference/verification.md)区分历史结果与待补的已安装版本测试。
+测试文件准备、各平台入口核对、网络测试和证据采集见[验证你的防护是否生效](../protection/verify.md)。[证据索引](../reference/verification.md)列出 Windows、macOS 与 Docker-Linux 带日期结果，包括公开 0.11.48 x64 与 unix 0.9.105 Landlock 的区分，以及剩余的 Agent LLM 缺口。
 
 使用专用测试目录和测试文件，按实际授权范围验证：
 
@@ -159,13 +173,35 @@ Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按
 
 ## 升级与卸载
 
+停止任务或移除组件前，先看[会话、停止与清理](../protection/lifecycle.md)，区分进程退出、文件保留、插件禁用与授权撤销。
+
 Windows `v0.10.1` 可从控件或控制台检查更新，自动检查至少间隔 24 小时，手动检查可随时发起。安装新版 EXE 时，按向导处理正在运行的应用，再检查授权范围和启动状态。卸载通过 Windows“设置 → 应用 → 已安装的应用”中的 FinShield／历史 FinSafe 条目完成。
 
 该版本在更新检查请求中上报基本使用统计，不再提供统计开关；安装包从 GitHub 或 CDN 下载。详见 [v0.10.1 发行说明](https://github.com/finogeeks/finsafe/releases/tag/v0.10.1)。
 
 macOS 和 Linux 更新时，先结束受保护任务，再用同一版本的整套发行文件替换原目录。移除命令行程序与清理配置、模型、证书、记录是不同操作；需要清理这些数据时，按对应版本的说明执行，勿直接删掉仍在使用的文件。
 
+## 安装与首次使用排错 {#troubleshoot}
+
+从第一个失败阶段开始。下表连接已有的入口特定流程，不是新增实测修复。保留上一份可用配置、原始错误、版本和实际进程／请求结果；通过受支持入口一次更改一项相关设置，再重做允许对照和受影响限制。
+
+| 现象 | 检查与下一步 | 继续前确认什么 |
+| --- | --- | --- |
+| 命令不存在、版本不符或启动失败 | 核对所选可执行文件、架构与整套安装包；Windows 检查准备状态，macOS／Linux 运行文档中的 `probe`／`doctor` 并保留输出；见 [Windows 准备](#windows)及对应 macOS／Linux 章节 | 目标测试程序真正启动；执行前的 helper、YAML 或 cgroup 失败不是操作被拒 |
+| 反复授权，或保存配置后无变化 | 区分 [FinShield 授权、Agent 工具确认与内容审批](../protection/configuration.md#每次确认是在批准什么)，核对所选配置／身份，按[生效或应用失败恢复](../protection/configuration.md#应用失败后怎样处理)处理 | 新受保护 Host／server 使用了目标有效设置；新聊天或重新打开 TUI 可能复用旧进程 |
+| Agent 登录或模型调用失败 | 检查普通 Agent 文档中的登录／模型入口，再对比受保护入口；仅核对必要账号状态路径，见[接入恢复](../agents/README.md#检查一次任务并处理失败) | 分别记录普通与受保护失败；工具尝试前登录失败仍是 Agent 覆盖未验证，不把凭据复制进测试文件或开放整个主目录 |
+| 证书或代理错误，包括 `UnknownIssuer` | 识别实际检查路径及所选入口的 [TLS 前提](../protection/network-pii.md#request-checks)，核对证书设置与客户端信任；没有已文档化修复时保留错误 | 开启证书验证时，普通合成请求通过目标路径成功；已记录 macOS 快捷入口失败不是 PII 阻断 |
+| Shell、Git、依赖或 MCP 工具失败 | 识别实际工具程序、运行时、库、工作／缓存路径及[外部服务边界](../agents/README.md#找到实际执行工具的进程)，仅通过受支持设置调整必要路径，保留禁止访问的敏感样本 | 工具可执行允许操作，相关拒绝对照仍成立；发现工具、`--version` 或连上外部 daemon 都不够 |
+| 网站不可达，或 PII 原文仍送达 | 按[目标 → TLS → 检测 → 动作 → 脱敏](../protection/network-pii.md#request-checks)检查，核对接收日志以及测试前后的普通对照 | 区分 host 模式、策略拒绝、DNS／断网、检测器错误和允许原文转发；意外送达保留为失败结果 |
+| 更新似乎未生效或破坏启动 | 分别核对插件与原生运行时版本，按该入口的更新及完整退出／重开流程处理，见[升级与卸载](#升级与卸载)；不混用其他版本的 helper／配置 | 新进程报告实际选用版本，重做首次与任务特定检查；本指南没有通用降级流程 |
+| 退出后仍有进程、文件或授权 | 按[停止与清理](../protection/lifecycle.md)识别实际任务子进程并独立检查，区分停止、禁用、撤权和卸载 | 不删除仍在使用的程序，也不假定父进程退出会结束所有子进程；macOS／Linux host 网络记录保留了子进程存活结果，文件和第三方凭据另行处理 |
+| 有错误却没有拒绝记录 | 保存原始输出，独立检查文件／接收端，按当前入口的[记录及遗漏说明](../protection/records.md#理解记录及其缺口)处理 | 空记录或 `No classified sandbox denials found in the attestation` 不会推翻已观察到的 OS 拒绝 |
+
+允许对照仍失败或禁止效果成功时，停止该工作流程并[获取帮助](#获取帮助)，说明到达的阶段和未验证项；不要通过放宽全局权限让测试通过。
+
 ## 获取帮助
+
+按[记录与诊断](../protection/records.md)查找当前平台实际交付的证据入口，收集少量脱敏片段。记录缺失或为空，不证明操作没有发生。
 
 在 [GitHub Issues](https://github.com/finogeeks/finsafe/issues/new/choose) 反馈问题时，请提供产品版本、操作系统与 CPU 架构、测试程序版本（接入问题另记 Agent 名称与版本）、执行入口、复现步骤、预期与实际结果，以及经过脱敏的错误文字或日志。
 

@@ -30,8 +30,7 @@ export function createActivation({observe,obtain,existing,running=false,prepare=
         // does not submit preparation or execute another startup decision.
         setImmediate(()=>{if(active&&!binding&&state.phase!=='cancelled')void bind(connection).catch(error=>{bindFailed=true;failure(error);});});
         if(!running&&!currentProtected&&!connection.admitted)
-          {const decision=await connection.request('admit',{context:connection.context},
-            connection.startupDeadline===undefined?{}:{deadline:connection.startupDeadline});
+          {const decision=await connection.request('admit',{context:connection.context});
             connection.period=decision.period;connection.startupError=decision.error;connection.cancelled=decision.cancelled;}
         if(connection.cancelled===true){state={phase:'cancelled'};return;}
         if(connection.startupError){state={phase:'starting',error:connection.startupError};report(Error(connection.startupError));}

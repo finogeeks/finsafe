@@ -1,10 +1,14 @@
 # Choose FinShield integration and controls on Windows
 
+<a id="finshield-on-windows"></a>
+
 <span id="finshield-windows-product-introduction"></span>
 
 [中文](../../zh-CN/overview/windows.md) · [Product overview](README.md)
 
 FinShield on Windows uses AppContainer and related system access rules to constrain execution processes. First distinguish the desktop UI from the process that runs commands and tools, then check the file, desktop and network settings applied by your integration.
+
+<a id="choose-a-windows-entry"></a>
 
 ## Choose an application entry point
 
@@ -15,8 +19,13 @@ FinShield on Windows uses AppContainer and related system access rules to constr
 | Codex CLI and Claude Code CLI | Their respective CLI guides; Codex TUI connects to a protected app-server, while Claude CLI starts through self-confine |
 | Kilo CLI | Test plugin for the local interactive TUI; session recovery and exit acceptance remain incomplete |
 | Your own command or application | CLI with a prepared configuration, or SDK integration requiring matching versions and application adaptation |
+| Managed / SaaS deployment | Confirm the delivered interface, policy ownership and recording scope through [enterprise solutions](../enterprise/README.md); personal settings do not establish tenant isolation or managed defaults. |
 
 See the [compatibility matrix](../agents/compatibility.md) for versions and delivery status, then start with [Windows installation](../getting-started/install.md#windows). An ordinary terminal, updater or existing external service does not automatically enter the same protection scope as the execution Host.
+
+The DSH/OpenCode defaults described here refer to the 0.11.85 bundled configurations reviewed on 2026-12-03. Other entries need their own effective configuration. See the [dated platform comparison](../protection/README.md#compare-protection-by-platform), [resource limits](../protection/resource-limits.md) and [evidence links](../agents/compatibility.md#evidence-and-updates).
+
+<a id="what-the-plugin-defaults-do"></a>
 
 ## File, desktop and resource controls {#security}
 
@@ -37,9 +46,18 @@ With a supported inspection configuration, requests must pass through the config
 
 Content records and system-denial logs cover different events. Windows file-denial logs cover integrated events and attributable processes; this does not promise a log for every Job/UI, registry or other denied operation. Keep operation results alongside available records during verification. No log does not establish that no attempt occurred.
 
+<a id="check-the-result"></a>
+
 ## Verify installation with actual operations {#enterprise-benefits}
 
 After installation and authorization, confirm that the execution Host or CLI process is protected. Use your own fixtures to test allowed, read-only and denied directories. Test clipboard or network restrictions separately when needed. Follow [protection verification](../protection/verify.md), or the [application integration guide](../development/integration-guide.md) for your own command.
+
+## Records and stopping
+
+A protected status identifies an execution boundary; it does not establish that conversations or every tool action are recorded. [Inspector](../architecture/inspector.md) describes supported request recording and its conditions. Verify the entry, enabled sources and retention settings before relying on a record. Enterprise retention and management belong to the agreed delivery scope.
+
+Use the integration's supported stop, disable and uninstall operations. Stopping execution does not restore changed files or revoke third-party credentials. See [installation and cleanup](../getting-started/install.md).
+
 
 ## Further reading
 

@@ -1,10 +1,14 @@
 # 在 Windows 上选择 FinShield 接入与防护
 
+<a id="finshield-在-windows-上的防护"></a>
+
 <span id="智安盾windows产品提要"></span>
 
 [English](../../en/overview/windows.md) · [产品概览](README.md)
 
 Windows 上的 FinShield 通过 AppContainer 和相关系统访问规则约束执行进程。选择入口时，先区分桌面界面和实际运行命令、工具的进程，再检查该入口的文件、桌面和网络配置。
+
+<a id="选择-windows-接入方式"></a>
 
 ## 先选择应用入口
 
@@ -15,8 +19,13 @@ Windows 上的 FinShield 通过 AppContainer 和相关系统访问规则约束�
 | Codex CLI、Claude Code CLI | 各自的 CLI 指南；Codex TUI 连接受保护的 app-server，Claude CLI 通过 self-confine 启动 |
 | Kilo CLI | 本地交互 TUI 的测试版插件；会话恢复与退出验收尚未完成 |
 | 自己的命令或应用 | 使用已准备配置的 CLI，或需要版本匹配与应用适配的 SDK 接入 |
+| 托管／SaaS 部署 | 通过[企业方案](../enterprise/README.md)确认交付界面、策略管理和记录范围；个人设置不能说明租户隔离或托管默认值。 |
 
 具体版本和交付状态见[兼容矩阵](../agents/compatibility.md)，安装从[Windows 指南](../getting-started/install.md#windows)开始。普通终端、更新器和已有的外部服务不会因为执行 Host 受保护而自动进入同一范围。
+
+本页 DSH／OpenCode 默认值指 2026-12-03 核对的 0.11.85 随包配置，其他入口需检查各自的有效配置。详见[平台记录对照](../protection/README.md#按平台查看防护范围)、[资源限制](../protection/resource-limits.md)和[证据链接](../agents/compatibility.md#证据与更新)。
+
+<a id="插件默认保护什么"></a>
 
 ## 文件、桌面和资源分别怎样控制 {#安全保障}
 
@@ -37,9 +46,18 @@ DSH／OpenCode 插件默认使用 `network.mode: host`，没有目标白名单�
 
 内容记录与系统拒绝日志的覆盖范围不同。Windows 文件拒绝日志只覆盖已接入事件及可归因进程，不能据此承诺每次 Job/UI、注册表或其他拒绝操作都有日志。验收时同时保留操作结果与可用记录，不能把“没有日志”解释为“没有发生尝试”。
 
+<a id="怎样检查效果"></a>
+
 ## 用实际操作确认安装结果 {#企业收益}
 
 完成安装和授权后，先确认实际执行 Host 或 CLI 进程受保护，再用自有样本测试允许目录、只读目录和拒绝目录。需要剪贴板或网络限制时，单独测试这些操作。步骤见[防护验证](../protection/verify.md)；自己的命令可参考[应用接入指南](../development/integration-guide.md)。
+
+## 运行记录与停止操作
+
+“已受保护”说明执行边界，不代表已经记录对话或每次工具操作。[Inspector](../architecture/inspector.md)说明受支持的请求记录及其条件。依赖记录前，需要核对入口、启用的数据来源和保留设置。企业留存和管理功能以约定交付范围为准。
+
+使用相应集成提供的停止、禁用和卸载操作。停止执行不会恢复已改动文件，也不会撤销第三方凭据，见[安装与清理](../getting-started/install.md)。
+
 
 ## 进一步了解
 

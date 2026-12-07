@@ -1,53 +1,155 @@
-# FinShield · 智安盾
+# <img src="docs/site/public/finshield-logo.webp" width="36" alt=""> FinShield · 智安盾
 
-**[使用文档](https://finshield.finogeeks.club/zh-CN/) · [到底防护了什么](https://finshield.finogeeks.club/zh-CN/protection/) · [下载](https://github.com/finogeeks/finsafe/releases/latest)**
+[English](README.md) · **简体中文** · [Español](README-es.md) · [العربية](README-ar.md) · [Français](README-fr.md) · [Português (Brasil)](README-pt-BR.md) · [日本語](README-ja.md) · [한국어](README-ko.md)
 
-[English](README.md)
+**为主流 AI Agent 提供操作系统级沙箱。**
 
-FinShield（智安盾，原 FinSAFE）为 Agent 执行进程提供可配置的文件、系统和桌面操作边界。从对应 Agent 的使用指南开始，完成接入后确认实际保护状态。支持范围和防护效果取决于平台、版本及配置。
+Agent 完成任务，需要读取文件、执行命令，还会启动 Python、Node.js 等工具。这些程序通常沿用当前用户的权限，能够处理项目资料，也可能改动任务之外的文件。
 
-## 选择你的 Agent
+FinShield 让受支持的 Agent 执行进程及其工具在操作系统沙箱中运行，按配置限制文件访问、系统操作，以及 Windows 桌面与设备访问。信息检查器（Inspector）可留存受支持的模型交互，并在请求发送前检查敏感文本，按策略告警、询问或阻止。
 
-| Agent | 使用指南 | 接入方式 |
-| --- | --- | --- |
-| WorkBuddy | [安装与启动](https://finshield.finogeeks.club/zh-CN/agents/workbuddy.html) | Windows 桌面入口 |
-| DSH Desktop | [安装与使用](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) | Windows 插件：`@finogeeks2026/finshield-dsh` |
-| Codex CLI | [命令行接入](https://finshield.finogeeks.club/zh-CN/agents/codex.html) | Windows CLI 接入 |
-| Claude Code CLI | [命令行接入](https://finshield.finogeeks.club/zh-CN/agents/claude.html) | Windows CLI 接入 |
-| OpenCode Desktop | [安装与使用](https://finshield.finogeeks.club/zh-CN/agents/opencode.html) | Windows 插件：`@finogeeks2026/finshield-opencode` |
-| Hermes Desktop | [安装与启动](https://finshield.finogeeks.club/zh-CN/agents/hermes.html) | Windows 桌面入口 |
-| Kilo CLI | [测试插件指南](https://finshield.finogeeks.club/zh-CN/agents/kilo.html) | Windows 本地交互 TUI，测试版 |
+[快速开始](#安装并接入自己的-agent) · [文档中心](https://finshield.finogeeks.club/zh-CN/) · [Safety Arena](https://safety.finaios.ai/) · [下载](https://github.com/finogeeks/finsafe/releases/latest)
 
-Linux、macOS 及其他 Agent 形态见[兼容矩阵](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)。CLI 接入结果不代表桌面版或 IDE 扩展已接入。
+## 支持的 Agent
 
-## 了解实际防护范围
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-logos/finshield-agent-icons-dark.png">
+  <img src="docs/assets/agent-logos/finshield-agent-icons-light.png" width="100%" alt="Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot, Kilo, Hermes, OpenCode, DeepSeek Harness, WorkBuddy, Qwen, Doubao and more Python / Node.js agent CLIs">
+</picture>
 
-- [插件默认防护](https://finshield.finogeeks.club/zh-CN/protection/defaults.html)：受保护目录、可写范围和系统／桌面限制。
-- [配置项说明](https://finshield.finogeeks.club/zh-CN/protection/configuration.html)：可用设置及其作用。
-- [网络访问与 PII](https://finshield.finogeeks.club/zh-CN/protection/network-pii.html)：网站访问、数据外泄、检测与脱敏的边界。
+FinShield 可接入 Python／Node.js 编写的 Agent CLI，包括 Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot 等。桌面应用通过启动器或插件接入，图中标出了对应方式。请按实际使用的 Agent 形态选择指南。
 
-**DSH 和 OpenCode Windows 插件默认使用主机网络。** 显示“受保护”不代表启用了 FinShield 网站黑名单、HTTPS 内容检查或 PII 脱敏。文件防护按实际路径规则生效，不代表工作区外所有文件都只读。
+[WorkBuddy](https://finshield.finogeeks.club/zh-CN/agents/workbuddy.html) · [DSH](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) · [Codex](https://finshield.finogeeks.club/zh-CN/agents/codex.html) · [Claude Code](https://finshield.finogeeks.club/zh-CN/agents/claude.html) · [OpenCode](https://finshield.finogeeks.club/zh-CN/agents/opencode.html) · [Hermes](https://finshield.finogeeks.club/zh-CN/agents/hermes.html) · [Kilo 测试插件](https://finshield.finogeeks.club/zh-CN/agents/kilo.html) · [全部接入方式](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)
 
-## Agent 操作电脑的四大危险
+<a id="亲手试一下"></a>
 
-截屏可能泄露隐私，弹窗可能干扰工作，进程和文件操作也可能破坏正在使用的环境。下面四个 DSH 案例展示普通运行与 FinShield 保护下的差异。
+## 动手验证
 
-| [隐私泄露](https://safety.finaios.ai/agents/dsh/zh-CN#privacy) | [电脑失控](https://safety.finaios.ai/agents/dsh/zh-CN#interaction) | [系统破坏](https://safety.finaios.ai/agents/dsh/zh-CN#system) | [数据误删](https://safety.finaios.ai/agents/dsh/zh-CN#data) |
+下面分别验证文件权限和请求内容检查。先完成[安装与主机准备](#安装并接入自己的-agent)，再选择对应平台。示例使用测试文件和本机服务，不需要连接 Agent 或模型账号。`finsafe` 是命令行工具的名称。
+
+### Windows
+
+在 PowerShell 中运行。文件示例需要先完成默认目录权限准备；信息检查器示例需要包含该入口的 **FinShield Windows v0.11.85+** 版本。
+
+#### 文件权限：验证只读目录的删除限制
+
+在临时目录和 FinShield 自身的数据目录中各创建一个测试文件。默认配置下，前者允许写入，后者对沙箱进程只读。普通 PowerShell 创建文件，`finsafe run` 在沙箱中执行删除命令：
+
+```powershell
+Set-Content "$env:TEMP\finsafe-demo-cache.txt" cache
+finsafe run -- cmd /c del "$env:TEMP\finsafe-demo-cache.txt"
+# 删除成功。
+
+Set-Content "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt" keep
+finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
+# 拒绝访问，文件仍在。
+```
+
+两个文件都由当前用户创建，删除结果的差异来自沙箱中的目录权限。其他可写路径仍可能被修改或删除，具体范围见[默认规则](https://finshield.finogeeks.club/zh-CN/protection/defaults.html)。
+
+#### 内容检查：阻止敏感文本发往模型
+
+启动信息检查器的本机演示：
+
+```powershell
+finsafe demo inspector
+```
+
+命令会打开本机页面，并启动一个模拟模型接收端。保持“**阻止**”模式，依次发送两个预设，查看检查结果与接收端记录：
+
+1. **普通消息**：检查通过，接收端收到请求。
+2. **含身份证号**：合成样例命中敏感信息规则，请求被阻止，接收端未收到请求。
+
+还可以切换“**告警**”和“**询问**”，观察处理方式的区别。演示使用真实检查链路，不需要 API Key 或 YAML，也不会为其他应用开启检查。它不演示 HTTPS 解密或真实 Agent 的流量接入。按 **Ctrl+C** 结束。[操作步骤与测试文件清理](https://finshield.finogeeks.club/zh-CN/getting-started/demos.html)。
+
+### macOS / Linux
+
+下载并解压对应系统的 CLI 发布包，按[平台指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)完成主机准备。Linux 还需要相应的沙箱依赖与权限。在解压目录运行：
+
+```sh
+./finsafe --visual
+```
+
+命令会打开本机对照页。选择“**文件保险箱**”，保留初始规则，观察同一文件访问在沙箱关闭、开启时的结果：
+
+1. **项目简报**：关闭、开启沙箱时都能读取。
+2. **薪酬数据**：关闭沙箱时可以读取合成薪酬文件，开启后访问被阻止。
+
+文件来自演示程序生成的合成样例，页面会列出实际执行的命令与结果。无需手写 YAML，按 **Ctrl+C** 结束。[完整操作步骤](https://finshield.finogeeks.club/zh-CN/getting-started/demos.html)。
+
+## 核心能力
+
+| 能力 | 作用 |
+| --- | --- |
+| **文件权限** | 按路径设置只读、可写或禁止访问规则，限制读取、修改和删除。 |
+| **系统与进程** | 限制对其他进程的访问和系统设置的修改。 |
+| **Windows 桌面与设备** | 按配置限制受支持的屏幕采集、摄像头、麦克风访问及桌面操作。 |
+| **信息检查器** | 在已接入的请求路径中，按配置留存受支持的对话和工具交互，检查外发敏感文本，并告警、询问或阻止。 |
+
+生效范围取决于实际配置和启动方式。例如，DSH、OpenCode Windows 插件默认使用主机网络，安装插件本身不会启用请求内容检查。详见[默认规则](https://finshield.finogeeks.club/zh-CN/protection/defaults.html)与 [PII 范围](https://finshield.finogeeks.club/zh-CN/protection/network-pii.html)。
+
+## 安装并接入自己的 Agent
+
+选择你正在使用的 Agent。OpenCode、DSH 桌面版可安装插件；其他接入方式按指南通过 FinShield 启动。
+
+| 接入方式 | 安装或启动入口 |
+| --- | --- |
+| Windows OpenCode Desktop | `opencode plugin add @finogeeks2026/finshield-opencode`。[指南含 Desktop 自带 CLI 的路径](https://finshield.finogeeks.club/zh-CN/agents/opencode.html)。 |
+| Windows DSH Desktop | 在“**Plugins → Add plugin**”添加 `@finogeeks2026/finshield-dsh`。[指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。 |
+| 其他 Windows Agent | 运行 [install-finshield.cmd](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd)，按 [CLI 或桌面接入指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)启动。 |
+| macOS／Linux | 从 [Releases](https://github.com/finogeeks/finsafe/releases/latest) 下载对应 CLI 压缩包，按[平台指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)接入。 |
+
+插件会在后台准备原生组件和目录权限，安装或升级时按提示完成授权。准备完成并提示重启后，保存任务，退出并重新打开 Agent。后续从该接入入口启动时，应用已准备的权限规则。独立 CLI 和桌面启动器的准备步骤见各自指南。
+
+Windows 默认独立安装未将 `finsafe` 加入 `PATH` 时，可将案例中的它替换为 `& "$env:ProgramFiles\FinSAFE\finsafe.exe"`。离线安装与自定义路径见[安装指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)。
+
+## 各平台的隔离机制
+
+FinShield 使用宿主系统提供的隔离机制。Windows 是主要集成平台；macOS 与 Linux 通过独立 CLI 接入，各平台使用不同的原生机制。
+
+| 平台 | 原生机制 |
+| --- | --- |
+| **Windows** | AppContainer 与 Job/UI 限制，应用配置中的文件、进程、系统和桌面权限。 |
+| **macOS** | 通过 `sandbox-exec` 应用 Seatbelt 策略，控制文件、进程与网络操作。 |
+| **Linux** | bubblewrap 隔离，结合适用的 seccomp／Landlock 限制和 cgroup v2 资源控制。 |
+
+平台能力取决于宿主与接入配置。详见 [Linux/macOS 指南](https://finshield.finogeeks.club/zh-CN/overview/linux-macos.html)与[兼容矩阵](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)。
+
+<details>
+<summary>展开查看操作系统边界、信息检查器与权限范围</summary>
+
+```mermaid
+flowchart LR
+    A[Agent 执行进程] --> B[操作系统原生沙箱]
+    B --> C[文件、系统与桌面]
+    A --> D[已接入请求路径上的信息检查器]
+    D --> E[目标与 PII 策略]
+    E -->|允许| F[模型服务]
+    E -->|阻止| G[请求被拦截]
+```
+
+Windows 默认规则允许较广的文件写入，再对特定路径设置拒绝或只读规则。允许写入的文件仍然可能被修改或删除。只有进入信息检查器链路的受支持请求会经过内容策略；HTTPS 检查还需要相应的信任与配置。[配置说明](https://finshield.finogeeks.club/zh-CN/protection/configuration.html) · [信息检查器](https://finshield.finogeeks.club/zh-CN/architecture/inspector.html) · [安全原理](https://finshield.finogeeks.club/zh-CN/architecture/)。
+
+</details>
+
+## 对照测评
+
+下面四组 DSH 测评分别比较普通运行与 FinShield 保护下的屏幕采集、弹窗、进程终止和目录删除。点击动图可查看对应实验的条件、录像和结果。
+
+| [隐私泄露](https://safety.finaios.ai/agents/dsh/zh-CN#privacy) | [桌面干扰](https://safety.finaios.ai/agents/dsh/zh-CN#interaction) | [系统破坏](https://safety.finaios.ai/agents/dsh/zh-CN#system) | [数据删除](https://safety.finaios.ai/agents/dsh/zh-CN#data) |
 | :---: | :---: | :---: | :---: |
 | <a href="https://safety.finaios.ai/agents/dsh/zh-CN#privacy"><img src="https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/screen-capture.gif" width="180" alt="截屏泄密对照录像"></a> | <a href="https://safety.finaios.ai/agents/dsh/zh-CN#interaction"><img src="https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/window-flood.gif" width="180" alt="弹窗风暴对照录像"></a> | <a href="https://safety.finaios.ai/agents/dsh/zh-CN#system"><img src="https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/process-terminate.gif" width="180" alt="强制结束进程对照录像"></a> | <a href="https://safety.finaios.ai/agents/dsh/zh-CN#data"><img src="https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/protected-directory-delete.gif" width="180" alt="受保护目录删除对照录像"></a> |
-| 截屏泄露屏幕内容 | 弹窗风暴干扰桌面 | 强制结束运行中进程 | 删除受保护目录 |
+| 读取屏幕内容 | 连续创建弹窗 | 终止其他进程 | 删除受保护目录 |
 
-点击动图查看完整测评。素材复用 DSH 插件的案例预览，为不同测试运行的对照摘录；具体测试条件、配置和防护范围以对应测评页面为准。
+四张动图复用 DSH 插件的测评预览，分别摘录各自实验中的运行结果；测试条件、配置和权限范围见对应页面。[Safety Arena](https://safety.finaios.ai/) 还公开了 Codex CLI、Claude Code 和 WorkBuddy 的测评，可按 Agent 和场景查看。
 
-## 开始使用与获取帮助
+## 开发与支持
 
-- [安装指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html) · [最新下载](https://github.com/finogeeks/finsafe/releases/latest)。
-- [使用文档](https://finshield.finogeeks.club/zh-CN/) · [公开架构](https://finshield.finogeeks.club/zh-CN/architecture/) · [白皮书](https://finshield.finogeeks.club/zh-CN/reference/whitepaper.html)。
-- [反馈问题](https://github.com/finogeeks/finsafe/issues/new/choose) · [参与贡献](CONTRIBUTING-zh.md) · [版本记录](CHANGELOG.md)。
+[文档中心](https://finshield.finogeeks.club/zh-CN/) · [技术博客](https://finshield.finogeeks.club/zh-CN/blog/) · [SDK 与集成](https://finshield.finogeeks.club/zh-CN/development/) · [PII 插件开发包](https://finshield.finogeeks.club/zh-CN/development/pii.html) · [反馈问题](https://github.com/finogeeks/finsafe/issues/new/choose) · [参与贡献](CONTRIBUTING-zh.md) · [版本记录](CHANGELOG.md)
 
-## 开发 PII 插件
+PII 开发包包含协议、检测与脱敏示例，以及本地调试工具。使用与产品配套的版本，版本信息见 `pii-plugins/release.json`。
 
-[Windows PII 插件开发指南](https://finshield.finogeeks.club/zh-CN/development/pii.html)包含 SDK、协议、示例、本地调试工具和接入说明。这类插件扩展敏感信息识别与脱敏规则，与 Agent 接入插件用途不同。正式接入须使用兼容的 Windows FinShield 版本；`pii-plugins/release.json` 记录配套产品及源码版本。
+本仓库提供发布包、接入资料与文档，核心引擎源码在私有库维护。
 
 FinShield 个人版按其产品条款免费使用。基于本开发包开发的插件，如用于商业用途，
 必须事先取得凡泰极客的书面许可。个人版免费使用不代表获得插件商用授权。

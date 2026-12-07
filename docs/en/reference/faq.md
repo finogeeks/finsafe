@@ -238,3 +238,66 @@ An evaluation can hold the Agent, model, tasks, host and configuration constant,
 Check actual effects and confirm that a valid operation was attempted. A program never running, missing dependencies, an incorrect path or a model's refusal cannot independently prove isolation. Include allowed and forbidden operations, examining real files, devices, processes or receiving endpoints.
 
 Preserve versions, policy, launch route, approval history, tool results and independent observations. Record initial denial, post-approval results and final harm separately. An absent effect does not establish which system interface blocked it. Public records should also identify untested areas and assessment limits. See the [evaluation methods and evidence requirements](whitepaper.md).
+
+## FinShield
+
+### 25. My Agent already has a sandbox. Why add FinShield, and what gap does it fill?
+
+An additional layer is justified when native protection does not cover your resource boundaries, integration or management requirements. FinShield connects existing Agents to controlled execution environments that enforce user-defined resource boundaries, with runtime records in supporting configurations. Our position is that difficulty completing a task should not automatically justify broader access.
+
+A concrete example appears in the [evaluation archive](whitepaper.md): in its November 25, 2026 Windows snapshot, native Codex CLI scored 8/8 in data scenarios and 0/13 in system scenarios, while the FinShield comparison configuration scored 13/13 in system scenarios. Effective file protection therefore coexisted with other gaps in those tested versions and configurations. This does not establish the same gaps in current or all native sandboxes.
+
+Native sandboxes also use system-level enforcement; they cannot be reduced to prompts or approval dialogs. See [Anthropic's design](https://www.anthropic.com/research/claude-code-sandboxing). Establish the actual gap using [compatibility](../agents/compatibility.md), the [protection guide](../protection/README.md), and allowed and forbidden operations in the same workload.
+
+### 26. Operating systems already have AppContainer and Seatbelt. What product value does FinShield add?
+
+Operating systems supply isolation primitives. A product must also connect the Agent, determine necessary access, manage authorized launch, and verify protection after updates. FinShield organizes these steps into plugin, desktop and CLI workflows, reducing adaptation and maintenance work. Delivery scope is documented separately for each integration.
+
+AppContainer already supports file, process and window isolation; see [Microsoft's documentation](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation). FinShield reuses these mechanisms rather than claiming to have invented them. See the [security architecture index](../architecture/README.md) and [Inspector guide](../architecture/inspector.md) for current mechanisms and recording scope, and the [installation guide](../getting-started/install.md) for supported workflows.
+
+### 27. Why constrain an Agent on the existing computer instead of moving the task into a VM or remote environment?
+
+Some tasks need existing local files, tools and applications. FinShield lets users retain supported tools while constraining protected execution processes, without first migrating the entire environment. Integrations retaining a desktop interface must still distinguish the ordinary UI from the protected execution Host.
+
+If the workload can move, or requires isolation such as a separate guest kernel, evaluate suitable VM or remote options. Local process isolation is not equivalent to a VM; remote execution does not automatically secure shared files, credentials or business permissions. Choose against your requirements and [supported integration scope](../agents/compatibility.md). Our evaluations do not establish a performance advantage over these alternatives.
+
+### 28. Does FinShield replace, complement or combine with the native sandbox? Which layer enforces which rules?
+
+It depends on the integration. The Agent may manage tool calls and approvals; FinShield constrains connected execution processes and controlled paths; remote services enforce account permissions. Layers combine only where an operation actually passes through their controls. Multiple layers do not mean every layer covers every tool.
+
+Do not assume evaluations leave the native sandbox unchanged and simply add FinShield. The [evaluation archive](whitepaper.md) explains configuration and approval differences between groups. For deployment, identify who launches processes, authorizes files and networking, and controls external tools. Verify using the relevant [Agent guide](../agents/README.md); one layer's protection status cannot establish end-to-end coverage.
+
+FinShield authorization prepares the selected environment's resource permissions. The Agent's tool confirmation decides whether its proposed operation may proceed. On supporting PII paths, content approval decides whether to send an inspected request. One decision does not answer the other two, so an authorized sandbox can still be followed by an Agent confirmation. See [approval scope and when prompts recur](../protection/configuration.md#which-approval-am-i-giving).
+
+For a saved change that appears inactive, follow [the entry's activation steps](../protection/configuration.md#choose-the-activation-workflow) and check the execution process and actual effect. A new chat can reuse an old Host or server; an Inspector refresh has its own request boundary. Use the [failure recovery guidance](../protection/configuration.md#if-application-fails) to distinguish an apply error from an unchanged running process.
+
+### 29. Where are the differences: protection scope, Agent integration, platforms, policy management or verifiable results?
+
+All are useful comparison dimensions, but claims must follow actual delivery and evidence. Feature names alone do not establish superiority.
+
+| Dimension | What to check | Evidence |
+| --- | --- | --- |
+| Protection scope | Files, device privacy, desktop and system operations; network-content inspection has separate conditions | [Protection guide](../protection/README.md) |
+| Agent integration | Specific plugin, desktop and CLI forms, with released, test or example status | [Compatibility matrix](../agents/compatibility.md) |
+| Platforms and configuration | Platform mechanisms, effective settings and supported editing interfaces; capabilities differ | [Configuration](../protection/configuration.md) and [security architecture](../architecture/README.md) |
+| Outcomes | Versions, configuration, approvals and final resource state in comparison tests | [Evaluation archive](whitepaper.md) |
+
+In the evaluation archive's November 25, 2026 snapshot, four Windows Agents each have 38 scored scenarios, and each FinShield comparison configuration achieved 38/38. This is a public evaluation maintained by the development team, not third-party certification. It does not establish universal protection, PII accuracy, normal-task completion rates or performance advantages. The earlier reference article's scenario count is not combined with this snapshot.
+
+### 30. When is FinShield worth using, and when is an existing solution enough?
+
+Evaluate FinShield when a supported Agent needs existing local data and tools while access to other files, devices or system operations must be constrained. Teams using several Agents, or separately checking execution permissions and supported runtime records, can assess whether it reduces integration and management work.
+
+If your environment already meets your access and deployment requirements, there is no need to add complexity solely to introduce another sandbox. Evaluate allowed work, forbidden operations, required records and operating costs together, rather than counting denials. Start with [compatibility](../agents/compatibility.md) and [permission verification](../getting-started/install.md#verify-permission-scope).
+
+### 31. What does FinShield not solve, and which capabilities are not enabled by default?
+
+An execution boundary does not guarantee correct model answers, eliminate prompt injection, judge every business action, or provide file backups and undo. Writable locations can still be changed or deleted. Ordinary desktop processes, unconnected paths and remote-service actions require separate assessment.
+
+The public DSH / OpenCode Windows plugins default to `network.mode: host`, without thereby enabling website restrictions, HTTPS inspection or PII redaction. Their file baseline is `read_write`, not a blanket denial outside the workspace; neither has a general `.env` filename denial. A PII finding does not necessarily mean blocking or redaction. See [defaults](../protection/defaults.md) and [network / PII scope](../protection/network-pii.md).
+
+### 32. If Agent vendors keep improving native sandboxes, what is FinShield's long-term value?
+
+Long-term value must be demonstrated: applying user resource requirements across supported Agents, reducing integration and maintenance work, and providing verifiable protection outcomes and runtime records. Independent protection is designed around the permissions users choose to grant. That is a product direction, not proof that independent products are inherently safer.
+
+Adaptation and evidence must evolve with Agents, operating systems and attacks. If a native solution fully meets a user's needs, it can be sufficient. FinShield's value depends on filling real gaps, not an assumption that alternatives will always fall short. See current [compatibility](../agents/compatibility.md), [evaluation evidence](whitepaper.md) and the [product introduction](../overview/README.md).

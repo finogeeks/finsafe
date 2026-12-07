@@ -4,7 +4,7 @@
 
 本页整理 Windows 有效配置启动、Job/UI 参数与 PII 配置的常用入口。需要从头运行一个命令时，先阅读[Windows 配置与 CLI 步骤](../development/integration-guide.md#最小-windows-cli-接入)；需要安装 Agent 插件时，使用[接入指南](../agents/README.md)。
 
-Linux／macOS 的策略和运行要求见[平台条件](../overview/linux-macos.md)及[安装指南](../getting-started/install.md)。使用所选版本的总帮助核对选项。
+**适用范围：** Windows 个人版有效配置入口、已公开的 Windows Job/UI 参数及 PII 集成配置。Linux／macOS 的策略和运行要求见[平台条件](../overview/linux-macos.md)及对应[安装入口](../getting-started/install.md)；Agent 专属接入见[兼容矩阵](../agents/compatibility.md)。参数是否存在，以所安装版本的帮助为准；帮助不能替代对应入口的支持说明和实际验证。
 
 ## 先确认参数属于哪一类
 
@@ -14,7 +14,7 @@ Linux／macOS 的策略和运行要求见[平台条件](../overview/linux-macos.
 
 ## 确认命令、版本与配置目标
 
-先记录 `finsafe --version`，再阅读该子命令的帮助。Windows 接入常用：
+先记录 `finsafe --version`，再阅读该可执行文件的命令清单：
 
 ```powershell
 $finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
@@ -22,9 +22,9 @@ $finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
 & $finshieldExe help
 ```
 
-0.11.84 的 `config --help`、`prepare --help` 和 `self-confine --help` 返回参数错误；使用上面的 `help`，按 `CONFIG OPTIONS`、`PREPARE`、`RUN OPTIONS` 等区块查找参数。新版本以其实际帮助为准。
+0.11.84 的 `config --help`、`prepare --help` 和 `self-confine --help` 返回参数错误；`run --help` 返回 `unknown flag: --help`，这不是沙箱操作失败。使用上面的 `help`，按 `CONFIG OPTIONS`、`PREPARE`、`RUN OPTIONS` 等区块查找参数。新版本以其实际帮助为准。
 
-在多套安装、插件和配置并存时，使用真实 EXE 的完整路径，避免 PATH 选中另一版本。`--yaml-path` 需要该安装已经准备好的 `effective.yaml`，不能只按文件名选择。如何准备示例所需路径见[运行示例的前提表](../development/integration-guide.md#最小-windows-cli-接入)。
+在多套安装、插件和配置并存时，使用真实 EXE 的完整路径，避免 PATH 选中另一版本。`--yaml-path` 需要该安装已经准备好的 `effective.yaml`，不能只按文件名选择。如何准备示例所需路径见[运行示例的前提表](../development/integration-guide.md#最小-windows-cli-接入)。 不把 DSH、OpenCode、独立个人版的同名文件视为同一实例。
 
 | 入口或参数 | 作用与参数位置 | 默认与生效边界 |
 | --- | --- | --- |
@@ -33,7 +33,8 @@ $finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
 | `prepare apply --yaml-path <path> --json` | 应用这份配置的准备计划 | 会修改权限；同账号及所需管理员权限、通用 AppContainer ACL 影响见[准备步骤](../protection/configuration.md#prepare-windows-configuration) |
 | `self-confine --yaml-path <path>` | 选择 Windows 本次执行的已准备有效配置 | 示例显式选择，避免依赖安装默认目标；文件存在不证明已授权 |
 | `prepare check --yaml-path <path> --json` | 查询所选配置的准备结果 | 读取 JSON 的 `result` 与 `differences`，匹配状态为 `same`；退出码 0 不等于匹配。不生成新授权，也不单独证明运行时限制已生效 |
-| `--stdio inherit` | 放在 `run`／`self-confine` 后，选择继承输入输出 | 交互示例显式指定；其他模式与默认以该命令版本为准；不决定文件或网络权限 |
+| `--stdio inherit` | 放在 `run`／`self-confine` 后，选择继承输入输出 | 交互式 Agent 示例显式指定；不决定文件或网络权限 |
+| `--stdio capture` | 放在 `run`／`self-confine` 后，捕获程序标准输入输出，而不是继承终端 | 已安装 Windows 0.11.84 的非交互 `run --json` 示例用它采集执行 envelope；不决定文件或网络权限。不要给交互式 Agent 会话加上 capture |
 | `--integration-id <id>` | 放在执行子命令后，标记运行记录来源 | 不选择权限、桌面默认值或 Agent 适配；更改标签不会增加保护 |
 | `--` | 将后续程序与参数交给被启动命令 | 后续标志属于目标程序；不要把目标程序参数误放到 FinSAFE 参数区 |
 | `--windows-ui-*`、`--windows-desktop` | Windows 受支持执行入口的启动选项 | 各组选项和默认值见下节；不作为 Candidate 的同名字段 |
@@ -62,16 +63,7 @@ $finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
 
 ## 保存配置到运行生效
 
-公开 PII 示例先保存期望配置（Candidate），再生成运行时使用的有效配置（Effective）并刷新检查器。网络范围或 TLS 设置发生变化时，还可能需要授权：
-
-```mermaid
-flowchart LR
-    C[保存选定 Candidate] --> M[生成对应 Effective]
-    M --> A[按变更要求完成授权或刷新]
-    A --> V[验证后续真实操作]
-```
-
-PII 示例脚本备份并替换完整网络配置，调用配置生成与 Inspector 刷新。失败时查看出错阶段：保存、生成有效配置和刷新需要分别成功。刷新影响之后处理的请求，已在处理中的请求保持原设置。完整步骤及恢复限制见[脱敏示例](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md)。
+按[平台与入口的生效流程](../protection/configuration.md#选择生效流程)操作，分别核对保存的输入、生成／选择的配置、已准备权限与运行进程。[PII 专属步骤](../protection/configuration.md#保存之后怎样生效)说明物化、授权与 Inspector 刷新，不适用于所有 CLI 或插件。
 
 不要手工修改生成的 `effective.yaml` 代替正常配置流程。也不要把示例的宽泛端点范围覆盖到现有更窄配置上。
 

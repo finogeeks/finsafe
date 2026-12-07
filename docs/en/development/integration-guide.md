@@ -6,6 +6,8 @@ For an existing Agent, choose its plugin, desktop or CLI guide. To wrap your own
 
 For a new desktop application, also plan how the host starts protected processes, handles their exit and updates its components. The CLI example below covers command launch and file access.
 
+Check the installed product version and its [configuration interfaces](../reference/cli-configuration.md); the [compatibility matrix](../agents/compatibility.md) records Agent-specific version evidence. Complete the configuration and preparation steps below before launching the example.
+
 ## Choose an entry for your task
 
 | Goal | Recommended entry | What to verify afterward |

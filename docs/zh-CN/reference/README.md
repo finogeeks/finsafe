@@ -4,6 +4,8 @@
 
 [常见问题](faq.md)逐一回答 AI safety、Agent safety、沙箱与 FinShield 的 32 个问题，涵盖任务授权、执行边界、测评证据、产品差异及适用条件。
 
+[文档与文章清单](collection.md)将完整 50 项合集任务对应到规范页面、公开原始来源、证据限制及更新条件。用[博客阅读路径](../blog/README.md#reading-paths)从问题进入操作指引与带日期记录。
+
 CLI 参数以所安装版本的 `finsafe help` 为准，文档版本范围见[兼容矩阵](../agents/compatibility.md)，技术背景见[产品机制与测评资料（历史）](whitepaper.md)。排障步骤见[Codex](../agents/codex.md#常见问题)、[Claude](../agents/claude.md#常见问题)和[安装指南](../getting-started/install.md#获取帮助)。[问题反馈](https://github.com/finogeeks/finsafe/issues/new/choose)请附脱敏证据。产品问题走公开反馈入口，敏感报告使用支持渠道。
 
 [公开版本历史快照](changelog.md)保留已公开的旧版变更；最新安装包以发布页为准。
@@ -14,11 +16,15 @@ CLI 参数以所安装版本的 `finsafe help` 为准，文档版本范围见[�
 
 ## 高级配置与命令行
 
+操作失败或没有记录时，按[记录、拒绝与诊断证据](../protection/records.md)查找 Windows、macOS 和 Linux 的实际入口，并手动收集脱敏支持资料。删除任务文件或原生组件前，先看[会话、停止与清理](../protection/lifecycle.md)。
+
 [高级配置与 CLI 参考](cli-configuration.md)解释正式、实验性与内部参数的区别，以及适用入口、默认值和配置生效规则。界面没有设置项时，先确认当前版本是否提供受支持的 CLI 操作；不要只凭字段名或参数能被解析就认定功能有效。
 
 ## 子进程兼容实验
 
-防护与兼容性的带日期结果见[验证与性能证据索引](verification.md)，其中说明版本／环境限制、待补 macOS／Linux 实测及性能证据状态。检查自己的安装请使用[防护自检](../protection/verify.md)。
+[12 月 7 日 PII 交付与审批报告](pii-delivery-2026-12-07.md)结合公开代码契约与本机演示观察，区分已完成组件试次和真实 Agent、HTTPS、工具结果、留存的证据缺口。
+
+防护与兼容性的带日期结果见[验证与性能证据索引](verification.md)，其中说明版本／环境限制、Windows／macOS／Linux 带日期记录及剩余的原生 Linux／其他 Agent 缺口。检查自己的安装请使用[防护自检](../protection/verify.md)。
 
 [AppContainer子进程实验记录](appcontainer-child-process-experiments.md)保存原生AC、MXC与FinShield的完整对照结果、实验环境、公开源码及验证范围；阅读过程与代码讲解见[配套文章](../blog/appcontainer-child-processes.md)。
 

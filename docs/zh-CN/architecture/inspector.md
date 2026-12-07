@@ -4,7 +4,11 @@
 
 Inspector 位于应用与上游服务之间，代理已经接入的请求，并按配置检查其中支持的文本。它可以允许、阻断、等待审批，或在有效改写后转发请求。请求必须经过该代理，HTTPS 内容还需要 TLS 检查；电脑上其他程序的流量不会因此自动被检查。
 
-下面解释 Windows 中支持代理、TLS 与内容检查的配置。公开 DSH 与 OpenCode Windows 插件默认使用 `host` 网络，未因此启用 Inspector 内容检查。实际配置步骤见[Windows PII 接入示例](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md)，Agent 请求覆盖见[兼容矩阵](../agents/compatibility.md)。
+下面解释 Windows 中支持代理、TLS 与内容检查的配置。公开 DSH 与 OpenCode Windows 插件默认使用 `host` 网络，未因此启用 Inspector 内容检查。实际配置步骤见[Windows PII 接入示例](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md)，Agent 请求覆盖见[兼容矩阵](../agents/compatibility.md)。 启用检查前，先核对[产品配置](../protection/configuration.md)、当前版本发行说明和所选执行入口。
+
+## 先体验本机内容检查
+
+包含演示入口的 Windows **v0.11.85+** 版本支持 `finsafe demo inspector`。命令打开中英文演示页，让普通消息和合成身份证号经过已有 Inspector 内容检查链路，由本机模拟模型接收。无需 Agent、API Key、YAML 或证书安装，即可对比告警、询问与阻止，见[完整体验步骤](../getting-started/demos.md#敏感信息发送前先过-inspector)。该案例展示内容处理，不演示 HTTPS 解密或真实 Agent 的流量接入，也不修改已安装策略。
 
 ## 请求需要经过哪些条件
 
