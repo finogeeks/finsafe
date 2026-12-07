@@ -8,7 +8,7 @@ aside: false
 
 <p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
 
-Read recorded Agent execution experiments and explanations of protection boundaries. The approval, credential, task-stage, plugin, worktree, built-in sandbox, PII, file and website articles use public sources, synthetic examples and existing records; they add no product trials.
+Read recorded Agent execution experiments and explanations of protection boundaries. The evidence, completion, enterprise, approval, credential, task-stage, plugin, worktree, built-in sandbox, PII, file and website articles use public sources, synthetic examples and existing records; they add no product trials.
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
@@ -16,6 +16,20 @@ Read recorded Agent execution experiments and explanations of protection boundar
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/msys-git-bash-compatibility.html">
   <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>How FinShield makes Git Bash work in a Windows sandbox</h3><p>Bash initialization, pipelines and real CodeBuddy and Hermes entries: compare native AC, MXC and FinShield, with code and recorded results.</p><span class="blog-read">Read article</span></div>
+</a>
+</div>
+
+## Evidence, task completion and enterprise decisions
+
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/en/blog/sandbox-block-evidence.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>How can you tell that a sandbox really blocked an operation?</h3><p>Connect working controls, the actual attempt and target observations; preserve the corrected D03/D09 limits.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/agent-task-completion.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>How can you verify an Agent's claim that a task is complete?</h3><p>Compare Agent text, tool returns, target state and evaluator records for files, external services and asynchronous work.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/enterprise-protection-readiness.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>How should an enterprise decide whether Agent protection is ready for use?</h3><p>Decide pilot admission, expansion and continued use from safety, useful output, effective policy, exceptions and recovery responsibility.</p><span class="blog-read">Read article</span></div>
 </a>
 </div>
 

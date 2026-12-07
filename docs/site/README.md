@@ -39,6 +39,8 @@ The blog index and articles live under `docs/<locale>/blog/`. The language home 
 
 The plugin-coverage, worktree and built-in-sandbox articles are public-source explanations with existing evidence, not new trials. Keep their six bilingual routes in site acceptance, preserve links to the AppContainer, Git Bash and PII articles, and leave integration procedures with the canonical Agent guides. For #130, inspect generated HTML, diagrams' source blocks, metadata and reciprocal language links statically; browser interaction and product execution are outside the authorized checks.
 
+The enforcement-evidence, task-completion and enterprise-readiness articles for #132 explain decisions using existing records and explicitly unexecuted synthetic examples. Keep their six bilingual routes, reciprocal links, discovery summaries and evidence limits in acceptance. Formal procedures remain in the self-check, evidence index and enterprise worksheets; generic evaluation remains with the public Arena protocol. Inspect generated HTML and conceptual diagram relationships statically. No browser, native prompt or product trial is part of this documentation check.
+
 ## Ownership during product releases
 
 Private engineering documentation and public user documentation have separate owners. Product releases update implementation files, runtime configuration, scripts, binaries, version metadata and required license notices. They preserve public Markdown and HTML guides, including plugin and PII-kit READMEs. Review public usage documentation when released behavior changes; do not restore it from a private snapshot. Do not import private Core, Windows or desktop architecture to repair a link.
