@@ -18,14 +18,13 @@ A setting absent from the interface may still have a supported CLI entry. An acc
 
 ## Identify the command, version and configuration target
 
-Record `finsafe --version`, then read the subcommand's help. Common Windows entries include:
+Record `finsafe --version`, then read that executable's command listing:
 
 ```powershell
 finsafe help
-finsafe run --help
-finsafe self-confine --help
-finsafe prepare check --help
 ```
+
+Subcommand `--help` support depends on the version. Installed Windows 0.11.84 returned `unknown flag: --help` for `run --help`; use its `finsafe help` listing instead. This argument error is not a failed sandbox operation.
 
 With several installations, plugins or configurations, use the actual EXE's full path to avoid a different PATH version. Select the effective configuration used by that installation. Identically named DSH, OpenCode and standalone personal-edition files do not identify the same instance.
 
@@ -33,7 +32,8 @@ With several installations, plugins or configurations, use the actual EXE's full
 | --- | --- | --- |
 | `self-confine --yaml-path <path>` | Select a prepared effective configuration for this Windows execution | The example selects explicitly rather than relying on an installation default; file existence is not authorization |
 | `prepare check --yaml-path <path> --json` | Query preparation for the selected configuration | Read JSON `result` and `differences`; the matching state is `same`. Exit code 0 does not mean a match. Grants no new authorization and does not alone prove a runtime restriction |
-| `--stdio inherit` | After `run` or `self-confine`, select inherited input and output | Interactive examples select it explicitly; other modes/defaults depend on that command version; it changes no file/network permission |
+| `--stdio inherit` | After `run` or `self-confine`, select inherited input and output | Interactive Agent examples select it explicitly; it changes no file/network permission |
+| `--stdio capture` | After `run` or `self-confine`, capture the program's stdio instead of inheriting the terminal | Installed Windows 0.11.84 non-interactive `run --json` recipes use it to collect an execution envelope. It changes no file/network permission. Do not add it to an interactive Agent session |
 | `--integration-id <id>` | After the execution subcommand, label record attribution | Selects no permissions, desktop defaults or Agent adaptation; changing a label adds no protection |
 | `--` | Pass the remaining program and arguments to the launched command | Subsequent flags belong to that program; keep them out of the FinSAFE argument section |
 | `--windows-ui-*`, `--windows-desktop` | Launch options on supported Windows execution entries | See the next section for values/defaults; these are not identically named Candidate fields |

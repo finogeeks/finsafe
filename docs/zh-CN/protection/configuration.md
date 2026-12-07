@@ -51,7 +51,7 @@ finsafe --policy /path/to/wrapper.yaml self-confine -- <program>
 
 ### Linux Docker `run`
 
-不要把 macOS Seatbelt 结果抄到 Linux。公开包是 x86_64。复用 [Linux 验证记录](../reference/linux-verification-2026-12-03.md) 的同一宿主：特权 Docker Desktop 29.7.2，Ubuntu 24.04.5，内核 7.0.12-linuxkit，Apple Silicon 上的 linux/amd64，bubblewrap 0.9.0，`finshield-0.11.85-linux-x64.tar.zst` 中的 `finsafe 0.11.48`。`doctor` 仍报告 `landlock_unavailable`。`fully_enforced` 仍为 `false`。该生效序列未使用 Agent CLI。
+不要把 macOS Seatbelt 结果抄到 Linux。公开包是 x86_64。复用 [Linux 验证记录](../reference/linux-verification-2026-12-03.md) 的同一宿主：特权 Docker Desktop 29.7.2，Ubuntu 24.04.5，内核 7.0.12-linuxkit，Apple Silicon 上的 linux/amd64，bubblewrap 0.9.0，`finshield-0.11.85-linux-x64.tar.zst` 中的 `finsafe 0.11.48`。`doctor` 仍报告 `landlock_unavailable`。`fully_enforced` 仍为 `false`。该生效序列未使用 Agent CLI。2026 年 12 月 4 日，调用 shell 仍留在根 cgroup 时 `cgroup-create` 返回 `Device or resource busy`；把进程迁到子 slice 并把 `FINSAFE_HELPER_ALLOWED_CGROUP_ROOT` 指向该 slice 后，公开资源字段可以启动。该启动失败不是文件或网络拒绝。
 
 1. 可写策略 `run` 读取源文件并写入工作区和目标（inner 0）。wrapper digest `c905699d83f545078147652c7b8e4b4a7e028d391b25ee054e57d5b5f7031478`。配置为 `linux-desktop-isolated`。
 2. 只把目标路径保存为 `read_only_paths` 后，已运行的 `run` 仍能写入目标（inner 0）。

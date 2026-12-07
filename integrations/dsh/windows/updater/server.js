@@ -26,7 +26,7 @@ const folders=readKnownFolders(root);
 const startupInstallation=process.argv[2],startupConfiguration=process.argv[3];
 const startup=await call({action:'retain_startup_main',pid:Number(process.argv[4]),created:process.argv[5]});
 const slot=await call({action:'select_slot',installation:startupInstallation,configuration:startupConfiguration});
-await call({action:'initialize_session_job',deadline:Number(process.argv[6])});
+await call({action:'initialize_session_job'});
 const rootsByProfile=new Map();
 const peers=new Map();
 let draining=false,protectedEndpoint,mainWait;

@@ -11,6 +11,7 @@ export function nativeAdapter(root,{require=createRequire(join(root,'package.jso
       ?{...request,candidate:join(root,'policy','candidate.yaml')}:request,
   });
   call.watchMain=(request,onExit)=>native.watchMain({module:'app_seam.opencode',request},onExit);
+  call.watchProcess=(request,onExit)=>native.watchMain({module:'execution',request},onExit);
   call.buildInfo=native.buildInfo;
   call.libraryPath=native.libraryPath;
   call.sdkRoot=native.sdkRoot;

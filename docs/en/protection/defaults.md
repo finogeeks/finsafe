@@ -4,6 +4,10 @@
 
 This page explains DSH and OpenCode Windows plugin defaults from the public FinSAFE configurations checked on 2026-11-26. It describes bundled configuration, not a substitute for your installed version's effective settings and actual authorization.
 
+For the dated **0.11.85** configuration snapshot and separate macOS/Linux results, use the [platform evidence table](README.md#compare-protection-by-platform). This page's original November 26 baseline is not a new installed-0.11.85 test. Follow [configuration activation](configuration.md) to distinguish saved settings, effective policy, authorization and the running process; then use [owned-fixture checks](verify.md). Unsupported editing entries and unverified combinations stay subject to their guide's limits.
+
+To see how these defaults affect a task, follow the [execution map](../architecture/README.md#execution-boundaries) and [data/credential map](../architecture/README.md#data-flows). A path denial, an outbound content decision and remote-service authorization happen at different boundaries.
+
 ## Which processes are protected
 
 The DSH and OpenCode plugins protect their Agent execution Host and the relevant controlled execution paths. Desktop Main, ordinary updaters and other applications do not all enter the same sandbox. Installation, completed authorization, a required reopen, and actual current-process protection are different states.
@@ -21,6 +25,19 @@ Install through the normal plugin entry, reopen as instructed, check actual prot
 | Recycle Bin coverage | `$Recycle.Bin` uses `access: host` | A compatibility exception retaining host behavior, not a Recycle Bin deny rule |
 
 See [Configuration explained](configuration.md) for resource fields and configuration entry limits. These defaults are not instructions to weaken an existing stricter configuration.
+
+## What needs a separate decision {#enable-separately}
+
+Installed files do not establish an active boundary. First verify the matching configuration, authorization and newly protected Host. The following choices go beyond the Windows plugin baseline; use the selected entry's supported workflow, not a guessed settings switch.
+
+| Requirement | Additional setup and verification |
+| --- | --- |
+| Only the project may be changed | Choose [task permissions](file-access.md#task-permissions) and an entry that can configure them. A single workspace grant does not narrow the broad writable baseline |
+| Restrict destinations or inspect outgoing text | Configure the supported network/inspection path, TLS trust and detector/action separately; [check actual receipt](network-pii.md#verify-that-original-content-was-not-sent). Host mode leaves these capabilities inactive |
+| Stop after a finite time or resource budget | Select supported finite [resource fields](resource-limits.md) and verify their platform-specific effects. `max` is not a spending limit |
+| Keep operation or conversation records | Select a delivered [record interface](records.md) and retention policy. Protected status does not enable complete auditing or conversation retention |
+
+Readable files, environment variables, existing authenticated sessions and permitted remote actions still need their own scope review. Default path rules do not remove credentials already supplied through another channel. For macOS/Linux, inspect the selected wrapper and dated platform evidence above; do not treat these Windows plugin values as installed defaults there.
 
 ## Data directories denied by default
 

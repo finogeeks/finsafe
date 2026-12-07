@@ -8,6 +8,8 @@ Reviewed on 2026-11-24; macOS personal-CLI, macOS Codex complete-Agent, Linux Do
 
 ## Choose an Agent
 
+The [integration workflow](README.md#select-a-platform-and-a-launch-route) links each entry's installation, launch and verification route, then explains account/state access, external tools and recovery. Use that workflow with this matrix's version scope.
+
 | Agent / form | Platform | Agent integration plugin | Route without a plugin | Versions and verification scope |
 | --- | --- | --- | --- | --- |
 | DSH Desktop | Windows x64 | **Released**: `@finogeeks2026/finshield-dsh` | FinShield desktop launcher | Requires DSH `>=0.2.1-rc.5 <0.3.0` and Node `>=24.9.0`; follow the [plugin guide](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md) |

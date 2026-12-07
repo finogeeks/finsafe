@@ -25,7 +25,7 @@ const build={version};
 await call({action:'select_slot',installation:process.argv[2],configuration:process.argv[3]});
 const startup=await call({action:'retain_startup_main',pid:Number(process.argv[4]),created:process.argv[5]});
 process.env.OPENCODE_INSTALL_DIR=dirname(startup.image);
-await call({action:'initialize_session_job',deadline:Number(process.argv[6])});
+await call({action:'initialize_session_job'});
 const clients=new Map(),roots=new Map();
 const confirmations=createConnectionConfirmation();
 let mainWait,protectedEndpoint,draining=false;
@@ -44,6 +44,7 @@ const ports={
   async watchMain(b){
     const previous=mainWait;mainWait=undefined;await previous?.();
     mainWait=call.watchMain(b.native?{native:b.native}:{startup:startup.startup},()=>{
+      confirmations.cancelAll(Error('OpenCode Main exited during Host handoff'));
       void updater.observeMainExits().catch(error=>{report(error);void exit(1);});
     });
   },
@@ -52,15 +53,21 @@ const ports={
   async detach(b){if(!b.native)return call({action:'detach_startup_main',startup:startup.startup});b.closing=true;await Promise.allSettled([...b.calls]);return call({action:'detach',native:b.native});},
   async wrap(b,observeReplacement,onStopped){
     const confirmation=confirmations.begin(b.mainKey);
+    let stopHostObservation;
     try{return await launchHost(b,{record,observeReplacement,onStopped,confirm:confirmation.wait,
-      replace:()=>native(b,'replace_host'),
+      replace:async()=>{
+        const result=await native(b,'replace_host');
+        stopHostObservation=call.watchProcess({pid:result.host_pid,created:result.host_created},
+          ()=>confirmation.cancel(Error('The protected OpenCode Host exited during handoff')));
+        return result;
+      },
       listen:async()=>{
         protectedEndpoint??=call({action:'server',container:true}).then(server=>{
           void serve(server.server).catch(error=>{report(error);void exit(1);});
         });
         await protectedEndpoint;
       },
-    });}finally{confirmation.dispose();}
+    });}finally{await stopHostObservation?.();confirmation.dispose();}
   },
   report,
 };

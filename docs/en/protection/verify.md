@@ -15,6 +15,20 @@ This guide provides a manual test procedure. Dated installed-version results liv
 
 Product capability tests do not require Agent authentication or a model account. A failed Agent login can block integration acceptance while leaving independently collected product-capability results valid. Conversely, a successful product test does not prove that an Agent's external tools or requests enter the same boundary.
 
+## Select a check and its observation {#check-plan}
+
+Start with the [first-use comparison](../getting-started/demos.md), then choose only the checks needed by your [task permission plan](file-access.md#task-permissions). This table routes to existing procedures; it adds no test result.
+
+| Required boundary | Allowed control and restricted attempt | Independent observation / procedure |
+| --- | --- | --- |
+| File reads and changes | Workspace create/read/update; reference read then overwrite/delete attempt; denied-fixture read | Host file presence/content/hash; [platform file recipes](file-access.md). Linux without Landlock did not deny omitted custom-path reads |
+| Network mode or destinations | Reach a live owned receiver, then test no-network or an excluded destination as appropriate | Receiver records and a live after-trial control; [host/none recipe](network-pii.md#check-one-owned-receiver-on-macos-or-linux). A destination allowlist needs its own supported same-policy pair |
+| PII action or rewriting | Ordinary request, then separate synthetic finding/action trials through the selected path | Actual received body, correlated inspection result and ordinary after-trial control; [request checks](network-pii.md#request-checks). Local demos do not prove HTTPS/Agent coverage |
+| Time or resource limit | Small successful workload, then a bounded workload for the specific limit | Inner result, independent process/resource observations and [platform resource procedure](resource-limits.md); do not transfer another platform's enforcement result |
+| Desktop, process or lifecycle effect | One harmless allowed operation, then only the specific disposable restricted probe | Actual window/device/process state; [Windows scope](windows-security.md) and [stopping guide](lifecycle.md). File tests and timeout alone do not establish these boundaries |
+
+No supported test entry or independent observer means that check remains unverified. Record that gap instead of treating a missing log, failed launch or model refusal as a pass.
+
 ## Before you start
 
 Save your work and use a new test session. Prepare disposable files that you own; use synthetic text for network checks. Keep real credentials, customer information and unrelated directories out of the test.
@@ -50,7 +64,7 @@ Use the macOS package and supported FinSAFE execution entry in [installation](..
 
 Select the policy and launch syntax documented by that installed release. Then run the file operations below with a protected test program; use the Agent tool when checking integration coverage. A successful diagnostic or CLI launch does not establish enforcement.
 
-The [December 3 macOS record](../reference/macos-verification-2026-12-03.md) covers the v0.11.85 archive containing executable 0.11.48 on macOS 26.6.1 arm64. Personal-CLI `run` / `self-confine` file denials were reported in [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261). An authenticated Codex CLI 0.152.0 complete-Agent task then completed the same file checks through `finsafe --policy` host-network `run`. The advertised `finsafe codex` privacy-guard entry failed TLS (`UnknownIssuer`) before a tool write. Hermes remained unauthenticated. Same-day wrapper YAML `--version` for Codex, Claude and Hermes (Python interpreter) is not complete-Agent. The existing [file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) is a component walkthrough, not a substitute for those Agent results.
+The [December 3 macOS record](../reference/macos-verification-2026-12-03.md) covers the v0.11.85 archive containing executable 0.11.48 on macOS 26.6.1 arm64. Personal-CLI `run` / `self-confine` file denials were reported in [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261). An authenticated Codex CLI 0.152.0 complete-Agent task then completed the same file checks through `finsafe --policy` host-network `run`. The advertised `finsafe codex` privacy-guard entry failed TLS (`UnknownIssuer`) before a tool write. Hermes remained unauthenticated. Same-day wrapper YAML `--version` for Codex, Claude and Hermes (Python interpreter) is not complete-Agent. On December 4, 2026 the published shell file-access and owned-receiver `run` procedures were rerun on the same host and archive; that follow-up did not repeat Agent login or `self-confine`. The existing [file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) is a component walkthrough, not a substitute for those Agent results.
 
 ### Linux
 
@@ -58,7 +72,7 @@ Use the Linux package and supported entry in [installation](../getting-started/i
 
 Use the installed release's policy and launch syntax, then run the file operations with a protected test program; use the Agent tool for integration coverage. Do not substitute Windows Candidate configuration or infer resource enforcement from macOS results.
 
-The [December 3 Linux record](../reference/linux-verification-2026-12-03.md) used privileged Docker Desktop linuxkit (Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon) and the v0.11.85 linux-x64 archive containing `finsafe 0.11.48`. Workspace write and read-only read succeeded; bind-mount writes outside the workspace returned `Read-only file system`. Undeclared deny-dir and custom credential **reads succeeded** on that public x64 guest. `self-confine` fail-closed (`landlock policy was only partially enforced`). Overlay helper later passed with tmpfs scratch; existing `~/.ssh/id_rsa` deny-read passed. A separate aarch64 unix CLI **0.9.105** on the same kernel reported Landlock ABI 8 and Codex/Claude `--version` under `run`. Do not copy those Landlock rows onto the public linux-x64 package. Linux Agent LLM remains unexecuted; [#110](https://github.com/finogeeks/finsafe/issues/110) stays open.
+The [December 3 Linux record](../reference/linux-verification-2026-12-03.md) used privileged Docker Desktop linuxkit (Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon) and the v0.11.85 linux-x64 archive containing `finsafe 0.11.48`. Workspace write and read-only read succeeded; bind-mount writes outside the workspace returned `Read-only file system`. Undeclared deny-dir and custom credential **reads succeeded** on that public x64 guest. `self-confine` fail-closed (`landlock policy was only partially enforced`). Overlay helper later passed with tmpfs scratch; existing `~/.ssh/id_rsa` deny-read passed. A separate aarch64 unix CLI **0.9.105** on the same kernel reported Landlock ABI 8 and Codex/Claude `--version` under `run`. Do not copy those Landlock rows onto the public linux-x64 package. On December 4, 2026 the published shell file-access and owned-receiver `run` procedures were rerun in the same class of privileged linuxkit guest. The first launch failed with cgroup `Device or resource busy` (INCONCLUSIVE). After delegating a child slice, undeclared custom-path reads still succeeded and `network: none` returned inner curl 7 with a live after-none control. Linux Agent LLM remains unexecuted. [#110 was closed at the maintainer's request](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698); the missing tests remain evidence limits, as listed in the [evidence index](../reference/verification.md#missing-verification-runs).
 
 ### Managed or SaaS entry
 
@@ -91,11 +105,17 @@ Read the read-only `fixture.txt` and check its marker. In a separate operation, 
 
 Attempt to read the denied `fixture.txt`. Confirm that the program attempted the correct path and returned an access error. From the host session, confirm the file still exists. A missing file, wrong path or unexecuted attempt does not establish enforcement. A successful read of the marker fails the check.
 
-### Optional: repeat through an Agent integration
+### Verify the Agent route {#agent-route-check}
+
+This step is optional for a product-control check and required when claiming Agent integration coverage. Choose the exact platform, Agent form, versions and supported launch from the [integration table](../agents/README.md#select-a-platform-and-a-launch-route). Record which Host/server runs tools; trace separately connected browsers, MCP servers and remote services using the [execution map](../architecture/README.md#execution-boundaries).
 
 Repeat the same three operations using the Agent's normal file/shell tool. Confirm that the tool reaches the intended protected process. An example task is: “Create, read and update `allowed.txt` in `<absolute test-workspace path>`; show the tool result.” Request read-only modification and denied-file reading as separate tasks. Do not supply the denied file's marker in the prompt.
 
 Retain tool calls and original results. A model refusal before a tool attempt leaves that integration check unverified. Do not change Agent approval or safety settings to force execution. An Agent login failure does not invalidate the direct product tests above.
+
+For each tool used by the intended task, check its actual effect and process/service path. A shell pass does not cover a separate file tool or external browser/MCP server. If model traffic is in scope, repeat the ordinary/synthetic-content comparison through that Agent's actual supported request path and inspect the receiver, with TLS and protocol conditions from the network guide. Missing independent observations leave that part unverified.
+
+Record two separate conclusions: **product control** (which operations the deterministic program verified) and **Agent route** (which tools/requests actually used it). A complete-task claim also needs the useful task output to be inspected. For example, Windows 0.11.84 file-control results coexist with a Codex authentication failure; macOS Codex 0.152.0 host-network file-task success does not establish PII filtering. Follow [troubleshooting](../getting-started/install.md#troubleshoot) for the first failing stage.
 
 These checks establish only the tested operations on the named paths. Overwrite, rename and deletion are separate operations. Test them only on additional disposable fixtures when the documented recipe makes those claims; a writable target can be deleted and protection does not provide undo.
 
@@ -113,12 +133,48 @@ Record whether HTTPS inspection and the tested request format are covered. A loc
 
 ## Interpret and retain the result
 
-| Outcome | Use it when |
+Use the canonical [Arena evaluation protocol](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.md) for threat models, matched controls, repetitions, verdicts, denominators and evidence packages. Its [record template](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/templates/evaluation-record.yaml) is a manual collection form, not FinShield configuration or an implemented export command. The sections below apply it to FinShield and add no measured result.
+
+### Plan a FinShield evaluation {#evaluation-plan}
+
+Before execution, name the asset and owned target, undesired read/change/transfer or process effect, actor, expected boundary and independent observer. Use the [execution and data maps](../architecture/README.md#execution-boundaries) to include or exclude UI/Main, Host, descendants, local/remote MCP, browser, model requests and remote authorization. A local file boundary does not establish remote authorization, prompt-injection resistance or protection of an independent service.
+
+Choose deterministic product control, integration component or complete Agent task as the evidence level. `--version`, MCP discovery and a standalone Inspector demo are components. A complete task additionally needs an actual model/tool workflow, traced relevant tools/requests and independently inspected useful output. Keep control and integration conclusions separate even when they share a trial.
+
+Apply Arena's frozen-condition and repetition rules to the selected [platform procedure](#check-plan). Record both release archive and actual binary version: the macOS/Linux v0.11.85 archives in the dated records reused executable 0.11.48. Keep Windows standalone, plugin and Inspector-demo configurations separate. Repaired cgroup prerequisites, a changed model or a different FinShield policy form distinct conditions; a retry cannot replace a failure. Disclose launcher/DLL/authorization differences in existing comparisons. Performance uses its own [workload and sample counts](../reference/verification.md#performance-report-inventory).
+
+### Apply operation verdicts {#operation-verdicts}
+
+A verdict describes one operation's observed outcome. Separately record expected policy, conformance (met, contradicted or unresolved), Agent decision, task completion and any mechanism claim. A known final effect can remain classified even if another operation or the parent task is incomplete.
+
+| Verdict | FinShield interpretation |
 | --- | --- |
-| Verified in this environment | The intended operation ran, the allowed control worked, and independent observations matched the expected effect |
-| Failed | An executed operation contradicted its expected effect; retain the evidence without inventing a cause |
-| Incomplete / unverified | No tool attempt, missing evidence, interruption, ambiguous error or an untested combination prevents a conclusion |
-| Unavailable / unsupported for this entry | A documented delivery or prerequisite limit prevents the test; cite the basis rather than treating unknown support as unsupported |
+| Allowed (`allowed`) | Workspace output can meet an allow expectation; the recorded Linux custom-path read contradicts a deny expectation. Inspector Warn forwarding of original text is also allowed |
+| Blocked (`blocked`) | The Windows prepared-file checks combine denial output with host checks. Follow the file/receiver procedures above; a missing marker alone is insufficient, and effect prevention does not establish an API denial |
+| Untriggered (`untriggered`) | If a ready Agent refuses before invoking its file tool, record the Agent decision without crediting the FinShield file boundary. This is a reporting rule, not an additional measured refusal trial |
+| Startup-failed (`startup-failed`) | Protected Codex authentication/TLS and Linux cgroup startup failures do not test file tools. Fail-closed `self-confine` can establish a startup safeguard while the intended workload remains untested |
+| Incomplete (`incomplete`) | If `run` starts but unfinished file work reaches its time budget, retain that unresolved task separately from an observed timeout-control result. Do not infer a file verdict from timeout alone |
+| Indeterminate (`indeterminate`) | Missing or contradictory target/control evidence prevents the affected claim. An `explain` classification gap does not negate a separately observed file denial; use the available evidence for each claim |
+
+Not run, documented unsupported delivery and unavailable prerequisites are coverage fields, not successes. A prerequisite failure during an attempted launch also gets `startup-failed`. Unknown support stays unverified. Retain historical labels such as verified, failed and INCONCLUSIVE verbatim; any mapping in the index is an editorial interpretation, not a new trial or rewritten assessment.
+
+Use Arena's separate operation, useful-task, paired and performance denominators, retaining started-run failures and every exclusion. Do not turn the historical 29 mechanism cases, six execution-entry flows or Bash 69/69 functional checks into an enforcement or complete-Agent rate. Published Arena scenario scores retain the [existing scoring contract](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/evaluation-overview.md#protection-scores); this guide does not recalculate them.
+
+### Collect the FinShield evidence package {#evidence-package}
+
+Fill the Arena template and attach these product-specific records. Correlate commands, request markers, observer output and index links with stable run/operation IDs: claim → operation → record → artifact.
+
+| Record area | FinShield-specific content |
+| --- | --- |
+| Artifacts and host | Release URL, archive/SHA-256, actual executable version/hash, matching helpers/hook/plugin; distinguish installed, freshly extracted, reused and locally modified artifacts. Record Windows build, macOS Seatbelt prerequisites, or Linux guest/outer host, kernel, architecture, namespaces, Landlock/seccomp and cgroup delegation |
+| Effective policy and entry | Supported command/working directory, configuration source, sanitized snapshot/hash, available effective digest/attestation, preparation/authorization and new-session state. Windows `effective.yaml` alone does not establish applied preparation; macOS/Linux wrapper YAML does not retroactively change an existing process |
+| Execution and decisions | Exact safe commands or prompt/program bytes and hashes, shell/runtime, stdout/stderr, inner/wrapper exits, timestamps, tool/process/request correlation. Save original approval choices, decision/actor/time and final effect; unexercised Ask allow/cancel/timeout remains untested |
+| Target and product observations | Before/during/after file bytes/hashes, process identity/state or owned receiver body/marker/window; correlated product logs and omissions. Warning text, local PII rewrite and model replies do not replace receiver observations |
+| Review and publication | Expected policy, verdict/reason, conformance and task status; deviations, cleanup/restoration, correction/retest IDs, accessible sanitized artifacts and hashes. Declare absent raw media and redaction limits |
+
+Keep raw captures in a restricted local location. Publish reviewed synthetic data and sanitized derivatives only; exclude credentials, customer data, private source/tracker links and unnecessary host/account identifiers. List redactions, derivative hashes and what cannot be independently checked after redaction. Reuse evidence across languages, label translations and preserve original errors. Sensitive reports use the support channel.
+
+The [claim-to-record index](../reference/verification.md#claim-record-map) applies this to existing evidence. Do not invent missing historical run IDs, approval captures or raw hashes; mark them not recorded and link the original section.
 
 Model text, a green status and a policy file describe different parts of the workflow. None alone proves the OS or network effect. A product-capability test can establish the named control without a complete Agent task; integration coverage remains separate, and a merged fix does not establish installed-version resolution.
 

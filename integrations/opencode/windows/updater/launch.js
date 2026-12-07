@@ -16,22 +16,23 @@ export async function launchHost(binding,{replace,confirm,record=()=>{},listen,o
 
 // Transient acknowledgment owned by one handoff, including a rebind that races
 // the CLI readiness response. Native bind has verified every observed peer.
-export function createConnectionConfirmation({timeout=45000}={}){
+export function createConnectionConfirmation(){
   const attempts=new Map();
   return {
     begin(mainKey){
       if(attempts.has(mainKey))throw Error('OpenCode Host handoff is already active');
-      let resolve,reject,timer,expected;
+      let resolve,reject,expected;
       const completion=new Promise((yes,no)=>{resolve=yes;reject=no;}),seen=new Set();
-      const attempt={seen,observe(pid){seen.add(pid);if(pid===expected)resolve();}};
+      completion.catch(()=>{});
+      const attempt={seen,cancel:reject,observe(pid){seen.add(pid);if(pid===expected)resolve();}};
       attempts.set(mainKey,attempt);
       return {async wait(result){
         expected=result.host_pid;
-        if(seen.has(expected))return;
-        timer=setTimeout(()=>reject(Error('OpenCode Main did not confirm its business connection to the protected Host')),timeout);
-        try{await completion;}finally{clearTimeout(timer);}
-      },dispose(){clearTimeout(timer);attempts.delete(mainKey);}};
+        if(seen.has(expected))resolve();
+        await completion;
+      },cancel(error){reject(error);},dispose(){attempts.delete(mainKey);}};
     },
+    cancelAll(error){for(const attempt of attempts.values())attempt.cancel(error);},
     observe(binding){
       if(binding.protected&&binding.context?.connectedHostPid===binding.pid)
         attempts.get(binding.mainKey)?.observe(binding.pid);

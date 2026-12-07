@@ -14,7 +14,7 @@ export function createDiagnosticWriter(destination=createWriteStream(null,{fd:2,
 const writeDiagnostic=createDiagnosticWriter();
 
 // Reuse the DLL's piped breakaway child transport. Its control handle is
-// independent of the reader, so timeout cleanup can stop a blocked launcher.
+// independent of the reader, so explicit cleanup can stop a blocked launcher.
 export function nativeLauncher({start,read,stop,release}) {
   let owner,stopping,finishing,closed=false;
   const child=nativeDesktopChild({start:async()=>{
@@ -33,7 +33,7 @@ export function nativeLauncher({start,read,stop,release}) {
 // Wrap: stop this DSH, listen on the work pipe, launch through FinSAFE, retain
 // the new Main. Do not wait for Host bind, a Host scan, or replacement_status.
 export async function launchWrap(binding,{invoke,spawnChild=spawn,
-  wait=()=>new Promise(done=>setTimeout(done,100)),deadlineMs=75000,listen=async()=>{},observeReplacement=()=>{},onStopped=()=>{},diagnostics=writeDiagnostic}={}) {
+  wait=()=>new Promise(done=>setTimeout(done,100)),listen=async()=>{},observeReplacement=()=>{},onStopped=()=>{},diagnostics=writeDiagnostic}={}) {
   let operation='stop_main',child;
   try {
     await invoke('stop_main');
@@ -60,10 +60,8 @@ export async function launchWrap(binding,{invoke,spawnChild=spawn,
       if(end>=0) {try {startup=JSON.parse(output.slice(0,end));}catch{failure=Error('Invalid DSH startup response');}}
     });
     operation='read_startup';
-    const deadline=Date.now()+deadlineMs;
     while(!startup) {
       if(failure) throw failure;
-      if(Date.now()>=deadline) throw Error('DSH startup observation timed out');
       await wait();
     }
     if(startup.hook_ready!==true||!Number.isSafeInteger(startup.main_pid)) throw Error('DSH startup was not accepted');

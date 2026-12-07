@@ -51,7 +51,7 @@ No operating-system / FinShield authorization prompt occurred on this personal-C
 
 ### Linux Docker `run`
 
-Do not copy the macOS Seatbelt result onto Linux. The public archive is x86_64. The same [Linux verification record](../reference/linux-verification-2026-12-03.md) host was reused: privileged Docker Desktop 29.7.2, Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon, bubblewrap 0.9.0, `finsafe 0.11.48` from `finshield-0.11.85-linux-x64.tar.zst`. `doctor` still reported `landlock_unavailable`. `fully_enforced` stayed `false`. This activation sequence used no Agent CLI.
+Do not copy the macOS Seatbelt result onto Linux. The public archive is x86_64. The same [Linux verification record](../reference/linux-verification-2026-12-03.md) host was reused: privileged Docker Desktop 29.7.2, Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 on Apple Silicon, bubblewrap 0.9.0, `finsafe 0.11.48` from `finshield-0.11.85-linux-x64.tar.zst`. `doctor` still reported `landlock_unavailable`. `fully_enforced` stayed `false`. This activation sequence used no Agent CLI. On December 4, 2026, leaving the calling shell in the root cgroup made `cgroup-create` fail with `Device or resource busy`; after processes were moved into a child slice and `FINSAFE_HELPER_ALLOWED_CGROUP_ROOT` pointed at that slice, the published resource fields launched. That launch failure is not a file or network denial.
 
 1. Writable-policy `run` read the source and wrote the workspace and target (inner 0). Wrapper digest `c905699d83f545078147652c7b8e4b4a7e028d391b25ee054e57d5b5f7031478`. Profile `linux-desktop-isolated`.
 2. Saving only the target path as `read_only_paths` did not stop the already running `run` process from writing the target (inner 0).

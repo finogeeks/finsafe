@@ -4,6 +4,12 @@
 
 FinShield provides file-access, system, network/content-inspection and resource controls for protected execution. Availability depends on the operating system, product version, execution mode and host prerequisites. This guide explains those capabilities; [Agent compatibility](../agents/compatibility.md) explains which applications can connect to them and which processes or requests an integration covers.
 
+## Connect the task to its effective controls
+
+Start with the [task-based selection guide](../overview/README.md#choose-controls), then trace the [execution boundary and data flow](../architecture/README.md#execution-boundaries). For each required control, use the capability guide below to identify its setting and prerequisites, check the selected entry's [defaults](defaults.md), and follow [configuration activation](configuration.md). A configurable field, a bundled default and an observed result answer different questions.
+
+Use the dated platform table on this page to locate evidence, including unverified combinations. Windows plugin host networking does not establish inspection; macOS local detector results do not establish model-request coverage; Linux Docker results do not establish native-server or complete-Agent acceptance. The [evidence index](../reference/verification.md) owns those limits. No new product trial is claimed by this connected guide.
+
 ## Product capabilities
 
 | What you want to control | Capability guide | Conditions to check |
@@ -90,6 +96,8 @@ Content inspection must first cover the actual request. After a finding, `warnin
 - [Configuration explained](configuration.md): path permissions, network, PII and resource fields, with the currently documented configuration entry points.
 - [Windows system and desktop protection](windows-security.md): Job/UI groups, low-level APIs, process and registry access, compatibility tradeoffs and verification limits.
 - [Network access, exfiltration and PII](network-pii.md): permitted destinations, inspection, warnings, blocking, approval and redaction.
+- [Records and diagnostics](records.md): available record interfaces, denial evidence, retention limits and a sanitized support bundle.
+- [Sessions, stopping and cleanup](lifecycle.md): execution exit, retained files, parallel boundaries, authorization and removal.
 
 A product capability, the interface used to configure it, and an effective setting are separate facts. A plugin without a UI control can still use a product capability through another supported configuration interface; check the documented version and execution mode.
 

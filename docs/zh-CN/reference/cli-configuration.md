@@ -18,14 +18,13 @@
 
 ## 确认命令、版本与配置目标
 
-先记录 `finsafe --version`，再阅读该子命令的帮助。Windows 接入常用：
+先记录 `finsafe --version`，再阅读该可执行文件的命令清单：
 
 ```powershell
 finsafe help
-finsafe run --help
-finsafe self-confine --help
-finsafe prepare check --help
 ```
+
+子命令是否支持 `--help` 取决于版本。已安装 Windows 0.11.84 的 `run --help` 返回 `unknown flag: --help`；应改用它的 `finsafe help` 清单。这个参数错误不是沙箱操作失败。
 
 在多套安装、插件和配置并存时，使用真实 EXE 的完整路径，避免 PATH 选中另一版本。使用该安装实际选择的有效配置，不把 DSH、OpenCode、独立个人版的同名文件视为同一实例。
 
@@ -33,7 +32,8 @@ finsafe prepare check --help
 | --- | --- | --- |
 | `self-confine --yaml-path <path>` | 选择 Windows 本次执行的已准备有效配置 | 示例显式选择，避免依赖安装默认目标；文件存在不证明已授权 |
 | `prepare check --yaml-path <path> --json` | 查询所选配置的准备结果 | 读取 JSON 的 `result` 与 `differences`，匹配状态为 `same`；退出码 0 不等于匹配。不生成新授权，也不单独证明运行时限制已生效 |
-| `--stdio inherit` | 放在 `run`／`self-confine` 后，选择继承输入输出 | 交互示例显式指定；其他模式与默认以该命令版本为准；不决定文件或网络权限 |
+| `--stdio inherit` | 放在 `run`／`self-confine` 后，选择继承输入输出 | 交互式 Agent 示例显式指定；不决定文件或网络权限 |
+| `--stdio capture` | 放在 `run`／`self-confine` 后，捕获程序标准输入输出，而不是继承终端 | 已安装 Windows 0.11.84 的非交互 `run --json` 示例用它采集执行 envelope；不决定文件或网络权限。不要给交互式 Agent 会话加上 capture |
 | `--integration-id <id>` | 放在执行子命令后，标记运行记录来源 | 不选择权限、桌面默认值或 Agent 适配；更改标签不会增加保护 |
 | `--` | 将后续程序与参数交给被启动命令 | 后续标志属于目标程序；不要把目标程序参数误放到 FinSAFE 参数区 |
 | `--windows-ui-*`、`--windows-desktop` | Windows 受支持执行入口的启动选项 | 各组选项和默认值见下节；不作为 Candidate 的同名字段 |

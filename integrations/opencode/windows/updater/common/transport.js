@@ -31,12 +31,12 @@ export function connectUpdater(staged,{call}) {
 }
 
 export async function obtainUpdater(staged,settings,{connect,start,context,startup=true,validateHello=()=>{},incompatible,
-  now=Date.now,deadlineMs=10000,releaseLaunchAfterHello=false}={}) {
+  releaseLaunchAfterHello=false}={}) {
   const connection=connect(staged);
   const old=await connection.call({action:'open_updater_job'});
   let ownsLaunch=false;
-  const admit=async(deadline,launch)=>{
-    const options={deadline,...(launch?{launch}: {})};
+  const admit=async(launch)=>{
+    const options=launch?{launch}:{};
     const hello=await connection.request('hello',{},options);
     validateHello(hello);
     if(launch&&releaseLaunchAfterHello){
@@ -47,19 +47,17 @@ export async function obtainUpdater(staged,settings,{connect,start,context,start
     if(context&&startup){const decision=await connection.request('admit',{context},options);connection.period=decision.period;connection.startupError=decision.error;connection.cancelled=decision.cancelled;connection.admitted=true;}
   };
   if(old.job)await connection.call({action:'recover_updater_job',job:old.job});
-  const deadline=now()+deadlineMs;
   const launched=await (start??(request=>connection.call({action:'bootstrap',...request})))({
-    node:staged.node,entry:staged.entry,deadline,
+    node:staged.node,entry:staged.entry,
     installation:settings.installation,configuration:settings.configuration,context});
   ownsLaunch=true;
   try {
-    await admit(deadline,launched.launch);
+    await admit(launched.launch);
   }catch(error) {
     try {if(ownsLaunch)await connection.call({action:'stop_updater_launch',launch:launched.launch});}
     catch(cleanup){throw new AggregateError([error,cleanup],`${error.message}; startup cleanup: ${cleanup.message}`);}
     throw error;
   }
   if(ownsLaunch)await connection.call({action:'release_updater_launch',launch:launched.launch});
-  connection.startupDeadline=deadline;
   return connection;
 }
