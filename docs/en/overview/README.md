@@ -8,7 +8,7 @@ Describes FinShield 0.11.87 on Windows x64, and command-line version 0.11.48 on 
 
 [中文](../../zh-CN/overview/README.md) · [Documentation](../README.md)
 
-FinShield restricts the files, system objects and resources that a local AI agent's execution processes and tools can access. Developers, desktop users and administrators use it to set permissions for supported Agent workloads. Its command-line tool is named `finsafe`.
+FinShield restricts the files, system objects and resources that a local AI Agent's execution processes and tools can access. Developers, desktop users and administrators use it to set permissions for supported Agent workloads. Its command-line tool is named `finsafe`.
 
 ## What you get on each platform
 
@@ -28,7 +28,7 @@ These controls apply to execution started through a supported FinShield entry wi
 | --- | --- | --- | --- |
 | Read, change or delete files | Policy restricts reads and writes; plugins permit broad writes except listed paths | Reads and writes restricted by policy | Writes restricted by policy; blocking reads of paths the policy does not name requires the host's Landlock feature |
 | Use other windows or the clipboard | Restricted by Job/UI rules | Not provided | Not provided |
-| Run too long or use too many resources | Time, memory and process count in the [standalone CLI record](../reference/windows-verification-2026-12-03.md#resource-limits); CPU limit not enforced there | Only the time limit is enforced in `run`; memory and process-count limits are not | Time, memory, process-count and CPU limits; resource quotas need cgroup v2 and delegated controllers |
+| Run too long or use too many resources | Limits are optional, and the published plugins set none by default; with values set, the time, memory and process-count limits worked in the [standalone CLI record](../reference/windows-verification-2026-12-03.md#resource-limits); the CPU limit was not enforced there | Only the time limit is enforced in `run`; memory and process-count limits are not | Time, memory, process-count and CPU limits; resource quotas need cgroup v2 and delegated controllers |
 | Connect to network destinations | Optional destination restrictions through a configured proxy | `network: none` blocks connections; port rules restrict matching traffic | `network: none` blocks connections; [per-destination rules](../protection/network-pii.md#choose-the-platform-and-entry) have no recorded result |
 | Send sensitive text to a model | Optional inspection through a supported, configured route | No working Agent inspection route recorded; `finsafe codex` failed TLS | No working Agent inspection route recorded; Agent requests were not tested |
 
@@ -51,7 +51,7 @@ Configuration details: [file rules](../protection/file-access.md), [resource lim
 ## Who it is for
 
 - Developers who need a defined file and resource boundary for a coding workspace.
-- Desktop users who want to constrain supported Agent execution.
+- Desktop users who want to limit what a supported desktop Agent can do.
 - Administrators who [evaluate FinShield for a team](../enterprise/README.md).
 
 FinShield works together with an Agent's own approvals and sandbox; see [how the layers work together](../reference/faq.md#finshield).
@@ -79,8 +79,6 @@ See the [counting method and project relationship](https://safety.finaios.ai/met
 - [Try the protection](../getting-started/demos.md).
 - [Choose between FinShield, a built-in sandbox, a container and a gateway](selection-guide.md).
 - [Integrate your own command or application](../development/integration-guide.md).
-- [Evaluate FinShield for a team](../enterprise/README.md).
-- [Check that your protection takes effect](../protection/verify.md).
 - [Understand the security mechanisms](../architecture/README.md).
 
 For diagrams, see the [illustrated introduction](finshield.html).

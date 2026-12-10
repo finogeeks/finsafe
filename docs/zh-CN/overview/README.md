@@ -28,7 +28,7 @@ FinShield 通过操作系统沙箱，限制本地 AI Agent 的执行进程及工
 | --- | --- | --- | --- |
 | 读取、修改或删除文件 | 策略限制读写；插件基线允许广泛写入，列出的路径除外 | 按策略限制读写 | 按策略限制写入；阻止读取策略未列出的路径，需要主机提供 Landlock 功能 |
 | 操作其他窗口或剪贴板 | 按 Job/UI 规则限制 | 不提供 | 不提供 |
-| 长时间运行或占用资源 | [独立 CLI 记录](../reference/windows-verification-2026-12-03.md#资源限制)中的时限、内存和进程数限制有效，CPU 限制未执行 | `run` 仅执行时限；不执行内存和进程数限制 | 可限制运行时间、内存、进程数和 CPU；资源配额需要 cgroup v2 及控制器委派 |
+| 长时间运行或占用资源 | 资源限制可选，公开插件默认不设限；设定数值后，时限、内存和进程数限制在[独立 CLI 记录](../reference/windows-verification-2026-12-03.md#资源限制)中生效，CPU 限制在该记录中未执行 | `run` 仅执行时限；不执行内存和进程数限制 | 可限制运行时间、内存、进程数和 CPU；资源配额需要 cgroup v2 及控制器委派 |
 | 连接网络目标 | 配置代理后可选用目标限制 | `network: none` 阻止连接；端口规则限制相应流量 | `network: none` 阻止连接；[按目标限制](../protection/network-pii.md#先选择平台与入口)尚无实测结果 |
 | 向模型发送敏感文本 | 可通过受支持且已配置的路径检查内容 | 尚无可用 Agent 检查路径的记录；`finsafe codex` 发生 TLS 错误 | 尚无可用 Agent 检查路径的记录；未测试 Agent 请求 |
 
@@ -51,7 +51,7 @@ FinShield 通过操作系统沙箱，限制本地 AI Agent 的执行进程及工
 ## 适合谁使用
 
 - 开发者：为编程工作区设定文件和资源边界。
-- 桌面用户：约束受支持的 Agent 执行。
+- 桌面用户：限制受支持的桌面 Agent 能执行哪些操作。
 - 管理员：[评估团队如何使用 FinShield](../enterprise/README.md)。
 
 FinShield 可与 Agent 自身的审批和沙箱配合，详见[各层如何协作](../reference/faq.md#finshield)。
@@ -79,8 +79,6 @@ macOS 和 Linux 尚无公开测评；组件与接入检查分别见 [macOS 记�
 - [动手体验防护](../getting-started/demos.md)。
 - [选择 FinShield、内置沙箱、容器与网关](selection-guide.md)。
 - [接入自己的命令或应用](../development/integration-guide.md)。
-- [评估团队使用方案](../enterprise/README.md)。
-- [确认防护实际生效](../protection/verify.md)。
 - [了解安全原理](../architecture/README.md)。
 
 图解见[整体介绍](finshield.html)。
