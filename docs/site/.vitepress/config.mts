@@ -34,14 +34,14 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
       ] },
     { ...item('Guides', '使用指南', 'getting-started/install'),
-      pages: ['getting-started/install', 'getting-started/demos', 'reference/faq', 'reference/cli-configuration'],
+      pages: ['getting-started/install', 'getting-started/demos', 'getting-started/troubleshoot', 'reference/faq', 'reference/cli-configuration'],
       folders: ['agents/', 'protection/', 'development/'],
-      activeMatch: `^${prefix}(?:getting-started/(?:install|demos)$|agents/|protection/|development/|reference/(?:faq|cli-configuration)$)`,
+      activeMatch: `^${prefix}(?:getting-started/(?:install|demos|troubleshoot)$|agents/|protection/|development/|reference/(?:faq|cli-configuration)$)`,
       items: [
         group('Get started', '开始使用', [
           item('Install & verify', '安装与验证', 'getting-started/install'),
           item('See the results', '先看效果', 'getting-started/demos'),
-          item('Troubleshoot first use', '首次使用排错', 'getting-started/install#troubleshoot'),
+          item('Troubleshoot first use', '首次使用排错', 'getting-started/troubleshoot'),
         ]),
         group('Your Agent', '接入你的Agent', [
           item('Agent integration', 'Agent接入', 'agents/'),
@@ -72,7 +72,7 @@ function sections(language: 'en' | 'zh-CN') {
           item('Records & diagnostics', '记录、拒绝与诊断', 'protection/records'),
           item('Sessions & cleanup', '会话、停止与清理', 'protection/lifecycle'),
           item('Common questions', '常见问题', 'reference/faq'),
-          item('Get help', '获取帮助', `getting-started/install#${zh ? '获取帮助' : 'get-help'}`),
+          item('Get help', '获取帮助', `getting-started/troubleshoot#${zh ? '获取帮助' : 'get-help'}`),
         ]),
         group('Look up', '查阅', [
           item('CLI reference', '高级配置与CLI参考', 'reference/cli-configuration'),

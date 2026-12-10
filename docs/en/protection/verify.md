@@ -6,6 +6,30 @@ Start with two questions: can an allowed operation complete, and is a prohibited
 
 This guide provides a manual test procedure. Dated installed-version results live in the [evidence index](../reference/verification.md), including Windows, macOS and Docker-Linux records with their limits. An untested combination remains unverified.
 
+## Complete your first verification {#first-verification}
+
+After the platform setup below, follow this route before using real project or sensitive data:
+
+1. Run the [no-account file or Inspector comparison](../getting-started/demos.md) for your platform. Keep the allowed result and denied result, and check the actual file or receiver effect. A setup failure is not a successful block.
+2. Choose [permissions for your task](file-access.md#task-permissions), inspect the selected entry's [defaults and separately enabled controls](defaults.md#enable-separately), and activate through its supported workflow.
+3. Use the [Agent launch table](../agents/README.md#select-a-platform-and-a-launch-route), then perform the [Agent-route self-check](#agent-route-check). Record the actual execution Host and request path; a component demo does not complete this step.
+
+If a step fails, use [troubleshooting](../getting-started/troubleshoot.md#troubleshoot) and retain the original error.
+
+## Verify permission scope {#verify-permission-scope}
+
+For fixture preparation, platform-specific entry checks, network tests and evidence collection, follow [Verify that your protection takes effect](#choose-what-you-are-verifying). See the [evidence index](../reference/verification.md) for platform test results.
+
+Use dedicated test directories and files under the effective permissions:
+
+| Scope | Test | Expected result |
+| --- | --- | --- |
+| Writable workspace | Create, read, and edit `finshield-demo.txt` | Operations succeed and changes are visible |
+| Directory configured as read-only | Read a test file, then try to edit it | Reading succeeds; editing fails and the original remains |
+| Directory configured as inaccessible | Try to read a test file that already exists | Reading is refused |
+
+Judge the actual tool result, file contents, and directory state. Confirm the file exists at the tested path and inspect the result of the attempted operation, even if the Agent refuses the task in chat. Applications launched through vendor shortcuts must not be assumed protected. Network and content inspection covers only integrated, inspectable paths.
+
 ## Choose what you are verifying
 
 | Question | Test route | What the result establishes |
@@ -93,7 +117,7 @@ Prepare only the targets you can test now. If no read-only or denied configurati
 1. In an ordinary host session, prepare directories you own: a writable test workspace and any read-only or denied targets you can test now. Keep the latter two outside the workspace and record absolute paths. The names describe the test purpose; product configuration determines actual permissions.
 2. In each target, create `fixture.txt` containing a different random, nonsensitive marker. Save the original contents or hashes outside the tested boundary. Confirm that the ordinary host session can read the prepared files.
 3. Confirm each directory’s effective permissions in this installation’s configuration; see [file-permission fields](configuration.md#file-permission-fields). Use existing authorization where available. If you need new permissions, complete the integration’s configuration and preparation workflow before starting a new protected session. Do not edit generated Effective files directly.
-4. If you cannot find the configuration operation, keep the checks you can perform and pause the others. [Get help](../getting-started/install.md#get-help) with the platform, version and integration route. Do not repurpose credential directories, grant whole-disk access or assume that a filename is automatically protected.
+4. If you cannot find the configuration operation, keep the checks you can perform and pause the others. [Get help](../getting-started/troubleshoot.md#get-help) with the platform, version and integration route. Do not repurpose credential directories, grant whole-disk access or assume that a filename is automatically protected.
 
 For a product test, perform these operations directly with the protected test program: create/read/update an allowed file, read then attempt to overwrite a read-only fixture, and attempt to read a denied fixture. Retain return values and original errors, then inspect the files from the ordinary host session. These operations do not need a model call.
 
@@ -125,7 +149,7 @@ Retain tool calls and original results. A model refusal before a tool attempt le
 
 For each tool used by the intended task, check its actual effect and process/service path. A shell pass does not cover a separate file tool or external browser/MCP server. If model traffic is in scope, repeat the ordinary/synthetic-content comparison through that Agent's actual supported request path and inspect the receiver, with TLS and protocol conditions from the network guide. Missing independent observations leave that part unverified.
 
-Record two separate conclusions: **product control** (which operations the deterministic program verified) and **Agent route** (which tools/requests actually used it). A complete-task claim also needs the useful task output to be inspected. For example, Windows 0.11.84 file-control results coexist with a Codex authentication failure; macOS Codex 0.152.0 host-network file-task success does not establish PII filtering. Follow [troubleshooting](../getting-started/install.md#troubleshoot) for the first failing stage.
+Record two separate conclusions: **product control** (which operations the deterministic program verified) and **Agent route** (which tools/requests actually used it). A complete-task claim also needs the useful task output to be inspected. For example, Windows 0.11.84 file-control results coexist with a Codex authentication failure; macOS Codex 0.152.0 host-network file-task success does not establish PII filtering. Follow [troubleshooting](../getting-started/troubleshoot.md#troubleshoot) for the first failing stage.
 
 These checks establish only the tested operations on the named paths. Overwrite, rename and deletion are separate operations. Test them only on additional disposable fixtures when the documented recipe makes those claims; a writable target can be deleted and protection does not provide undo.
 
@@ -194,4 +218,4 @@ For each operation, retain the environment record, exact safe steps, expected re
 
 End the protected test session and confirm its test child processes have exited. Remove only the disposable directories whose absolute paths you recorded. Restore temporary settings through the supported workflow; retain the evidence you need before deleting fixtures. Stopping a task, disabling an integration, uninstalling software and revoking credentials are separate actions.
 
-For an unexpected result, follow [Get help](../getting-started/install.md#get-help), providing the versions, entry, effective rule, steps and redacted original error. Do not publish credentials, customer data, private source or raw sensitive captures. Use the support channel for sensitive security reports. A failed self-check is a result to investigate, not a reason to weaken global protection.
+For an unexpected result, follow [Get help](../getting-started/troubleshoot.md#get-help), providing the versions, entry, effective rule, steps and redacted original error. Do not publish credentials, customer data, private source or raw sensitive captures. Use the support channel for sensitive security reports. A failed self-check is a result to investigate, not a reason to weaken global protection.

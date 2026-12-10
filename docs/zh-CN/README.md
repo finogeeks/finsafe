@@ -102,9 +102,9 @@ Agent和账号都用原来的
 | 平台 | Agent | 接入方式 |
 | --- | --- | --- |
 | Windows | [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)、[OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) | 插件 |
-| Windows | [WorkBuddy](agents/workbuddy.md)、[Hermes Desktop](getting-started/install.md#hermes-desktop) | 从FinShield桌面入口启动 |
+| Windows | [WorkBuddy](agents/workbuddy.md)、[Hermes Desktop](agents/hermes.md#hermes-desktop) | 从FinShield桌面入口启动 |
 | Windows | [Codex CLI](agents/codex.md)、[Claude Code CLI](agents/claude.md) | 命令行 |
-| Windows | [Kilo CLI](getting-started/install.md#kilo-cli) | 测试版插件 |
+| Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | 测试版插件 |
 | macOS、Linux | Python／Node.js命令行Agent | 用`finsafe run`启动 |
 
 支持的版本见[兼容矩阵](agents/compatibility.md)，接入自己的程序见[开发与集成](development/README.md)
@@ -177,6 +177,6 @@ Agent和账号都用原来的
 | 实际测过什么 | [验证证据](reference/verification.md)、<a href="/zh-CN/blog/">技术博客</a>、<a href="/zh-CN/blog/appcontainer-child-processes.html">AppContainer工具链兼容实测</a>、[文档与文章合集](reference/collection.md) |
 | 团队怎样评估和试点 | [企业方案](enterprise/README.md)、[白皮书](resources/agent-security-governance.md) |
 | 增加敏感信息检测规则 | [PII开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md) |
-| 遇到问题 | [常见问题](reference/faq.md)、[安装排错](getting-started/install.md#troubleshoot)、[获取帮助](getting-started/install.md#获取帮助) |
+| 遇到问题 | [常见问题](reference/faq.md)、[安装排错](getting-started/troubleshoot.md#troubleshoot)、[获取帮助](getting-started/troubleshoot.md#获取帮助) |
 
 [版本记录](https://github.com/finogeeks/finsafe/blob/main/CHANGELOG.md) · [问题反馈](https://github.com/finogeeks/finsafe/issues/new/choose) · [企业联系](mailto:contact@finogeeks.com)

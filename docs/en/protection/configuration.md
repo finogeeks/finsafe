@@ -106,7 +106,7 @@ Use a disposable test session and a setting with a supported editing entry. For 
 1. Record OS/build, actual FinShield executable path/version, Agent/plugin versions, launch entry and the selected configuration's absolute path. Keep a local copy or hash of the selected policy and the changed value. A release/archive name can differ from the executable version.
 2. Save through the supported entry, retain the apply result, and complete the row's required preparation and activation. On Windows, do not confuse a similarly named personal, DSH or OpenCode configuration with the target installation. Keep old and new configuration records distinguishable.
 3. End/relaunch the execution process where required. For plugins, inspect current protection after reopening; for Codex, identify the protected server that actually executes tools. A new chat or a reconnected UI can reuse an old process.
-4. Through that Agent, run an allowed control and the operation affected by the changed rule. Inspect the actual file state or receiver payload using [permission verification](../getting-started/install.md#verify-permission-scope). A verbal refusal without a tool attempt leaves enforcement unverified.
+4. Through that Agent, run an allowed control and the operation affected by the changed rule. Inspect the actual file state or receiver payload using [permission verification](verify.md#verify-permission-scope). A verbal refusal without a tool attempt leaves enforcement unverified.
 5. Record expected and actual results, original errors, preparation/refresh outcomes and the process/session being tested. If the loaded policy cannot be identified, say so; a saved file's hash is not a runtime policy digest.
 
 ## If application fails
@@ -120,7 +120,7 @@ Use a disposable test session and a setting with a supported editing entry. For 
 | Agent asks again, or macOS/Linux launch fails | Handle the Agent's own approval normally. For launch errors, retain the policy path and diagnostics and resolve that platform's documented prerequisite; no fallback to weaker execution is prescribed here |
 | macOS/Linux wrapper YAML fails to parse | The program does not start. On 2026-12-03 the isolated invalid copy returned wrapper exit 2 and `YAML syntax error: did not find expected ',' or ']'`; no child file was created. Correct that copy or relaunch with the last valid policy. Do not set `allow_fallback: true` to obtain a start |
 
-[Issue #63](https://github.com/finogeeks/finsafe/issues/63) records a Windows PII save message that said “next Agent start” after authorization was revoked. Its evidence is historical, not a v0.11.85 retest. Do not use that message as proof that authorization is ready. When recovery is unclear, preserve redacted versions, paths, stage results and errors for [support](../getting-started/install.md#get-help).
+[Issue #63](https://github.com/finogeeks/finsafe/issues/63) records a Windows PII save message that said “next Agent start” after authorization was revoked. Its evidence is historical, not a v0.11.85 retest. Do not use that message as proof that authorization is ready. When recovery is unclear, preserve redacted versions, paths, stage results and errors for [support](../getting-started/troubleshoot.md#get-help).
 
 </div>
 
@@ -136,7 +136,7 @@ Use a disposable test session and a setting with a supported editing entry. For 
 
 In the Windows guides, `candidate.yaml` (Candidate) stores desired settings; `effective.yaml` (Effective) is generated for runtime use. Do not edit Effective directly. Plugins and the personal edition can use different directories and security domains. Identify which file this launch selects before changing settings.
 
-OpenCode no longer supports the old overrides for a native executable, YAML file or version root. If a setting has no public operating instructions, [get help with your version and integration route](../getting-started/install.md#get-help), rather than trying old parameters or editing generated files.
+OpenCode no longer supports the old overrides for a native executable, YAML file or version root. If a setting has no public operating instructions, [get help with your version and integration route](../getting-started/troubleshoot.md#get-help), rather than trying old parameters or editing generated files.
 
 ## Windows standalone installation: locate configuration {#windows-cli-configuration}
 

@@ -53,7 +53,7 @@ flowchart LR
 
 ## 验证与退出
 
-在新建测试会话中按[授权范围验证](../getting-started/install.md#验证授权范围)检查允许的工作区写入、只读文件修改被拒及禁止目录读取被拒。使用预先创建的无敏感信息测试文件，核对实际工具结果与文件内容。模型口头拒绝、shell 启动失败或文件不存在都不能证明保护生效。
+在新建测试会话中按[授权范围验证](../protection/verify.md#验证授权范围)检查允许的工作区写入、只读文件修改被拒及禁止目录读取被拒。使用预先创建的无敏感信息测试文件，核对实际工具结果与文件内容。模型口头拒绝、shell 启动失败或文件不存在都不能证明保护生效。
 
 网络与 PII 检查仅覆盖实际接入、可检查的路径；本启动命令不自动证明内容检查开启。要扩展检测／脱敏规则，参阅 [Windows PII 插件开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md)。
 
@@ -69,4 +69,4 @@ flowchart LR
 | 配置或准备错误 | 核对 FinShield 安装、有效配置和准备结果，通过产品流程修正；不靠跳过权限确认排错 |
 | 登录、模型或网络失败 | 区分 Agent 原生配置与沙箱网络限制，检查实际代理／证书配置并脱敏日志 |
 
-实现依据：[Arena Claude 接入说明](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md)。反馈时提供 FinShield／Claude 版本、shell、启动入口及脱敏错误，见[获取帮助](../getting-started/install.md#获取帮助)。
+实现依据：[Arena Claude 接入说明](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md)。反馈时提供 FinShield／Claude 版本、shell、启动入口及脱敏错误，见[获取帮助](../getting-started/troubleshoot.md#获取帮助)。

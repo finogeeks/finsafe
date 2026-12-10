@@ -12,7 +12,7 @@ To see how these defaults affect a task, follow the [execution map](../architect
 
 The DSH and OpenCode plugins protect their Agent execution Host and the relevant controlled execution paths. Desktop Main, ordinary updaters and other applications do not all enter the same sandbox. Installation, completed authorization, a required reopen, and actual current-process protection are different states.
 
-Install through the normal plugin entry, reopen as instructed, check actual protection, then [test allowed and denied operations](../getting-started/install.md#verify-permission-scope). An open desktop window alone does not prove execution-process protection.
+Install through the normal plugin entry, reopen as instructed, check actual protection, then [test allowed and denied operations](verify.md#verify-permission-scope). An open desktop window alone does not prove execution-process protection.
 
 ## Bundled configuration baseline
 

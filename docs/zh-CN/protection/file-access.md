@@ -272,4 +272,4 @@ rmdir "$fileCheckRoot/work" "$fileCheckRoot/reference" "$fileCheckRoot/private"
 rmdir "$fileCheckRoot"
 ```
 
-文件意外被删，或目录内还有额外文件时，保留错误并检查确切测试路径，不要为清理成功而增加递归删除。12 月 4 日的 Linux `run` 中，可写工作目录的 `rmdir` 因目录内还有 `.env`、`.env.local`、`.env.production` 拒读掩码和 `.cache` 目录而停止，另外还有用于证明的多余哨兵文件。只删除已确认的多余项，不要因为 `rmdir` 失败就改用 `rm -r`。保留原配置与授权。检查失败时，保留原始错误与独立观察到的文件结果，再[获取帮助](../getting-started/install.md#获取帮助)。失败结果需要调查，不能以此为由放宽策略。宿主比较和清理本身不是强制效果；它们与 12 月 4 日的受保护操作一并记录。
+文件意外被删，或目录内还有额外文件时，保留错误并检查确切测试路径，不要为清理成功而增加递归删除。12 月 4 日的 Linux `run` 中，可写工作目录的 `rmdir` 因目录内还有 `.env`、`.env.local`、`.env.production` 拒读掩码和 `.cache` 目录而停止，另外还有用于证明的多余哨兵文件。只删除已确认的多余项，不要因为 `rmdir` 失败就改用 `rm -r`。保留原配置与授权。检查失败时，保留原始错误与独立观察到的文件结果，再[获取帮助](../getting-started/troubleshoot.md#获取帮助)。失败结果需要调查，不能以此为由放宽策略。宿主比较和清理本身不是强制效果；它们与 12 月 4 日的受保护操作一并记录。

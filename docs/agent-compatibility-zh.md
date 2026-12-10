@@ -11,9 +11,9 @@ FinShield 面向主流 Agent 提供安全边界。优先使用已发布的 Agent
 | Agent／形态 | 平台 | Agent 接入插件 | 非插件接入 | 版本与验证范围 |
 | --- | --- | --- | --- | --- |
 | DSH Desktop | Windows x64 | **已发布**：`@finogeeks2026/finshield-dsh` | FinShield 桌面入口 | 插件要求 DSH `>=0.2.1-rc.5 <0.3.0`、Node `>=24.9.0`；以[插件说明](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)为准 |
-| OpenCode Desktop | Windows x64 | **已发布**：`@finogeeks2026/finshield-opencode`；见[安装说明](zh-CN/getting-started/install.md#opencode-desktop) | FinShield 辅助控制台／悬浮控件桌面入口 | 接入目标为 Desktop/SDK 2.3.0；2.3.2 另有已安装版本退出记录。插件保护执行 Host，桌面 Main 保持普通进程；具体 Agent 版本以已发布插件的要求为准 |
-| Hermes Desktop | Windows x64 | 本页不提供已发布的 Hermes 独立插件入口 | FinShield 辅助控制台／悬浮控件桌面入口；见[启动说明](zh-CN/getting-started/install.md#hermes-desktop) | 可发现已注册 MSIX 和源码安装。桌面以原生配置连接受保护的执行 Host，桌面界面本身不在隔离内；Hermes 实验插件与该启动入口分别说明 |
-| Kilo CLI，本地交互 TUI | Windows x64 | **测试版**：`@finogeeks2026/finshield-kilo@0.11.1-debug.6` | 本页不提供独立桌面启动入口 | Kilo 7.8.27，配套原生 FinShield 0.11.1；已有受保护进程绑定记录，会话恢复与退出验收尚未完成。无界面、远程、桌面版及 IDE 形态不在该范围；见[测试接入](zh-CN/getting-started/install.md#kilo-cli) |
+| OpenCode Desktop | Windows x64 | **已发布**：`@finogeeks2026/finshield-opencode`；见[安装说明](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md#opencode-desktop) | FinShield 辅助控制台／悬浮控件桌面入口 | 接入目标为 Desktop/SDK 2.3.0；2.3.2 另有已安装版本退出记录。插件保护执行 Host，桌面 Main 保持普通进程；具体 Agent 版本以已发布插件的要求为准 |
+| Hermes Desktop | Windows x64 | 本页不提供已发布的 Hermes 独立插件入口 | FinShield 辅助控制台／悬浮控件桌面入口；见[启动说明](zh-CN/agents/hermes.md#hermes-desktop) | 可发现已注册 MSIX 和源码安装。桌面以原生配置连接受保护的执行 Host，桌面界面本身不在隔离内；Hermes 实验插件与该启动入口分别说明 |
+| Kilo CLI，本地交互 TUI | Windows x64 | **测试版**：`@finogeeks2026/finshield-kilo@0.11.1-debug.6` | 本页不提供独立桌面启动入口 | Kilo 7.8.27，配套原生 FinShield 0.11.1；已有受保护进程绑定记录，会话恢复与退出验收尚未完成。无界面、远程、桌面版及 IDE 形态不在该范围；见[测试接入](zh-CN/agents/kilo.md#kilo-cli) |
 | Codex CLI | Windows x64 | 暂无公开插件入口 | **已支持 CLI**（测评验证）：`self-confine` 包裹 `app-server`，TUI 连接该服务；见[指南](zh-CN/agents/codex.md) | Arena 配置记录 Codex `0.166.0`；Windows FinShield `0.10.9` 路径见下方实现说明；不构成后续版本的全量兼容承诺 |
 | Claude Code CLI | Windows x64 | 暂无公开插件入口 | **已支持 CLI**（测评验证）：`self-confine` 包裹 Claude CLI；见[指南](zh-CN/agents/claude.md) | Arena 配置记录 Claude `2.1.314`；采用与 Codex 相同的已安装 FinShield 配置；具体案例以测评记录为准 |
 | WorkBuddy 桌面版 | Windows x64 | 本页不提供已发布独立插件入口 | FinShield 桌面入口 | 桌面接入与测评已有材料；版本和配置见[测评](https://safety.finaios.ai/)及[桌面上手](zh-CN/getting-started/install.md#windows) |
@@ -46,4 +46,4 @@ Windows 使用 AppContainer；macOS 使用 Seatbelt；Linux 依赖 bubblewrap、
 - [Claude 包裹实现](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md)及[测评版本配置](https://github.com/finogeeks/agent-safety-arena/blob/main/profiles/agents/claude/evaluation.json)。
 - [Agent Safety Arena](https://safety.finaios.ai/)：录像、测试条件和结果；测评工具中的接入不等于独立产品插件发布。
 
-升级 FinShield 或 Agent 后，记录两个产品的版本，重新进行[授权范围验证](zh-CN/getting-started/install.md#验证授权范围)。新增矩阵条目时，同时提供交付入口、平台、版本和验证依据。
+升级 FinShield 或 Agent 后，记录两个产品的版本，重新进行[授权范围验证](zh-CN/protection/verify.md#验证授权范围)。新增矩阵条目时，同时提供交付入口、平台、版本和验证依据。

@@ -4,7 +4,7 @@
 
 按[兼容矩阵](compatibility.md)选择平台和 Agent 形态。[Codex CLI](codex.md)和[Claude Code CLI](claude.md)已支持文档中的 Windows 命令行接入路径。DSH 可使用[已发布的 Windows 插件](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)。WorkBuddy 桌面入口见[接入指南](workbuddy.md)。插件交付状态与 CLI 支持情况分别说明。
 
-Windows 还支持 [OpenCode Desktop 插件或桌面入口](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)、[Hermes Desktop 桌面入口](../getting-started/install.md#hermes-desktop)和 [Kilo CLI 本地交互 TUI 测试插件](../getting-started/install.md#kilo-cli)。各入口的安装方式、版本和保护状态确认见对应章节。
+Windows 还支持 [OpenCode Desktop 插件或桌面入口](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)、[Hermes Desktop 桌面入口](hermes.md#hermes-desktop)和 [Kilo CLI 本地交互 TUI 测试插件](kilo.md#kilo-cli)。各入口的安装方式、版本和保护状态确认见对应章节。
 
 变更设置后，按平台与入口的[配置生效流程](../protection/configuration.md#选择生效流程)操作。新聊天仍可能复用已有执行进程。[FinShield 授权、Agent 工具确认和内容审批](../protection/configuration.md#每次确认是在批准什么)各自决定不同事项，按对应指南保留 Agent 自身的确认。
 
@@ -15,8 +15,8 @@ Windows 还支持 [OpenCode Desktop 插件或桌面入口](https://github.com/fi
 - [Codex CLI](codex.md)
 - [Claude Code CLI](claude.md)
 - [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)
-- [Hermes Desktop](../getting-started/install.md#hermes-desktop)
-- [Kilo CLI](../getting-started/install.md#kilo-cli)
+- [Hermes Desktop](hermes.md#hermes-desktop)
+- [Kilo CLI](kilo.md#kilo-cli)
 
 ## 选择平台和启动方式
 
@@ -25,16 +25,18 @@ Windows 还支持 [OpenCode Desktop 插件或桌面入口](https://github.com/fi
 | 平台／Agent 形态 | 安装与启动 | 开始工作前检查什么 |
 | --- | --- | --- |
 | Windows DSH Desktop | 在 [DSH Desktop 插件管理器](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md#在dsh桌面版安装)安装 `@finogeeks2026/finshield-dsh`，完成原生准备和授权，退出并重新打开 DSH | 查看 **Plugins → Installed → FinShield**，再通过工具执行下文文件检查；安装到 `web` 配置是另一目标 |
-| Windows OpenCode Desktop | 使用 [Desktop 随带 CLI](../getting-started/install.md#opencode-desktop)或[插件的全局配置入口](https://finshield.finogeeks.club/zh-CN/agents/opencode.html#不使用-cli-安装)。完成准备，退出并重新打开 | 查看 **Settings → FinShield**，再检查实际 Host 工具效果；Desktop Main 仍在沙箱外 |
-| Windows WorkBuddy／Hermes Desktop | 单独安装 Agent，通过[独立版 Console／Widget](../getting-started/install.md#windows)启动；[Hermes Desktop](../getting-started/install.md#hermes-desktop)使用自己的原生配置 | 确认选中的可执行文件和受保护执行 Host；供应商快捷方式或普通 UI 已打开，不证明该边界成立 |
+| Windows OpenCode Desktop | 使用 [Desktop 随带 CLI](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md#opencode-desktop)或[插件的全局配置入口](https://finshield.finogeeks.club/zh-CN/agents/opencode.html#不使用-cli-安装)。完成准备，退出并重新打开 | 查看 **Settings → FinShield**，再检查实际 Host 工具效果；Desktop Main 仍在沙箱外 |
+| Windows WorkBuddy／Hermes Desktop | 单独安装 Agent，通过[独立版 Console／Widget](../getting-started/install.md#windows)启动；[Hermes Desktop](hermes.md#hermes-desktop)使用自己的原生配置 | 确认选中的可执行文件和受保护执行 Host；供应商快捷方式或普通 UI 已打开，不证明该边界成立 |
 | Windows Codex CLI | 按[双终端流程](codex.md)，让已准备 FinShield `self-confine` 启动 `app-server`，普通 TUI 再连接它 | 确认实际执行工具的服务端，不只看 TUI 已连接。指南保留 Arena 原版本；已安装 0.11.84 的受保护认证失败见 [Windows 记录](../reference/windows-verification-2026-12-03.md) |
 | Windows Claude Code CLI | 按[原生 EXE 流程](claude.md)，通过所选安装已准备的 `self-confine` 启动 | 先确认普通登录与 shell，再检查受保护 CLI 的文件效果；Claude Desktop 与 IDE 形态另行判断 |
-| Windows Kilo 本地交互 TUI | 按[固定版本测试插件](../getting-started/install.md#kilo-cli)操作：Kilo 7.8.27、插件 `0.11.1-debug.6`、原生 FinShield 0.11.1 | 这是测试交付。进程绑定已有证据，会话恢复和退出验收尚未完成；无头、远程与 IDE 形态不在范围内 |
+| Windows Kilo 本地交互 TUI | 按[固定版本测试插件](kilo.md#kilo-cli)操作：Kilo 7.8.27、插件 `0.11.1-debug.6`、原生 FinShield 0.11.1 | 这是测试交付。进程绑定已有证据，会话恢复和退出验收尚未完成；无头、远程与 IDE 形态不在范围内 |
 | macOS arm64 个人 CLI／Codex CLI | [安装匹配归档](../getting-started/install.md#macos)，选择审阅过的 wrapper，再启动新 `run`；见下文流程 | v0.11.85 归档内是可执行文件 0.11.48。Codex 0.152.0 完成过 host 网络文件与模型任务；privacy-guard 快捷入口 TLS 失败，不是成功的那条路径 |
-| macOS Hermes／Claude Code CLI | 同样先满足 CLI 前提，只使用[实际记录的入口和版本](../reference/macos-verification-2026-12-03.md) | Hermes 0.21.0 通过解释器执行 `--version`、Claude 2.1.212 `--version` 成功；登录／模型任务未完成。这些是组件结果 |
+| macOS Hermes／Claude Code CLI | 同样先满足 CLI 前提。Hermes CLI 也可以用 `finsafe hermes`。只使用[实际记录的入口和版本](../reference/macos-verification-2026-12-03.md) | Hermes 0.21.0 通过解释器执行 `--version`、Claude 2.1.212 `--version` 成功；登录／模型任务未完成。这些是组件结果 |
 | Linux 个人 CLI／Agent CLI | [安装 linux-x64 与匹配 helper](../getting-started/install.md#linux)，检查宿主和所选 wrapper | 公共 0.11.48 的 Docker `run` 有产品测试证据，但无 Landlock 时未声明读取成功，`self-confine` 拒绝启动。没有 Linux Agent 模型任务验收；独立 0.9.105 aarch64 的 `--version` 不是公共包验收 |
 | macOS／Linux OpenCode、agy 与其他示例 | 改策略前审阅[示例目录](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox)和兼容矩阵 | 示例可能使用过期参数或更宽授权；文件存在不代表已安装版本验收，也不代表桌面插件发布 |
 | 托管／SaaS | 与管理员确认实际交付的[企业入口](../enterprise/README.md) | 本指南不建立通用租户安装器、策略分发命令或完整服务验收 |
+
+使用 WorkBuddy、DSH、Hermes Desktop 或 OpenCode Desktop 时，在“智能体待命”处展开图标。路径有误可在控制台修正，DSH 还需核对 Node.js 目录。点击图标，等待运行；再点绿点图标可回到原实例。
 
 ### macOS 与 Linux 个人 CLI 流程
 

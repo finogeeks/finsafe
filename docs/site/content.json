@@ -136,30 +136,6 @@
       "linkSource": "pii-plugins/docs/integration-zh.md"
     },
     {
-      "source": "docs/en/getting-started/install.md",
-      "destination": "en/agents/hermes.md",
-      "section": "Hermes Desktop",
-      "lead": "Before starting Hermes, complete [Windows installation and preparation](https://github.com/finogeeks/finsafe/blob/main/docs/en/getting-started/install.md#windows)."
-    },
-    {
-      "source": "docs/en/getting-started/install.md",
-      "destination": "en/agents/kilo.md",
-      "section": "Kilo CLI"
-    },
-    {
-      "source": "docs/zh-CN/getting-started/install.md",
-      "destination": "zh-CN/agents/hermes.md",
-      "section": "Hermes Desktop",
-      "lead": "开始使用 Hermes 前，先完成 [Windows 安装与权限准备](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/getting-started/install.md#windows)。",
-      "title": "Hermes 桌面接入（Windows）"
-    },
-    {
-      "source": "docs/zh-CN/getting-started/install.md",
-      "destination": "zh-CN/agents/kilo.md",
-      "section": "Kilo CLI",
-      "title": "Kilo CLI 接入"
-    },
-    {
       "source": "CONTRIBUTING.md",
       "destination": "en/reference/contributing.md"
     },

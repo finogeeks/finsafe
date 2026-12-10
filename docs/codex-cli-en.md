@@ -65,7 +65,7 @@ flowchart LR
 
 ## Verify and exit
 
-In a new test session, follow the [permission checks](en/getting-started/install.md#verify-permission-scope) for writable, read-only, and inaccessible directories. Use nonsensitive test files and inspect actual tool results and file contents. A model's verbal refusal or a listening server does not establish protection.
+In a new test session, follow the [permission checks](en/protection/verify.md#verify-permission-scope) for writable, read-only, and inaccessible directories. Use nonsensitive test files and inspect actual tool results and file contents. A model's verbal refusal or a listening server does not establish protection.
 
 `--integration-id codex` only labels record attribution and does not select permissions. PII inspection also needs matching network and content-inspection configuration; this launch command alone does not establish coverage.
 
@@ -81,4 +81,4 @@ Exit the Codex session in the second terminal, then stop `app-server` in the fir
 | Cannot connect | Read the first terminal's original error and check the listening address, port, and whether the server exited |
 | Model connection or sign-in fails | Check native Codex sign-in, model configuration, and connectivity first, then sandbox permissions and proxy / certificate settings; do not disclose credentials |
 
-Implementation basis: [Arena Codex integration](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md). For support, include FinShield / Codex versions, launch route, and redacted errors; see [Get help](en/getting-started/install.md#get-help).
+Implementation basis: [Arena Codex integration](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md). For support, include FinShield / Codex versions, launch route, and redacted errors; see [Get help](en/getting-started/troubleshoot.md#get-help).

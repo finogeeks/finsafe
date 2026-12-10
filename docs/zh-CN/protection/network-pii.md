@@ -35,7 +35,7 @@
 | 脱敏 | 核对有效 edits、`allow_rewrite` 及允许发送的策略，对比接收正文和原文 | 本地改写预览或输入框未变都不够；block 策略仍阻断，Windows 内置演示不脱敏 |
 | 留存与远端动作 | 本地留存与转发分别检查，远端账号权限与连接许可分别检查 | 脱敏不会删除留存原文，也不会限制已认证远端账号能执行的动作 |
 
-若排除目标收到请求，或敏感原文在违反预期规则的情况下送达，停止用该配置处理敏感工作并保存脱敏结果。若完全未收到，先用普通对照确认接收端仍在线。启动、证书和网络错误见[排错入口](../getting-started/install.md#troubleshoot)。没有实测方案的入口特定 HTTPS／PII 组合仍为**未验证**，包括 Linux Agent 请求，以及失败的 macOS privacy-guard 快捷入口。
+若排除目标收到请求，或敏感原文在违反预期规则的情况下送达，停止用该配置处理敏感工作并保存脱敏结果。若完全未收到，先用普通对照确认接收端仍在线。启动、证书和网络错误见[排错入口](../getting-started/troubleshoot.md#troubleshoot)。没有实测方案的入口特定 HTTPS／PII 组合仍为**未验证**，包括 Linux Agent 请求，以及失败的 macOS privacy-guard 快捷入口。
 
 ## 先在本机体验 Inspector 与 PII
 

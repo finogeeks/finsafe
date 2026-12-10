@@ -71,4 +71,4 @@ $finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
 
 记录产品与平台版本、真实 EXE、所选配置、修改项及前后值、授权/激活结果、测试输入、原始结果和最终状态。对输入输出、文件、桌面与网络分别验证，不由一个“已受保护”状态推导全部能力。
 
-遇到未记载的参数、配置路径不明或版本冲突，附上命令帮助、实际版本和脱敏错误并[获取帮助](../getting-started/install.md#获取帮助)。已有版本的测试记录见[验证证据](verification.md)。
+遇到未记载的参数、配置路径不明或版本冲突，附上命令帮助、实际版本和脱敏错误并[获取帮助](../getting-started/troubleshoot.md#获取帮助)。已有版本的测试记录见[验证证据](verification.md)。

@@ -72,4 +72,4 @@ flowchart LR
 
 同桌面的 `GetDC(NULL)` 屏幕读取不由现有 Job UI 掩码阻止。私有初始桌面也不能单独证明所有桌面访问和线程路径均受完整隔离。因此，本页不作“完全防截屏”“所有输入都不可见”或“全部 IPC 被关闭”的承诺。
 
-本页没有重新执行 Windows 原生或已安装 Agent 验收。历史案例只能证明其记录的平台、版本、权限和操作结果。继续阅读[防护边界与验证](../protection/windows-security.md)、[兼容矩阵](../agents/compatibility.md)和[安装验证](../getting-started/install.md#验证授权范围)。
+本页没有重新执行 Windows 原生或已安装 Agent 验收。历史案例只能证明其记录的平台、版本、权限和操作结果。继续阅读[防护边界与验证](../protection/windows-security.md)、[兼容矩阵](../agents/compatibility.md)和[安装验证](../protection/verify.md#验证授权范围)。

@@ -1,5 +1,6 @@
 # 在 OpenCode Desktop 中安装并启用 FinShield
 
+<span id="opencode-desktop"></span>
 <span id="适用于-opencode-desktop-的-finshield"></span>
 <span id="给-opencode-desktop-加沙箱需要-wsl-吗"></span>
 
@@ -32,13 +33,15 @@ $openCodeCli = "$env:LOCALAPPDATA\Programs\ai.opencode.desktop\resources\opencod
 | 全机安装 | `$env:ProgramFiles\ai.opencode.desktop\resources\opencode-cli.exe` |
 | 自定义目录 | `<Desktop 安装目录>\resources\opencode-cli.exe` |
 
-这条路径来自[Windows 安装指南](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/getting-started/install.md#opencode-desktop)。无需额外安装命令行版或修改 PATH；如果当前终端已经能够运行对应的 OpenCode V2 CLI，也可以使用：
+无需额外安装命令行版或修改 PATH；如果当前终端已经能够运行对应的 OpenCode V2 CLI，也可以使用：
 
 ```sh
 opencode plugin add @finogeeks2026/finshield-opencode
 ```
 
 安装命令完成后，重新打开 OpenCode Desktop，在 **Settings → FinShield** 中查看插件。找不到 CLI 时，可使用下方的[配置文件安装方式](#不使用-cli-安装)。
+
+不使用插件时，先[安装并准备独立 FinShield](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/getting-started/install.md#windows)，在辅助控制台或悬浮控件选择发现的 OpenCode Desktop，通过安全启动入口运行，并核对实际 Host 保护状态。
 
 <span id="启动"></span>
 
@@ -79,7 +82,7 @@ opencode plugin add @finogeeks2026/finshield-opencode
 
 通过 FinShield 页面的 **Check for updates** 检查更新。有更新时选择 **Install update**，按提示完成准备；需要重新打开时，保存工作、退出 OpenCode，再手动打开并检查保护状态。
 
-停用或移除插件不会解除正在运行的 Host 的隔离，也不会卸载原生 FinShield。移除插件后，原生程序、配置和授权仍保留；如需卸载原生程序，按[安装指南中的卸载说明](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/getting-started/install.md#升级与卸载)处理。
+停用或移除插件不会解除正在运行的 Host 的隔离，也不会卸载原生 FinShield。移除插件后，原生程序、配置和授权仍保留；如需卸载原生程序，按[安装指南中的卸载说明](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/lifecycle.md#升级与卸载)处理。
 
 ## 故障排查
 
