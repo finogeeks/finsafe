@@ -64,6 +64,7 @@ function sections(language: 'en' | 'zh-CN') {
           item('Task permissions & files', '任务权限与文件访问', 'protection/file-access'),
           item('Network & PII', '网络访问、外泄与PII', 'protection/network-pii'),
           item('Resource limits', '运行时限与资源限制', 'protection/resource-limits'),
+          item('Windows resource check', 'Windows资源限制检查', 'protection/resource-limits-windows'),
           item('Windows protection', 'Windows系统与桌面防护', 'protection/windows-security'),
         ]),
         group('Daily use', '日常使用', [
