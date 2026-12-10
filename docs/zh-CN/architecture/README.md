@@ -1,12 +1,29 @@
+---
+pageType: capability
+---
+
 # 安全原理与架构
+
+FinShield 通过操作系统的沙箱执行策略，本文涉及 Windows x64 版（0.11.87），以及 macOS arm64 和 Linux x86_64 的命令行版（0.11.48）。下表列出各平台限制访问的机制，后面的图说明这些机制管到哪里。
 
 [English](../../en/architecture/README.md) · [文档首页](../README.md)
 
-从具体问题理解安全机制，再回到配置和操作指南。机制说明、已发布入口和某次实测结果各有范围，阅读时核对所用平台、版本与接入方式。
+## 各平台如何执行策略
 
-## 沿执行链确认边界 {#execution-boundaries}
+| 平台 | 机制 | 限制哪些操作 | 生效条件 |
+| --- | --- | --- | --- |
+| Windows | [AppContainer](../protection/windows-security.md) | 限制对文件、注册表项和其他进程的访问 | Windows 根据 AppContainer 令牌和目标对象的访问规则判断权限 |
+| Windows | [Job 对象与 UI 限制](windows-job-ui.md) | 限制剪贴板和窗口操作，也可限制内存和进程数 | 进程加入 Job，启用对应的 UI 限制或设置资源配额 |
+| Windows | [WFP 与代理](windows-network.md) | WFP 限制直连，代理检查请求的目的地 | AppContainer 网络规则已获授权，并启用代理模式；插件默认使用宿主网络 |
+| macOS | [Seatbelt](../overview/linux-macos.md) | 限制文件、进程和网络操作 | 系统通过 `sandbox-exec` 应用所选策略 |
+| Linux | [bubblewrap 与命名空间](../overview/linux-macos.md) | 隔离文件系统挂载视图，选用 `network: none` 时也隔离网络 | bubblewrap 可用，主机允许使用命名空间，辅助程序与版本匹配 |
+| Linux | [Landlock](../overview/linux-macos.md) | 阻止读取策略许可范围以外的文件 | 内核支持 Landlock，且配有版本匹配的 Landlock 辅助程序 |
+| Linux | [seccomp](../overview/linux-macos.html) | 过滤特定的系统调用 | 内核支持 seccomp 过滤 |
+| Linux | [cgroup v2](../protection/resource-limits.md) | 限制内存用量、任务数和 CPU 时间 | 已设置配额，且主机已委派相应的 cgroup v2 控制器 |
 
-接收任务的 UI、执行任务的 Host 和授权远端操作的服务，可能使用不同进程与身份。下图说明已文档化的 Windows DSH/OpenCode 插件模型中的边界，不是新的 SDK 契约，也不代表每条箭头均已实测。下文链接的公开插件设计说明 Host/Main 分离；[插件默认值](../protection/defaults.md)与[兼容记录](../agents/compatibility.md)说明版本和配置限制。
+## 执行边界 {#execution-boundaries}
+
+下图是 Windows 上 DSH 和 OpenCode 插件的执行模型。
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 15, 'rankSpacing': 25, 'padding': 8, 'wrappingWidth': 110}}}%%
@@ -31,21 +48,34 @@ flowchart TD
     S --> AUTH[服务端授权]
 ```
 
-方框表示通过选定保护入口进入的执行范围。需检查实际工具及其后代是否保留该边界，进程名或父 PID 本身不是验收证据。本地 MCP 服务只有在边界内启动并验证后，才属于方框内部。已运行的 MCP 服务、外部浏览器或远端工具保留自身权限。受保护客户端仍可能请求这些服务执行操作，客户端边界并不约束服务本身。方框之外的更新器或桌面 Main，不由 Host 的受保护状态覆盖。
+方框内是受保护的执行进程（Host），以及在同一沙箱内运行的工具、后代进程和本地 MCP 服务。已经在运行的 MCP 服务、浏览器或远程工具仍使用自己的权限。桌面主进程（Main）和更新程序在沙箱外运行。
 
-| 边界 | 负责检查的组件与要核对的证据 |
+在 macOS 和 Linux 上，用户从终端调用 `finsafe run`，按所选策略启动命令。
+
+```mermaid
+%%{init: {'flowchart': {'nodeSpacing': 15, 'rankSpacing': 25, 'padding': 8, 'wrappingWidth': 110}}}%%
+flowchart TD
+    T[终端] --> R[finsafe run]
+    R --> C[沙箱中的命令]
+    C --> P[子进程]
+    R -->|应用| OS[操作系统策略]
+    OS -->|约束| C
+    OS -->|选择网络模式| N[网络路径]
+    C --> N
+    P --> N
+```
+
+| 边界 | 谁来检查 |
 | --- | --- |
-| UI 到执行 Host | 接入的启动与保护状态，再检查实际允许／拒绝的工具操作。Agent 工具确认与 FinShield／操作系统授权是不同决定。 |
-| Host、工具及后代访问本地资源 | 操作系统按有效文件、系统和资源策略执行限制。核对[配置生效](../protection/configuration.md)、[文件规则](../protection/file-access.md)及[Windows 桌面限制](../protection/windows-security.md)。可写目标仍可写。 |
-| 进程到网络 | 选定网络模式及适用的平台控制。Windows 插件默认使用宿主网络；可选的 [WFP／代理路径](windows-network.md)需单独配置并验证实际流量。 |
-| 请求到内容检查 | [Inspector](inspector.md)、支持的 TLS／协议解析及选定检测器；仅实际经过该路径的请求受到检查。 |
-| 独立工具或远端 API | 其运营方与服务授权；需单独核对服务身份、令牌权限及操作结果，不能由本地保护推断。 |
+| 桌面 UI 向 Host 交付任务 | 插件报告 [Host 的保护状态](../protection/defaults.md)。工具实际获准或被拒绝的操作能反映其权限。 |
+| Host、工具及后代进程访问本地资源 | 操作系统按[已生效的策略](../protection/configuration.md)检查访问权限。 |
+| 进程连接网络 | 连接受所选网络模式控制。Windows 插件默认使用[宿主网络](windows-network.md)。 |
+| 请求进入内容检查 | [Inspector](inspector.md) 把支持的请求文本交给选定的检测器。检查 HTTPS 还需要客户端信任检查证书。 |
+| 调用独立工具或远程 API | 独立工具以自己的权限执行操作。[远程服务](../protection/network-pii.md#凭据与服务端授权)根据已认证账户的权限决定是否放行。 |
 
-macOS CLI 对应选定的 Seatbelt 启动；Linux CLI 对应可用的 bubblewrap／命名空间，以及依赖主机条件的 Landlock／seccomp／cgroup 控制。图示不表示各平台的子进程、UI、网络或记录行为相同。[平台记录](../protection/README.md#按平台查看防护范围)保留 macOS 可执行程序 0.11.48 与公开 Linux x64 0.11.48 的 Docker 结果，包括 Landlock 缺失及 Agent 验收不完整的限制。托管／SaaS 边界需依据实际交付的部署契约。
+## 数据、凭据与记录 {#data-flows}
 
-## 追踪数据、凭据与留存状态 {#data-flows}
-
-下图描述可能的数据移动，不是始终启用的检查流水线。可选 Inspector 分支要求[网络与 PII](../protection/network-pii.md)中受支持的入口和配置；默认宿主网络插件不走该分支。
+内容检查是可选的请求路径，Windows 上的 DSH 和 OpenCode 插件默认关闭这项检查。
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 15, 'rankSpacing': 25, 'padding': 8, 'wrappingWidth': 110}}}%%
@@ -66,43 +96,40 @@ flowchart TD
     T -.->|可用事件源| D[执行诊断]
 ```
 
-| 数据或状态 | 谁负责检查，边界在哪里结束 |
+| 数据或状态 | 谁负责检查，检查到哪一步 |
 | --- | --- |
-| 手动输入 | 应用直接接收；文件拒绝规则不会清理输入。只有在被覆盖的模型外发请求上，选定当前文本才可能受到检查。 |
-| 文件内容与工具结果 | 操作系统文件规则决定本地读取。可读内容进入工具结果或上下文后，发送行为需由外发策略处理。独立 MCP／浏览器内容不继承客户端文件策略。 |
-| 模型请求 | 网络控制决定可达目标；Inspector 与选定检测器检查支持的当前文本。[文本协议](../protection/network-pii.md)不普遍覆盖早期历史、图片、不透明块和任意上传。 |
-| 模型响应 | 供应商将内容返回客户端与上下文。外发 PII 流程不能证明所有响应均被清理或提示注入均被阻止；后续工具操作仍需自身执行边界。 |
-| 凭据与已认证会话 | 文件策略可拒绝凭据路径，但不会移除已通过环境变量、输入、上下文或服务会话传入的秘密。远端服务检查令牌／账户权限；这些本地入口尚无通用凭据注入配置依据。 |
-| Agent 会话与工作区 | Agent／应用负责持久化，获准的文件写入仍可执行。[停止执行](../protection/lifecycle.md)不会删除全部文件，也不会撤销第三方会话／令牌。 |
-| 日志与留存内容 | 启用的数据源决定记录范围。Inspector 留存可能在外发脱敏后仍保留原文，操作方需控制记录访问与留存。CLI 诊断不是完整对话记录，见[记录与证据限制](../protection/records.md)。 |
+| 手动输入的文字 | 应用直接接收用户输入。手动输入不经过文件读取检查，只有请求进入外发检查路径，检测器才会检查选中的文本。 |
+| 文件内容与工具结果 | 工具读取文件时，操作系统检查权限。读到的文字进入工具结果后，能否发送取决于外发策略。 |
+| 模型请求 | 网络规则控制可连接的目的地。走内容检查路径时，检测器处理本次输入中选定的文本。 |
+| 模型响应 | 模型服务将响应返回给应用。外发检查只处理请求；如果响应触发工具调用，执行工具时仍要单独检查权限。 |
+| 凭据与已认证会话 | 文件规则决定进程能否读取凭据文件。已有令牌或会话能执行哪些操作，由远程服务决定。 |
+| Agent 会话与工作区 | 应用可以在允许写入的位置保存会话数据。[停止执行](../protection/lifecycle.md)后，清理工作区和撤销令牌仍需分别处理。 |
+| 日志与留存内容 | [诊断记录](../protection/records.md)中有哪些事件，取决于启用了哪些数据源。启用原文留存时，即使外发文本已脱敏，Inspector 仍可保留原文。 |
 
-在工作负载外注入凭据、按身份决定请求和动态调整出口策略，是有用的[参考设计](https://blog.cloudflare.com/sandbox-auth/)。它们不能证明 FinShield 已交付凭据代理、租户隔离或方法／路径权限接口。验证真实流向时，用合成数据记录发出请求的进程、入口／版本、有效配置、选定路径和接收端结果；缺少覆盖证据的部分仍标为未验证。
+在这些入口中，FinShield 可以限制进程读取[凭据文件](../protection/network-pii.md#凭据与服务端授权)，现有文档没有给出替换或注入凭据的配置方式。
 
-## 安全原理
+> **限制**
+>
+> - macOS 上的 `run` 能按时终止任务，但受测程序的内存用量和进程数都超过了设定值。如果任务依赖内存或进程数上限，请先用规模可控的负载验证。见 [macOS 验证记录](../reference/macos-verification-2026-12-03.md)。
+> - 在缺少 Landlock 的环境中，公开发布的 Linux x64 命令行版读到了策略未列出的凭据文件。依赖读取限制前，先确认 Landlock 可用，再用未列入策略的路径验证。见 [Linux 文件访问记录](../reference/linux-verification-2026-12-03.md)。
+> - Linux x64 公开版的记录涵盖 Docker 中的命令行检查，尚无完整的 Agent 任务结果。评估 Agent 时，请在目标主机上验证整个任务。见 [Linux Agent 验证记录](../reference/linux-verification-2026-12-03.md)。
 
-| 主题 | 要回答的问题 |
-| --- | --- |
-| [Windows 网络隔离与 WFP](windows-network.md) | 谁的连接受限制，WFP 与代理分别做什么，如何验证？ |
-| [Windows 桌面交互与 Job UI](windows-job-ui.md) | 哪些交互受限，兼容性选择改变什么，如何检查有效值？ |
-| [Inspector 网络与内容检查](inspector.md) | 哪些请求被检查，证书和原文如何处理，失败时发生什么？ |
+## 延伸阅读
 
-使用效果见[Windows 系统与桌面防护](../protection/windows-security.md)、[网络访问与 PII](../protection/network-pii.md)。操作入口见[开发与集成](../development/README.md)和[高级配置与 CLI 参考](../reference/cli-configuration.md)。
-
-## 插件架构
-
-以下设计来自公开集成包，保留各页记录的版本范围和验收限制。它们用于解释现有插件，不自动构成通用宿主 SDK 的完整接入契约。
-
-- [DSH 插件架构](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md)
-- [OpenCode 插件架构](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/DESIGN.md)
-
-## 产品图解与平台边界
-
-- [Windows](../overview/windows.html)
-- [Linux / macOS](../overview/linux-macos.html)
-- [FinShield](../overview/finshield.html)
-- [产品机制与测评资料（历史）](../reference/whitepaper.md)
-
-## 插件协议与集成
-
-- [PII 插件协议](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/protocol.md)
-- [PII 插件集成](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/integration.md)
+| 主题 | 平台 | 页面 |
+| --- | --- | --- |
+| 网络连接 | Windows | [Windows 网络隔离与 WFP](windows-network.md) |
+| 桌面交互 | Windows | [Job UI 限制](windows-job-ui.md) |
+| 内容检查 | Windows | [Inspector 请求处理](inspector.md) |
+| 系统访问 | Windows | [系统与桌面防护](../protection/windows-security.md) |
+| 外发请求 | 全部平台 | [网络访问与 PII](../protection/network-pii.md) |
+| 接入方式 | 全部平台 | [开发与集成](../development/README.md) |
+| 命令行设置 | Windows | [高级配置与 CLI 参考](../reference/cli-configuration.md) |
+| DSH 桌面插件 | Windows | [DSH 架构设计](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md) |
+| OpenCode 桌面插件 | Windows | [OpenCode 架构设计](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/DESIGN.md) |
+| 平台图解 | Windows | [Windows 产品图解](../overview/windows.html) |
+| 平台图解 | macOS 和 Linux | [Linux 与 macOS 产品图解](../overview/linux-macos.html) |
+| 产品图解 | 全部平台 | [FinShield 产品图解](../overview/finshield.html) |
+| 历史测评 | Windows | [产品机制与测评资料](../reference/whitepaper.md) |
+| PII 扩展协议 | Windows | [插件协议](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/protocol.md) |
+| PII 扩展验证 | Windows | [插件集成](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/integration.md) |
