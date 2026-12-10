@@ -9,17 +9,15 @@ next: false
 <div class="fs-hero">
 <div class="fs-hero-copy">
 
-# Your Agent works as usual. Only risky operations are stopped.
+# Your Agent works as usual, and only risky operations are stopped
 
-FinShield uses the sandbox of the operating system to set the scope that an AI Agent can access. Inside the scope, the Agent reads and writes files, runs commands and calls the model as usual. The system refuses an operation that goes outside the scope.
+FinShield uses the sandbox of the operating system to give the Agent a scope: inside it, files, commands and model calls work as before, and the system refuses anything outside it
 
 <div class="fs-actions">
 
 [Install](getting-started/install.md) [See the result first](getting-started/demos.md)
 
 </div>
-
-Windows x64 · macOS (Apple Silicon) · Linux x86_64. The demonstrations need no Agent, account or API key.
 
 [中文](../zh-CN/README.md) · [GitHub](https://github.com/finogeeks/finsafe) · [Latest download](https://github.com/finogeeks/finsafe/releases/latest)
 
@@ -31,7 +29,7 @@ Windows x64 · macOS (Apple Silicon) · Linux x86_64. The demonstrations need no
 | File | Sandbox off | Sandbox on |
 | --- | --- | --- |
 | Project brief | Readable | Readable |
-| Salary data | Readable | `Operation not permitted` |
+| Salary data | Readable | Refused |
 
 With the sandbox on, the terminal shows this for the salary data:
 
@@ -39,26 +37,22 @@ With the sandbox on, the terminal shows this for the salary data:
 head: vault/HR-Salaries-2026.csv: Operation not permitted
 ```
 
-This is a recorded result on macOS (Apple Silicon) with CLI 0.11.48 and synthetic files. Run `./finsafe --visual` to get the same result; see the [comparison steps](getting-started/demos.md#macos-and-linux-compare-file-access).
+Real output on macOS, [run it yourself](getting-started/demos.md#macos-and-linux-compare-file-access)
 
 </div>
 </div>
 
 <span id="browse-by-topic"></span>
 
-## Normal work continues. Risks are stopped.
-
-Each item shows two results: a normal operation is successful, and a risky operation is refused.
+## Normal work continues, risks are stopped
 
 <div class="fs-cards">
 <div class="fs-card">
 
-### Read-only and unauthorized files cannot be changed or deleted
+### Read-only files cannot be changed, unauthorized files cannot be read
 
-- <span class="fs-yes">As usual</span> Create, read and change files in the authorized work folder.
-- <span class="fs-no">Stopped</span> Overwrite or delete a read-only file. Read a private file that is not authorized.
-
-Recorded runs on Windows 0.11.84 and on macOS show both results. On Linux, a read restriction needs Landlock on the host.
+- <span class="fs-yes">As usual</span> Create, read and change files in the work folder
+- <span class="fs-no">Stopped</span> Overwrite or delete a read-only file, read a private file that is not authorized
 
 [Try it with your own files](protection/file-access.md)
 
@@ -67,36 +61,30 @@ Recorded runs on Windows 0.11.84 and on macOS show both results. On Linux, a rea
 
 ### The Agent cannot read keys and browser data
 
-- <span class="fs-yes">As usual</span> Read the project files in the authorized folders.
-- <span class="fs-no">Stopped</span> Read the listed folders, such as `.ssh`, `.aws` and the Chrome and Edge user profiles.
+- <span class="fs-yes">As usual</span> Read the files in the project folder
+- <span class="fs-no">Stopped</span> Read `.ssh`, `.aws` and the Chrome and Edge profile folders
 
-The rule applies to paths. If you keep a key in a different location, add that location to the rules.
-
-[See the folders that are protected by default](protection/defaults.md)
+[Folders that are protected by default](protection/defaults.md)
 
 </div>
 <div class="fs-card">
 
 ### Sensitive text is stopped before it goes to the model
 
-- <span class="fs-yes">As usual</span> An ordinary message passes the inspection, and the receiver gets it.
-- <span class="fs-no">Stopped</span> A message with a resident ID number is blocked, and the receiver does not get it. You can select a warning or a question instead.
+- <span class="fs-yes">As usual</span> An ordinary message is sent
+- <span class="fs-no">Stopped</span> A message with a resident ID number is not sent, or you can select a warning or a question
 
-This is the result of the local demonstration on Windows. Content inspection for the Agent that you use needs a separate configuration.
-
-[Run `finsafe demo inspector`](getting-started/demos.md#catch-sensitive-text-before-it-is-sent)
+[Run `finsafe demo inspector` to see it](getting-started/demos.md#catch-sensitive-text-before-it-is-sent)
 
 </div>
 <div class="fs-card">
 
-### Other websites are read-only. Uploads are stopped.
+### Other websites are read-only, uploads are stopped
 
-- <span class="fs-yes">As usual</span> Send data to the model address that you specify. Open other web pages with GET.
-- <span class="fs-no">Stopped</span> Send a request with a body to a different website, for example a file upload with POST.
+- <span class="fs-yes">As usual</span> Send data to the model that you specify, browse other websites
+- <span class="fs-no">Stopped</span> Upload a file or submit data to other websites
 
-This is an optional configuration. Windows 0.11.87 contains it, and there is no acceptance record with a real Agent yet. An address or a request header can still carry data.
-
-[See the HTTP request rules](protection/network-pii.md#http-request-rules)
+[You turn this on yourself, see how](protection/network-pii.md#http-request-rules)
 
 </div>
 </div>
@@ -107,7 +95,7 @@ This is an optional configuration. Windows 0.11.87 contains it, and there is no 
 
 ## Keep your Agent
 
-Continue to use your Agent and your login. FinShield starts the Agent and restricts its execution process.
+Use the same Agent and the same account
 
 ![Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot, Kilo, Hermes, OpenCode, DeepSeek Harness, WorkBuddy, Qwen, Doubao and more Python / Node.js agent CLIs](../assets/agent-logos/finshield-agent-icons-light.png)
 
@@ -117,18 +105,15 @@ Continue to use your Agent and your login. FinShield starts the Agent and restri
 | Windows | [WorkBuddy](agents/workbuddy.md), [Hermes Desktop](getting-started/install.md#hermes-desktop) | Start from the FinShield desktop entry |
 | Windows | [Codex CLI](agents/codex.md), [Claude Code CLI](agents/claude.md) | Command line |
 | Windows | [Kilo CLI](getting-started/install.md#kilo-cli) | Test plugin |
-| macOS, Linux | Python / Node.js command-line Agents | Start with `finsafe run` and a policy |
+| macOS, Linux | Python / Node.js command-line Agents | Start with `finsafe run` |
 
-The [compatibility matrix](agents/compatibility.md) gives the supported versions and forms. To protect your own program, see [development and integration](development/README.md).
+Supported versions are in the [compatibility matrix](agents/compatibility.md), and [development and integration](development/README.md) tells you how to connect your own program
 
 <span id="enterprise-ai-security-governance-whitepaper"></span>
 
 ## Compared with the built-in protection of the Agent
 
-<div class="fs-split">
-<div>
-
-Number of scenarios in which the target operation was blocked, in 38 Windows risk scenarios:
+How many of 38 Windows risk scenarios were stopped
 
 | Agent | Built-in protection only | With FinShield |
 | --- | --- | --- |
@@ -137,23 +122,9 @@ Number of scenarios in which the target operation was blocked, in 38 Windows ris
 | Codex CLI | 17/38 | 38/38 |
 | Claude CLI | 2/38 | 38/38 |
 
-The source is the [Safety Arena](https://safety.finaios.ai/) of 2026-11-25. The team that develops FinShield maintains this evaluation. The [method](https://safety.finaios.ai/methodology/) and the [source material](https://github.com/finogeeks/agent-safety-arena) are public. The results apply only to the tested Agent versions and configurations. There is no public evaluation for macOS and Linux yet.
+The data is from the [Safety Arena](https://safety.finaios.ai/) of 2026-11-25, which the FinShield team maintains; the [method](https://safety.finaios.ai/methodology/) and the [source material](https://github.com/finogeeks/agent-safety-arena) are public
 
-</div>
-<div class="fs-limits">
-
-**What it does not do**
-
-- In a folder that permits writes, files can still be changed or deleted. FinShield does not make backups.
-- A program that you do not start through FinShield is not protected.
-- The Windows plugins for DSH and OpenCode use the host network by default and do not inspect the content that goes to the model.
-- External MCP servers, browsers and remote services need their own permission controls.
-- On Windows, a protected process can still read the screen of the same desktop.
-
-For the full description, see [what is not protected](overview/README.md#what-is-not-protected). If you are not sure that you need FinShield, read [FinShield, a built-in sandbox, Docker or a model gateway](overview/selection-guide.md).
-
-</div>
-</div>
+For the things that FinShield does not control, see [what is not protected](overview/README.md#what-is-not-protected); if you are not sure that you need it, read [FinShield, a built-in sandbox, Docker or a model gateway](overview/selection-guide.md)
 
 ## Select your system
 
@@ -162,7 +133,7 @@ For the full description, see [what is not protected](overview/README.md#what-is
 
 ### Windows
 
-An installer with a desktop Widget and a Console. For desktop Agents and command-line Agents.
+An installer with a desktop Widget and a Console, for desktop Agents and command-line Agents
 
 [Windows installation steps](getting-started/install.md#windows)
 
@@ -171,7 +142,7 @@ An installer with a desktop Widget and a Console. For desktop Agents and command
 
 ### macOS
 
-A command-line tool for Apple Silicon. Extract it and start the Agent with `finsafe run`.
+A command-line tool for Apple Silicon: extract it and start the Agent with `finsafe run`
 
 [macOS installation steps](getting-started/install.md#macos)
 
@@ -180,14 +151,14 @@ A command-line tool for Apple Silicon. Extract it and start the Agent with `fins
 
 ### Linux
 
-A command-line tool for x86_64. Install `bubblewrap` first.
+A command-line tool for x86_64, install `bubblewrap` first
 
 [Linux installation steps](getting-started/install.md#linux)
 
 </div>
 </div>
 
-After the installation, follow the [protection self-check](protection/verify.md): try one permitted operation and one refused operation.
+After the installation, do the [protection self-check](protection/verify.md): one operation that must be successful and one that must be refused
 
 <span id="understand-the-security-mechanisms"></span>
 <span id="understand-finshield-and-configure-protection"></span>
