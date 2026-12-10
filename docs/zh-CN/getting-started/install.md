@@ -4,21 +4,26 @@
 
 [文档目录](../README.md) · [产品首页](https://github.com/finogeeks/finsafe)
 
-选择操作系统，下载对应发行文件。Windows 推荐安装助手，也可下载离线 EXE；macOS 与 Linux 使用命令行压缩包。本文下载信息于 2026-11-24 按 [v0.11.50](https://github.com/finogeeks/finsafe/releases/tag/v0.11.50) 核对：Windows 为 v0.11.50，macOS／Linux 沿用 v0.11.48 构建，后续版本以 [最新 Release](https://github.com/finogeeks/finsafe/releases/latest) 的附件与说明为准。
+| 平台 | 下载文件 | 包含的程序 |
+| --- | --- | --- |
+| Windows x64 | [`install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) 会下载并校验安装包。离线安装请选择 `finshield-<版本>-x64-setup.exe`。 | 安装程序、桌面悬浮控件、辅助控制台和 `finsafe` 命令 |
+| macOS（Apple 芯片） | `finshield-<版本>-macos-arm64.tar.zst` | `finsafe` 命令行工具。没有 Intel 版。 |
+| Linux（x86_64 GNU） | `finshield-<版本>-linux-x64.tar.zst` | `finsafe` 命令行工具及配套程序 |
+
+在 2026-12-04 发布的 v0.11.87 中，Windows 安装程序的版本为 0.11.87，macOS 和 Linux 包内的命令行工具均为 0.11.48。下载请到[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)。每个发行版的 `release.json` 都列出了各压缩包实际包含的构建版本。
 
 ## 先选择 Agent 与接入方式
 
 先看[兼容矩阵](../agents/compatibility.md)，确认 Agent 形态、平台及版本范围。
 
-| 接入方式 | 从哪里开始 |
-| --- | --- |
-| 插件（优先） | DSH Desktop Windows 使用[已发布插件](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)；按其指南安装原生组件并确认保护状态。OpenCode Desktop 使用[已发布的 FinShield 插件](#opencode-desktop) |
-| 命令行 | [Codex CLI（Windows）](../agents/codex.md)和[Claude Code CLI（Windows）](../agents/claude.md)均已支持，无需安装插件 |
-| 桌面入口 | WorkBuddy、DSH、Hermes Desktop、OpenCode Desktop 可从 FinShield 辅助控制台／悬浮控件启动，见下文 Windows 步骤 |
-| 测试插件 | [Kilo CLI 本地交互 TUI](#kilo-cli)，使用文档指定的测试版本及配套原生组件 |
-| 其他 Agent／平台 | 按[兼容矩阵中的示例与范围](../agents/compatibility.md)选择；不要直接套用 Windows 命令 |
-
-PII 检测／脱敏扩展见[开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md)，它与 Agent 接入插件用途不同。
+| 平台 | 接入方式 | 从哪里开始 |
+| --- | --- | --- |
+| Windows x64 | 正式插件（优先） | 按 [DSH Desktop 插件指南](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)或 [OpenCode Desktop 插件指南](#opencode-desktop)安装配套组件并确认保护状态。 |
+| Windows x64 | 命令行 | 按 [Codex CLI](../agents/codex.md) 或 [Claude Code CLI](../agents/claude.md) 指南启动，无需安装插件。 |
+| Windows x64 | 桌面入口 | 从[辅助控制台或悬浮控件](#windows)启动 WorkBuddy、DSH、Hermes Desktop 或 OpenCode Desktop。 |
+| Windows x64 | 测试插件 | [Kilo CLI 本地交互 TUI](#kilo-cli) 需使用指定的测试插件和配套原生组件。 |
+| macOS（Apple 芯片） | 命令行 | 选择策略，用 `finsafe run` 启动。Hermes CLI 也可用[快捷命令 `finsafe hermes`](#macos)。 |
+| Linux（x86_64 GNU） | 命令行 | 为 Agent [选择策略](#linux)，用 `finsafe run` 启动。 |
 
 ```mermaid
 flowchart TD
@@ -41,17 +46,12 @@ flowchart TD
 
 ## Windows
 
-以下介绍独立 FinShield 的安装、准备与桌面入口。Codex／Claude 用户完成安装和准备后，转到对应 CLI 指南，不需要在桌面控件中寻找这些 Agent 的启动图标。
+1. [下载 `install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) 并双击运行。看到英文提示后按 Enter。助手会下载最新稳定版并校验 SHA-256 和发布者签名。确认管理员提示，按向导安装。离线安装可直接运行同版 `finshield-<版本>-x64-setup.exe`。
 
-1. 先安装并登录你要使用的 Agent，例如 Codex CLI、Claude Code、WorkBuddy、DSH、Hermes Desktop 或 OpenCode Desktop。FinShield 不代替这些智能体，也不代办账号登录。
-2. [下载 `install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) 并双击运行。安装助手使用英文提示，按 Enter 开始下载最新稳定版，并校验 SHA-256 和发布者数字签名。出现管理员授权窗口时确认，再按向导完成安装。离线安装可直接运行同一版本的 `finshield-<版本>-x64-setup.exe`。
-3. 安装结束后找到桌面悬浮控件。显示“待准备”时，点击圆形按钮，再选“开始准备”；首次需要确认权限时，在辅助控制台检查范围并授权。Windows 可能请求管理员确认。
-4. 等到“智能体待命”，展开控件图标，选择 WorkBuddy、DSH、Hermes Desktop 或 OpenCode Desktop。发现的程序或安装目录无效时，在辅助控制台修正；DSH 还需确认 Node.js 目录。
-5. 点击可启动的智能体图标，等待确认运行后开始任务。之后再次点击带绿色状态点的图标，即可打开已有实例；日常无需保持网页打开。
-
-首次使用建议从一个空的测试工作区开始。让智能体在已授权的可写目录里创建 `finshield-demo.txt`，写入“测试完成”，再读取它。确认基本功能可用后，按下方[验证授权范围](#验证授权范围)检查只读和禁止访问范围。
-
-普通双击打开 FinShield 不会自动开始新的授权。看到“待准备”时，主动选择“开始准备”；“智能体待命”表示可以选择已接入的智能体。安装完成、安全准备完成和智能体运行是三个不同状态。
+   悬浮控件显示“待准备”时，点击圆形按钮，选择“开始准备”，按提示在辅助控制台核对权限并授权。
+2. 新开 PowerShell，运行 `finsafe version`，核对版本是否与安装包一致。
+3. 做[文件测试](demos.md#缓存照常清理受保护的数据删不掉)，确认可写文件能删除，只读文件仍在。
+4. 安装并登录 Agent。[Codex CLI](../agents/codex.md) 和 [Claude Code CLI](../agents/claude.md) 按各自指南启动。使用 WorkBuddy、DSH、Hermes Desktop 或 OpenCode Desktop 时，在“智能体待命”处展开图标。路径有误可在控制台修正，DSH 还需核对 Node.js 目录。点击图标，等待运行；再点绿点图标可回到原实例。
 
 ### OpenCode Desktop
 
@@ -115,43 +115,62 @@ kilo.cmd plugin @finogeeks2026/finshield-kilo@0.11.1-debug.6 --global --force
 
 ## macOS
 
-v0.11.50 中的 macOS 包沿用 v0.11.48 Apple 芯片构建，本次发行不含 Intel 包。
+1. 在准备存放 FinShield 的空目录中打开终端。解压需要 `zstd`，请确认它在 `PATH` 中。下载校验清单，再按清单中的文件名下载 Apple 芯片版压缩包。
 
-1. 在 Releases 下载 `finshield-<版本>-macos-arm64.tar.zst`。
-2. 使用支持 Zstandard 的解压工具解压；校验文件可与同一版本的 `SHA256SUMS` 对照。
-3. 保留包内目录和配套文件。从终端进入解压后的目录，运行：
+   ```sh
+   curl -fsSL --max-time 60 -o SHA256SUMS \
+     https://github.com/finogeeks/finsafe/releases/latest/download/SHA256SUMS
+   tr -d '\r' < SHA256SUMS |
+     awk '$2 ~ /macos-arm64[.]tar[.]zst$/ {print}' > SHA256SUMS.macos
+   archive=$(awk '{print $2}' SHA256SUMS.macos)
+   curl -fL --max-time 60 -o "$archive" \
+     "https://github.com/finogeeks/finsafe/releases/latest/download/$archive"
+   shasum -a 256 -c SHA256SUMS.macos
+   ```
 
-```sh
-./finsafe --version
-./finsafe probe
-./finsafe doctor
-./finsafe --help
-```
+   看到文件名后显示 `OK` 再解压。
 
-将该目录加入 `PATH` 后，可以直接使用 `finsafe`。按当前包的帮助和发行说明，通过 FinShield 启动你已经安装的 Agent。例如，包含 Hermes 快捷入口的版本可使用：
+   ```text
+   finshield-0.11.87-macos-arm64.tar.zst: OK
+   ```
 
-```sh
-finsafe hermes
-```
+   ```sh
+   tar -xf "$archive"
+   cd finsafe-*/
+   ```
 
-不要将“直接启动 Hermes”视为同一个受保护入口。网络与隐私检查的覆盖范围见 [Linux/macOS 资料安全说明](../overview/linux-macos.html#data)。
+2. 核对 CLI 版本是否与 `release.json` 中的构建一致。`probe` 应识别出 Apple 芯片，`doctor` 的汇总应为零错误。以下是三条命令及输出节选。
+
+   ```console
+   $ ./finsafe --version
+   finsafe 0.11.48
+   $ ./finsafe probe
+   host: macos aarch64
+   $ ./finsafe doctor
+   host: macos aarch64
+   summary: 0 error, 0 warn, 2 info
+   ```
+
+3. 运行 `./finsafe --visual`，做[文件访问对照](demos.md#macos-和-linux对比文件访问)。关闭沙箱时，两份文件都可读。开启后，项目简介仍可读，读取薪资样本时出现以下错误。
+
+   ```text
+   head: vault/HR-Salaries-2026.csv: Operation not permitted
+   ```
+
+   回到终端按 **Ctrl+C** 结束演示。
+4. 已安装 Hermes CLI 时，运行 `./finsafe hermes` 进入交互界面。其他 Agent 的启动方式见[兼容矩阵](../agents/compatibility.md)。
 
 ## Linux
 
-当前公开构建目标为 x86_64 GNU/Linux。
+1. 用发行版的包管理器安装 `bubblewrap`。下载 Linux x64 包和同版 `SHA256SUMS`，核对压缩包的 SHA-256。一致后用支持 Zstandard 的工具解压。保留 `finsafe-helper`、`finsafe-supervisor`、`finsafe-landlock-shim` 等配套程序，不要只复制主程序。
+2. 进入解压目录，用 `./finsafe --version` 核对 `release.json` 中的命令行版本。运行 `./finsafe probe` 和 `./finsafe doctor` 检查内核、bubblewrap 和 cgroup。按诊断提示和发行说明完成主机配置。
+3. 运行 `./finsafe --visual`，按[文件访问对照](demos.md#macos-和-linux对比文件访问)操作。开启沙箱后，确认项目简介可读，薪资样本被拒绝访问。
+4. 在[兼容矩阵](../agents/compatibility.md)中找到已安装的 Agent，按实际路径和参数修改[策略示例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox)，在解压目录用 `./finsafe run` 加载策略并启动。
 
-1. 下载 `finshield-<版本>-linux-x64.tar.zst` 并解压。
-2. 保留包内配套程序，特别是 `finsafe-helper`、`finsafe-supervisor` 和 `finsafe-landlock-shim`；不要只复制主程序。
-3. 在解压后的目录运行：
-
-```sh
-./finsafe --version
-./finsafe probe
-./finsafe doctor
-./finsafe --help
-```
-
-Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按诊断结果和该版本的发行说明完成主机准备，再通过该版本支持的 FinShield 入口运行。命令行检查通过不能代替实际任务验证。2026-12-03 在特权 Docker Desktop 的 Ubuntu 24.04.5 客户机（内核 7.0.12-linuxkit，linux/amd64）上运行公开 linux-x64 归档时，bubblewrap 0.9.0 与 cgroup 可用，但没有 Landlock，seccomp 功能探测失败。没有 Landlock 时，未声明的自定义凭据路径仍可读。随后 Overlay helper 在 tmpfs 暂存上通过；已存在的 `~/.ssh/id_rsa` deny-read 通过。Docker-on-Mac 不是原生 Linux 服务器测量。同一内核上另用 aarch64 unix CLI 0.9.105 报告 Landlock ABI 8；那不是公开 x64 包。Linux Agent LLM 任务仍未执行。
+> **限制**
+>
+> - Linux 路径规则需要 Landlock。用 `./finsafe probe` 检查主机是否支持。主机没有 Landlock 时，策略未列出的文件仍可读取。
+> - [Linux 验证记录](../reference/linux-verification-2026-12-03.md)
 
 ## 修改设置之后
 
@@ -159,7 +178,7 @@ Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按
 
 ## 验证授权范围
 
-测试文件准备、各平台入口核对、网络测试和证据采集见[验证你的防护是否生效](../protection/verify.md)。[证据索引](../reference/verification.md)列出 Windows、macOS 与 Docker-Linux 带日期结果，包括公开 0.11.48 x64 与 unix 0.9.105 Landlock 的区分，以及剩余的 Agent LLM 缺口。
+测试文件准备、各平台入口核对、网络测试和证据采集见[验证你的防护是否生效](../protection/verify.md)。各平台的测试结果见[证据索引](../reference/verification.md)。
 
 使用专用测试目录和测试文件，按实际授权范围验证：
 
@@ -169,7 +188,7 @@ Linux 的实际能力取决于 bubblewrap、cgroup、内核与授权配置。按
 | 已设为只读的目录 | 读取测试文件，再尝试修改 | 可读取，修改被拒，原内容保留 |
 | 已设为禁止访问的目录 | 尝试读取预先存在的测试文件 | 读取被拒 |
 
-判断以工具返回、文件内容和目录状态为准。模型口头拒绝、文件不存在或路径写错，都不能证明防护生效。直接从原厂快捷方式启动的应用不能默认视为受保护；网络与内容检查也仅覆盖已接入、可检查的路径。
+判断以工具返回、文件内容和目录状态为准。先确认测试路径正确、文件确实存在。即使模型在对话中拒绝操作，也要核对工具是否实际执行。直接从原厂快捷方式启动的应用不能默认视为受保护；网络与内容检查也仅覆盖已接入、可检查的路径。
 
 ## 升级与卸载
 

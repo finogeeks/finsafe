@@ -2,21 +2,26 @@
 
 [中文](../../zh-CN/getting-started/install.md) · [Documentation](../README.md) · [Product home](https://github.com/finogeeks/finsafe) · [Agent Safety Evaluation](https://agent-safety-arena.finogeeks.club/index.html) ([中文](https://agent-safety-arena.finogeeks.club/zh-CN.html))
 
-Choose the package for your operating system. Windows offers an install assistant and an offline EXE; macOS and Linux use CLI archives. Download information was checked on 2026-11-24 against [v0.11.50](https://github.com/finogeeks/finsafe/releases/tag/v0.11.50); that release uses Windows v0.11.50 and reuses the macOS / Linux v0.11.48 builds. For later versions, follow the assets and notes in the [latest Release](https://github.com/finogeeks/finsafe/releases/latest).
+| Platform | Download | Contains |
+| --- | --- | --- |
+| Windows x64 | [`install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) downloads and verifies the installer. For offline installation, download `finshield-<version>-x64-setup.exe`. | Installer, desktop Widget and Console, and the `finsafe` command |
+| macOS, Apple Silicon | `finshield-<version>-macos-arm64.tar.zst` | `finsafe` command-line tool. No Intel package. |
+| Linux, x86_64 GNU | `finshield-<version>-linux-x64.tar.zst` | `finsafe` command-line tool and helper programs |
+
+In release v0.11.87 (2026-12-04), the Windows installer is 0.11.87 and both CLI archives contain `finsafe` 0.11.48. Each release lists the build for each archive in `release.json`. Get the files from the [latest release](https://github.com/finogeeks/finsafe/releases/latest).
 
 ## Choose an Agent and integration route
 
 Start with the [compatibility matrix](../agents/compatibility.md) to confirm the Agent form, platform, and version scope.
 
-| Route | Where to start |
-| --- | --- |
-| Plugin (preferred) | Use the [released DSH Desktop Windows plugin](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md); follow its guide to install native components and confirm protection status. OpenCode Desktop uses the [released FinShield plugin](#opencode-desktop) |
-| CLI | [Codex CLI (Windows)](../agents/codex.md) and [Claude Code CLI (Windows)](../agents/claude.md) are both supported and require no plugin |
-| Desktop launcher | WorkBuddy, DSH, Hermes Desktop and OpenCode Desktop use the FinShield Console / Widget; see Windows below |
-| Test plugin | [Kilo CLI local interactive TUI](#kilo-cli), with the documented test version and matching native components |
-| Other Agents / platforms | Choose the [documented examples and scope](../agents/compatibility.md); do not apply Windows commands directly |
-
-For PII detection / redaction extensions, use the [developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md). It serves a different purpose from Agent integration plugins.
+| Platform | Route | Where to start |
+| --- | --- | --- |
+| Windows x64 | Plugin (preferred) | Follow the released plugin guide for [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md) or [OpenCode Desktop](#opencode-desktop) to install the native components and check protection. |
+| Windows x64 | CLI | Follow the [Codex CLI](../agents/codex.md) or [Claude Code CLI](../agents/claude.md) guide. Neither needs a plugin. |
+| Windows x64 | Desktop launcher | Start WorkBuddy, DSH, Hermes Desktop or OpenCode Desktop from the [Console or Widget](#windows). |
+| Windows x64 | Test plugin | For the [Kilo CLI local interactive TUI](#kilo-cli), use the listed test plugin and matching native components. |
+| macOS, Apple Silicon | CLI | Use `finsafe run` with a policy. For Hermes CLI, use the [`finsafe hermes` shortcut](#macos). |
+| Linux, x86_64 GNU | CLI | Choose a [policy for your Agent](#linux) and start it with `finsafe run`. |
 
 ```mermaid
 flowchart TD
@@ -39,17 +44,12 @@ If a step fails, use [troubleshooting](#troubleshoot) and retain the original er
 
 ## Windows
 
-These steps cover standalone FinShield installation, preparation, and desktop launch. After installation and preparation, Codex / Claude users continue with their CLI guide; they do not need to find an Agent icon in the desktop Widget.
+1. [Download `install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) and double-click it. The assistant uses English prompts. Press Enter to download the latest stable installer and verify its SHA-256 and publisher signature, confirm the administrator prompt, and follow the wizard. For offline installation, run the matching `finshield-<version>-x64-setup.exe` directly.
 
-1. Install and sign in to your Agent separately, such as Codex CLI, Claude Code, WorkBuddy, DSH, Hermes Desktop, or OpenCode Desktop. FinShield does not replace the Agent or configure its account.
-2. [Download `install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) and double-click it. The assistant uses English prompts. Press Enter to download the latest stable installer and verify its SHA-256 and publisher signature, confirm the administrator prompt, and follow the wizard. For offline installation, run the matching `finshield-<version>-x64-setup.exe` directly.
-3. Find the desktop Widget. When it shows Not prepared, click the orb and choose Start preparation. Review and authorize permissions in the supporting Console when required. Windows may request administrator consent.
-4. At Agent standby, expand the icons and select WorkBuddy, DSH, Hermes Desktop, or OpenCode Desktop. Use the Console to correct an invalid detected executable or installation directory; DSH also needs its Node.js directory.
-5. Click a launchable Agent icon, wait for confirmed running status, and start work. Click its green-dot icon later to reopen the existing instance. A browser page need not remain open for daily use.
-
-Begin with an empty test workspace. Ask the Agent to create `finshield-demo.txt` in an authorized writable directory, write “Test complete”, and read it back. Then use [Verify permission scope](#verify-permission-scope) below to check read-only and inaccessible directories.
-
-Opening FinShield does not start a new authorization automatically. Choose Start preparation when it shows Not prepared. Agent standby means an integrated Agent can be selected. Installed, prepared, and running are separate states.
+   Find the desktop Widget. When it shows Not prepared, click the orb and choose Start preparation. Review and authorize permissions in the supporting Console when required. Windows may request administrator consent.
+2. Open a new PowerShell window and run `finsafe version`. Compare the version with the Windows installer you downloaded.
+3. Run the [file test](demos.md#clean-up-a-cache-keep-protected-data). Check that you can delete the writable test file and that the read-only file survives the deletion attempt.
+4. Install and sign in to your Agent. For [Codex CLI](../agents/codex.md) or [Claude Code CLI](../agents/claude.md), follow its launch guide. For WorkBuddy, DSH, Hermes Desktop or OpenCode Desktop, expand the Widget at Agent standby. Correct invalid paths in the Console, including the Node.js directory for DSH. Click the Agent icon and wait for running status. Click its green-dot icon to reopen it.
 
 ### OpenCode Desktop
 
@@ -113,43 +113,62 @@ After an update, close and reopen Kilo to load the new plugin; disabling and ena
 
 ## macOS
 
-The macOS package in v0.11.50 reuses the v0.11.48 Apple Silicon build. No Intel package is included in this release.
+1. Open Terminal in an empty folder. With `zstd` on your `PATH`, download and verify the Apple Silicon archive.
 
-1. Download `finshield-<version>-macos-arm64.tar.zst` from Releases.
-2. Extract it with a Zstandard-capable tool and compare its checksum with `SHA256SUMS` from the same release.
-3. Keep the directory structure and accompanying files. In the extracted directory, run:
+   ```sh
+   curl -fsSL --max-time 60 -o SHA256SUMS \
+     https://github.com/finogeeks/finsafe/releases/latest/download/SHA256SUMS
+   tr -d '\r' < SHA256SUMS |
+     awk '$2 ~ /macos-arm64[.]tar[.]zst$/ {print}' > SHA256SUMS.macos
+   archive=$(awk '{print $2}' SHA256SUMS.macos)
+   curl -fL --max-time 60 -o "$archive" \
+     "https://github.com/finogeeks/finsafe/releases/latest/download/$archive"
+   shasum -a 256 -c SHA256SUMS.macos
+   ```
 
-```sh
-./finsafe --version
-./finsafe probe
-./finsafe doctor
-./finsafe --help
-```
+   Extract the archive after its checksum shows `OK`.
 
-Add the directory to `PATH` to use `finsafe` directly. Follow that package's help and notes to launch an installed Agent through FinShield. Versions that include the Hermes shortcut support:
+   ```text
+   finshield-0.11.87-macos-arm64.tar.zst: OK
+   ```
 
-```sh
-finsafe hermes
-```
+   ```sh
+   tar -xf "$archive"
+   cd finsafe-*/
+   ```
 
-Starting Hermes directly is a different entry. See the [Linux/macOS information security overview](../overview/linux-macos.html#data) for network and privacy-inspection coverage.
+2. Match the CLI version to `release.json`. In these excerpts, look for the Apple Silicon host and zero errors.
+
+   ```console
+   $ ./finsafe --version
+   finsafe 0.11.48
+   $ ./finsafe probe
+   host: macos aarch64
+   $ ./finsafe doctor
+   host: macos aarch64
+   summary: 0 error, 0 warn, 2 info
+   ```
+
+3. Run `./finsafe --visual` and follow the [file-access comparison](demos.md#macos-and-linux-compare-file-access). With the sandbox off, both files were readable. With it on, the project brief remained readable and the salary file returned this error.
+
+   ```text
+   head: vault/HR-Salaries-2026.csv: Operation not permitted
+   ```
+
+   Press **Ctrl+C** in Terminal to stop the demo.
+4. If Hermes CLI is installed, run `./finsafe hermes` to open its interactive prompt. For other Agents, see the [compatibility matrix](../agents/compatibility.md).
 
 ## Linux
 
-The current public build target is x86_64 GNU/Linux.
+1. Install `bubblewrap` with your distribution’s package manager. Download the Linux x64 archive and `SHA256SUMS` from the same release. Compare the archive’s SHA-256 with its entry in `SHA256SUMS`. If they match, extract it with a Zstandard-capable tool. Keep accompanying programs, especially `finsafe-helper`, `finsafe-supervisor`, and `finsafe-landlock-shim`. Do not copy only the main executable.
+2. In the extracted directory, run `./finsafe --version` and compare it with the CLI build in `release.json`. Run `./finsafe probe` and `./finsafe doctor` to check the kernel, bubblewrap and cgroup support. Follow the diagnostics and the release’s host-setup instructions before continuing.
+3. Run `./finsafe --visual` and follow the [file-access comparison](demos.md#macos-and-linux-compare-file-access). With the sandbox on, check that the project brief is readable and access to the salary sample is denied.
+4. Find your installed Agent in the [compatibility matrix](../agents/compatibility.md). Adapt a [sample policy](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) for its paths and arguments, then use that policy with `./finsafe run` from the extracted directory.
 
-1. Download and extract `finshield-<version>-linux-x64.tar.zst`.
-2. Keep accompanying programs, especially `finsafe-helper`, `finsafe-supervisor`, and `finsafe-landlock-shim`. Do not copy only the main executable.
-3. In the extracted directory, run:
-
-```sh
-./finsafe --version
-./finsafe probe
-./finsafe doctor
-./finsafe --help
-```
-
-Linux capabilities depend on bubblewrap, cgroup, the kernel, and host authorization. Follow diagnostics and that release's host-setup instructions before using a supported FinShield launch entry. Diagnostic success does not replace an actual task check. On 2026-12-03, a privileged Docker Desktop Ubuntu 24.04.5 guest (kernel 7.0.12-linuxkit, linux/amd64) running the public linux-x64 archive had bubblewrap 0.9.0 and cgroup, but no Landlock and no functional seccomp. Without Landlock, an undeclared custom credential path stayed readable. Overlay helper later passed with tmpfs scratch; existing `~/.ssh/id_rsa` deny-read passed. Docker-on-Mac is not a native Linux server measurement. A separate aarch64 unix CLI 0.9.105 on the same kernel reported Landlock ABI 8; that is not the public x64 package. Linux Agent LLM tasks remain unexecuted.
+> **Limits**
+>
+> - Linux path rules need Landlock. Check for Landlock with `./finsafe probe`. On a host without it, a file your policy does not name stays readable.
+> - [Linux verification record](../reference/linux-verification-2026-12-03.md)
 
 ## After changing settings
 
@@ -157,7 +176,7 @@ Use the [platform and entry activation table](../protection/configuration.md#cho
 
 ## Verify permission scope
 
-For fixture preparation, platform-specific entry checks, network tests and evidence collection, follow [Verify that your protection takes effect](../protection/verify.md). The [evidence index](../reference/verification.md) lists dated Windows, macOS and Docker-Linux results, including the public 0.11.48 x64 versus unix 0.9.105 Landlock distinction, and remaining Agent LLM gaps.
+For fixture preparation, platform-specific entry checks, network tests and evidence collection, follow [Verify that your protection takes effect](../protection/verify.md). See the [evidence index](../reference/verification.md) for platform test results.
 
 Use dedicated test directories and files under the effective permissions:
 
@@ -167,7 +186,7 @@ Use dedicated test directories and files under the effective permissions:
 | Directory configured as read-only | Read a test file, then try to edit it | Reading succeeds; editing fails and the original remains |
 | Directory configured as inaccessible | Try to read a test file that already exists | Reading is refused |
 
-Judge the actual tool result, file contents, and directory state. A model's verbal refusal, a nonexistent file, or an incorrect path does not prove enforcement. Applications launched through vendor shortcuts must not be assumed protected. Network and content inspection covers only integrated, inspectable paths.
+Judge the actual tool result, file contents, and directory state. Confirm the file exists at the tested path and inspect the result of the attempted operation, even if the Agent refuses the task in chat. Applications launched through vendor shortcuts must not be assumed protected. Network and content inspection covers only integrated, inspectable paths.
 
 ## Update and uninstall
 
