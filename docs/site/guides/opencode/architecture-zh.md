@@ -100,7 +100,7 @@ OpenCode 负责更新插件包；FinShield 页展示可用更新，由用户发�
 
 保护会话中的新插件可以请求已有普通更新器准备新原生目标。该更新器继续使用自己启动时的运行时和 SDK，不能据此把它的版本显示为目标版本。匹配的原生安装器下载会并行尝试配置的公开存储与同版本 GitHub 资产，并校验 SHA-256。包完成、模块版本、原生准备和当前保护应分别显示。
 
-**Extensions 开关只控制 GUI**，不能据此判断服务端插件已经停用。服务端加载由 OpenCode 原生配置的禁用条目控制。移除插件包会释放管理绑定，但不会把当前 Host 移出 AppContainer，也不卸载原生软件、删除配置或撤销授权。插件没有原生卸载操作；需要单独卸载时，使用 [安装指南中的更新与卸载入口](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/getting-started/install.md#升级与卸载)。
+**Extensions 开关只控制 GUI**，不能据此判断服务端插件已经停用。服务端加载由 OpenCode 原生配置的禁用条目控制。移除插件包会释放管理绑定，但不会把当前 Host 移出 AppContainer，也不卸载原生软件、删除配置或撤销授权。插件没有原生卸载操作；需要单独卸载时，使用 [安装指南中的更新与卸载入口](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/lifecycle.md#升级与卸载)。
 
 <span id="此次对齐的验证"></span>
 <span id="design-references-and-local-ownership"></span>

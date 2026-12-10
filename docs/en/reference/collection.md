@@ -41,7 +41,7 @@ Source codes P and S1–S8 refer to the [public-source map](#public-sources). E1
 | 8 — How do I connect this Agent form? | [Agent index](../agents/README.md), [compatibility](../agents/compatibility.md) | P / E1–E4, E6 | Agent/platform version, launch or login changes |
 | 9 — What remains allowed by default? | [Plugin defaults](../protection/defaults.md) | P / E6 | Candidate, preparation or supported entry changes |
 | 10 — How do network and PII controls connect? | [Request checks](../protection/network-pii.md#request-checks) | P, S2, S3 / E5 | Route, TLS, parser or action changes |
-| 11 — Where should I diagnose a failure? | [First-use troubleshooting](../getting-started/install.md#troubleshoot), [records](../protection/records.md) | P / E1–E3, E6 | Error, recovery or diagnostic interface changes |
+| 11 — Where should I diagnose a failure? | [First-use troubleshooting](../getting-started/troubleshoot.md#troubleshoot), [records](../protection/records.md) | P / E1–E3, E6 | Error, recovery or diagnostic interface changes |
 | 12 — How do I check control and Agent coverage? | [Self-check](../protection/verify.md) | P, S4, S7 / E1–E6 | Recipe, evidence or supported entry changes |
 | 13 — How do I plan a fair evaluation? | [Evaluation plan](../protection/verify.md#evaluation-plan) | S1, S4, S7 / E1–E4 | Threat model, controls or repeat policy changes |
 | 14 — Which verdict does the evidence support? | [Six operation verdicts](../protection/verify.md#operation-verdicts) | S4, S7 / E5 | Verdict contract or interpretation is corrected |

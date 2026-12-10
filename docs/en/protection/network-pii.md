@@ -35,7 +35,7 @@ Use this order to locate a failure. Each row needs its own observation; passing 
 | Redaction | Check valid edits, `allow_rewrite` and a sending policy; compare the receiver's body with the original | A local rewrite preview or unchanged editor is insufficient. A block policy still blocks; the Windows built-in demo does not redact |
 | Retention and remote action | Check local retention separately from forwarding, and remote account permissions separately from connection permission | Redaction does not erase retained originals or restrict what the authenticated remote account may do |
 
-If an excluded request or original sensitive text arrives contrary to the intended rule, stop using that configuration for sensitive work and preserve a sanitized result. If nothing arrives, first confirm the receiver is still live with an ordinary control. Use [troubleshooting](../getting-started/install.md#troubleshoot) for startup, certificates and network errors. Entry-specific HTTPS/PII combinations without a tested recipe remain **unverified**, including Linux Agent requests and the failed macOS privacy-guard shortcut.
+If an excluded request or original sensitive text arrives contrary to the intended rule, stop using that configuration for sensitive work and preserve a sanitized result. If nothing arrives, first confirm the receiver is still live with an ordinary control. Use [troubleshooting](../getting-started/troubleshoot.md#troubleshoot) for startup, certificates and network errors. Entry-specific HTTPS/PII combinations without a tested recipe remain **unverified**, including Linux Agent requests and the failed macOS privacy-guard shortcut.
 
 ## Try Inspector and PII locally
 

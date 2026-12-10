@@ -87,4 +87,4 @@ See Microsoft's [AppContainer isolation overview](https://learn.microsoft.com/en
 | Cross-process access | A disposable target process, requested rights, API return and error code, then independent target-survival / memory checks |
 | Network and PII | Synthetic text, an owned receiver, actual forwarded payload and finding action |
 
-Use only owned, recoverable fixtures. Do not test with business processes, credentials or customer data. A model's refusal, failure to start, missing dependencies or absent logs is insufficient proof of enforcement. See [Installation checks](../getting-started/install.md#verify-permission-scope).
+Use only owned, recoverable fixtures. Do not test with business processes, credentials or customer data. A model's refusal, failure to start, missing dependencies or absent logs is insufficient proof of enforcement. See [Installation checks](verify.md#verify-permission-scope).

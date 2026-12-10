@@ -32,7 +32,7 @@ pageType: article
 
 ### 停用插件和卸载 FinShield 是同一件事吗？
 
-不是。Agent 插件仅在 Windows 上提供。停用插件后，FinShield 程序仍在，已受保护的执行进程也仍受限制。要卸载程序，请打开 Windows 设置。在 macOS 和 Linux 上，先结束受保护的任务，再移除解压后的程序目录。见[升级与卸载](../getting-started/install.md#升级与卸载)。
+不是。Agent 插件仅在 Windows 上提供。停用插件后，FinShield 程序仍在，已受保护的执行进程也仍受限制。要卸载程序，请打开 Windows 设置。在 macOS 和 Linux 上，先结束受保护的任务，再移除解压后的程序目录。见[升级与卸载](../protection/lifecycle.md#升级与卸载)。
 
 ### 为什么 macOS 或 Linux 命令行显示的版本比发布版本旧？
 

@@ -32,7 +32,7 @@ It depends on your platform. On Windows, try deleting test files in writable and
 
 ### Is disabling a plugin the same as uninstalling FinShield?
 
-No. Agent plugins are available on Windows only. Disabling one leaves the native FinShield installation in place and a running protected Host stays confined. Use Windows Settings to uninstall FinShield. On macOS and Linux, finish protected tasks, then remove the extracted program directory. See [updates and removal](../getting-started/install.md#update-and-uninstall).
+No. Agent plugins are available on Windows only. Disabling one leaves the native FinShield installation in place and a running protected Host stays confined. Use Windows Settings to uninstall FinShield. On macOS and Linux, finish protected tasks, then remove the extracted program directory. See [updates and removal](../protection/lifecycle.md#update-and-uninstall).
 
 ### Why does the macOS or Linux archive report an older version than the release?
 

@@ -4,7 +4,7 @@
 
 Use the [compatibility matrix](compatibility.md) to select a platform and Agent form. [Codex CLI](codex.md) and [Claude Code CLI](claude.md) already support command-line integration on the documented Windows route. DSH uses its [released Windows plugin](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md). WorkBuddy desktop setup is in its [integration guide](workbuddy.md). Plugin availability and CLI support are recorded separately.
 
-Windows also supports the [OpenCode Desktop plugin or desktop launcher](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md), the [Hermes Desktop launcher](../getting-started/install.md#hermes-desktop), and the [Kilo CLI local interactive TUI test plugin](../getting-started/install.md#kilo-cli). See each section for installation, versions, and protection status checks.
+Windows also supports the [OpenCode Desktop plugin or desktop launcher](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md), the [Hermes Desktop launcher](hermes.md#hermes-desktop), and the [Kilo CLI local interactive TUI test plugin](kilo.md#kilo-cli). See each section for installation, versions, and protection status checks.
 
 After changing settings, follow [configuration activation](../protection/configuration.md#choose-the-activation-workflow) for your platform and entry. A new chat can reuse an existing execution process. [FinShield authorization, Agent tool confirmation and content approval](../protection/configuration.md#which-approval-am-i-giving) remain separate decisions; keep the Agent's own prompts enabled as its guide describes.
 
@@ -13,8 +13,8 @@ After changing settings, follow [configuration activation](../protection/configu
 - [Codex CLI](codex.md)
 - [Claude Code CLI](claude.md)
 - [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md)
-- [Hermes Desktop](../getting-started/install.md#hermes-desktop)
-- [Kilo CLI](../getting-started/install.md#kilo-cli)
+- [Hermes Desktop](hermes.md#hermes-desktop)
+- [Kilo CLI](kilo.md#kilo-cli)
 - [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md)
 - [WorkBuddy](workbuddy.md)
 
@@ -25,16 +25,18 @@ Check the [versioned compatibility matrix](compatibility.md) before installing. 
 | Platform / Agent form | Install and launch | Verify before working |
 | --- | --- | --- |
 | Windows DSH Desktop | Use the [DSH Desktop plugin manager](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md#install-in-dsh-desktop), install `@finogeeks2026/finshield-dsh`, complete native setup/authorization, then exit and reopen DSH | Check **Plugins → Installed → FinShield** and run the file checks below through its tools. A `web` profile install is a different target |
-| Windows OpenCode Desktop | Use [Desktop's bundled CLI](../getting-started/install.md#opencode-desktop) or the [plugin's global configuration entry](https://finshield.finogeeks.club/en/agents/opencode.html#install-without-the-cli). Complete setup, exit and reopen | Check **Settings → FinShield**, then actual Host tool effects; Desktop Main remains outside the sandbox |
-| Windows WorkBuddy / Hermes Desktop | Install the Agent separately; use the [standalone Console / Widget launch](../getting-started/install.md#windows). [Hermes Desktop](../getting-started/install.md#hermes-desktop) has its own native profile | Confirm the selected executable and protected execution Host. Opening a vendor shortcut or the ordinary UI does not establish that boundary |
+| Windows OpenCode Desktop | Use [Desktop's bundled CLI](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md#opencode-desktop) or the [plugin's global configuration entry](https://finshield.finogeeks.club/en/agents/opencode.html#install-without-the-cli). Complete setup, exit and reopen | Check **Settings → FinShield**, then actual Host tool effects; Desktop Main remains outside the sandbox |
+| Windows WorkBuddy / Hermes Desktop | Install the Agent separately; use the [standalone Console / Widget launch](../getting-started/install.md#windows). [Hermes Desktop](hermes.md#hermes-desktop) has its own native profile | Confirm the selected executable and protected execution Host. Opening a vendor shortcut or the ordinary UI does not establish that boundary |
 | Windows Codex CLI | Follow the [two-terminal route](codex.md): prepared FinShield `self-confine` starts `app-server`; ordinary TUI connects to it | Identify the server executing tools, not just the TUI connection. The guide retains its Arena versions; the separate installed-0.11.84 protected authentication failure is in the [Windows record](../reference/windows-verification-2026-12-03.md) |
 | Windows Claude Code CLI | Follow the [native EXE route](claude.md) through the selected installation's prepared `self-confine` | Check ordinary login/shell first, then file effects through the protected CLI. Claude Desktop and IDE forms are separate |
-| Windows Kilo local interactive TUI | Use the [pinned test plugin](../getting-started/install.md#kilo-cli): Kilo 7.8.27, plugin `0.11.1-debug.6`, native FinShield 0.11.1 | This is a test release. Process binding has evidence; session restoration and exit acceptance remain incomplete. Headless, remote and IDE forms are outside scope |
+| Windows Kilo local interactive TUI | Use the [pinned test plugin](kilo.md#kilo-cli): Kilo 7.8.27, plugin `0.11.1-debug.6`, native FinShield 0.11.1 | This is a test release. Process binding has evidence; session restoration and exit acceptance remain incomplete. Headless, remote and IDE forms are outside scope |
 | macOS arm64 personal CLI / Codex CLI | [Install the matching archive](../getting-started/install.md#macos), then select a reviewed wrapper and start a new `run`; see the workflow below | Archive v0.11.85 contains executable 0.11.48. Codex 0.152.0 completed host-network file/model work. The advertised privacy-guard shortcut failed TLS; it is not the successful route |
-| macOS Hermes / Claude Code CLI | Same CLI prerequisites; use only the [entry and versions actually recorded](../reference/macos-verification-2026-12-03.md) | Hermes 0.21.0 interpreter `--version` and Claude 2.1.212 `--version` succeeded; login/model tasks did not complete. These are component results |
+| macOS Hermes / Claude Code CLI | Same CLI prerequisites. Hermes CLI can also use `finsafe hermes`. Use only the [entry and versions actually recorded](../reference/macos-verification-2026-12-03.md) | Hermes 0.21.0 interpreter `--version` and Claude 2.1.212 `--version` succeeded; login/model tasks did not complete. These are component results |
 | Linux personal CLI / Agent CLI | [Install linux-x64 and matching helpers](../getting-started/install.md#linux), then check the host and selected wrapper | Public 0.11.48 Docker `run` has product-test evidence, but undeclared reads succeeded without Landlock and `self-confine` failed closed. Linux Agent model-task acceptance is absent. The separate 0.9.105 aarch64 `--version` trials are not public-package acceptance |
 | macOS/Linux OpenCode, agy and other examples | Review the [example-policy directory](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) and matrix before adapting a policy | Examples can have obsolete arguments or broader grants. Their existence is not installed-version acceptance or a desktop plugin release |
 | Managed/SaaS | Confirm the delivered [enterprise entry](../enterprise/README.md) with its administrator | This guide establishes no common tenant installer, policy distribution command or complete service acceptance |
+
+For WorkBuddy, DSH, Hermes Desktop or OpenCode Desktop, expand the Widget at Agent standby. Correct invalid paths in the Console, including the Node.js directory for DSH. Click the Agent icon and wait for running status. Click its green-dot icon to reopen it.
 
 ### Personal CLI workflow on macOS and Linux
 

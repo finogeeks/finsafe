@@ -53,7 +53,7 @@ flowchart LR
 
 ## Verify and exit
 
-In a new test session, follow the [permission checks](../getting-started/install.md#verify-permission-scope): workspace writes succeed, read-only modifications fail, and inaccessible-directory reads fail. Use existing nonsensitive test files and inspect actual tool results and contents. A model's verbal refusal, shell startup failure, or nonexistent file does not establish protection.
+In a new test session, follow the [permission checks](../protection/verify.md#verify-permission-scope): workspace writes succeed, read-only modifications fail, and inaccessible-directory reads fail. Use existing nonsensitive test files and inspect actual tool results and contents. A model's verbal refusal, shell startup failure, or nonexistent file does not establish protection.
 
 Network and PII inspection covers only integrated, inspectable paths. This launch command alone does not establish content-inspection coverage. To extend detection / redaction rules, see the [Windows PII developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md).
 
@@ -69,4 +69,4 @@ Exit Claude CLI normally and confirm the wrapped process has ended. Start a new 
 | Configuration or preparation error | Check the FinShield installation, effective configuration, and preparation result; correct through the product rather than bypassing permission prompts |
 | Sign-in, model, or network fails | Separate native Agent configuration from sandbox network restrictions; check the actual proxy / certificate configuration and redact logs |
 
-Implementation basis: [Arena Claude integration](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md). For support, include FinShield / Claude versions, shell, launch route, and redacted errors; see [Get help](../getting-started/install.md#get-help).
+Implementation basis: [Arena Claude integration](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md). For support, include FinShield / Claude versions, shell, launch route, and redacted errors; see [Get help](../getting-started/troubleshoot.md#get-help).

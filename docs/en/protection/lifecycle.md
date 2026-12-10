@@ -52,7 +52,7 @@ ps -p 12345 -o pid=,ppid=,etime=,comm=
 4. Repeat for recorded children and independently running services used by the task. A missing parent does not prove they ended. If a child remains, stop that owned test process through its owning application/runner or the OS's normal process controls after checking its identity. Do not kill every process with the same name.
 5. Inspect the files and any receiver state independently, keep the needed evidence, then remove only disposable fixtures whose absolute paths you recorded. Stopping does not undo partial file changes or remove a remote request.
 
-An empty process query only concerns the selected PID at that moment; it is not proof of every process in an unrecorded tree. If you cannot establish which task owns a remaining process, retain the evidence and [get help](../getting-started/install.md#get-help).
+An empty process query only concerns the selected PID at that moment; it is not proof of every process in an unrecorded tree. If you cannot establish which task owns a remaining process, retain the evidence and [get help](../getting-started/troubleshoot.md#get-help).
 
 ## What persists after execution?
 
@@ -105,7 +105,7 @@ To support a future isolation claim, a separate authorized run needs a disposabl
 | Revoke FinShield authorization | Removes the selected authorization through the installation's supported workflow | Existing files and external credentials remain. Treat the next protected launch as requiring preparation/authorization again; revocation alone is not proof that every existing process was terminated |
 | Delete an Agent session or workspace | Removes the state selected by that Agent or the exact owned files you delete | It is separate from process termination, Windows authorization, other copies/backups and logs. Check the Agent's deletion scope first |
 | Remove a plugin | Removes host registration/package according to its manager | DSH/OpenCode contracts retain native runtime, configuration and authorization. Remaining native entries may still launch if otherwise installed and prepared |
-| Uninstall the native runtime | Uses that installation's normal uninstaller; see [installation](../getting-started/install.md#update-and-uninstall) | DSH's native removal revokes its selected user/domain ID while retaining Effective configuration, other user files and DSH accounts/sessions. Shared use of that ID is affected. Do not apply this contract to every integration |
+| Uninstall the native runtime | Uses that installation's normal uninstaller; see [Update and uninstall](#update-and-uninstall) | DSH's native removal revokes its selected user/domain ID while retaining Effective configuration, other user files and DSH accounts/sessions. Shared use of that ID is affected. Do not apply this contract to every integration |
 | Revoke a third-party token / sign out | Changes access at the credential issuer or Agent account | Stopping FinShield or deleting a local session does not revoke a copied token or an already accepted remote task. Use the issuer's supported controls and check their actual result |
 
 On macOS/Linux, finish protected tasks before replacing or removing extracted programs and helpers. Removing the directory does not establish removal of configuration, certificates, model data, records or credentials. No universal FinShield managed/SaaS cancel/revoke command is supplied here. A service's **cancel pending** operation, if delivered, must not be described as terminating an already running task without that service's contract and evidence.
@@ -115,3 +115,13 @@ On macOS/Linux, finish protected tasks before replacing or removing extracted pr
 For a Git worktree you own, standard `git status` and `git diff` can show tracked-file changes; inspect untracked files separately. Those are Git operations, not a FinShield snapshot or automatic export. FinShield's reviewed public local entries establish no universal workspace diff/export, session archive or rollback interface. Use the Agent/application's documented export if it has one, or copy the exact output files you need before deletion.
 
 Keep an ordinary backup of important files. Avoid commands that reset a repository or recursively delete a parent directory as part of task shutdown. For support, retain versions, entry, configuration scope, exit/termination result, recorded process identities, independently checked files and redacted original errors; never include credentials or private conversations.
+
+## Update and uninstall {#update-and-uninstall}
+
+Before stopping tasks or removing components, read [Sessions, stopping and cleanup](#choose-the-execution-entry) to distinguish process exit, retained files, plugin disablement and authorization revocation.
+
+Windows `v0.10.1` supports update checks from the Widget or Console. Automatic checks are at least 24 hours apart; manual checks are available at any time. Run the new EXE and follow its instructions for running applications, then check authorization and Agent startup. Uninstall through Windows Settings → Apps → Installed apps; the entry may use FinShield or the earlier FinSafe name.
+
+This version sends basic usage statistics with update requests and has no statistics switch. Installers download from GitHub or CDN. See the [v0.10.1 notes](https://github.com/finogeeks/finsafe/releases/tag/v0.10.1).
+
+On macOS and Linux, end protected tasks before replacing the extracted directory with the complete files from one version. Removing programs is separate from deleting configuration, models, certificates, or records. Follow the matching release's cleanup instructions and keep files still in use.

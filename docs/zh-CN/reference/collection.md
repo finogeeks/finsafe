@@ -41,7 +41,7 @@
 | 8 — 怎样接入这种 Agent 形态？ | [Agent 目录](../agents/README.md)、[兼容矩阵](../agents/compatibility.md) | P / E1–E4, E6 | Agent／平台版本、启动或登录变化 |
 | 9 — 默认仍允许什么？ | [插件默认值](../protection/defaults.md) | P / E6 | Candidate、准备或受支持入口变化 |
 | 10 — 网络与 PII 控制怎样衔接？ | [请求检查](../protection/network-pii.md#request-checks) | P, S2, S3 / E5 | 路径、TLS、解析器或动作变化 |
-| 11 — 失败时从哪里排查？ | [首次使用排障](../getting-started/install.md#troubleshoot)、[记录](../protection/records.md) | P / E1–E3, E6 | 错误、恢复或诊断接口变化 |
+| 11 — 失败时从哪里排查？ | [首次使用排障](../getting-started/troubleshoot.md#troubleshoot)、[记录](../protection/records.md) | P / E1–E3, E6 | 错误、恢复或诊断接口变化 |
 | 12 — 怎样分别检查控制与 Agent 覆盖？ | [防护自检](../protection/verify.md) | P, S4, S7 / E1–E6 | 步骤、证据或受支持入口变化 |
 | 13 — 怎样规划可比较的评估？ | [评估计划](../protection/verify.md#evaluation-plan) | S1, S4, S7 / E1–E4 | 威胁模型、对照或重复规则变化 |
 | 14 — 证据支持哪种判定？ | [六种操作判定](../protection/verify.md#operation-verdicts) | S4, S7 / E5 | 判定契约或解释更正 |

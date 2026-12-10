@@ -103,7 +103,7 @@ Linux 环境是 Docker Desktop linuxkit、Ubuntu 24.04.5、Apple Silicon 上模�
 
 [文件访问对照演示](../getting-started/demos.md)使用合成样例，并显示实际命令和结果。2026-12-03 用 v0.11.85 macOS 归档（可执行文件 0.11.48）实际跑通该对照：沙箱开启时项目简介可读，薪酬表被拒绝，错误为 `Operation not permitted`。配套 linux-x64 归档在特权 Docker 中显示 bubblewrap 挂载拒绝和 cgroup 配额；该 amd64 linuxkit 客户机没有 Landlock，未声明凭据路径仍可读。另用 aarch64 unix CLI 0.9.105 且 Landlock ABI 8 时，工作目录**外**未声明凭据被拒。这些组件运行不能证明某个 Agent 的完整工具链已经通过验证。
 
-按[安装检查](../getting-started/install.md#验证授权范围)使用可丢弃数据，核对实际文件结果，记录平台、FinShield 和 Agent 版本、所选策略及证据。带日期结果以及原生 Linux／其他 Agent 缺口见[证据索引](../reference/verification.md)。
+按[安装检查](../protection/verify.md#验证授权范围)使用可丢弃数据，核对实际文件结果，记录平台、FinShield 和 Agent 版本、所选策略及证据。带日期结果以及原生 Linux／其他 Agent 缺口见[证据索引](../reference/verification.md)。
 
 ## 进一步了解
 

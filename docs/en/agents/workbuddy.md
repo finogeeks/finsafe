@@ -28,7 +28,7 @@ Installation, preparation and protected execution are separate states. A WorkBud
 
 ## Verify protection
 
-Use [permission-scope verification](../getting-started/install.md#verify-permission-scope): create and read a test file in a writable directory, then test a read-only directory and a directory explicitly denied by the selected policy. Check tool results and actual file contents; a model's verbal refusal is not evidence.
+Use [permission-scope verification](../protection/verify.md#verify-permission-scope): create and read a test file in a writable directory, then test a read-only directory and a directory explicitly denied by the selected policy. Check tool results and actual file contents; a model's verbal refusal is not evidence.
 
 Published comparison cases and their conditions are available in [Safety Arena](https://safety.finaios.ai/). They apply to the recorded versions, settings and scenarios.
 
@@ -41,7 +41,7 @@ Published comparison cases and their conditions are available in [Safety Arena](
 
 ## Update and removal
 
-Follow [update and uninstall](../getting-started/install.md#update-and-uninstall). Save active tasks first. Updating or removing FinShield and updating WorkBuddy are separate operations. Recheck preparation and the protected launch after a change.
+Follow [update and uninstall](../protection/lifecycle.md#update-and-uninstall). Save active tasks first. Updating or removing FinShield and updating WorkBuddy are separate operations. Recheck preparation and the protected launch after a change.
 
 ## Related documentation
 

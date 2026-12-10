@@ -71,4 +71,4 @@ Do not manually edit generated `effective.yaml` in place of the configuration wo
 
 Record product/platform versions, actual EXE, selected configuration, changed properties and before/after values, authorization/activation results, test inputs, original results and final state. Verify I/O, files, desktop and network separately. A single protected status proves no complete set of capabilities.
 
-For an undocumented option, unknown configuration path or version conflict, [get help](../getting-started/install.md#get-help) with command help, actual versions and redacted errors. See [verification evidence](verification.md) for recorded version-specific tests.
+For an undocumented option, unknown configuration path or version conflict, [get help](../getting-started/troubleshoot.md#get-help) with command help, actual versions and redacted errors. See [verification evidence](verification.md) for recorded version-specific tests.

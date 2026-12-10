@@ -95,7 +95,7 @@ Run and inspect each operation separately. The configuration steps created and c
 | Create a file in the read-only directory | Access denied | Original error, with no new test file in the directory |
 | Read a denied fixture | Access denied | The fixture exists and the error is access denial, not file not found |
 
-If an allowed operation also fails, check dependencies, paths and configuration. If an operation that should be denied succeeds, preserve the result and correct the selected scope. Process startup alone is not acceptance. File tests alone do not establish desktop or network inspection behavior; see [permission verification](../getting-started/install.md#verify-permission-scope).
+If an allowed operation also fails, check dependencies, paths and configuration. If an operation that should be denied succeeds, preserve the result and correct the selected scope. Process startup alone is not acceptance. File tests alone do not establish desktop or network inspection behavior; see [permission verification](../protection/verify.md#verify-permission-scope).
 
 ## Finish and adapt your application
 

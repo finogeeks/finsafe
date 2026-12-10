@@ -28,7 +28,7 @@ FinShield 为 Windows x64 上的 WorkBuddy 提供受保护的桌面启动入口�
 
 ## 验证保护
 
-按[授权范围验证](../getting-started/install.md#验证授权范围)操作：先在可写目录创建并读取测试文件，再检查已设为只读及明确禁止访问的目录。核对工具结果与真实文件内容，不能把模型口头拒绝当作防护证据。
+按[授权范围验证](../protection/verify.md#验证授权范围)操作：先在可写目录创建并读取测试文件，再检查已设为只读及明确禁止访问的目录。核对工具结果与真实文件内容，不能把模型口头拒绝当作防护证据。
 
 公开对照案例与测试条件见 [Safety Arena](https://safety.finaios.ai/)，结果只对应所记录的版本、配置和场景。
 
@@ -41,7 +41,7 @@ FinShield 为 Windows x64 上的 WorkBuddy 提供受保护的桌面启动入口�
 
 ## 更新与停用
 
-按[升级与卸载](../getting-started/install.md#升级与卸载)处理，并提前保存任务。FinShield 的更新、移除与 WorkBuddy 自身的更新是不同操作；变更后重新核对准备状态和受保护启动。
+按[升级与卸载](../protection/lifecycle.md#升级与卸载)处理，并提前保存任务。FinShield 的更新、移除与 WorkBuddy 自身的更新是不同操作；变更后重新核对准备状态和受保护启动。
 
 ## 相关资料
 

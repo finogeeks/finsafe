@@ -1,5 +1,6 @@
 # Install and enable FinShield in OpenCode Desktop
 
+<span id="opencode-desktop"></span>
 <span id="finshield-for-opencode-desktop"></span>
 
 [中文](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) · [Product GitHub](https://github.com/finogeeks/finsafe) · [npm](https://www.npmjs.com/package/@finogeeks2026/finshield-opencode)
@@ -33,13 +34,15 @@ For an all-users or custom installation, replace `$openCodeCli` before running `
 | All users | `$env:ProgramFiles\ai.opencode.desktop\resources\opencode-cli.exe` |
 | Custom directory | `<Desktop installation directory>\resources\opencode-cli.exe` |
 
-These paths come from the [Windows installation guide](https://github.com/finogeeks/finsafe/blob/main/docs/en/getting-started/install.md#opencode-desktop). No separate CLI installation or PATH change is needed. If your terminal already runs the matching OpenCode V2 CLI, you can also use:
+No separate CLI installation or PATH change is needed. If your terminal already runs the matching OpenCode V2 CLI, you can also use:
 
 ```sh
 opencode plugin add @finogeeks2026/finshield-opencode
 ```
 
 After the command completes, reopen OpenCode Desktop and find the plugin under **Settings → FinShield**. If you cannot locate the CLI, use [configuration-file installation](#install-without-the-cli) below.
+
+To use OpenCode without the plugin, [install and prepare standalone FinShield](https://github.com/finogeeks/finsafe/blob/main/docs/en/getting-started/install.md#windows), select the detected OpenCode Desktop in the Console or Widget, and use its secure launch entry. Verify the actual Host protection after startup.
 
 <span id="what-happens-on-first-launch"></span>
 
@@ -84,7 +87,7 @@ The plugin defaults to host networking. File protection does not automatically s
 
 Use **Check for updates** on the FinShield page. If an update is available, choose **Install update** and complete preparation as prompted. When reopening is required, save your work, exit OpenCode, reopen it manually and check protection status.
 
-Disabling or removing the plugin does not remove isolation from a running Host or uninstall native FinShield. Native software, configuration and authorization remain after plugin removal. To remove the native software, follow the [installation guide’s removal instructions](https://github.com/finogeeks/finsafe/blob/main/docs/en/getting-started/install.md#update-and-uninstall).
+Disabling or removing the plugin does not remove isolation from a running Host or uninstall native FinShield. Native software, configuration and authorization remain after plugin removal. To remove the native software, follow the [installation guide’s removal instructions](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/lifecycle.md#update-and-uninstall).
 
 ## Troubleshooting
 

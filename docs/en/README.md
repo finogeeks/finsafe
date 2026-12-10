@@ -102,9 +102,9 @@ Use the same Agent and the same account
 | Platform | Agent | Integration |
 | --- | --- | --- |
 | Windows | [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md), [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) | Plugin |
-| Windows | [WorkBuddy](agents/workbuddy.md), [Hermes Desktop](getting-started/install.md#hermes-desktop) | Start from the FinShield desktop entry |
+| Windows | [WorkBuddy](agents/workbuddy.md), [Hermes Desktop](agents/hermes.md#hermes-desktop) | Start from the FinShield desktop entry |
 | Windows | [Codex CLI](agents/codex.md), [Claude Code CLI](agents/claude.md) | Command line |
-| Windows | [Kilo CLI](getting-started/install.md#kilo-cli) | Test plugin |
+| Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | Test plugin |
 | macOS, Linux | Python / Node.js command-line Agents | Start with `finsafe run` |
 
 Supported versions are in the [compatibility matrix](agents/compatibility.md), and [development and integration](development/README.md) tells you how to connect your own program
@@ -177,6 +177,6 @@ After the installation, do the [protection self-check](protection/verify.md): on
 | What was tested | [Verification evidence](reference/verification.md), <a href="/en/blog/">technical blog</a>, <a href="/en/blog/appcontainer-child-processes.html">AppContainer tool chain compatibility tests</a>, [documentation and article collection](reference/collection.md) |
 | How a team evaluates and pilots it | [Enterprise solutions](enterprise/README.md), [whitepaper](resources/agent-security-governance.md) |
 | How to add rules for sensitive information | [PII developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md) |
-| What to do when there is a problem | [Common questions](reference/faq.md), [installation troubleshooting](getting-started/install.md#troubleshoot), [get help](getting-started/install.md#get-help) |
+| What to do when there is a problem | [Common questions](reference/faq.md), [installation troubleshooting](getting-started/troubleshoot.md#troubleshoot), [get help](getting-started/troubleshoot.md#get-help) |
 
 [Release history](https://github.com/finogeeks/finsafe/blob/main/CHANGELOG.md) · [Report a problem](https://github.com/finogeeks/finsafe/issues/new/choose) · [Enterprise contact](mailto:contact@finogeeks.com)

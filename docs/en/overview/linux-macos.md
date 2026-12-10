@@ -103,7 +103,7 @@ Use [Records and diagnostics](../protection/records.md) for execution envelopes,
 
 The [file-access comparison](../getting-started/demos.md#macos-and-linux-compare-file-access) uses synthetic fixtures and shows actual commands and results. On 2026-12-03 the v0.11.85 macOS archive (executable 0.11.48) ran that comparison live: project brief readable with the sandbox on; salary vault blocked with `Operation not permitted`. The matching linux-x64 archive in privileged Docker showed bubblewrap bind denials and cgroup quotas; Landlock was absent on that amd64 linuxkit guest, so an undeclared credential path stayed readable. A separate aarch64 unix CLI 0.9.105 with Landlock ABI 8 denied an undeclared credential **outside** the workdir. Those component runs do not verify a particular Agent's full tool chain.
 
-Use the [installation checks](../getting-started/install.md#verify-permission-scope) with disposable data and inspect actual file results. Record the platform, FinShield and Agent versions, selected policy and evidence. Dated results and remaining native-Linux / other-Agent gaps are in the [evidence index](../reference/verification.md).
+Use the [installation checks](../protection/verify.md#verify-permission-scope) with disposable data and inspect actual file results. Record the platform, FinShield and Agent versions, selected policy and evidence. Dated results and remaining native-Linux / other-Agent gaps are in the [evidence index](../reference/verification.md).
 
 ## Further reading
 

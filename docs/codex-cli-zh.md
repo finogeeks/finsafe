@@ -65,7 +65,7 @@ flowchart LR
 
 ## 验证与退出
 
-在新建测试会话中，按[授权范围验证](zh-CN/getting-started/install.md#验证授权范围)检查工作区读写、只读目录与禁止访问目录。使用无敏感信息的测试文件；核对实际工具结果和文件内容。模型口头拒绝或服务监听成功均不能证明保护生效。
+在新建测试会话中，按[授权范围验证](zh-CN/protection/verify.md#验证授权范围)检查工作区读写、只读目录与禁止访问目录。使用无敏感信息的测试文件；核对实际工具结果和文件内容。模型口头拒绝或服务监听成功均不能证明保护生效。
 
 `--integration-id codex` 仅标记记录来源，不选择权限。PII 检查还需匹配网络与内容检查配置，不能由本启动命令推断已开启。
 
@@ -81,4 +81,4 @@ flowchart LR
 | 无法连接服务 | 查看第一个终端的原始错误、监听地址及端口；确认服务没有退出 |
 | 模型连接或登录失败 | 先确认原生 Codex 登录、模型配置和网络可用，再检查沙箱授权及代理／证书配置；不要公开凭据 |
 
-实现依据：[Arena Codex 接入说明](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md)。反馈时提供 FinShield／Codex 版本、启动入口及脱敏错误，见[获取帮助](zh-CN/getting-started/install.md#获取帮助)。
+实现依据：[Arena Codex 接入说明](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md)。反馈时提供 FinShield／Codex 版本、启动入口及脱敏错误，见[获取帮助](zh-CN/getting-started/troubleshoot.md#获取帮助)。
