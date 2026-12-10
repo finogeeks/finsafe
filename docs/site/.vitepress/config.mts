@@ -62,6 +62,11 @@ function sections(language: 'en' | 'zh-CN') {
           item('Plugin defaults', '插件默认防护', 'protection/defaults'),
           item('Configuration & activation', '配置项作用与生效', 'protection/configuration'),
           item('Task permissions & files', '任务权限与文件访问', 'protection/file-access'),
+          group('File checks', '文件检查', [
+            item('Windows', 'Windows', 'protection/file-access-windows'),
+            item('macOS', 'macOS', 'protection/file-access-macos'),
+            item('Linux', 'Linux', 'protection/file-access-linux'),
+          ], true),
           item('Network & PII', '网络访问、外泄与PII', 'protection/network-pii'),
           item('Resource limits', '运行时限与资源限制', 'protection/resource-limits'),
           item('Windows protection', 'Windows系统与桌面防护', 'protection/windows-security'),
