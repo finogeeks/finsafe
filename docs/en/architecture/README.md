@@ -1,12 +1,29 @@
+---
+pageType: capability
+---
+
 # Security mechanisms and architecture
+
+FinShield uses the operating system’s sandbox to enforce policy on Windows x64 (0.11.87) and through the macOS arm64 and Linux x86_64 CLI (0.11.48). The table identifies the mechanism on each platform, and the diagrams show where its authority ends.
 
 [中文](../../zh-CN/architecture/README.md) · [Documentation](../README.md)
 
-Start with a concrete security question, then return to configuration and task guides. A mechanism, a released interface and one observed test result each have their own scope. Check your platform, release and integration route.
+## Enforcement on each platform
 
-## Trace the execution boundary {#execution-boundaries}
+| Platform | Mechanism | What it enforces | Needs |
+| --- | --- | --- | --- |
+| Windows | [AppContainer](../protection/windows-security.md) | Restricts access to files, registry keys and other processes | AppContainer token and access rules on the target object |
+| Windows | [Job object and UI restrictions](windows-job-ui.md) | Restricts clipboard and window access, and supports memory and process limits | Job membership, enabled UI restrictions and configured resource limits |
+| Windows | [WFP and proxy](windows-network.md) | WFP restricts direct connections. The proxy checks destinations. | Authorized AppContainer rules and proxy mode. Plugins default to host networking. |
+| macOS | [Seatbelt](../overview/linux-macos.md) | Restricts file, process and network operations | System `sandbox-exec` and a selected policy |
+| Linux | [bubblewrap and namespaces](../overview/linux-macos.md) | Isolates filesystem mounts and, in `network: none`, the network | Working bubblewrap, permitted namespaces and matching helper programs |
+| Linux | [Landlock](../overview/linux-macos.md) | Blocks reads of files outside the policy’s allowed paths | Kernel Landlock support and the matching Landlock shim |
+| Linux | [seccomp](../overview/linux-macos.html) | Filters selected system calls | Kernel support for seccomp filtering |
+| Linux | [cgroup v2](../protection/resource-limits.md) | Limits memory, task count and CPU time | Configured quotas and delegation of the corresponding cgroup v2 controllers |
 
-The UI that accepts a task, the Host that executes it, and the service that authorizes a remote action can be different processes and identities. The following is a boundary map for the documented Windows DSH/OpenCode plugin model, not a new SDK contract or a test of every arrow. Public plugin designs linked below establish the Host/Main separation; [plugin defaults](../protection/defaults.md) and [compatibility records](../agents/compatibility.md) establish the version and configuration limits.
+## Execution boundary {#execution-boundaries}
+
+The diagram shows the Windows plugin model for DSH and OpenCode.
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 15, 'rankSpacing': 40, 'padding': 8, 'wrappingWidth': 110}}}%%
@@ -31,21 +48,34 @@ flowchart TD
     S --> AUTH[Service authorization]
 ```
 
-The box denotes execution admitted through the selected protection route. Check that the actual tool and descendants retain that boundary; a process name or parent PID alone is not acceptance evidence. A local MCP server belongs inside only when it is launched and verified there. An already running MCP service, external browser or remote tool keeps its own permissions. A protected client can still ask such a service to act; the client boundary does not confine the service. An updater or Desktop Main outside the box is not covered by the Host's protected status.
+The box contains the protected execution Host and the tools, descendants and local MCP servers running inside its sandbox. An MCP server, browser or remote tool that was already running keeps its own permissions. The desktop Main process and updater run outside the box.
 
-| Boundary | Responsible checker and evidence to inspect |
+On macOS and Linux, the terminal starts the command through `finsafe run` with the selected policy.
+
+```mermaid
+%%{init: {'flowchart': {'nodeSpacing': 15, 'rankSpacing': 40, 'padding': 8, 'wrappingWidth': 110}}}%%
+flowchart TD
+    T[Terminal] --> R[finsafe run]
+    R --> C[Sandboxed command]
+    C --> P[Child processes]
+    R -->|Applies| OS[Operating-system policy]
+    OS -->|Constrains| C
+    OS -->|Selects network mode| N[Network path]
+    C --> N
+    P --> N
+```
+
+| Boundary | Who checks it |
 | --- | --- |
-| UI to execution Host | Integration launch and protection status, then an actual allowed/denied tool operation. Agent tool confirmation is separate from FinShield/OS authorization. |
-| Host, tools and descendants to local resources | OS enforcement under the effective file/system/resource policy. Inspect [activation](../protection/configuration.md), [file rules](../protection/file-access.md) and [Windows desktop limits](../protection/windows-security.md). Writable targets remain writable. |
-| Process to network | The selected network mode and applicable platform controls. The Windows plugin default is host networking; the optional [WFP/proxy path](windows-network.md) needs separate configuration and traffic verification. |
-| Request to content inspection | [Inspector](inspector.md), supported TLS/protocol parsing and the selected detector. Only requests that actually traverse this path receive its checks. |
-| Independent tool or remote API | Its operator and service authorization. Check the service identity, token permissions and action result separately from local protection. |
+| UI to execution Host | The plugin reports the [Host’s protection status](../protection/defaults.md). An allowed or denied tool operation shows which permissions apply. |
+| Host, tools and descendants to local resources | The operating system checks access against the [active policy](../protection/configuration.md). |
+| Process to network | The selected network mode governs connections. The Windows plugins use [host networking](windows-network.md) by default. |
+| Request to content inspection | [Inspector](inspector.md) routes supported request text to the selected detector. HTTPS inspection also needs certificate trust. |
+| Independent tool or remote API | The tool uses its own permissions. The [remote service](../protection/network-pii.md#credentials-and-service-side-authorization) authorizes actions for the authenticated account. |
 
-For macOS CLI, replace the Windows execution mechanism with the selected Seatbelt launch; for Linux CLI, use the available bubblewrap/namespaces and host-dependent Landlock/seccomp/cgroup controls. The diagram does not imply identical child, UI, network or recording behavior. The [platform records](../protection/README.md#compare-protection-by-platform) retain macOS executable 0.11.48 results and public Linux x64 0.11.48 Docker results, including missing Landlock and incomplete Agent acceptance. Managed/SaaS boundaries require their delivered deployment contract.
+## Data, credentials and records {#data-flows}
 
-## Trace data, credentials and retained state {#data-flows}
-
-This map describes possible data movement, not an always-on inspection pipeline. The optional Inspector branch requires the supported entry and settings in [network and PII](../protection/network-pii.md). The default host-network plugins do not take that branch.
+Content inspection is optional and the default Windows DSH and OpenCode plugin configurations leave it off.
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 15, 'rankSpacing': 40, 'padding': 8, 'wrappingWidth': 110}}}%%
@@ -66,43 +96,40 @@ flowchart TD
     T -.->|Enabled sources| D[Diagnostics]
 ```
 
-| Data or state | Who checks it, and where the boundary ends |
+| Data or state | Who checks it and where the check stops |
 | --- | --- |
-| Typed input | The application receives it directly. File-deny rules do not sanitize it; selected current text may be inspected only on a covered outbound model request. |
-| File content and tool results | OS file rules decide local reads. Once readable content enters a tool result or context, outbound policy must address sending it. Independent MCP/browser content does not inherit the client's file policy. |
-| Model request | Network controls decide reachable destinations; Inspector and its selected detector check supported current text. Earlier history, images, opaque blocks and arbitrary uploads are not universally covered by the [text protocol](../protection/network-pii.md#what-pii-inspection-covers). |
-| Model response | The provider returns content to the client and context. The outbound PII workflow does not establish universal response sanitization or prompt-injection prevention. Subsequent tool operations still need their own boundary. |
-| Credentials and authenticated sessions | File policy can deny a credential path. It does not remove secrets already passed in environment variables, input, context or a service session. The remote service checks token/account permissions. No general credential-injection setup is established for these local entries. |
-| Agent session and workspace | The Agent/application owns persistence; permitted file writes remain possible. [Stopping execution](../protection/lifecycle.md) does not delete all files or revoke third-party sessions/tokens. |
-| Logs and retained content | Enabled sources determine what is recorded. Inspector retention can keep original text even after outbound redaction; operators must control record access and retention. CLI diagnostics are not complete conversation records. See [records and evidence limits](../protection/records.md). |
+| Typed input | The application receives what the user types. File rules govern reads from disk, while outbound inspection checks selected text on a routed request. |
+| File content and tool results | The operating system checks the tool’s file reads. Once the tool returns the text, outbound rules govern sending it. |
+| Model request | Network controls check the destination. On the inspection route, the detector checks selected text from the current input. |
+| Model response | The provider returns the response to the application. Outbound inspection ends at the request, and subsequent tool actions have their own permission checks. |
+| Credentials and authenticated sessions | File rules govern reads from credential paths. The remote service decides what an existing token or session can do. |
+| Agent session and workspace | The application saves session data where file rules permit writing. Workspace cleanup and token revocation are separate from [stopping execution](../protection/lifecycle.md). |
+| Logs and retained content | Enabled sources determine which events appear in [diagnostics](../protection/records.md). With retention enabled, Inspector can keep original text even after redacting the outgoing request. |
 
-Credential injection outside the workload, identity-aware request decisions and dynamic outbound policy are useful [reference designs](../overview/selection-guide.md). They are not proof of a delivered FinShield credential broker, tenant isolation or method/path permission interface. To verify a real flow, record the emitting process, entry/version, effective settings, selected route and receiver result using synthetic data; retain missing coverage as unverified.
+For these entries, FinShield can restrict reads of a [credential file](../protection/network-pii.md#credentials-and-service-side-authorization), but there is no documented setup for substituting or injecting the credential.
 
-## Security mechanisms
+> **Limits**
+>
+> - On macOS, `run` enforced a timeout, but the memory and process limits let the workloads exceed their settings. Verify any required memory or process cap with a bounded workload. [macOS record](../reference/macos-verification-2026-12-03.md)
+> - Without Landlock, the public Linux x64 CLI could read an undeclared credential file. Check Landlock support and test an undeclared path before relying on read restrictions. [Linux file checks](../reference/linux-verification-2026-12-03.md)
+> - The public Linux x64 record covers CLI checks in Docker and contains no complete Agent task. Verify the full task with your Agent on the intended host. [Linux Agent record](../reference/linux-verification-2026-12-03.md)
 
-| Topic | Question it answers |
-| --- | --- |
-| [Windows network isolation and WFP](windows-network.md) | Whose connections are restricted, how do WFP and the proxy differ, and how can you verify them? |
-| [Windows desktop interaction and Job UI](windows-job-ui.md) | Which interactions are restricted, what do compatibility choices change, and how do you inspect effective values? |
-| [Inspector network and content inspection](inspector.md) | Which requests are inspected, how are certificates and original text handled, and what happens on failure? |
+## Read more
 
-For user-visible effects, see [Windows system and desktop protection](../protection/windows-security.md) and [network access and PII](../protection/network-pii.md). For operations, see [development and integration](../development/README.md) and [advanced configuration and CLI reference](../reference/cli-configuration.md).
-
-## Plugin architecture
-
-These designs come from public integration packages and retain their documented version and acceptance limits. They explain existing plugins; they do not establish a complete general-purpose host SDK contract.
-
-- [DSH plugin architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md)
-- [OpenCode plugin architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/DESIGN.md)
-
-## Product diagrams and platform boundaries
-
-- [Windows](../overview/windows.html)
-- [Linux / macOS](../overview/linux-macos.html)
-- [FinShield](../overview/finshield.html)
-- [mechanisms and evaluation archive](../reference/whitepaper.md)
-
-## Plugin protocol and integration
-
-- [PII protocol](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/protocol.md)
-- [PII integration](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/integration.md)
+| Topic | Platform | Page |
+| --- | --- | --- |
+| Network connections | Windows | [Windows network isolation and WFP](windows-network.md) |
+| Desktop interaction | Windows | [Job UI restrictions](windows-job-ui.md) |
+| Content inspection | Windows | [Inspector request processing](inspector.md) |
+| System access | Windows | [System and desktop protection](../protection/windows-security.md) |
+| Outbound requests | All | [Network access and PII](../protection/network-pii.md) |
+| Integration routes | All | [Development and integration](../development/README.md) |
+| CLI settings | Windows | [Advanced configuration and CLI reference](../reference/cli-configuration.md) |
+| DSH desktop plugin | Windows | [DSH architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md) |
+| OpenCode desktop plugin | Windows | [OpenCode architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/DESIGN.md) |
+| Platform diagrams | Windows | [Windows overview](../overview/windows.html) |
+| Platform diagrams | macOS and Linux | [Linux and macOS overview](../overview/linux-macos.html) |
+| Product diagrams | All | [FinShield overview](../overview/finshield.html) |
+| Historical evaluations | Windows | [Mechanisms and evaluation archive](../reference/whitepaper.md) |
+| PII extension protocol | Windows | [Plugin protocol](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/protocol.md) |
+| PII extension testing | Windows | [Plugin integration](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/integration.md) |
