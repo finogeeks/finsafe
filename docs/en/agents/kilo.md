@@ -1,17 +1,51 @@
+---
+pageType: task
+---
+
 <a id="kilo-cli"></a>
 
-# Kilo CLI
+# Connect Kilo CLI (Windows)
 
 [中文](../../zh-CN/agents/kilo.md)
 
-The Windows x64 integration covers Kilo CLI **7.8.27**, local interactive TUI. The documented test package is **`0.11.1-debug.6`**, with native FinShield **0.11.1**. It is a test delivery, separate from a stable marketplace release. It does not cover `kilo run`, remote attach, daemon workspaces, mini mode, Kilo Desktop, the VS Code extension, Linux, or macOS.
+Test plugin. After you install it, the plugin prepares its own native program and policy, then offers a protected restart
 
-Save your work and close Kilo before installing the test version:
+| Item | Scope |
+| --- | --- |
+| System | Windows x64 |
+| Agent | Kilo CLI `7.8.27`, local interactive TUI |
+| FinShield | Test plugin `@finogeeks2026/finshield-kilo@0.11.1-debug.6`, with native program `0.11.1` |
+| Not covered | `kilo run`, remote attach, daemon workspaces, mini mode, Kilo Desktop, the VS Code extension, Linux, macOS |
+
+## Before you start
+
+- Save your work and exit Kilo
+
+## Steps
+
+**1 Install this test version**
 
 ```powershell
 kilo.cmd plugin @finogeeks2026/finshield-kilo@0.11.1-debug.6 --global --force
 ```
 
-Reopen Kilo in your project. The plugin prepares its dedicated native installation and policy, requests Windows authorization when needed, and offers a protected restart. Choose **Later** to keep the current ordinary session. Open **FinShield** in Kilo's command palette to check preparation and actual current-process protection. When preparation is already ready, activation can restart Kilo automatically.
+**2 Reopen Kilo in the project folder**
 
-After an update, close and reopen Kilo to load the new plugin; disabling and enabling the plugin alone can retain an older callback. Use the same installation scope when updating. Disabling the plugin does not remove confinement from an existing process, and plugin removal is separate from native FinShield uninstall. Current-session restoration and exit acceptance remain incomplete; verify your workflow before relying on them.
+The plugin prepares its own native install and policy, and requests Windows authorization when it needs to. When preparation is finished, it offers a protected restart
+
+Choose **Later** to keep the current ordinary session. If preparation is already finished, activating the plugin can restart Kilo
+
+## Check once
+
+Open **FinShield** in Kilo's command palette. Check the preparation progress and whether the current process is protected. Then do the [three checks](README.md#check-a-task-and-recover-from-a-failure) with your own temporary files
+
+## Update and removal
+
+After an update, close Kilo and open it again. If you only disable the plugin and enable it again, it can keep an old callback. Update with the same installation scope
+
+Disabling the plugin leaves a process that is already running confined. Removing the plugin and uninstalling native FinShield are separate
+
+> **Limits**
+>
+> - This is test plugin `0.11.1-debug.6`, not a stable marketplace release
+> - `kilo run`, remote attach, daemon workspaces, mini mode, Kilo Desktop, the VS Code extension, Linux and macOS are outside this page

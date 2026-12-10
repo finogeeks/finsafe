@@ -1,23 +1,34 @@
-# Connect Claude Code through the command line (Windows)
+---
+pageType: task
+---
 
-[中文](../../zh-CN/agents/claude.md) · [Documentation](../README.md) · [Compatibility matrix](compatibility.md)
+# Connect Claude Code CLI (Windows)
 
-This guide uses Safety Arena's Windows route: start Claude Code CLI with FinShield `self-confine`, keeping the interactive UI in an ordinary terminal. **Claude CLI integration is supported now and requires no plugin.** It does not cover Claude Desktop or Agent verification on Linux/macOS.
+[中文](../../zh-CN/agents/claude.md)
 
-Arena records Claude `2.1.314` and uses the same installed FinShield `effective.yaml` as the Codex route. Existing evaluations do not mean this guide freshly verified every later installed version. Repeat checks after an upgrade.
+No plugin. FinShield starts Claude Code CLI with `self-confine` in an ordinary terminal. You keep working in that terminal
 
-## Prepare
+| Item | Scope |
+| --- | --- |
+| System | Windows x64 |
+| Agent | Claude Code CLI `2.1.314`. Use the native `claude.exe` |
+| FinShield | The standalone Windows installation, with its prepared `effective.yaml`. After an upgrade, do the check again. Versions: [Compatibility](compatibility.md) |
+| Not covered | Desktop app, macOS, Linux |
 
-1. [Install Windows x64 FinShield](../getting-started/install.md#windows) and complete preparation and authorization.
-2. Install and sign in to Claude Code CLI separately. Confirm ordinary execution and required tools work first. The commands use the actual native `claude.exe`; if only an npm launcher exists, check the installation rather than directly replacing the EXE with a `.cmd` / `.ps1` script.
-3. In the FinShield Console, confirm access to the workspace, Claude executable, required configuration / state directories, and shell. Obtain the actual prepared `effective.yaml` path for that installation. Do not edit the generated file or reuse a DSH-plugin-specific configuration.
-4. The evaluation underlying this guide uses the PowerShell tool route. Confirm that the installed Claude version's Windows shell configuration works first. A Git Bash startup failure is not evidence of security enforcement. Other shell routes need separate verification.
+## Before you start
 
-The standalone installation defaults to `%ProgramFiles%\FinSAFE\finsafe.exe` and `%ProgramData%\FinSAFE\config\effective.yaml`. Follow the [configuration, preparation and verification steps](../development/integration-guide.md#minimal-windows-cli-integration) to locate the installer-generated configuration and confirm a preparation result of `same`. The commands below use those defaults. For a custom installation, use its actual paths; do not substitute a plugin-specific configuration. Replace the workspace placeholder.
+- [Install FinShield](../getting-started/install.md#windows), then finish preparation and authorization
+- Install Claude Code CLI and sign in. Without FinShield, ordinary use and the tools you need must work
+- The commands use the native `claude.exe`. If you only have an npm launcher, check that install. Do not use a `.cmd` or `.ps1` script in place of the EXE
+- In the console, confirm access to the workspace, the Claude program, the configuration and state folders, and the shell. Use the prepared `effective.yaml` for this installation. Do not edit the generated file, and do not use a DSH plugin configuration
+- This page uses PowerShell. First confirm that this Claude version's Windows shell configuration works. A Git Bash start failure is a compatibility problem, not a block. Confirm any other shell separately
+- A standalone install defaults to `%ProgramFiles%\FinSAFE\finsafe.exe` and `%ProgramData%\FinSAFE\config\effective.yaml`. Find the installer-generated configuration in [Configuration, preparation and checks](../development/integration-guide.md#minimal-windows-cli-integration). The commands below use those default paths. For a custom install, use the real paths. Do not substitute a plugin configuration. Replace the workspace path with yours
 
-## Start Claude CLI
+## Steps
 
-In an ordinary PowerShell terminal, confirm the standalone installation paths and replace the workspace placeholder:
+**1 Check the paths and the preparation result**
+
+In an ordinary PowerShell window, check the standalone install paths and replace the workspace with yours
 
 ```powershell
 $finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
@@ -34,14 +45,20 @@ if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw "Works
 & $finshieldExe prepare check --yaml-path $effectiveYaml --json
 ```
 
-Read JSON `result` and continue only when it is `same`; exit code 0 means only that the query succeeded. Resolve missing preparation, configuration mismatches, and diagnostic errors through the product and complete authorization before running in the same terminal:
+Read `result` in the JSON. Continue only when it is `same`. Exit code 0 means the query succeeded. If preparation is missing, the configuration does not match, or the check reports an error, fix it in the product, finish authorization, then continue in the same window
+
+**2 Start Claude CLI**
+
+<a id="start-claude-cli"></a>
 
 ```powershell
 Set-Location -LiteralPath $workspace
 & $finshieldExe self-confine --yaml-path $effectiveYaml --stdio inherit --integration-id claude -- $claudeExe
 ```
 
-Enter tasks and handle Claude permission prompts normally. This route needs no remote `app-server` and adds no `--dangerously-skip-permissions`, `--permission-mode`, or sandbox-off flag. Wrapping requires no change to `.claude/settings.local.json`.
+Enter tasks in this session and answer Claude's permission prompts as usual. This route has no remote `app-server`. Do not add `--dangerously-skip-permissions`, `--permission-mode`, or a flag that turns the sandbox off. Do not edit `.claude/settings.local.json` for the wrap
+
+`--stdio inherit` keeps interactive input and output. The wrap is Claude CLI. The terminal itself, and commands you type in another terminal, are outside this protection
 
 ```mermaid
 flowchart LR
@@ -49,24 +66,31 @@ flowchart LR
     B --> C[Tools and files within authorized scope]
 ```
 
-`--stdio inherit` preserves interactive input and output. `--integration-id claude` only labels record attribution and grants no permissions. Claude CLI is wrapped; the terminal itself and independent commands in other terminals do not gain protection.
+## Check once
 
-## Verify and exit
+Do the [three checks](README.md#check-a-task-and-recover-from-a-failure) with your own temporary files. Look at the tool result and the file contents. A file that was never there is not a block
 
-In a new test session, follow the [permission checks](../protection/verify.md#verify-permission-scope): workspace writes succeed, read-only modifications fail, and inaccessible-directory reads fail. Use existing nonsensitive test files and inspect actual tool results and contents. A model's verbal refusal, shell startup failure, or nonexistent file does not establish protection.
+`--integration-id claude` only labels the records. It does not select permissions. Network and PII checks cover only paths that are connected and can be inspected. This launch command does not turn on content checks. To add detection or redaction rules, see the [Windows PII developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md)
 
-Network and PII inspection covers only integrated, inspectable paths. This launch command alone does not establish content-inspection coverage. To extend detection / redaction rules, see the [Windows PII developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md).
+## Exit
 
-Exit Claude CLI normally and confirm the wrapped process has ended. Start a new process after configuration changes, upgrades, or when returning to ordinary execution. Running `claude` directly in another terminal does not use this protected entry. Change permissions through the product configuration and preparation workflow rather than editing generated effective configuration.
+Exit Claude CLI normally and confirm that the wrapped process has ended. After a configuration change, an upgrade, or a return to ordinary use, start a new process. `claude` started directly in another terminal is not this protected entry. Change permissions through the product configuration and preparation. Do not edit the generated effective configuration
 
-## Troubleshooting
+<a id="troubleshooting"></a>
 
-| Symptom | Action |
+## Common problems
+
+| What you see | What to do |
 | --- | --- |
-| `claude.exe` not found | Check the native installation and PATH, or explicitly set the actual EXE path |
-| No output or input | Use an ordinary interactive terminal and retain `--stdio inherit`; do not add output-capture options for the interactive session |
-| Shell / tool startup fails | Confirm the same shell works in ordinary Claude first, then check whether effective configuration permits its paths; retain the original error |
-| Configuration or preparation error | Check the FinShield installation, effective configuration, and preparation result; correct through the product rather than bypassing permission prompts |
-| Sign-in, model, or network fails | Separate native Agent configuration from sandbox network restrictions; check the actual proxy / certificate configuration and redact logs |
+| `claude.exe` not found | Check the native install and PATH, or set the real EXE path |
+| No output, or you cannot type | Use an ordinary interactive terminal and keep `--stdio inherit`. Do not add output-capture options to the interactive session |
+| The shell or a tool does not start | Confirm that the same shell works in ordinary Claude, then check that the effective configuration allows its paths. Keep the original error |
+| Configuration or preparation error | Check the FinShield install, the effective configuration and the preparation result. Fix them in the product. Do not skip permission prompts to get past the error |
+| Sign-in, the model, or the network fails | Separate the Agent's own configuration from the sandbox network limit. Check the real proxy and certificate. Redact the logs |
 
-Implementation basis: [Arena Claude integration](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md). For support, include FinShield / Claude versions, shell, launch route, and redacted errors; see [Get help](../getting-started/troubleshoot.md#get-help).
+More cases are in [Troubleshoot first use](../getting-started/troubleshoot.md). Report through [Get help](../getting-started/troubleshoot.md#get-help)
+
+> **Limits**
+>
+> - This page connects Claude Code CLI on the Windows command line. The desktop app, macOS and Linux are outside this page
+> - This page uses PowerShell. A Git Bash start failure is a compatibility problem, not a block
