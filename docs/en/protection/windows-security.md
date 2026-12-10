@@ -1,12 +1,16 @@
+---
+pageType: capability
+---
+
 # Windows system and desktop protection
 
-[中文](../../zh-CN/protection/windows-security.md) · [Protection guide](README.md) · [Plugin defaults](defaults.md)
+[中文](../../zh-CN/protection/windows-security.md)
 
-Agents can call Windows APIs through Python, Node.js, native executables and extensions. This page explains the system restrictions on protected execution processes, the role of Job/UI limits, and what still needs verification for a particular integration.
+An Agent can also call Windows APIs directly from Python, Node.js, a local EXE or a native extension. This page shows where Windows checks those calls, what Job/UI limits cover, and which CLI options set them
 
-**Scope:** Windows AppContainer execution. Results depend on FinSAFE, Windows, the integration and effective launch configuration. System mechanisms and supported CLI options described here do not establish matching controls in the DSH / OpenCode plugin UI, or identical plugin defaults. See [Protected processes](defaults.md#which-processes-are-protected) for desktop Main, ordinary updaters and other host processes.
+It applies to the Windows AppContainer execution path. The effect depends on FinSAFE, Windows, the integration and the real launch configuration. The options and defaults here are CLI values. They are not settings in the DSH or OpenCode plugin pages, or the values of every plugin. For desktop Main, ordinary updaters and other host processes, see [Protected processes](defaults.md#which-processes-are-protected)
 
-## Where permissions are enforced
+## Where the permission check happens
 
 ```mermaid
 flowchart LR
@@ -15,29 +19,29 @@ flowchart LR
     C --> D[Return permitted result or access error]
 ```
 
-AppContainer tokens, Capability SIDs, object ACLs, integrity levels and Job limits constrain actual operations. Changing scripting language or calling Win32 / Native APIs directly does not itself grant additional process rights. **This does not mean FinShield intercepts and records every low-level API individually.** Identify the object, requested access and applicable enforcement layer separately.
+The AppContainer token, Capability SIDs, object ACLs, the integrity level and Job limits decide the operation. Another language, or a direct Win32 or Native call, does not add permission. FinShield keeps no per-API list of interceptions and records
 
-File rules, Job/UI limits, network controls and PII inspection have different scopes. File-read permission does not grant arbitrary process access; file protection does not prevent permitted text from being sent over an allowed network path.
+File rules, Job/UI limits, network control and PII checks have separate scopes. Permission to read a file does not allow other process operations. A file limit does not stop text that was read from leaving over the network
 
-## Job Objects and UI limits
+## What Job/UI limits cover
 
-A Job Object groups controlled processes and can carry resource, lifecycle and UI restrictions. **Job/UI limits constrain desktop interaction; they are separate from CPU and memory quotas.**
+A Job groups controlled processes and can carry resource, lifecycle and UI limits. Job/UI is the desktop-interaction limit, not a CPU or memory quota
 
-| Restriction | Operation constrained | Boundary |
+| Restriction | What it limits | What it leaves out |
 | --- | --- | --- |
-| Clipboard read and write | Reading clipboard data into a process and writing data out are restricted separately | Allowing one direction does not allow the other; these limits do not express “only after a real user click” |
-| External USER objects | Use of USER handles owned outside the Job, with corresponding window and hook restrictions | USER handles are not all kernel handles; files, pipes and process handles need separate access checks |
-| Global atoms | Sharing through the system global atom table | Does not disable all IPC |
-| Desktop and session control | Corresponding desktop creation / switching and session-exit operations | Initial desktop placement is a separate setting; placement alone does not prove every escape path is closed |
-| System parameters and display settings | Corresponding system-parameter and display changes | Does not cover every registry write or system-setting API |
-| IME and injection restrictions | Corresponding Job/UI restrictions on supported Windows versions | Does not establish blocking of every input-reading, synthetic-input or injection method |
-| Resources and lifecycle | Applicable process-count, memory, runtime and task-termination behavior | Check separately from UI restrictions; public plugins use `max` for several resource fields |
+| Clipboard read and write | Clipboard read and clipboard write are limited separately | If you allow one direction, the other stays limited. There is no "real user click" rule |
+| External USER objects | USER handles owned outside the Job, with related windows and hooks | It covers only USER handles. File, pipe and process handles have their own checks |
+| Global atom table | Sharing through the system global atom table | Other IPC is not affected |
+| Desktop and session control | Desktop creation, desktop switch, logoff and session exit | The initial desktop is a separate option |
+| System parameters and display settings | Matching parameter and display changes | Other registry writes and setting interfaces are outside this limit |
+| IME and injection | The matching Job/UI limits on supported Windows versions | Other methods of input reading, synthetic input and injection exist. Check the operation and Windows version |
+| Resources and lifecycle | Applicable process count, memory, run time and task-end behavior | Check these separately. Several public-plugin resource fields are `max`, with no finite quota |
 
-Microsoft documents the [basic Job/UI restrictions](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_ui_restrictions). Check FinShield launch options and host support as well; Job membership alone does not identify the effective limits.
+Microsoft documents the [basic Job/UI restrictions](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_ui_restrictions). Effective limits also depend on launch options and Windows support. Job membership alone does not show them
 
-## CLI UI permissions
+## Set UI permissions with the CLI {#cli-ui-permissions}
 
-Windows versions of `finsafe run` / `self-confine` that expose these options use groups rather than a raw bitmask. Check the installed executable's `finsafe help` listing first. Subcommand `--help` is version-dependent; installed Windows 0.11.84 returned `unknown flag: --help` for `run --help`. These are launch arguments, not fields to insert into plugin Candidate YAML.
+Windows `finsafe run` and `self-confine` use groups when the build has these options. Do not enter a raw bitmask. Check `finsafe help` on the installed executable first. Subcommand `--help` differs by version. On installed Windows 0.11.84, `run --help` returns `unknown flag: --help`. These are launch arguments, not plugin Candidate YAML fields
 
 | Option | Values | CLI behavior when omitted |
 | --- | --- | --- |
@@ -49,42 +53,44 @@ Windows versions of `finsafe run` / `self-confine` that expose these options use
 | `--windows-ui-injection` | `deny`, `allow` | `deny`, subject to Windows support |
 | `--windows-desktop` | `isolated`, `inherit` | `isolated`: initial private-desktop placement |
 
-`clipboard=read` removes only the read restriction; `write` removes only the write restriction. `isolation=desktop` selects UI-object sharing and **does not mean** `--windows-desktop inherit`. Allowing a group only removes its Job/UI restrictions. Other groups, AppContainer, UIPI and object ACLs still apply, so an allowed setting does not guarantee success.
+`clipboard=read` removes only the read limit and leaves write limited. `write` does the reverse. `isolation=desktop` selects UI-object sharing and is separate from `--windows-desktop inherit`
 
-GUI integrations may use different launch inputs for windows, copy / paste or application compatibility. Check the integration's effective configuration and results. CLI defaults do not establish clipboard restrictions for every desktop plugin.
+Allowing one group removes only that Job/UI limit. Other groups, AppContainer, UIPI and object ACLs still apply
 
-## Low-level API access
+A GUI integration can use other launch arguments for windows, copy and paste, or compatibility. Check its real configuration. The CLI clipboard default does not show that every desktop plugin disables the clipboard
 
-These examples explain resource access; they are not individual API switches exposed by FinShield.
+## When code calls a system API directly
 
-| Operation / example APIs | Principal access boundary | What this does not establish |
+The API names show which resource a call uses. FinShield has no switch for each API
+
+| Operation and API | What decides | What it leaves out |
 | --- | --- | --- |
-| File access: `CreateFileW` and related operations | Effective path permissions, object ACLs, AppContainer checks and applicable integrity constraints | Default denial outside the workspace, backups or undo |
-| Registry access: `RegOpenKeyExW`, `RegSetValueExW` | Key ACLs, process token and requested rights | A public arbitrary-registry rule editor, or denial of every registry read / write |
-| Process termination, memory writes and handle duplication: `OpenProcess`, `TerminateProcess`, `WriteProcessMemory`, `DuplicateHandle` | Target security descriptor, requested process rights, token and integrity boundary | A surviving target alone does not prove a particular API returned access denied; own children and other processes have different access conditions |
-| Window messages, hooks and desktop operations | Job/UI, UIPI and effective desktop / window access | Blocking of every desktop-read or input method |
-| Camera, microphone and other devices | Device access, capabilities, system privacy and applicable broker paths | Disabling devices across the machine; host or third-party broker behavior needs separate checks |
-| Named pipes, shared memory, events and COM | Object ACLs, namespaces, AppContainer identity, capabilities and service authorization | A USER-handle limit is not a ban on all IPC; authorized communication can remain available |
-| Sockets, HTTP and model requests | Effective network mode and applicable system networking policy; content inspection must separately cover the request | Default `network.mode: host` supplies neither destination allowlisting nor automatic PII blocking |
+| Open, read and write files: `CreateFileW` and related calls | Path permissions, file ACLs, AppContainer checks and integrity rules | There is no blanket denial of files outside the workspace, and no backup or undo |
+| Read and change the registry: `RegOpenKeyExW`, `RegSetValueExW` | Key ACL, token and requested right, judged per key | There is no public arbitrary-registry editor. Not every read or write is denied |
+| End a process, write process memory and duplicate a handle: `OpenProcess`, `TerminateProcess`, `WriteProcessMemory`, `DuplicateHandle` | Security descriptor, requested rights, token and integrity | A running target does not show an API denial. Child processes and other users' processes differ in access |
+| Window messages, hooks and desktop operations | Job/UI, UIPI, desktop access and window access | This row does not stop every method of desktop read or input |
+| Camera, microphone and other devices | Device access, capabilities, system privacy and the broker path | This row does not turn off every device. Also check third-party brokers and the host process |
+| Named pipes, shared memory, events and COM | ACLs, namespace, AppContainer identity, capabilities and service authorization | The USER-handle limit leaves other IPC available. Allowed communication can still succeed |
+| Sockets, HTTP and model requests | Network mode, system network policy, and a separate content check of the real request | Default `network.mode: host` has no destination allow list and does not block PII |
 
-See Microsoft's [AppContainer isolation overview](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation) for platform background. FinShield's public process-termination, memory, handle and registry cases, with version scope, are in the [mechanisms and evaluation archive](../reference/whitepaper.md). A platform mechanism, a passing case and effective protection on the current machine are different evidence.
+See the Microsoft [AppContainer isolation overview](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation). Public cases for process termination, memory changes, handle duplication and the registry, with version scope, are in the [mechanisms and evaluation archive](../reference/whitepaper.md)
 
-## Limits to keep explicit
+## Check it yourself
 
-- **AppContainer or Job/UI alone does not establish complete screen-capture prevention.** Same-desktop screen reads through `GetDC(NULL)` are not blocked by the existing Job/UI mask. A tested capture path does not cover all graphics, recording or broker paths.
-- **Initial private-desktop placement is not complete desktop-isolation proof.** Desktop access and related thread / descendant behavior also need verification; `inherit` changes desktop sharing.
-- **There is no complete per-API denial-audit guarantee.** Windows file-denial logs cover integrated events and attributable processes. Job/UI, registry and all denials are not guaranteed to appear. Missing logs prove neither permission nor absence of an attempt.
-- **Describe compatibility exceptions individually.** Clipboard or UI-object sharing changes the corresponding boundary; host networking does not automatically remove file protection. One “protected” status cannot summarize every capability.
-- **Keep verification scope specific.** Results for one Agent, Windows build or API path do not establish all integrations and versions.
-
-## Verification
-
-| Subject | Evidence to record |
+| What you check | What you record |
 | --- | --- |
-| Process coverage | FinSAFE, test-program and Windows versions; Agent details for integration tests, protected entry point, actual execution process and descendants |
-| Job/UI | Effective restrictions; test clipboard read / write separately and interaction with an owned host test window |
-| Files and registry | Owned test directories / keys, allowed and denied controls, actual contents or resulting changes and original errors |
-| Cross-process access | A disposable target process, requested rights, API return and error code, then independent target-survival / memory checks |
-| Network and PII | Synthetic text, an owned receiver, actual forwarded payload and finding action |
+| Current process | The FinSAFE, test-program and Windows versions. For an integration, also the Agent, protected entry, execution process and child-process scope |
+| Job/UI | The effective limits. Test clipboard read and write separately, and test an owned host window with the protected process |
+| Files and registry | On an owned directory and key: an allowed case, a denied case, the data read, the final change and the original error |
+| Cross-process access | On a disposable target you own: the requested rights, API return and error code, then target survival and any memory change |
+| Network and PII | Synthetic text, an owned receiver, the sent payload and the action after a finding |
 
-Use only owned, recoverable fixtures. Do not test with business processes, credentials or customer data. A model's refusal, failure to start, missing dependencies or absent logs is insufficient proof of enforcement. See [Installation checks](verify.md#verify-permission-scope).
+Use only owned, restorable test objects. Do not use business processes, credentials or customer data. A verbal refusal, a failed start, a missing dependency or a missing log does not show a system block. See [Installation checks](verify.md#verify-permission-scope)
+
+> **Limits**
+>
+> - AppContainer or Job/UI alone does not give complete screen-capture prevention. The current Job/UI mask does not stop same-desktop `GetDC(NULL)` screen reads. One tested capture path does not cover other graphics, recording and broker paths
+> - An initial private desktop is not complete desktop isolation. Also check desktop access, related threads and child processes. `inherit` changes desktop sharing
+> - There is no complete per-API denial audit. Job/UI, registry and other denials can be missing from the log. Windows file-denial logs include only connected events and attributable processes. No log does not mean the call was allowed or that no attempt occurred
+> - Each compatibility allowance changes only its own boundary. One protected status does not describe every capability. Clipboard or UI-object sharing changes only that limit, and host networking does not remove file protection
+> - A result for one Agent, one Windows build or one API path fits only that case. Check other integrations and versions separately
