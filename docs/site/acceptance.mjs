@@ -32,7 +32,7 @@ function sidebarStructure(html) {
 
 // Each page is in one section. `page` is the route without the locale and without `.html`.
 const sections = [
-  { labels: { en: 'Why FinShield', 'zh-CN': '为什么用 FinShield' }, entry: 'overview/index',
+  { labels: { en: 'Why FinShield', 'zh-CN': '为什么用FinShield' }, entry: 'overview/index',
     owns: (page) => /^(?:index|overview\/(?:index|selection-guide)|getting-started\/demos|(?:enterprise|resources)\/.+)$/.test(page) },
   { labels: { en: 'Guides', 'zh-CN': '使用指南' }, entry: 'getting-started/install',
     owns: (page) => /^(?:getting-started\/install|(?:agents|protection|development)\/.+|reference\/(?:faq|cli-configuration))$/.test(page) },

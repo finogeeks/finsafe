@@ -13,7 +13,7 @@ function sections(language: 'en' | 'zh-CN') {
   const item = (en: string, cn: string, path: string) => ({ text: zh ? cn : en, link: prefix + path })
   const group = (en: string, cn: string, items: object[], collapsed = false) => ({ text: zh ? cn : en, collapsed, items })
   return [
-    { ...item('Why FinShield', '为什么用 FinShield', 'overview/'),
+    { ...item('Why FinShield', '为什么用FinShield', 'overview/'),
       pages: ['index', 'overview/index', 'overview/selection-guide', 'getting-started/demos'],
       folders: ['enterprise/', 'resources/'],
       activeMatch: `^${prefix}(?:$|overview/(?:$|selection-guide$)|getting-started/demos$|enterprise/|resources/)`,
@@ -22,7 +22,7 @@ function sections(language: 'en' | 'zh-CN') {
           item('Product overview', '产品概览', 'overview/'),
         ]),
         group('Use cases', '使用场景', [
-          item('Try the protection', '动手体验防护', 'getting-started/demos'),
+          item('See the results', '先看效果', 'getting-started/demos'),
         ]),
         group('Select', '选型', [
           item('Compare with built-in sandboxes, Docker and model gateways', '和内置沙箱、Docker、模型网关怎么选', 'overview/selection-guide'),
@@ -34,7 +34,7 @@ function sections(language: 'en' | 'zh-CN') {
           item('Contact us', '联系我们', `enterprise/#${zh ? '联系我们' : 'contact-us'}`),
         ]),
         group('Whitepaper', '白皮书', [
-          item('Overview & PDF', '白皮书介绍与 PDF 下载', 'resources/agent-security-governance'),
+          item('Overview & PDF', '白皮书介绍与PDF下载', 'resources/agent-security-governance'),
           item('Read online', '在线阅读全文（HTML）', 'resources/agent-security-governance-full'),
         ]),
       ] },
@@ -47,28 +47,28 @@ function sections(language: 'en' | 'zh-CN') {
           item('Install & verify', '安装与验证', 'getting-started/install'),
           item('Troubleshoot first use', '首次使用排错', 'getting-started/install#troubleshoot'),
         ]),
-        group('Your Agent', '接入你的 Agent', [
-          item('Agent integration', 'Agent 接入', 'agents/'),
+        group('Your Agent', '接入你的Agent', [
+          item('Agent integration', 'Agent接入', 'agents/'),
           item('Compatibility', '兼容范围', 'agents/compatibility'),
-          group('Agent pages', '各 Agent 接入页', [
+          group('Agent pages', '各Agent接入页', [
             item('Codex CLI', 'Codex CLI', 'agents/codex'),
             item('Claude Code', 'Claude Code', 'agents/claude'),
             item('WorkBuddy', 'WorkBuddy', 'agents/workbuddy'),
-            item('DSH Desktop', 'DSH 桌面版', 'agents/dsh'),
-            item('DSH operations', 'DSH 运行说明', 'agents/dsh-operations'),
+            item('DSH Desktop', 'DSH桌面版', 'agents/dsh'),
+            item('DSH operations', 'DSH运行说明', 'agents/dsh-operations'),
             item('OpenCode Desktop', 'OpenCode Desktop', 'agents/opencode'),
             item('Hermes Desktop', 'Hermes Desktop', 'agents/hermes'),
             item('Kilo CLI', 'Kilo CLI', 'agents/kilo'),
           ], true),
         ]),
         group('Settings', '防护设置', [
-          item('Protection guide', 'FinShield 防护什么', 'protection/'),
+          item('Protection guide', 'FinShield防护什么', 'protection/'),
           item('Plugin defaults', '插件默认防护', 'protection/defaults'),
           item('Configuration & activation', '配置项作用与生效', 'protection/configuration'),
           item('Task permissions & files', '任务权限与文件访问', 'protection/file-access'),
-          item('Network & PII', '网络访问、外泄与 PII', 'protection/network-pii'),
+          item('Network & PII', '网络访问、外泄与PII', 'protection/network-pii'),
           item('Resource limits', '运行时限与资源限制', 'protection/resource-limits'),
-          item('Windows protection', 'Windows 系统与桌面防护', 'protection/windows-security'),
+          item('Windows protection', 'Windows系统与桌面防护', 'protection/windows-security'),
         ]),
         group('Daily use', '日常使用', [
           item('Protection self-check', '防护自检', 'protection/verify'),
@@ -79,13 +79,13 @@ function sections(language: 'en' | 'zh-CN') {
           item('Get help', '获取帮助', `getting-started/install#${zh ? '获取帮助' : 'get-help'}`),
         ]),
         group('Look up', '查阅', [
-          item('CLI reference', '高级配置与 CLI 参考', 'reference/cli-configuration'),
+          item('CLI reference', '高级配置与CLI参考', 'reference/cli-configuration'),
         ]),
         group('Developers', '开发与集成', [
           item('Integration overview', '集成概览', 'development/'),
-          item('Integration routes & CLI example', '接入方式与 CLI 示例', 'development/integration-guide'),
-          item('Integrate with AI', '使用 AI 完成集成', 'development/ai-integration'),
-          group('PII plugin development', 'PII 插件开发', [
+          item('Integration routes & CLI example', '接入方式与CLI示例', 'development/integration-guide'),
+          item('Integrate with AI', '使用AI完成集成', 'development/ai-integration'),
+          group('PII plugin development', 'PII插件开发', [
             item('PII developer kit', '开发包', 'development/pii'),
             item('PII protocol', '插件协议', 'development/pii-protocol'),
             item('PII integration', '产品接入', 'development/pii-integration'),
@@ -102,9 +102,9 @@ function sections(language: 'en' | 'zh-CN') {
         group('How it works', '工作原理', [
           item('Security mechanisms', '安全原理', 'architecture/'),
           item('Windows: integration and controls', 'Windows：接入与防护', 'overview/windows'),
-          item('Windows network isolation and WFP', 'Windows 网络隔离与 WFP', 'architecture/windows-network'),
-          item('Windows desktop interaction and Job UI', 'Windows 桌面交互与 Job UI', 'architecture/windows-job-ui'),
-          item('Linux and macOS', 'Linux 与 macOS', 'overview/linux-macos'),
+          item('Windows network isolation and WFP', 'Windows网络隔离与WFP', 'architecture/windows-network'),
+          item('Windows desktop interaction and Job UI', 'Windows桌面交互与Job UI', 'architecture/windows-job-ui'),
+          item('Linux and macOS', 'Linux与macOS', 'overview/linux-macos'),
           item('Inspector', 'Inspector', 'architecture/inspector'),
           item('Background questions', '背景问答', 'reference/background-questions'),
         ]),
@@ -113,13 +113,13 @@ function sections(language: 'en' | 'zh-CN') {
           item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
           item('Earlier whitepapers and experiments', '历史白皮书与实验记录', 'reference/history'),
           group('All records', '全部记录', [
-            item('Windows verification (2026-12-03)', 'Windows 验证（2026-12-03）', 'reference/windows-verification-2026-12-03'),
-            item('macOS verification (2026-12-03)', 'macOS 验证（2026-12-03）', 'reference/macos-verification-2026-12-03'),
-            item('Linux verification (2026-12-03)', 'Linux 验证（2026-12-03）', 'reference/linux-verification-2026-12-03'),
-            item('PII delivery and approval evidence', 'PII 交付与审批证据', 'reference/pii-delivery-2026-12-07'),
+            item('Windows verification (2026-12-03)', 'Windows验证（2026-12-03）', 'reference/windows-verification-2026-12-03'),
+            item('macOS verification (2026-12-03)', 'macOS验证（2026-12-03）', 'reference/macos-verification-2026-12-03'),
+            item('Linux verification (2026-12-03)', 'Linux验证（2026-12-03）', 'reference/linux-verification-2026-12-03'),
+            item('PII delivery and approval evidence', 'PII交付与审批证据', 'reference/pii-delivery-2026-12-07'),
             item('Tool boundaries and activation review', '工具边界与生效审阅', 'reference/execution-boundaries-2026-12-07'),
-            item('AppContainer child-process experiments', 'AppContainer 子进程实验记录', 'reference/appcontainer-child-process-experiments'),
-            item('Git Bash and AppContainer experiments', 'Git Bash 与 AppContainer 实验记录', 'reference/msys-git-bash-experiments'),
+            item('AppContainer child-process experiments', 'AppContainer子进程实验记录', 'reference/appcontainer-child-process-experiments'),
+            item('Git Bash and AppContainer experiments', 'Git Bash与AppContainer实验记录', 'reference/msys-git-bash-experiments'),
             item('Technical archive', '产品机制与测评资料（历史）', 'reference/whitepaper'),
           ], true),
         ]),
@@ -204,10 +204,10 @@ export default defineConfig({
     },
     'zh-CN': {
       label: '中文', lang: 'zh-CN', link: '/zh-CN/',
-      title: 'FinShield 文档中心',
-      description: 'FinShield 默认防护、配置项、网络访问、PII、Agent 接入与验证指南。',
+      title: 'FinShield文档中心',
+      description: 'FinShield默认防护、配置项、网络访问、PII、Agent接入与验证指南。',
       themeConfig: {
-        siteTitle: 'FinShield 文档中心',
+        siteTitle: 'FinShield文档中心',
         nav: navigation('zh-CN'),
         sidebar: sidebar('zh-CN'),
         outline: { label: '本页目录', level: [2, 3] },
