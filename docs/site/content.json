@@ -1,15 +1,6 @@
 {
   "documents": [
     {
-      "source": "docs/site/README.md",
-      "destination": "en/reference/site-maintenance.md"
-    },
-    {
-      "source": "docs/site/README-zh.md",
-      "destination": "zh-CN/reference/site-maintenance.md",
-      "translationOf": "docs/site/README.md"
-    },
-    {
       "source": "docs/site/guides/dsh/README.md",
       "destination": "en/agents/dsh.md",
       "title": "DSH Desktop (Windows)",
@@ -181,6 +172,8 @@
     "CHANGELOG.md": "reference/changelog.md"
   },
   "unpublishedReferences": [
+    "docs/site/README.md",
+    "docs/site/README-zh.md",
     "docs/internal/design/opencode-personal-app-seam.md",
     "docs/internal/design/plugin-startup-decision.md",
     "docs/internal/design/plugin-updater-shared.md",

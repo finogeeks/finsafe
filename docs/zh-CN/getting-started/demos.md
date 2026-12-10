@@ -4,7 +4,7 @@
 
 这组示例分别检查文件操作和模型请求：文件权限决定进程能读取或删除哪些文件，信息检查器根据内容策略处理待发送的敏感文本。先完成安装与主机准备，再选择对应平台。
 
-先做无需 Agent 登录的对照，把允许结果、拒绝结果和独立观察到的效果一起保存。本页扩展已有步骤，没有新增产品实测。[Windows](../reference/windows-verification-2026-12-03.md)、[macOS](../reference/macos-verification-2026-12-03.md) 与 [Linux](../reference/linux-verification-2026-12-03.md) 记录分别说明实际测过的范围。
+先做无需 Agent 登录的对照，把允许结果、拒绝结果和独立观察到的效果一起保存。[Windows](../reference/windows-verification-2026-12-03.md)、[macOS](../reference/macos-verification-2026-12-03.md) 与 [Linux](../reference/linux-verification-2026-12-03.md) 记录分别说明实际测过的范围。
 
 ## macOS 和 Linux：对比文件访问
 
