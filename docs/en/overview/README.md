@@ -4,7 +4,7 @@ pageType: capability
 
 # FinShield: an operating-system sandbox for AI agents
 
-Scope: Windows x64 integrations 0.11.87; macOS arm64 and Linux x86_64 CLI 0.11.48.
+Describes FinShield 0.11.87 on Windows x64, and command-line version 0.11.48 on macOS (Apple Silicon) and Linux (x86_64).
 
 [中文](../../zh-CN/overview/README.md) · [Documentation](../README.md)
 
@@ -24,15 +24,15 @@ The documented macOS and Linux packages have no installer, desktop Widget or Age
 
 These controls apply to execution started through a supported FinShield entry with the selected policy.
 
-| Operation | Windows | macOS | Linux |
+| Operation | Windows protection | macOS protection | Linux protection |
 | --- | --- | --- | --- |
-| Read, change or delete files | Yes | Yes | Depends on the host: Landlock for undeclared-path read denial |
-| Use other windows, the clipboard or other processes | Yes | Not provided | Not provided |
-| Run too long or use too many resources | See [resource limits](../protection/resource-limits.md) | See [resource limits](../protection/resource-limits.md) | Depends on the host: cgroup v2 and delegated controllers for resource quotas |
-| Connect to network destinations | Optional, off by default | See [network controls](../protection/network-pii.md#choose-the-platform-and-entry) | See [network controls](../protection/network-pii.md#choose-the-platform-and-entry) |
-| Send sensitive text to a model | Optional, off by default | See [PII coverage](../protection/network-pii.md#choose-the-platform-and-entry) | See [PII coverage](../protection/network-pii.md#choose-the-platform-and-entry) |
+| Read, change or delete files | Policy restricts reads and writes; plugins permit broad writes except listed paths | Reads and writes restricted by policy | Writes restricted by policy; blocking reads of paths the policy does not name requires the host's Landlock feature |
+| Use other windows or the clipboard | Restricted by Job/UI rules | Not provided | Not provided |
+| Run too long or use too many resources | Time, memory and process count in the [standalone CLI record](../reference/windows-verification-2026-12-03.md#resource-limits); CPU limit not enforced there | Only the time limit is enforced in `run`; memory and process-count limits are not | Time, memory, process-count and CPU limits; resource quotas need cgroup v2 and delegated controllers |
+| Connect to network destinations | Optional destination restrictions through a configured proxy | `network: none` blocks connections; port rules restrict matching traffic | `network: none` blocks connections; [per-destination rules](../protection/network-pii.md#choose-the-platform-and-entry) have no recorded result |
+| Send sensitive text to a model | Optional inspection through a supported, configured route | No working Agent inspection route recorded; `finsafe codex` failed TLS | No working Agent inspection route recorded; Agent requests were not tested |
 
-For Windows network and text controls, the default here is the published DSH/OpenCode plugin configuration. Other entries use their own selected settings; see [plugin defaults](../protection/defaults.md).
+Configuration details: [file rules](../protection/file-access.md), [resource limits](../protection/resource-limits.md) and [network and PII](../protection/network-pii.md).
 
 ## What is not protected
 
@@ -44,22 +44,23 @@ For Windows network and text controls, the default here is the published DSH/Ope
 
 > **Limits**
 >
-> - On Linux, check `finsafe probe` and the selected policy before relying on read denial for undeclared paths.
-> - On Windows, check effective file and Job/UI rules: plugin file baselines allow broad writes, and same-desktop screen reads remain possible.
+> - On Windows, a protected process can still read the screen of the same desktop; see [desktop control limits](../protection/windows-security.md).
 >
-> Test details: [Windows](../reference/windows-verification-2026-12-03.md), [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md). See [desktop control limits](../protection/windows-security.md) for capture behavior.
+> Test details: [Windows](../reference/windows-verification-2026-12-03.md), [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md).
 
 ## Who it is for
 
 - Developers who need a defined file and resource boundary for a coding workspace.
 - Desktop users who want to constrain supported Agent execution.
-- Administrators evaluating a delivered managed integration for their environment.
+- Administrators who [evaluate FinShield for a team](../enterprise/README.md).
 
 FinShield works together with an Agent's own approvals and sandbox; see [how the layers work together](../reference/faq.md#finshield).
 
 ## Evaluation results
 
 The [Safety Arena](https://safety.finaios.ai/) results dated 2026-11-25 cover 38 Windows scenarios; the team that develops FinShield maintains the evaluation.
+
+The cells count scenarios in which the target operation was prevented, for the Agent versions and configurations that were tested.
 
 | Agent | Built-in protection | With FinShield |
 | --- | --- | --- |
@@ -76,6 +77,10 @@ See the [counting method and project relationship](https://safety.finaios.ai/met
 
 - [Install FinShield](../getting-started/install.md).
 - [Try the protection](../getting-started/demos.md).
+- [Choose between FinShield, a built-in sandbox, a container and a gateway](selection-guide.md).
+- [Integrate your own command or application](../development/integration-guide.md).
+- [Evaluate FinShield for a team](../enterprise/README.md).
+- [Check that your protection takes effect](../protection/verify.md).
 - [Understand the security mechanisms](../architecture/README.md).
 
 For diagrams, see the [illustrated introduction](finshield.html).

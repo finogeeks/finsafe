@@ -2,9 +2,9 @@
 pageType: capability
 ---
 
-# FinShield 智安盾：面向 AI 智能体的操作系统沙箱
+# FinShield 智安盾：AI 智能体沙箱与权限控制
 
-适用范围：Windows x64 接入版本 0.11.87；macOS arm64 与 Linux x86_64 CLI 0.11.48。
+本页介绍 Windows x64 上的 FinShield 0.11.87，以及 macOS（Apple Silicon）和 Linux（x86_64）上的命令行版本 0.11.48。
 
 [English](../../en/overview/README.md) · [文档目录](../README.md)
 
@@ -24,15 +24,15 @@ FinShield 通过操作系统沙箱，限制本地 AI Agent 的执行进程及工
 
 下表适用于通过受支持的 FinShield 入口、使用选定策略启动的执行进程。
 
-| 操作 | Windows | macOS | Linux |
+| 操作 | Windows 防护 | macOS 防护 | Linux 防护 |
 | --- | --- | --- | --- |
-| 读取、修改或删除文件 | 支持 | 支持 | 取决于主机：拒绝读取未声明路径需要 Landlock |
-| 操作其他窗口、剪贴板或进程 | 支持 | 不提供 | 不提供 |
-| 限制运行时间或资源用量 | 见[资源限制](../protection/resource-limits.md) | 见[资源限制](../protection/resource-limits.md) | 取决于主机：资源配额需要 cgroup v2 及控制器授权 |
-| 限制网络目标 | 可选，默认关闭 | 见[网络控制](../protection/network-pii.md#先选择平台与入口) | 见[网络控制](../protection/network-pii.md#先选择平台与入口) |
-| 控制发给模型的敏感文本 | 可选，默认关闭 | 见 [PII 覆盖范围](../protection/network-pii.md#先选择平台与入口) | 见 [PII 覆盖范围](../protection/network-pii.md#先选择平台与入口) |
+| 读取、修改或删除文件 | 策略限制读写；插件基线允许广泛写入，列出的路径除外 | 按策略限制读写 | 按策略限制写入；阻止读取策略未列出的路径，需要主机提供 Landlock 功能 |
+| 操作其他窗口或剪贴板 | 按 Job/UI 规则限制 | 不提供 | 不提供 |
+| 长时间运行或占用资源 | [独立 CLI 记录](../reference/windows-verification-2026-12-03.md#资源限制)中的时限、内存和进程数限制有效，CPU 限制未执行 | `run` 仅执行时限；不执行内存和进程数限制 | 可限制运行时间、内存、进程数和 CPU；资源配额需要 cgroup v2 及控制器委派 |
+| 连接网络目标 | 配置代理后可选用目标限制 | `network: none` 阻止连接；端口规则限制相应流量 | `network: none` 阻止连接；[按目标限制](../protection/network-pii.md#先选择平台与入口)尚无实测结果 |
+| 向模型发送敏感文本 | 可通过受支持且已配置的路径检查内容 | 尚无可用 Agent 检查路径的记录；`finsafe codex` 发生 TLS 错误 | 尚无可用 Agent 检查路径的记录；未测试 Agent 请求 |
 
-Windows 网络和文本控制的“默认”指公开 DSH／OpenCode 插件配置。其他入口使用各自选定的设置，详见[插件默认值](../protection/defaults.md)。
+配置详情见[文件规则](../protection/file-access.md)、[资源限制](../protection/resource-limits.md)和[网络与 PII](../protection/network-pii.md)。
 
 ## 哪些范围不受保护
 
@@ -44,22 +44,23 @@ Windows 网络和文本控制的“默认”指公开 DSH／OpenCode 插件配�
 
 > **限制**
 >
-> - Linux：依赖未声明路径的读取拒绝前，先检查 `finsafe probe` 和选定策略。
-> - Windows：核对有效文件规则和 Job/UI 设置；插件文件基线允许广泛写入，同桌面屏幕读取仍可能成功。
+> - Windows 上，受保护进程仍可读取同一桌面的屏幕，详见[桌面防护限制](../protection/windows-security.md)。
 >
-> 测试详情：[Windows](../reference/windows-verification-2026-12-03.md)、[macOS](../reference/macos-verification-2026-12-03.md)、[Linux](../reference/linux-verification-2026-12-03.md)。屏幕读取边界见[桌面防护限制](../protection/windows-security.md)。
+> 测试详情：[Windows](../reference/windows-verification-2026-12-03.md)、[macOS](../reference/macos-verification-2026-12-03.md)、[Linux](../reference/linux-verification-2026-12-03.md)。
 
 ## 适合谁使用
 
 - 开发者：为编程工作区设定文件和资源边界。
 - 桌面用户：约束受支持的 Agent 执行。
-- 管理员：评估已交付的托管接入是否适合自己的环境。
+- 管理员：[评估团队如何使用 FinShield](../enterprise/README.md)。
 
 FinShield 可与 Agent 自身的审批和沙箱配合，详见[各层如何协作](../reference/faq.md#finshield)。
 
 ## 测评结果
 
 2026-11-25 的 [Safety Arena](https://safety.finaios.ai/) 结果覆盖 38 项 Windows 场景，测评由开发 FinShield 的团队维护。
+
+表中数字是目标操作被阻止的场景数，结果适用于被测 Agent 版本和配置。
 
 | Agent | 内置防护 | 接入 FinShield |
 | --- | --- | --- |
@@ -76,6 +77,10 @@ macOS 和 Linux 尚无公开测评；组件与接入检查分别见 [macOS 记�
 
 - [安装 FinShield](../getting-started/install.md)。
 - [动手体验防护](../getting-started/demos.md)。
+- [选择 FinShield、内置沙箱、容器与网关](selection-guide.md)。
+- [接入自己的命令或应用](../development/integration-guide.md)。
+- [评估团队使用方案](../enterprise/README.md)。
+- [确认防护实际生效](../protection/verify.md)。
 - [了解安全原理](../architecture/README.md)。
 
 图解见[整体介绍](finshield.html)。

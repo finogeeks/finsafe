@@ -1,6 +1,6 @@
 # Choose between FinShield, a built-in sandbox, a container and a gateway
 
-[中文](../../zh-CN/overview/selection-guide.md) · [Product overview](README.md) · [Windows evaluation](README.md#evaluation-results)
+[中文](../../zh-CN/overview/selection-guide.md) · [Documentation](../README.md)
 
 ## Choose controls for the task {#choose-controls}
 
@@ -11,7 +11,7 @@ This is a selection guide, not a product ranking or a new benchmark. **Product d
 | Approach and source type | Scope, networking and credentials | Compatibility, auditability and operating work |
 | --- | --- | --- |
 | FinShield local entry — [product configuration and recorded tests](../protection/README.md) | Protected execution and configured resources; DSH/OpenCode Windows defaults use host networking. Credential-path denial is separate from injection and service authorization. | Check exact Agent/platform entry. [Records](../protection/records.md) depend on enabled sources. Budget for policy activation, compatibility checks and upgrade verification; no cross-platform cost ranking is established. |
-| Agent built-in sandbox — vendor/version-specific evaluation required; Windows observations in this page's evaluation section | Covers the Agent's documented execution route. Inspect its tool, network and secret scope; approval is a separate decision. | Check the installed Agent's documentation and actual child/MCP paths. Keep its own logs and repeat checks after upgrades. Per-Agent setup effort is a design consideration, not a universal feature deficit. |
+| Agent built-in sandbox — vendor/version-specific evaluation required; [Windows evaluation results](README.md#evaluation-results) | Covers the Agent's documented execution route. Inspect its tool, network and secret scope; approval is a separate decision. | Check the installed Agent's documentation and actual child/MCP paths. Keep its own logs and repeat checks after upgrades. Per-Agent setup effort is a design consideration, not a universal feature deficit. |
 | Docker Engine container — [vendor documentation](https://docs.docker.com/engine/security/) | Namespaces and cgroups constrain container processes. Mounts, privileges and daemon access affect isolation; configure egress and credentials separately. This row is not Docker Sandboxes microVM acceptance. | Verify dependencies and host integration. Plan image/runtime maintenance and log collection; a container log does not establish model-payload inspection. |
 | OS object permissions — [Microsoft documentation](https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control) | Windows ACLs govern access by identities to objects. They do not classify model text or define remote API permissions. | Useful as a baseline for relevant processes. Object auditing needs configuration. Plan identity and permission maintenance; these Windows details are not a macOS/Linux recipe. |
 | Model gateway — [Cloudflare vendor documentation](https://developers.cloudflare.com/ai-gateway/) | Routed model traffic can receive logging, caching and rate controls. Local file/process controls and requests bypassing that gateway need separate enforcement. | Check provider/API compatibility, routing and log retention. Plan gateway operation and service charges; no price or latency comparison was run. |
