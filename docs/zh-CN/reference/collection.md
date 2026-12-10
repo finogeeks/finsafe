@@ -35,7 +35,7 @@
 | 2 — 哪些能力已开启或可配置？ | [能力](../protection/README.md)、[默认值](../protection/defaults.md) | P / E1–E3, E6 | 随包输入或主机前提变化 |
 | 3 — 哪个进程执行边界？ | [执行关系图](../architecture/README.md#execution-boundaries) | P, S8 / E4, E6 | Host、工具或外部服务路径变化 |
 | 4 — 数据与凭据流向哪里？ | [数据关系图](../architecture/README.md#data-flows) | P, S2 / E5 | 请求选择或留存契约变化 |
-| 5 — 哪种控制适合我的任务？ | [选择指南](../overview/README.md#choose-controls) | P, S1, S2 / E1–E3 | 所需范围或比较来源变化 |
+| 5 — 哪种控制适合我的任务？ | [选择指南](../overview/selection-guide.md) | P, S1, S2 / E1–E3 | 所需范围或比较来源变化 |
 | 6 — 首次演示能证明什么？ | [首次体验](../getting-started/demos.md) | P, S3 / E1–E3, E5 | 演示入口、对照或观察变化 |
 | 7 — 任务需要哪些权限？ | [任务权限](../protection/file-access.md#task-permissions) | P / E1–E3 | 任务、受支持设置入口或路径范围变化 |
 | 8 — 怎样接入这种 Agent 形态？ | [Agent 目录](../agents/README.md)、[兼容矩阵](../agents/compatibility.md) | P / E1–E4, E6 | Agent／平台版本、启动或登录变化 |

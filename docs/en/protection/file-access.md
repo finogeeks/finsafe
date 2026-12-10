@@ -8,7 +8,7 @@ File permissions provide neither backups nor undo. A writable file can be overwr
 
 ## Choose permissions for your task {#task-permissions}
 
-Use these as permission plans, then apply the platform recipe below through a supported entry. They are not five measured end-to-end workflows. The [product selection guide](../overview/README.md#choose-controls) explains why to choose a control; this table identifies the paths, access and checks needed to use it.
+Use these as permission plans, then apply the platform recipe below through a supported entry. They are not five measured end-to-end workflows. The [product selection guide](../overview/selection-guide.md) explains why to choose a control; this table identifies the paths, access and checks needed to use it.
 
 | Task | File and tool access to prepare | Network and credentials | Smallest useful check before real work |
 | --- | --- | --- | --- |

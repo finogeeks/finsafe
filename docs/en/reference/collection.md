@@ -35,7 +35,7 @@ Source codes P and S1–S8 refer to the [public-source map](#public-sources). E1
 | 2 — What is enabled or configurable? | [Capabilities](../protection/README.md), [defaults](../protection/defaults.md) | P / E1–E3, E6 | Bundled inputs or prerequisites change |
 | 3 — Which process enforces a boundary? | [Execution map](../architecture/README.md#execution-boundaries) | P, S8 / E4, E6 | Host, tool or external-service route changes |
 | 4 — Where do data and credentials flow? | [Data map](../architecture/README.md#data-flows) | P, S2 / E5 | Request selection or retention contract changes |
-| 5 — Which control fits my task? | [Selection guide](../overview/README.md#choose-controls) | P, S1, S2 / E1–E3 | Required scope or comparison source changes |
+| 5 — Which control fits my task? | [Selection guide](../overview/selection-guide.md) | P, S1, S2 / E1–E3 | Required scope or comparison source changes |
 | 6 — What can a first demo establish? | [First-use demos](../getting-started/demos.md) | P, S3 / E1–E3, E5 | Demo entry, controls or observations change |
 | 7 — Which task permissions do I need? | [Task permissions](../protection/file-access.md#task-permissions) | P / E1–E3 | Task, supported setter or path scope changes |
 | 8 — How do I connect this Agent form? | [Agent index](../agents/README.md), [compatibility](../agents/compatibility.md) | P / E1–E4, E6 | Agent/platform version, launch or login changes |
