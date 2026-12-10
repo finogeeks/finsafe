@@ -1,21 +1,47 @@
-# Choose between FinShield, a built-in sandbox, a container and a gateway
+---
+pageType: capability
+---
+
+# FinShield, a built-in sandbox, Docker or a model gateway: which do you need?
+
+Describes FinShield 0.11.87 on Windows x64, and command-line version 0.11.48 on macOS (Apple Silicon) and Linux (x86_64).
 
 [中文](../../zh-CN/overview/selection-guide.md) · [Documentation](../README.md)
 
-## Choose controls for the task {#choose-controls}
+These tools control different things, so choose based on where your Agent runs and what you need to limit. FinShield limits which files and resources the Agent's execution processes can use on that computer.
 
-For local coding, first check whether the Agent's built-in boundary covers every tool used by the task. Add a supported FinShield entry when you need its local controls. For reproducible server jobs, assess a container or VM and its mounts, privileges and egress. For model-request visibility, assess a gateway alongside execution controls. For remote repository or mail access, configure the service identity and permissions regardless of the local sandbox.
+## What each tool controls
 
-This is a selection guide, not a product ranking or a new benchmark. **Product docs/configuration** explain delivery and defaults; **recorded tests** establish named outcomes; **vendor documentation** explains another system; **design judgment** identifies work to evaluate. Operating-cost cells below are planning considerations, not measured prices or performance.
-
-| Approach and source type | Scope, networking and credentials | Compatibility, auditability and operating work |
+| Tool | Controls | Does not control |
 | --- | --- | --- |
-| FinShield local entry — [product configuration and recorded tests](../protection/README.md) | Protected execution and configured resources; DSH/OpenCode Windows defaults use host networking. Credential-path denial is separate from injection and service authorization. | Check exact Agent/platform entry. [Records](../protection/records.md) depend on enabled sources. Budget for policy activation, compatibility checks and upgrade verification; no cross-platform cost ranking is established. |
-| Agent built-in sandbox — vendor/version-specific evaluation required; [Windows evaluation results](README.md#evaluation-results) | Covers the Agent's documented execution route. Inspect its tool, network and secret scope; approval is a separate decision. | Check the installed Agent's documentation and actual child/MCP paths. Keep its own logs and repeat checks after upgrades. Per-Agent setup effort is a design consideration, not a universal feature deficit. |
-| Docker Engine container — [vendor documentation](https://docs.docker.com/engine/security/) | Namespaces and cgroups constrain container processes. Mounts, privileges and daemon access affect isolation; configure egress and credentials separately. This row is not Docker Sandboxes microVM acceptance. | Verify dependencies and host integration. Plan image/runtime maintenance and log collection; a container log does not establish model-payload inspection. |
-| OS object permissions — [Microsoft documentation](https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control) | Windows ACLs govern access by identities to objects. They do not classify model text or define remote API permissions. | Useful as a baseline for relevant processes. Object auditing needs configuration. Plan identity and permission maintenance; these Windows details are not a macOS/Linux recipe. |
-| Model gateway — [Cloudflare vendor documentation](https://developers.cloudflare.com/ai-gateway/) | Routed model traffic can receive logging, caching and rate controls. Local file/process controls and requests bypassing that gateway need separate enforcement. | Check provider/API compatibility, routing and log retention. Plan gateway operation and service charges; no price or latency comparison was run. |
+| [FinShield](../protection/README.md) | Which local files, system objects and resources the Agent's protected processes can use | The desktop UI, applications started outside FinShield and remote services |
+| Sandbox built into the Agent | The execution path documented for your Agent version | Tools outside that path. Check where your tools, child processes and MCP servers run. |
+| Container ([Docker Engine](https://docs.docker.com/engine/security/)) | Processes inside the container | Mounts, privileges, outbound connections and credentials need their own settings. |
+| Model gateway (e.g., [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/)) | Logging, caching and rate limits for model requests routed through it | Local files and processes, or model requests sent by another route |
 
-The [Kudelski sandbox comparison](https://kudelskisecurity.com/research/sandboxing-coding-agents) supplies useful evaluation dimensions, including network, credentials and resource limits. Its authors describe short Linux use and explicitly exclude escape testing and a security audit. Its scores are not FinShield evidence. The [Cloudflare Sandbox auth article](https://blog.cloudflare.com/sandbox-auth/) illustrates destination-scoped credential injection, identity-aware decisions and changing outbound rules. Here these are **reference designs**, not delivered FinShield configuration options. The [credential support table](../protection/network-pii.md#credentials-and-service-side-authorization) states the available evidence.
+## Which one to use
 
-Before adopting a combination, record the platform, product and Agent versions, launch entry, effective policy, required host features and the allowed/denied operation to check. Use the [self-check](../protection/verify.md) and distinguish product enforcement from complete Agent-task coverage. If a required combination is unverified, keep that gap in the selection decision rather than substituting another platform's result.
+| Your situation | Use | Check first |
+| --- | --- | --- |
+| The Agent needs files, tools and applications already on your computer | FinShield through a supported entry | Find your Agent and platform in the [compatibility matrix](../agents/compatibility.md). |
+| The job can start in a clean environment on a server each time | A container or virtual machine | Which mounts, privileges and outbound connections the job needs |
+| You need to see model requests or limit their rate | A model gateway alongside your execution controls | Does every model request go through the gateway? |
+| The Agent uses a remote repository, mail or another online service | Account permissions on that service | Check the Agent's account whichever tool you use. |
+
+Your Agent's built-in sandbox can be enough if it enforces the limits you need for every tool the task uses. See the [Windows results for four Agents with and without FinShield](README.md#evaluation-results).
+
+## Use them together
+
+Each tool controls only the operations that pass through it. For example, the Agent can approve a tool call, FinShield limits the files and resources its protected process can use, and the remote service decides what the Agent's account can do. See the [FAQ on combining controls](../reference/faq.md#finshield).
+
+> **Limits**
+>
+> - FinShield controls differ on Windows, macOS and Linux. Before choosing it, [check the controls for your platform](README.md#what-finshield-controls).
+>
+> Test details: [Windows](../reference/windows-verification-2026-12-03.md), [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md).
+
+## Next steps
+
+- [Install FinShield](../getting-started/install.md).
+- [Try the protection](../getting-started/demos.md).
+- [Check your own setup](../protection/verify.md).

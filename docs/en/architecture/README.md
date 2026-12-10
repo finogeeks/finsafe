@@ -76,7 +76,7 @@ flowchart TD
 | Agent session and workspace | The Agent/application owns persistence; permitted file writes remain possible. [Stopping execution](../protection/lifecycle.md) does not delete all files or revoke third-party sessions/tokens. |
 | Logs and retained content | Enabled sources determine what is recorded. Inspector retention can keep original text even after outbound redaction; operators must control record access and retention. CLI diagnostics are not complete conversation records. See [records and evidence limits](../protection/records.md). |
 
-Credential injection outside the workload, identity-aware request decisions and dynamic outbound policy are useful [reference designs](../overview/selection-guide.md). They are not proof of a delivered FinShield credential broker, tenant isolation or method/path permission interface. To verify a real flow, record the emitting process, entry/version, effective settings, selected route and receiver result using synthetic data; retain missing coverage as unverified.
+Credential injection outside the workload, identity-aware request decisions and dynamic outbound policy are useful [reference designs](https://blog.cloudflare.com/sandbox-auth/). They are not proof of a delivered FinShield credential broker, tenant isolation or method/path permission interface. To verify a real flow, record the emitting process, entry/version, effective settings, selected route and receiver result using synthetic data; retain missing coverage as unverified.
 
 ## Security mechanisms
 

@@ -77,7 +77,7 @@ macOS 和 Linux 尚无公开测评；组件与接入检查分别见 [macOS 记�
 
 - [安装 FinShield](../getting-started/install.md)。
 - [动手体验防护](../getting-started/demos.md)。
-- [选择 FinShield、内置沙箱、容器与网关](selection-guide.md)。
+- [FinShield、内置沙箱、Docker 和模型网关，该用哪一个？](selection-guide.md)
 - [接入自己的命令或应用](../development/integration-guide.md)。
 - [了解安全原理](../architecture/README.md)。
 
