@@ -48,4 +48,5 @@ kilo.cmd plugin @finogeeks2026/finshield-kilo@0.11.1-debug.6 --global --force
 > **限制**
 >
 > - 这是测试插件`0.11.1-debug.6`，不是正式市场发布
+> - 会话恢复和退出的验收还没做完。要依赖这两项，先在自己的工作流程里试一遍
 > - `kilo run`、远程attach、daemon工作区、mini模式、Kilo Desktop、VS Code扩展、Linux和macOS不在本页

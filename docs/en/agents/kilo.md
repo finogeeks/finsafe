@@ -48,4 +48,5 @@ Disabling the plugin leaves a process that is already running confined. Removing
 > **Limits**
 >
 > - This is test plugin `0.11.1-debug.6`, not a stable marketplace release
+> - Acceptance of session restore and exit is not complete. Before you rely on them, try them in your own workflow
 > - `kilo run`, remote attach, daemon workspaces, mini mode, Kilo Desktop, the VS Code extension, Linux and macOS are outside this page
