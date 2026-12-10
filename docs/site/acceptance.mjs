@@ -33,9 +33,9 @@ function sidebarStructure(html) {
 // Each page is in one section. `page` is the route without the locale and without `.html`.
 const sections = [
   { labels: { en: 'Why FinShield', 'zh-CN': '为什么用FinShield' }, entry: 'overview/index',
-    owns: (page) => /^(?:index|overview\/(?:index|selection-guide)|getting-started\/demos|(?:enterprise|resources)\/.+)$/.test(page) },
+    owns: (page) => /^(?:index|overview\/(?:index|selection-guide)|(?:enterprise|resources)\/.+)$/.test(page) },
   { labels: { en: 'Guides', 'zh-CN': '使用指南' }, entry: 'getting-started/install',
-    owns: (page) => /^(?:getting-started\/install|(?:agents|protection|development)\/.+|reference\/(?:faq|cli-configuration))$/.test(page) },
+    owns: (page) => /^(?:getting-started\/(?:install|demos)|(?:agents|protection|development)\/.+|reference\/(?:faq|cli-configuration))$/.test(page) },
   { labels: { en: 'Technical reference', 'zh-CN': '技术参考' }, entry: 'architecture/index',
     owns: (page) => /^(?:(?:architecture|blog)\/.+|overview\/(?:windows|linux-macos)|reference\/(?!(?:faq|cli-configuration)$).+)$/.test(page) },
 ]
