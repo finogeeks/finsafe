@@ -225,7 +225,7 @@ for (const locale of locales) {
   assert.match(await read(`${locale}/agents/dsh.html`), /href="(?:\.\/)?\.\.\/protection\/(?:index\.html)?"/)
   assert.ok((await read(`${locale}/agents/hermes.html`)).includes('getting-started/install.html#windows'))
 }
-assert.ok((await read('zh-CN/agents/opencode.html')).includes('环境要求'))
+assert.ok((await read('zh-CN/agents/opencode.html')).includes('接入OpenCode Desktop'))
 
 const article = 'en/protection/defaults.html'
 const html = await read(article)
