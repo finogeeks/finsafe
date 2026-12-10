@@ -12,15 +12,27 @@ File permissions do not back up files and do not undo changes: a writable file c
 
 ## Select permissions by task {#task-permissions}
 
-Select the permissions from the table first, then configure them in the entry that you use. For why you choose a control, see the [product selection guide](../overview/selection-guide.md)
+Select the permissions first, then configure them in your entry. To choose a control, see the [product selection guide](../overview/selection-guide.md)
 
-| Task | Writable | Read-only | Denied | Network and credentials | Check first |
-| --- | --- | --- | --- | --- | --- |
-| Code review | Reports and required tool cache, in a separate directory | Source and reference material | Unrelated secrets | If you need no fetch and no model call, use a supported no-network mode. Otherwise list the real model and repository destinations. Host mode does not restrict those destinations | Read a synthetic source file and write a report. Try to overwrite that source, then confirm on the host that the file is unchanged |
-| Project change | The target project and the required output and cache paths | Reference material | Unrelated sensitive paths | Allow only destinations that this entry can set and that the task needs. Narrow third-party account permissions separately | Create, read and change a workspace sample. Then try to overwrite the reference file and to read the sensitive sample |
-| Dependency install | A dedicated temporary project, plus dependency and cache directories. Install scripts run with the permissions this workload already has | The required runtime must be readable and executable | Keep personal data out of this scope | List package registries, source hosts, and download and CDN destinations. Use the package manager's own authentication. Do not copy tokens into the policy or into test files | Install one pinned harmless dependency. Keep the output and inspect project and cache changes, then test a denied sample. This page has no complete acceptance result for that dependency workflow |
-| Sensitive-data analysis | A separate output directory | The input you need. Start with synthetic data | Unrelated data | Read-only input can still be sent out. Before real data, check the destination scope and the model's real content path and action. Decide no-network tools and model calls separately | Read synthetic input and write a derived result. Check the source hash and try a denied file. If you send data, check the payload at the receiver |
-| Desktop automation | The necessary files and output. On Windows, use a supported desktop entry and the effective Job and UI settings | No separate directory. Put the temporary document on a writable path | Do not open extra file paths | Check existing browser profiles, signed-in sessions and remote services separately. Control of an external browser does not put that browser inside the protected Host | Do one reversible UI action on a temporary document. On the host, check the result and the process path. File tests do not check the camera, the screen or the clipboard |
+Paths:
+
+| Task | Writable | Read-only | Denied |
+| --- | --- | --- | --- |
+| Code review | Reports and required tool cache, in a separate directory | Source and reference material | Unrelated secrets |
+| Project change | The target project and the required output and cache paths | Reference material | Unrelated sensitive paths |
+| Dependency install | A dedicated temporary project, plus dependency and cache directories. Install scripts run with the permissions this workload already has | The required runtime must be readable and executable | Keep personal data out of this scope |
+| Sensitive-data analysis | A separate output directory | The input you need. Start with synthetic data | Unrelated data |
+| Desktop automation | The necessary files and output. On Windows, use a supported desktop entry and the effective Job and UI settings | No separate directory. Put the temporary document on a writable path | Do not open extra file paths |
+
+Network, and the check before real work:
+
+| Task | Network and credentials | Check first |
+| --- | --- | --- |
+| Code review | If you need no fetch and no model call, use a supported no-network mode. Otherwise list the real model and repository destinations. Host mode does not restrict those destinations | Read a synthetic source file and write a report. Try to overwrite that source, then confirm on the host that the file is unchanged |
+| Project change | Allow only destinations that this entry can set and that the task needs. Narrow third-party account permissions separately | Create, read and change a workspace sample. Then try to overwrite the reference file and to read the sensitive sample |
+| Dependency install | List package registries, source hosts, and download and CDN destinations. Use the package manager's own authentication. Do not copy tokens into the policy or into test files | Install one pinned harmless dependency. Keep the output and inspect project and cache changes, then test a denied sample |
+| Sensitive-data analysis | Read-only input can still be sent out. Before real data, check the destination scope and the model's real content path and action. Decide no-network tools and model calls separately | Read synthetic input and write a derived result. Check the source hash and try a denied file. If you send data, check the payload at the receiver |
+| Desktop automation | Check existing browser profiles, signed-in sessions and remote services separately. Control of an external browser does not put that browser inside the protected Host | Do one reversible UI action on a temporary document. On the host, check the result and the process path. File tests do not check the camera, the screen or the clipboard |
 
 - List the exact input, output, cache and sensitive paths first, then follow [how configuration takes effect](configuration.md#choose-the-activation-workflow)
 - Back up a real work directory before you make it writable
@@ -35,7 +47,7 @@ Select the permissions from the table first, then configure them in the entry th
 
 ## Select your system
 
-Each of the three personal CLI entries has a procedure page. Replace the paths with yours and check the result on your machine
+Each personal CLI entry has a procedure page. Use your own paths and check the result on your machine
 
 | System and entry | What to do | Limit |
 | --- | --- | --- |
