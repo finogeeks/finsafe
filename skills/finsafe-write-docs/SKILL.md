@@ -1,37 +1,89 @@
 ---
 name: finsafe-write-docs
 description: >-
-  Writes, revises, and translates public FinSAFE / FinShield guides, capability
-  explanations, and technical articles in clear, natural language. Use for
-  documentation outlines, drafts, edits, and bilingual updates; use
-  finsafe-report-bug for bug reports.
+  Writes, revises, and translates public FinSAFE / FinShield quickstarts, task
+  guides, capability explanations, reference pages, and technical articles that
+  a reader can use on the first reading. Use for documentation outlines, drafts,
+  edits, and bilingual updates; use finsafe-report-bug for bug reports.
 ---
 
-# Write clear, natural documentation
+# Write documentation a reader can use
 
-Help the reader understand the point on the first reading. Say what matters,
-put it in a sensible order, and use words a person would use when explaining
-it to a colleague. Removing an artificial tone means improving meaning and
-rhythm, not adding slang, deliberate mistakes, or invented personal experience.
+A page is good when a person who has not used the product reads it once and
+can do the task or answer the question. A page that passes the build checks
+but fails that person is not finished.
 
-Read [AGENTS.md](../../AGENTS.md) and the existing page before editing. These
-principles draw on Agent Safety Arena's article and report writing skills.
+Use words a person would use when explaining the subject to a colleague.
+Removing an artificial tone means improving meaning and rhythm, not adding
+slang, deliberate mistakes, or invented personal experience.
+
+Read [AGENTS.md](../../AGENTS.md) and the existing page before editing. The
+style principles draw on Agent Safety Arena's article and report writing skills.
+
+## Before you write
+
+Complete these four steps first. If you cannot complete one, stop and tell the
+requester what is missing.
+
+1. **Name the reader's question and its source.** The source is a public issue,
+   a support question, a site search term, or a request from the documentation
+   owner. Record it in the pull request. Do not create a page only because a
+   topic list has a gap.
+2. **Choose one page type** from the table below. A page that needs two types
+   becomes two pages.
+3. **Do the task yourself** when the page is a quickstart or a task guide. Run
+   every step on a real machine with the release the page names. Paste the
+   actual commands and output, and take screenshots from that run. If you cannot
+   do the run, ask the requester for a person who can, and write from their
+   recorded output. Do not write steps from other documents, source code, or
+   release notes alone.
+4. **Find the page that owns the answer** and its language counterpart. If your
+   change puts that page over its limit, cut or split the page first.
+
+Match the requested stage and scope. Give an outline when asked for one; edit
+one chapter when asked for that chapter. Preserve approved arguments and
+examples outside a requested light edit.
+
+## Page types and limits
+
+| Type | The reader wants to | Template | English words | Chinese characters | Hedge phrases |
+| --- | --- | --- | --- | --- | --- |
+| `quickstart` | See the product work for the first time | [Quickstart](templates/quickstart.md) | 400 | 700 | 2 |
+| `task` | Complete one operation | [Task guide](templates/task-guide.md) | 900 | 1500 | 3 |
+| `capability` | Understand one feature, its defaults and its limits | [Capability explanation](templates/capability-explanation.md) | 1200 | 2000 | 5 |
+| `reference` | Look up a command, field, or error | [Reference](templates/reference.md) | No limit | No limit | 3 |
+| `article` | Follow a finding or an argument | [Technical article](templates/technical-article.md) | 1800 | 3000 | 6 |
+| `record` | Check what was tested, where, and when | Existing record pages | No limit | No limit | No limit |
+
+A new or rewritten page declares its type in frontmatter:
+
+```markdown
+---
+pageType: task
+---
+```
+
+`npm run check` fails a typed page that is over a limit. A page without a type
+is a legacy page; the check reports its numbers and does not fail. When a page
+is over its limit, cut it or split it. Do not change the type to get a larger
+limit.
+
+A hedge phrase qualifies a claim without telling the reader what to do. The
+check counts phrases such as “does not establish”, “does not prove”, “alone
+does not”, “unverified”, “不能证明”, “不代表”, and “未验证”. The full list is in
+`docs/site/readability.mjs`. Code blocks are not counted.
 
 ## Say the point early
 
-Identify the reader's question and answer it in one sentence before drafting.
-Use that answer to choose the title, opening, and material worth keeping.
-A guide names the task and expected result. An article gives the reader a
-specific question, finding, or argument to follow.
+Answer the reader's question in one sentence before drafting. Use that answer
+to choose the title, opening, and material worth keeping. A guide names the
+task and expected result. An article gives the reader a specific question,
+finding, or argument to follow.
 
 Start where the useful information starts. Cut broad openings about the age
 of AI, the importance of security, or the rapid development of technology unless
 that context is itself the subject. Avoid paragraphs that only announce what
 later paragraphs will discuss.
-
-Match the requested stage and scope. Give an outline when asked for one; edit
-one chapter when asked for that chapter. Preserve approved arguments and examples
-outside a requested light edit.
 
 ## Put the explanation in an order that makes sense
 
@@ -40,9 +92,9 @@ it was discovered. Explain a term before relying on it. Put a prerequisite
 before its step, and show the reason that connects an observation to a conclusion.
 
 Give each paragraph one main point and develop it with the necessary explanation
-or example. Keep related sentences together. Start a new paragraph when the
-point changes, not after every sentence. Read the headings in order: they should
-show how the explanation progresses, without repeating the same conclusion.
+or example. Start a new paragraph when the point changes, not after every
+sentence. Read the headings in order: they should show how the explanation
+progresses, without repeating the same conclusion.
 
 Use transitions that carry meaning. Name the condition that causes an exception
 or explain why one event leads to another. Adding “therefore,” “however,” or
@@ -69,13 +121,14 @@ These are wording examples, not claims about verified product behavior:
 | “这不仅是技术问题，更是信任问题。” | State the actual problem, such as: “用户批准了脚本运行，但提示没有说明脚本会录制屏幕。” |
 
 Use an example because it explains the point. Include enough detail to understand
-the action and consequence, then return to the argument. Extra cases belong only
-when they add a different finding. Explain technical mechanisms through the
-operations they affect; link deeper internals when they do not help this reader.
+the action and consequence, then return to the argument. Explain technical
+mechanisms through the operations they affect; link deeper internals when they
+do not help this reader.
 
 For instructions, name the entry point, the action, values to replace, and what
-the reader should see next. Do not make the reader reconstruct a missing step
-from screenshots, raw commands, or vague phrases such as “configure as needed.”
+the reader should see next. Show the expected output under each command that
+prints something. Do not make the reader reconstruct a missing step from
+screenshots, raw commands, or vague phrases such as “configure as needed.”
 
 ## Remove the artificial tone
 
@@ -86,89 +139,114 @@ behavior, or delete it if the paragraph already explains that behavior.
 
 Avoid stock frames such as “不是 X，而是 Y,” “不仅……更……,” “真正的 X,”
 “值得注意的是,” and “综上所述” when they merely decorate a sentence. Use a
-contrast when the reader needs that distinction. Judge the sentence's function;
-do not mechanically ban words that have a clear purpose in context.
+contrast when the reader needs that distinction.
 
 Do not force every point into three parts, give every paragraph a slogan-like
 ending, or turn every sentence into its own heading. Let sentence length follow
-the thought. Split overloaded sentences, but retain the causal links. Clarity
-needs enough explanation; a sequence of short fragments can be harder to read.
+the thought. Split overloaded sentences, but retain the causal links.
 
 Use a direct, respectful tone. Do not invent an opponent, dramatize an ordinary
 limitation, or repeatedly tell the reader what is “obvious” or “essential.”
-Read the draft as something you would say to a colleague. Rewrite phrases that
-you would have to explain again in plainer language.
+Rewrite phrases that you would have to explain again in plainer language.
 
-## Separate product capabilities from Agent integration
+These patterns are specific to this documentation. Remove them from guides:
 
-Describe FinSAFE capabilities by platform, product version, execution mode,
-effective configuration and host prerequisites. Resource limits, file controls,
-network policy and inspection are product capabilities. Add Agent-specific
-conditions only when they affect the claim.
+| Pattern | Write this |
+| --- | --- |
+| “A protected status does not establish network restrictions.” | “The plugin does not restrict network access.” |
+| “A field, a release and a test are separate facts.” | Delete it, or give the one fact the reader needs. |
+| “This page adds no new product trial.” | Delete it. Do not write about the document. |
+| “Reviewed on December 7 for #128.” | Delete it. Review history belongs in Git and the pull request. |
+| “Check the effective configuration as appropriate.” | Name the file or screen, and what the reader looks for. |
 
-Keep supported Agent forms/versions, launch or plugin routes, and process/request
-coverage in integration guides. An integration's bundled defaults do not define
-every product capability. A missing plugin UI control does not imply that the
-product lacks a supported CLI or configuration interface.
+## Keep test records out of guides
 
-Use deterministic programs or bounded synthetic workloads to verify product
-controls. Require a model account or complete Agent task only when the specific claim
-depends on a model-driven workflow; many integration checks need neither. Keep capability enforcement and integration
-coverage as separate results; neither alone proves the other.
+A guide tells the reader what to do and what happens. A record tells what was
+tested. Quickstarts, task guides, capability explanations, and reference pages
+are guides.
 
-## Say exactly what the evidence supports
+- **State behavior directly, for the current release.** Say what the product
+  does and does not do.
+- **State where the page applies once.** Put one line under the title, such as
+  “Tested with FinShield 0.11.87 on Windows 11 x64.” Do not repeat versions in
+  each paragraph.
+- **Use one Limits box.** It has at most three items. Each item names a
+  condition and what the reader does about it, and the box links to the record
+  page. Write it as a blockquote, as in this wording example:
 
-Check the platform, version, entry point, and settings behind a product claim.
-Keep source mechanisms, delivered capabilities, effective defaults, and observed
-results distinct. State a verified fact directly. Identify an inference and its
-basis; use conditional wording for an effect that did not occur. Unknown is
-not the same as unsupported, and a tool's claim is not independent observation.
+  ```markdown
+  > **Limits**
+  >
+  > - If `finsafe probe` reports `landlock: no`, files that your policy does
+  >   not list stay readable. Use a kernel with Landlock before you rely on
+  >   deny rules.
+  >
+  > Test details: [Linux verification record](../reference/linux-verification-2026-12-03.md).
+  ```
 
-Keep each example faithful to its record: actor, action, object, approval if
-relevant, and outcome. Do not combine separate trials into one story. Label
-hypothetical examples. Place a public source near the claim it supports and
-explain the finding in the text; a citation cannot replace the explanation.
+- **Put test details in a record page** under `docs/<locale>/reference/`. Test
+  dates, host builds, hashes, digests, failed runs, version comparisons, and
+  lists of untested combinations belong there. Link to the record; do not copy
+  it into the guide.
+- **Do not publish a step that you could not confirm.** Test it, or leave it
+  out and add the gap to the record page. A qualifier does not make an untested
+  step useful.
+- **Do not claim more than the records show.** When a limit changes what the
+  reader must do, it goes in the Limits box.
 
-Keep a condition beside the claim or instruction it changes. State shared scope
-once rather than adding the same disclaimer to every paragraph. A recorded
-result applies to its named environment; it is not a general guarantee. Call
-commands verified only when their execution and relevant results were checked.
+A product control and an Agent integration are different subjects. File rules,
+network policy, and resource limits are product controls. Which processes of an
+Agent run inside the boundary is an integration fact. Describe each on its own
+page, and do not use a result for one as a result for the other.
 
-## Finish with the answer, then edit
+Record pages and articles need exact evidence. Give the platform, version,
+entry point, and settings behind a result. Keep each example faithful to its
+record: actor, action, object, approval if relevant, and outcome. Do not combine
+separate trials into one story. Label hypothetical examples. Place a public
+source near the claim it supports. Unknown is not the same as unsupported.
 
-End when the reader's question has been answered. An article reaches a supported
-judgment. A guide reaches an observable result or a useful next step. Do not add
-a fresh thesis, repeat all the headings, or append a generic checklist to create
-an ending. A short page may need no separate conclusion.
+## Finish
+
+End when the reader's question has been answered. A guide reaches an observable
+result or a useful next step. An article reaches a supported judgment. Do not
+add a fresh thesis, repeat all the headings, or append a generic checklist.
 
 Revise meaning before polishing words. Check whether the main answer is clear,
-each paragraph advances it, and the examples support it. Then cut repetition
-and empty phrases. For each deletion, check that the reader still has the reason,
-condition, or step needed to follow the explanation.
+each paragraph advances it, and the examples support it. Then cut repetition.
+For each deletion, check that the reader still has the reason, condition, or
+step needed.
 
-When translating, preserve meaning and strength of claim while using natural
-sentence order in each language. Compare titles, openings, examples, limits,
-and endings. Preserve actors, actions, versions, and outcomes. Keep commands,
-keys, errors, and original quotations exact; identify translated quotations.
+A page is done when all of these are true:
+
+1. `npm ci` and `npm run check` pass in `docs/site/`, including the limits for
+   the page type.
+2. A person has passed the reader test, and the pull request records it.
+   - **Quickstart or task guide:** a person who has not done this task follows
+     the page on their own machine with no help. Record the person's role, the
+     time taken, and each place where they stopped or asked a question. Correct
+     those places. Repeat the test if the person could not finish.
+   - **Other types:** a person reads the page once and states the answer to
+     the reader's question. Record whether the answer was correct.
+3. The English and Simplified Chinese pages are updated together.
+
+The writer cannot do the reader test for their own page. An agent keeps the
+pull request as a draft and asks the requester for a reader.
+
+## Translate
+
+Preserve meaning and strength of claim while using natural sentence order in
+each language. Compare titles, openings, examples, limits, and endings. Preserve
+actors, actions, versions, and outcomes. Keep commands, keys, errors, and
+original quotations exact; identify translated quotations. Honor a one-language
+draft request and identify the translation still needed.
 
 ## Repository use
 
-Find the canonical page and its language counterpart before creating a file.
-Extend the page that owns the answer. Read only the template needed and adapt
-it to the existing page; its headings are optional:
-
-- [Task guide](templates/task-guide.md): complete an operation and check its result.
-- [Capability explanation](templates/capability-explanation.md): understand behavior, defaults, and limits.
-- [Technical article](templates/technical-article.md): explain a finding or argument.
-
 Keep private source excerpts, private tracker links, credentials, and customer
-data out of public text. Update corresponding English and Simplified Chinese
-pages together; honor a one-language draft request and identify any translation
-still needed. Use the same evidence for both languages. Writing does not itself
-require a new product trial or authorize external publication.
+data out of public text. Use the same records for both languages.
 
-For website work, follow [website maintenance](../../docs/site/README.md),
-including `npm ci` and `npm run check` from `docs/site/` and inspection of affected
-pages and language navigation. Check changed local links and whitespace. Report
-actual checks and remaining gaps; distinguish build checks from product tests.
-Reuse any publication authorization already given by the user.
+For website work, follow [website maintenance](../../docs/site/README.md). Inspect
+the affected pages and language navigation in the built site. Check changed
+local links and whitespace. Report the actual checks, the reader test, and the
+remaining gaps; distinguish build checks from product tests. Reuse any
+publication authorization already given by the user.

@@ -1,47 +1,51 @@
 # Capability explanation template
 
-Use when a reader needs to understand what a feature does or choose a setting.
-Adapt the dimensions to the question; do not add unrelated platforms to fill a
-table. Replace brace placeholders and remove unused sections before delivery.
-The instructions outside the fence are author notes. Localize the finished page.
-Product capability tables do not need an Agent dimension unless the capability
-claim depends on that integration. Describe integration defaults separately.
-Use deterministic programs or synthetic workloads for product checks; verify
-Agent process/request coverage separately when making an integration claim.
+Use when a reader needs to understand what one feature does or choose a
+setting. Describe a product control and an Agent integration on separate pages.
+Replace brace placeholders and remove unused sections and these author notes
+before delivery. Localize the finished page.
+
+Limits: 1200 English words or 2000 Chinese characters, and 5 hedge phrases.
 
 ```markdown
-# {Reader's capability question}
+---
+pageType: capability
+---
 
-{Direct answer, applicable product entry, and the main condition on that answer.}
+# {Reader's question about the capability}
 
-## {What applies to your environment}
+{Direct answer in one or two sentences.}
 
-| Environment / entry | Default behavior | Available change and prerequisite | Evidence / guide |
-| --- | --- | --- | --- |
-| {Platform, product version, execution mode and relevant host conditions} | {Actual default or explicit unknown} | {Supported configuration entry or availability limit} | {Public source and verification scope} |
+Applies to FinShield {version} on {platforms or entries this page covers}.
 
-## {How the protection or feature works}
+## What is protected by default
 
-{Explain the boundary or mechanism at the level needed for a user decision.
-Connect it to an observable action or consequence.}
+| Access | Default | Change it with |
+| --- | --- | --- |
+| {File writes, file reads, network, and so on} | {What happens now, stated directly} | {Setting, command, or "Cannot be changed in this entry"} |
 
-## {What remains possible}
+## What is not protected
 
-{Important exceptions and limits. Explain what an enabled indicator or a
-successful check does and does not establish for this capability.}
+- {Process, tool, or path outside the boundary, stated directly.}
+- {Operation that still succeeds.}
 
-## {Choose or change a setting}
+## How it works
 
-{Decision criteria, supported entry, and link to the canonical task guide.
-Keep full procedures in the guide that owns them.}
+{The mechanism at the level needed for a decision. Connect it to an action the
+reader can observe.}
 
-## {Check your environment}
+## Change a setting
 
-{Observable checks or a verification-guide link, with version and evidence scope.}
+{Decision criteria, then a link to the task guide that owns the steps.}
+
+> **Limits**
+>
+> - {Condition, and what the reader does about it. Three items at most.}
+>
+> Test details: [{record page}]({link}).
 ```
 
-A feature's availability and the strength of its evidence are separate fields.
-Use explicit text such as "not supported by this entry," "not available in this
-release," or "not verified in this environment" when that is what the source
-establishes. Do not use one checkmark for all three. If several claims in a row
-have different sources or limits, split the row or qualify each claim.
+Use one table for one entry. Do not add platforms to fill a table. When a
+default is not known for a platform, leave that platform out of this page and
+add the gap to the record page. Use plain values in cells: "Allowed",
+"Blocked", "Not available in this release".

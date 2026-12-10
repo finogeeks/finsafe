@@ -18,6 +18,8 @@ npm run dev
 
 `npm run check` 运行内容准备与 PR 分类测试，构建网站，检查所有本地链接和资源，并验证 canonical、双向语言关联、sitemap 和抓取入口。站点验收还检查语言导航、防护页面、公开架构范围、客户端元信息及损坏产物的拒绝行为。公开仓库的 Pages 工作流执行这些检查。PR 构建没有部署权限，`main` 构建通过后部署。
 
+`npm run check` 的最后一步是 `node readability.mjs`。它统计每个 Markdown 源文件的正文字数和限定性短语的数量。页面在 frontmatter 中声明了 `pageType` 时，超过该类型的上限会导致检查失败。没有声明类型的页面是旧页面，只列出数字。页面类型和上限见 `skills/finsafe-write-docs/SKILL.md`。运行 `npm run readability -- --all` 可以列出所有页面。
+
 独立的 `*-diagram.html` 是完整 HTML，没有 VitePress 页面模块。Markdown 渲染器统一给它们的链接添加 `target="_self"`，使用同标签页原生导航；产物检查拒绝缺少此类导航声明的链接，也检查手写 HTML 链接。HTTP 直连成功不能代替客户端跳转验证。发布前从文档点击中英文共六个图解入口，检查带锚点的图解链接及返回文档；部署后在正式域名重复这些操作，并检查 sitemap 地址和资源。
 
 导航 Logo 与 favicon 复用现有 FinShield 桌面品牌素材，原图保存在 `public/finshield-logo.webp`，不使用通用盾牌替代。防护指南分别说明机制、实际默认值、兼容性例外及证据边界；修改保护结论时保持两种语言一致。

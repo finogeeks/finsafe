@@ -14,12 +14,14 @@ For contribution and publication scope, see [CONTRIBUTING.md](../CONTRIBUTING.md
 
 | Skill | Use when |
 | --- | --- |
-| [finsafe-write-docs](finsafe-write-docs/SKILL.md) | Outline, write, edit, or translate public guides, capability explanations, and technical articles |
+| [finsafe-write-docs](finsafe-write-docs/SKILL.md) | Outline, write, edit, or translate public quickstarts, guides, capability explanations, reference pages, and technical articles |
 | [finsafe-report-bug](finsafe-report-bug/SKILL.md) | Collect evidence, check duplicates, file English bug reports, and verify fixes |
 
-The writing skill includes adaptable templates for a
+The writing skill sets a word limit for each page type and includes templates for a
+[quickstart](finsafe-write-docs/templates/quickstart.md),
 [task guide](finsafe-write-docs/templates/task-guide.md),
 [capability explanation](finsafe-write-docs/templates/capability-explanation.md),
+[reference page](finsafe-write-docs/templates/reference.md),
 and [technical article](finsafe-write-docs/templates/technical-article.md).
 
 ## Use an operator skill without a checkout

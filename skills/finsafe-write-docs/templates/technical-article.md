@@ -9,7 +9,13 @@ the finished page naturally.
 Before drafting, identify the reader's decision, the article's one-sentence
 answer, the strongest supporting example, and the limits of that example.
 
+Limits: 1800 English words or 3000 Chinese characters, and 6 hedge phrases.
+
 ```markdown
+---
+pageType: article
+---
+
 # {Title that conveys the article's question or supported conclusion}
 
 {Familiar reader expectation, a concrete finding or problem, and why it matters.}
