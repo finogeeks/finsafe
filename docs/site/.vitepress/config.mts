@@ -58,7 +58,7 @@ function sections(language: 'en' | 'zh-CN') {
           ], true),
         ]),
         group('Settings', '防护设置', [
-          item('Protection guide', 'FinShield防护什么', 'protection/'),
+          item('What FinShield protects', 'FinShield防护什么', 'protection/'),
           item('Plugin defaults', '插件默认防护', 'protection/defaults'),
           item('Configuration & activation', '配置项作用与生效', 'protection/configuration'),
           item('Task permissions & files', '任务权限与文件访问', 'protection/file-access'),
@@ -106,6 +106,7 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
         group('Test records', '测试记录', [
           item('Verification evidence', '验证与性能证据', 'reference/verification'),
+          item('Records by platform', '各平台的记录', 'reference/platform-records'),
           item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
           item('Earlier whitepapers and experiments', '历史白皮书与实验记录', 'reference/history'),
           group('All records', '全部记录', [
