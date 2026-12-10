@@ -17,7 +17,7 @@ policy:
   - id: dsh-plugin-install-root
     source: dsh_compatibility
     path: ${DSH_PLUGIN_INSTALL_ROOT}
-    access: read_only
+    access: read_execute
     lifecycle: existing
     inheritance: descendants
   - id: dsh-home
@@ -83,7 +83,7 @@ policy:
   - id: readonly-roaming-microsoft
     source: windows_mandatory
     path: ${APPDATA}\Microsoft
-    access: read_only
+    access: read_execute
     lifecycle: existing
     inheritance: descendants
   - id: deny-teams-classic
@@ -155,13 +155,13 @@ policy:
   - id: finsafe-config
     source: windows_mandatory
     path: ${FINSAFE_CONFIG_DIR}
-    access: read_only
+    access: read_execute
     lifecycle: existing
     inheritance: descendants
   - id: finsafe-install
     source: windows_mandatory
     path: ${FINSAFE_INSTALL_DIR}
-    access: read_only
+    access: read_execute
     lifecycle: existing
     inheritance: descendants
   - id: deny-360chromex-profile
@@ -185,7 +185,7 @@ policy:
   - id: finsafe-root
     source: windows_mandatory
     path: ${LOCALAPPDATA}\FinSAFE
-    access: read_only
+    access: read_execute
     lifecycle: prepare_created
     inheritance: descendants
   - id: deny-chrome-profile
@@ -203,7 +203,7 @@ policy:
   - id: readonly-local-microsoft
     source: windows_mandatory
     path: ${LOCALAPPDATA}\Microsoft
-    access: read_only
+    access: read_execute
     lifecycle: existing
     inheritance: descendants
   - id: deny-edge-profile
@@ -257,7 +257,7 @@ policy:
   - id: readonly-common-microsoft
     source: windows_mandatory
     path: ${ProgramData}\Microsoft
-    access: read_only
+    access: read_execute
     lifecycle: existing
     inheritance: descendants
   - id: deny-aws
