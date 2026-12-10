@@ -5,114 +5,152 @@ import metadata from '../metadata.json'
 
 const repo = 'https://github.com/finogeeks/finsafe'
 
+// Each page is in one section. The top bar opens a section; the sidebar shows the section of the page.
+// `pages` are single pages (source path without `.md`), `folders` are complete folders.
 function sections(language: 'en' | 'zh-CN') {
   const zh = language === 'zh-CN'
   const prefix = `/${language}/`
   const item = (en: string, cn: string, path: string) => ({ text: zh ? cn : en, link: prefix + path })
+  const group = (en: string, cn: string, items: object[], collapsed = false) => ({ text: zh ? cn : en, collapsed, items })
   return [
-    { ...item('Whitepaper', '白皮书', 'resources/agent-security-governance'),
-      activeMatch: `^${prefix}resources/agent-security-governance(?:-full)?(?:\\.html)?$`, items: [
-      item('Overview & PDF', '白皮书介绍与 PDF 下载', 'resources/agent-security-governance'),
-      item('Read online', '在线阅读全文（HTML）', 'resources/agent-security-governance-full'),
-    ] },
-    { ...item('Product', '产品介绍', 'overview/'),
-      activeMatch: `^${prefix}(?:$|index\\.html$|overview/|architecture/|reference/faq(?:\\.html)?$)`, items: [
-      item('Product overview', '产品概览', 'overview/'),
-      item('Common questions', '常见问题', 'reference/faq'),
-      item('Security mechanisms', '安全原理', 'architecture/'),
-    ] },
-    { ...item('User guides', '使用指南', 'getting-started/install'),
-      activeMatch: `^${prefix}(?:getting-started/|agents/|protection/)`, items: [
-      item('Install & verify', '安装与验证', 'getting-started/install'),
-      item('Try the protection', '动手体验防护', 'getting-started/demos'),
-      item('Troubleshoot first use', '首次使用排错', 'getting-started/install#troubleshoot'),
-      item('Agent integration', 'Agent 接入', 'agents/'),
-      item('Compatibility', '兼容范围', 'agents/compatibility'),
-      { text: zh ? '防护与配置' : 'Protection settings', collapsed: true, items: [
-        item('Protection guide', 'FinShield 防护什么', 'protection/'),
-        item('Protection self-check', '防护自检', 'protection/verify'),
-        item('Evaluation & evidence', '评测与证据规范', 'protection/verify#evaluation-plan'),
-        item('Plugin defaults', '插件默认防护', 'protection/defaults'),
-        item('Configuration & activation', '配置项作用与生效', 'protection/configuration'),
-        item('Task permissions & files', '任务权限与文件访问', 'protection/file-access'),
-        item('Resource limits', '运行时限与资源限制', 'protection/resource-limits'),
-        item('Windows protection', 'Windows 系统与桌面防护', 'protection/windows-security'),
-        item('Network & PII', '网络访问、外泄与 PII', 'protection/network-pii'),
-        item('Records & diagnostics', '记录、拒绝与诊断', 'protection/records'),
-        item('Sessions & cleanup', '会话、停止与清理', 'protection/lifecycle'),
+    { ...item('Why FinShield', '为什么用 FinShield', 'overview/'),
+      pages: ['index', 'overview/index', 'overview/selection-guide', 'getting-started/demos'],
+      folders: ['enterprise/', 'resources/'],
+      activeMatch: `^${prefix}(?:$|overview/(?:$|selection-guide$)|getting-started/demos$|enterprise/|resources/)`,
+      items: [
+        group('The product', '产品', [
+          item('Product overview', '产品概览', 'overview/'),
+        ]),
+        group('Use cases', '使用场景', [
+          item('Try the protection', '动手体验防护', 'getting-started/demos'),
+        ]),
+        group('Select', '选型', [
+          item('Compare with built-in sandboxes, Docker and model gateways', '和内置沙箱、Docker、模型网关怎么选', 'overview/selection-guide'),
+        ]),
+        group('Enterprise', '企业方案', [
+          item('Solutions & pilots', '方案介绍与试点', 'enterprise/'),
+          item('Pilot acceptance worksheet', '试点验收表', 'enterprise/acceptance'),
+          item('Authorization & policy governance', '授权与策略治理', 'enterprise/governance'),
+          item('Contact us', '联系我们', `enterprise/#${zh ? '联系我们' : 'contact-us'}`),
+        ]),
+        group('Whitepaper', '白皮书', [
+          item('Overview & PDF', '白皮书介绍与 PDF 下载', 'resources/agent-security-governance'),
+          item('Read online', '在线阅读全文（HTML）', 'resources/agent-security-governance-full'),
+        ]),
       ] },
-      item('DSH operations', 'DSH 运行说明', 'agents/dsh-operations'),
-    ] },
-    { ...item('Developers', '开发与集成', 'development/'),
-      activeMatch: `^${prefix}(?:development/|reference/cli-configuration(?:\\.html)?$)`, items: [
-      item('Integration overview', '集成概览', 'development/'),
-      item('Integration routes & CLI example', '接入方式与 CLI 示例', 'development/integration-guide'),
-      item('Integrate with AI', '使用 AI 完成集成', 'development/ai-integration'),
-      item('CLI reference', '高级配置与 CLI 参考', 'reference/cli-configuration'),
-      { text: zh ? 'PII 插件开发' : 'PII plugin development', collapsed: true, items: [
-        item('PII developer kit', '开发包', 'development/pii'),
-        item('PII protocol', '插件协议', 'development/pii-protocol'),
-        item('PII integration', '产品接入', 'development/pii-integration'),
-        item('Debugging', '调试指南', 'development/pii-debugging'),
-        item('Redactor example', '脱敏插件示例', 'development/pii-redactor'),
+    { ...item('Guides', '使用指南', 'getting-started/install'),
+      pages: ['getting-started/install', 'reference/faq', 'reference/cli-configuration'],
+      folders: ['agents/', 'protection/', 'development/'],
+      activeMatch: `^${prefix}(?:getting-started/install$|agents/|protection/|development/|reference/(?:faq|cli-configuration)$)`,
+      items: [
+        group('Get started', '开始使用', [
+          item('Install & verify', '安装与验证', 'getting-started/install'),
+          item('Troubleshoot first use', '首次使用排错', 'getting-started/install#troubleshoot'),
+        ]),
+        group('Your Agent', '接入你的 Agent', [
+          item('Agent integration', 'Agent 接入', 'agents/'),
+          item('Compatibility', '兼容范围', 'agents/compatibility'),
+          group('Agent pages', '各 Agent 接入页', [
+            item('Codex CLI', 'Codex CLI', 'agents/codex'),
+            item('Claude Code', 'Claude Code', 'agents/claude'),
+            item('WorkBuddy', 'WorkBuddy', 'agents/workbuddy'),
+            item('DSH Desktop', 'DSH 桌面版', 'agents/dsh'),
+            item('DSH operations', 'DSH 运行说明', 'agents/dsh-operations'),
+            item('OpenCode Desktop', 'OpenCode Desktop', 'agents/opencode'),
+            item('Hermes Desktop', 'Hermes Desktop', 'agents/hermes'),
+            item('Kilo CLI', 'Kilo CLI', 'agents/kilo'),
+          ], true),
+        ]),
+        group('Settings', '防护设置', [
+          item('Protection guide', 'FinShield 防护什么', 'protection/'),
+          item('Plugin defaults', '插件默认防护', 'protection/defaults'),
+          item('Configuration & activation', '配置项作用与生效', 'protection/configuration'),
+          item('Task permissions & files', '任务权限与文件访问', 'protection/file-access'),
+          item('Network & PII', '网络访问、外泄与 PII', 'protection/network-pii'),
+          item('Resource limits', '运行时限与资源限制', 'protection/resource-limits'),
+          item('Windows protection', 'Windows 系统与桌面防护', 'protection/windows-security'),
+        ]),
+        group('Daily use', '日常使用', [
+          item('Protection self-check', '防护自检', 'protection/verify'),
+          item('Evaluation & evidence', '评测与证据规范', 'protection/verify#evaluation-plan'),
+          item('Records & diagnostics', '记录、拒绝与诊断', 'protection/records'),
+          item('Sessions & cleanup', '会话、停止与清理', 'protection/lifecycle'),
+          item('Common questions', '常见问题', 'reference/faq'),
+          item('Get help', '获取帮助', `getting-started/install#${zh ? '获取帮助' : 'get-help'}`),
+        ]),
+        group('Look up', '查阅', [
+          item('CLI reference', '高级配置与 CLI 参考', 'reference/cli-configuration'),
+        ]),
+        group('Developers', '开发与集成', [
+          item('Integration overview', '集成概览', 'development/'),
+          item('Integration routes & CLI example', '接入方式与 CLI 示例', 'development/integration-guide'),
+          item('Integrate with AI', '使用 AI 完成集成', 'development/ai-integration'),
+          group('PII plugin development', 'PII 插件开发', [
+            item('PII developer kit', '开发包', 'development/pii'),
+            item('PII protocol', '插件协议', 'development/pii-protocol'),
+            item('PII integration', '产品接入', 'development/pii-integration'),
+            item('Debugging', '调试指南', 'development/pii-debugging'),
+            item('Redactor example', '脱敏插件示例', 'development/pii-redactor'),
+          ], true),
+        ]),
       ] },
-    ] },
-    { ...item('Technical blog', '技术博客', 'blog/'),
-      activeMatch: `^${prefix}blog/`, items: [
-      item('All articles', '全部文章', 'blog/'),
-      item('AppContainer compatibility tests', 'AppContainer 工具链兼容实测', 'blog/appcontainer-child-processes'),
-      item('Git Bash compatibility', 'GitBash兼容实测', 'blog/msys-git-bash-compatibility'),
-      item('Plugin operation coverage', '插件操作覆盖', 'blog/plugin-operation-coverage'),
-      item('Worktree protection boundaries', 'Worktree 保护边界', 'blog/worktree-protection-boundaries'),
-      item('Built-in sandbox boundaries', '内置沙箱边界', 'blog/built-in-sandbox-boundaries'),
-      item('PII hits and delivery', 'PII 命中与实际交付', 'blog/pii-detection-and-delivery'),
-      item('Files and content inspection', '文件权限与内容检查', 'blog/file-permissions-and-content-inspection'),
-      item('Website restrictions and disclosure', '网站限制与信息泄露', 'blog/website-restrictions-and-disclosure'),
-      item('Script approval', '脚本审批的范围', 'blog/script-approval'),
-      item('Agent credential custody', 'Agent 凭据保管', 'blog/agent-credential-custody'),
-      item('Task-stage network permissions', '任务阶段网络权限', 'blog/task-stage-network-permissions'),
-      item('Evidence for a sandbox block', '沙箱阻止证据', 'blog/sandbox-block-evidence'),
-      item('Verify Agent task completion', '核实 Agent 任务完成', 'blog/agent-task-completion'),
-      item('Enterprise protection readiness', '企业防护准入', 'blog/enterprise-protection-readiness'),
-    ] },
-    { ...item('Enterprise', '企业方案', 'enterprise/'),
-      activeMatch: `^${prefix}enterprise/`, items: [
-      item('Solutions & pilots', '方案介绍与试点', 'enterprise/'),
-      item('Pilot acceptance worksheet', '试点验收表', 'enterprise/acceptance'),
-      item('Authorization & policy governance', '授权与策略治理', 'enterprise/governance'),
-      item('Contact us', '联系我们', `enterprise/#${zh ? '联系我们' : 'contact-us'}`),
-    ] },
-    { ...item('Resources', '资源与支持', 'reference/'),
-      activeMatch: `^${prefix}reference/(?!faq(?:\\.html)?$|cli-configuration(?:\\.html)?$)`, items: [
-      item('Reference', '参考资料', 'reference/'),
-      item('Verification evidence', '验证与性能证据', 'reference/verification'),
-      item('Collection & public sources', '合集与公开来源', 'reference/collection'),
-      item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
-        item('PII delivery and approval evidence', 'PII 交付与审批证据', 'reference/pii-delivery-2026-12-07'),
-      item('Tool boundaries and activation review', '工具边界与生效审阅', 'reference/execution-boundaries-2026-12-07'),
-      item('Release history', '版本记录', 'reference/changelog'),
-      item('Technical archive', '产品机制与测评资料（历史）', 'reference/whitepaper'),
-      item('Contributing', '参与贡献', 'reference/contributing'),
-      item('Get help', '获取帮助', `getting-started/install#${zh ? '获取帮助' : 'get-help'}`),
-      { text: zh ? '版本与下载' : 'Downloads', link: `${repo}/releases` },
-      { text: zh ? '问题反馈' : 'Report a problem', link: `${repo}/issues/new/choose` },
-    ] },
+    { ...item('Technical reference', '技术参考', 'architecture/'),
+      pages: ['overview/windows', 'overview/linux-macos'],
+      folders: ['architecture/', 'blog/', 'reference/'],
+      activeMatch: `^${prefix}(?:architecture/|blog/|overview/(?:windows|linux-macos)$|reference/(?!(?:faq|cli-configuration)$))`,
+      items: [
+        group('How it works', '工作原理', [
+          item('Security mechanisms', '安全原理', 'architecture/'),
+          item('Windows: integration and controls', 'Windows：接入与防护', 'overview/windows'),
+          item('Windows network isolation and WFP', 'Windows 网络隔离与 WFP', 'architecture/windows-network'),
+          item('Windows desktop interaction and Job UI', 'Windows 桌面交互与 Job UI', 'architecture/windows-job-ui'),
+          item('Linux and macOS', 'Linux 与 macOS', 'overview/linux-macos'),
+          item('Inspector', 'Inspector', 'architecture/inspector'),
+          item('Background questions', '背景问答', 'reference/background-questions'),
+        ]),
+        group('Test records', '测试记录', [
+          item('Verification evidence', '验证与性能证据', 'reference/verification'),
+          item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
+          item('Earlier whitepapers and experiments', '历史白皮书与实验记录', 'reference/history'),
+          group('All records', '全部记录', [
+            item('Windows verification (2026-12-03)', 'Windows 验证（2026-12-03）', 'reference/windows-verification-2026-12-03'),
+            item('macOS verification (2026-12-03)', 'macOS 验证（2026-12-03）', 'reference/macos-verification-2026-12-03'),
+            item('Linux verification (2026-12-03)', 'Linux 验证（2026-12-03）', 'reference/linux-verification-2026-12-03'),
+            item('PII delivery and approval evidence', 'PII 交付与审批证据', 'reference/pii-delivery-2026-12-07'),
+            item('Tool boundaries and activation review', '工具边界与生效审阅', 'reference/execution-boundaries-2026-12-07'),
+            item('AppContainer child-process experiments', 'AppContainer 子进程实验记录', 'reference/appcontainer-child-process-experiments'),
+            item('Git Bash and AppContainer experiments', 'Git Bash 与 AppContainer 实验记录', 'reference/msys-git-bash-experiments'),
+            item('Technical archive', '产品机制与测评资料（历史）', 'reference/whitepaper'),
+          ], true),
+        ]),
+        group('Technical blog', '技术博客', [
+          item('All articles', '全部文章', 'blog/'),
+        ]),
+        group('Releases and project', '版本与项目', [
+          item('Release history', '版本记录', 'reference/changelog'),
+          item('Reference', '参考资料', 'reference/'),
+          item('Collection & public sources', '合集与公开来源', 'reference/collection'),
+          item('Contributing', '参与贡献', 'reference/contributing'),
+          { text: zh ? '问题反馈' : 'Report a problem', link: `${repo}/issues/new/choose` },
+        ]),
+      ] },
   ]
 }
 
 function navigation(language: 'en' | 'zh-CN') {
-  const zh = language === 'zh-CN'
   return [
-    ...sections(language).slice(1).map(({ text, link, activeMatch }) => ({ text, link, activeMatch })),
-    { text: zh ? '联系我们' : 'Contact', link: `/${language}/enterprise/#${zh ? '联系我们' : 'contact-us'}` },
+    ...sections(language).map(({ text, link, activeMatch }) => ({ text, link, activeMatch })),
+    { text: language === 'zh-CN' ? '下载' : 'Download', link: `${repo}/releases` },
   ]
 }
 
 function sidebar(language: 'en' | 'zh-CN') {
-  // A single tree keeps group positions, expansion and scroll stable on navigation.
-  return { [`/${language}/`]: sections(language).map(({ text, items }, index) => ({
-    text, items, collapsed: index > 1,
-  })) }
+  // VitePress uses the first key that starts the page path, among keys of the same depth.
+  // Single pages come first, so that `reference/faq` wins over `reference/`.
+  const all = sections(language)
+  const keys = (kind: 'pages' | 'folders') => all.flatMap((section) =>
+    section[kind].map((path) => [`/${language}/${path}`, section.items] as const))
+  return Object.fromEntries([...keys('pages'), ...keys('folders')])
 }
 
 export default defineConfig({

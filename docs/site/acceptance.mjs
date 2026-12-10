@@ -30,42 +30,63 @@ function sidebarStructure(html) {
       text: content.replace(/<[^>]+>/g, '').trim() }))
 }
 
+// Each page is in one section. `page` is the route without the locale and without `.html`.
+const sections = [
+  { labels: { en: 'Why FinShield', 'zh-CN': '为什么用 FinShield' }, entry: 'overview/index',
+    owns: (page) => /^(?:index|overview\/(?:index|selection-guide)|getting-started\/demos|(?:enterprise|resources)\/.+)$/.test(page) },
+  { labels: { en: 'Guides', 'zh-CN': '使用指南' }, entry: 'getting-started/install',
+    owns: (page) => /^(?:getting-started\/install|(?:agents|protection|development)\/.+|reference\/(?:faq|cli-configuration))$/.test(page) },
+  { labels: { en: 'Technical reference', 'zh-CN': '技术参考' }, entry: 'architecture/index',
+    owns: (page) => /^(?:(?:architecture|blog)\/.+|overview\/(?:windows|linux-macos)|reference\/(?!(?:faq|cli-configuration)$).+)$/.test(page) },
+]
+// These pages have no sidebar entry. Other pages link to them, or a later change gives them a position.
+const pagesWithoutEntry = (page) => page === 'index' || /^blog\/(?!index$)/.test(page)
+  || ['architecture/dsh', 'architecture/opencode', 'reference/dsh-notices', 'reference/dsh-native-components',
+    'reference/opencode-notices'].includes(page)
+
 assert.equal((await read('CNAME')).trim(), 'finshield.finogeeks.club')
 assert.equal(await read('googlea9662cdfe1496029.html'), 'google-site-verification: googlea9662cdfe1496029.html')
 assert.ok(!(await read('sitemap.xml')).includes('googlea9662cdfe1496029.html'))
 for (const locale of locales) {
   const home = await read(locale + '/index.html')
-  assert.equal(sidebarStructure(home)[0].text, locale === 'zh-CN' ? '白皮书' : 'Whitepaper',
-    'The formal whitepaper must be the first sidebar group')
   const topNavigation = /<nav\b(?=[^>]*\bclass="[^"]*VPNavBarMenu\b)[^>]*>([\s\S]*?)<\/nav>/.exec(home)?.[1] ?? ''
   const topLabels = [...topNavigation.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)]
     .map(([, content]) => content.replace(/<[^>]+>/g, '').trim())
-  const groups = sidebarStructure(home).filter((item) => item.tag === 'h2').map((item) => item.text)
-  assert.equal(groups.length, 7, 'Keep the independent blog alongside the six documentation sections')
-  assert.deepEqual(topLabels.slice(0, 6), groups.slice(1), 'Top navigation follows sidebar order, with the whitepaper in the sidebar')
-  assert.ok(!topLabels.includes(locale === 'zh-CN' ? '白皮书' : 'Whitepaper'), 'Keep the whitepaper out of the top navigation')
-  assert.ok(!topLabels.includes(locale === 'zh-CN' ? '下载' : 'Download'), 'Downloads remain in installation and resources')
-  assert.equal(topLabels.at(-1), locale === 'zh-CN' ? '联系我们' : 'Contact')
-  const questions = sidebarStructure(home).find((item) => item.href === `/${locale}/reference/faq.html`)
+  assert.deepEqual(topLabels, [...sections.map((section) => section.labels[locale]), locale === 'zh-CN' ? '下载' : 'Download'],
+    'The top navigation has the three sections and the download link')
+  const menus = new Map()
+  for (const section of sections) {
+    menus.set(section, sidebarStructure(await read(`${locale}/${section.entry}.html`)))
+    assert.ok(menus.get(section).some((item) => item.tag === 'a'), `The section must have a sidebar: ${section.labels.en}`)
+  }
+  const sectionPages = catalog.pages.map((page) => page.route)
+    .filter((route) => route.startsWith(`${locale}/`) && !route.endsWith('-diagram.html'))
+  for (const route of sectionPages) {
+    const page = route.slice(locale.length + 1, -'.html'.length)
+    const owners = sections.filter((section) => section.owns(page))
+    assert.equal(owners.length, 1, `Each page is in exactly one section: ${route}`)
+    const html = await read(route)
+    assert.deepEqual(sidebarStructure(html), menus.get(owners[0]), `Each page shows the sidebar of its section: ${route}`)
+    const active = /<a\b(?=[^>]*\bclass="[^"]*VPNavBarMenuLink[^"]*\bactive\b)[^>]*>([\s\S]*?)<\/a>/.exec(html)?.[1] ?? ''
+    assert.equal(active.replace(/<[^>]+>/g, '').trim(), owners[0].labels[locale],
+      `The top navigation highlights the section of the page: ${route}`)
+    const href = '/' + route.replace(/index\.html$/, '')
+    assert.equal(menus.get(owners[0]).some((item) => item.href === href), !pagesWithoutEntry(page),
+      `Only the listed pages have no sidebar entry: ${route}`)
+  }
+  const [, guidesMenu, technicalMenu] = sections.map((section) => menus.get(section))
+  const questions = guidesMenu.find((item) => item.href === `/${locale}/reference/faq.html`)
   assert.equal(questions?.text, locale === 'zh-CN' ? '常见问题' : 'Common questions')
   const landing = await read(`${locale}/resources/agent-security-governance.html`)
   const primaryAction = /<a\b(?=[^>]*\bclass="whitepaper-primary")[^>]*>/.exec(landing)?.[0]
   assert.ok(primaryAction?.includes(`href="/${locale}/resources/agent-security-governance-full.html"`),
     'The primary whitepaper action must open the readable HTML full text')
-  for (const route of ['resources/agent-security-governance', 'reference/whitepaper',
-    'resources/agent-security-governance-full', 'reference/index', 'enterprise/index',
-    'development/index', 'architecture/index', 'overview/windows', 'getting-started/install', 'reference/faq',
-    'reference/collection', 'blog/index', ...blogArticles.map((slug) => `blog/${slug}`)]) {
-    assert.deepEqual(sidebarStructure(await read(`${locale}/${route}.html`)), sidebarStructure(home),
-      `Sidebar navigation must keep its structure: ${locale}/${route}.html`)
-  }
-  const sidebar = home.split('<aside')[1].split('</aside>')[0]
   const content = home.split('<main')[1].split('</main>')[0]
   assert.ok(content.includes(`href="/${locale}/blog/"`), 'The home page must link to the blog index')
   for (const slug of ['appcontainer-child-processes']) {
     assert.ok(content.includes(`href="/${locale}/blog/${slug}.html"`), 'Featured articles must open real blog routes')
   }
-  assert.ok(sidebar.includes(`href="/${locale}/blog/"`), 'The blog has an independent sidebar entry')
+  assert.ok(technicalMenu.some((item) => item.href === `/${locale}/blog/`), 'The blog has one sidebar entry in the technical reference')
   const blogIndex = await read(`${locale}/blog/index.html`)
   const collectionRoute = `${locale}/reference/collection.html`
   const collection = await read(collectionRoute)
@@ -73,7 +94,8 @@ for (const locale of locales) {
   const collectionMarkdown = await read(`${locale}/reference/collection.md`)
   assert.deepEqual([...collectionMarkdown.matchAll(/^\| (\d+) —/gm)].map((match) => Number(match[1])),
     Array.from({ length: 50 }, (_, index) => index + 1), 'Keep the complete ordered 50-task inventory')
-  for (const page of [content, blogIndex.split('<main')[1].split('</main>')[0], sidebar]) {
+  for (const page of [content, blogIndex.split('<main')[1].split('</main>')[0],
+    technicalMenu.map((item) => item.href).join('\n')]) {
     assert.ok(page.includes('reference/collection.html'), 'Discover the canonical collection from home, blog and sidebar')
   }
   for (const marker of ['public-sources', 'evidence-limits', 'indeterminate', 'unresolved', '智安演示']) {
@@ -94,7 +116,6 @@ for (const locale of locales) {
     const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
     const main = article.split('<main')[1].split('</main>')[0]
     assert.ok(blogIndex.includes(`href="/${route}"`), 'The blog index must link to every boundary article')
-    assert.ok(sidebar.includes(`href="/${route}"`), 'Boundary articles must be discoverable from the sidebar')
     assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`),
       'Boundary articles must appear in the machine-readable blog topic')
     assert.ok(article.includes(`hreflang="${otherLocale}" href="https://finshield.finogeeks.club/${otherLocale}/blog/${slug}.html"`),
@@ -167,9 +188,9 @@ for (const locale of locales) {
   for (const name of ['AgentScope', 'Hermes', 'DSH', 'OpenCode', 'MXC']) {
     assert.ok(childOutline.includes(name), 'The first outline keeps its Agent examples and MXC comparison plan')
   }
-  assert.ok(sidebar.includes(`href="/${locale}/agents/"`), 'Keep one Agent integration entry in user guides')
+  assert.ok(guidesMenu.some((item) => item.href === `/${locale}/agents/`), 'Keep the Agent integration entry in the guides')
   for (const agent of agents) {
-    assert.ok(!sidebar.includes(`/${locale}/agents/${agent}.html`), 'Individual Agents belong in the integration index')
+    assert.ok(guidesMenu.some((item) => item.href === `/${locale}/agents/${agent}.html`), 'Each Agent guide has a sidebar entry in the guides')
     assert.ok(await exists(`${locale}/agents/${agent}.html`), 'Keep individual guides available')
   }
   for (const topic of ['core', 'windows', 'desktop', 'plugin-startup', 'plugin-updater',
