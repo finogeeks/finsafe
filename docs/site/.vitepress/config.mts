@@ -14,17 +14,12 @@ function sections(language: 'en' | 'zh-CN') {
   const group = (en: string, cn: string, items: object[], collapsed = false) => ({ text: zh ? cn : en, collapsed, items })
   return [
     { ...item('Why FinShield', '为什么用FinShield', 'overview/'),
-      pages: ['index', 'overview/index', 'overview/selection-guide', 'getting-started/demos'],
+      pages: ['index', 'overview/index', 'overview/selection-guide'],
       folders: ['enterprise/', 'resources/'],
-      activeMatch: `^${prefix}(?:$|overview/(?:$|selection-guide$)|getting-started/demos$|enterprise/|resources/)`,
+      activeMatch: `^${prefix}(?:$|overview/(?:$|selection-guide$)|enterprise/|resources/)`,
       items: [
-        group('The product', '产品', [
+        group('The product', '了解产品', [
           item('Product overview', '产品概览', 'overview/'),
-        ]),
-        group('Use cases', '使用场景', [
-          item('See the results', '先看效果', 'getting-started/demos'),
-        ]),
-        group('Select', '选型', [
           item('Compare with built-in sandboxes, Docker and model gateways', '和内置沙箱、Docker、模型网关怎么选', 'overview/selection-guide'),
         ]),
         group('Enterprise', '企业方案', [
@@ -39,12 +34,13 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
       ] },
     { ...item('Guides', '使用指南', 'getting-started/install'),
-      pages: ['getting-started/install', 'reference/faq', 'reference/cli-configuration'],
+      pages: ['getting-started/install', 'getting-started/demos', 'reference/faq', 'reference/cli-configuration'],
       folders: ['agents/', 'protection/', 'development/'],
-      activeMatch: `^${prefix}(?:getting-started/install$|agents/|protection/|development/|reference/(?:faq|cli-configuration)$)`,
+      activeMatch: `^${prefix}(?:getting-started/(?:install|demos)$|agents/|protection/|development/|reference/(?:faq|cli-configuration)$)`,
       items: [
         group('Get started', '开始使用', [
           item('Install & verify', '安装与验证', 'getting-started/install'),
+          item('See the results', '先看效果', 'getting-started/demos'),
           item('Troubleshoot first use', '首次使用排错', 'getting-started/install#troubleshoot'),
         ]),
         group('Your Agent', '接入你的Agent', [

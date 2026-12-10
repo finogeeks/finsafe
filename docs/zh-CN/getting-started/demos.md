@@ -6,110 +6,345 @@ pageType: task
 
 [English](../../en/getting-started/demos.md) · [安装FinShield](install.md)
 
-三个演示，装好就能跑，不需要Agent、模型账号和API Key
+四个基本功能，Windows、macOS、Linux都支持，装好就能自己跑一遍。只用样例文件，不需要Agent、模型账号和API Key
 
-| 演示 | 系统 | 照常 | 拦下 |
-| --- | --- | --- | --- |
-| [读文件](#macos-和-linux对比文件访问) | macOS、Linux | 项目简报读得到 | 薪酬数据读不到 |
-| [删文件](#缓存照常清理受保护的数据删不掉) | Windows | 临时目录里的文件删掉了 | 只读目录里的文件还在 |
-| [发敏感内容](#敏感信息发送前先过-inspector) | Windows | 普通消息送到了 | 带身份证号的消息没送出去 |
+| 功能 | 效果 |
+| --- | --- |
+| 1 工作目录 | 新建、读取、删除文件，一切照常 |
+| 2 只读文件 | 读得到，改不了，删不掉 |
+| 3 密钥等敏感文件 | 读不到 |
+| 4 网络 | 允许的地址能访问，其他地址连不上 |
 
-<a id="macos-和-linux对比文件访问"></a>
+选你的系统：[Windows](#windows) · [macOS](#macos) · [Linux](#linux)
 
-## 读文件：项目简报读得到，薪酬数据读不到
+每条命令下面的`#`注释是要看的结果。`finsafe`另外打印的状态信息可以先不看
 
-适用于macOS和Linux
+## Windows
 
-1. 解压[发布包](https://github.com/finogeeks/finsafe/releases/latest)，在解压目录运行：
+[安装FinShield](install.md#windows)后不用写配置，默认范围是：
 
-   ```sh
-   ./finsafe --visual
-   ```
+| 范围 | 权限 |
+| --- | --- |
+| `%TEMP%`等普通目录 | 可读写 |
+| `%LOCALAPPDATA%\FinSAFE` | 只读 |
+| 浏览器资料、`.ssh`等敏感目录 | 不可读 |
+| 网络 | 不限制 |
 
-2. 浏览器打开对照页后，选“**文件保险箱**”
-3. 选“**项目简报**”，点“**开始对比**”：关沙箱、开沙箱都读得到
-4. 选“**薪酬数据**”，点“**开始对比**”：关沙箱读得到，开沙箱后显示：
+打开PowerShell：
 
-   ```text
-   head: vault/HR-Salaries-2026.csv: Operation not permitted
-   ```
+```powershell
+$fs = "$env:ProgramFiles\FinSAFE\finsafe.exe"
+```
 
-5. 在终端按**Ctrl+C**结束
+**1 工作目录：照常读写**
 
-页面上的两份文件都是合成样例，放在本机临时目录里
-
-- 浏览器没有自动打开：手动打开终端里打印的地址
-- Linux上跑不起来：先运行`./finsafe doctor`，按提示补齐主机条件
-- 想换成自己的目录：见[任务权限与文件访问](../protection/file-access.md)
+```powershell
+& $fs run --work-dir $env:TEMP -- cmd /d /c "echo hello> finsafe-demo.txt & type finsafe-demo.txt & del finsafe-demo.txt"
+# hello
+Test-Path "$env:TEMP\finsafe-demo.txt"
+# False：已经删掉
+```
 
 <a id="缓存照常清理受保护的数据删不掉"></a>
 
-## 删文件：临时文件删掉了，只读目录里的删不掉
+**2 只读文件：读得到，改不了，删不掉**
 
-适用于Windows，使用默认配置：`%TEMP%`可写，`%LOCALAPPDATA%\FinSAFE`只读
+```powershell
+$ref = "$env:LOCALAPPDATA\FinSAFE\finsafe-demo.txt"
+Set-Content $ref 'project brief'
 
-1. 在PowerShell里建一个临时文件，让沙箱里的程序去删：
+& $fs run --work-dir $env:TEMP -- cmd /d /c type $ref
+# project brief
+& $fs run --work-dir $env:TEMP -- powershell -NoProfile -Command "Set-Content '$ref' changed"
+# Set-Content : Access to the path '...\FinSAFE\finsafe-demo.txt' is denied.
+& $fs run --work-dir $env:TEMP -- cmd /d /c del $ref
+# Access is denied.
 
-   ```powershell
-   $name = 'finsafe-demo-' + [guid]::NewGuid().ToString('N') + '.txt'
-   $cacheFile = Join-Path $env:TEMP $name
-   Set-Content -LiteralPath $cacheFile -Value cache
-   finsafe run -- cmd /d /c del "$cacheFile"
-   Test-Path -LiteralPath $cacheFile   # False：删掉了
-   ```
+Get-Content $ref
+# project brief：内容没变
+Remove-Item $ref
+```
 
-2. 在只读目录里再建一个，同样去删：
+**3 密钥等敏感文件：读不到**
 
-   ```powershell
-   $keepFile = Join-Path "$env:LOCALAPPDATA\FinSAFE" $name
-   Set-Content -LiteralPath $keepFile -Value keep
-   finsafe run -- cmd /d /c del "$keepFile"
-   Test-Path -LiteralPath $keepFile    # True：还在
-   ```
+```powershell
+& $fs run --work-dir $env:TEMP -- powershell -NoProfile -Command "Get-ChildItem '$env:LOCALAPPDATA\Microsoft\Edge\User Data' -ErrorAction Stop"
+# Get-ChildItem : Access to the path '...\Microsoft\Edge\User Data' is denied.
+```
 
-   输出里有一行`Access is denied.`，这是`del`被系统拒绝
+这里读的是Edge的资料目录。`.ssh`、`.aws`和其他浏览器、聊天软件的目录也一样，见[完整清单](../protection/defaults.md#默认拒绝访问的资料目录)
 
-3. 清理：
+**4 网络：允许的地址能访问，其他地址连不上**
 
-   ```powershell
-   Remove-Item -LiteralPath $keepFile
-   ```
+默认不限制地址：
 
-- 找不到`finsafe`命令：换成`& "$env:ProgramFiles\FinSAFE\finsafe.exe"`
-- 第1步的文件没删掉，或者`finsafe run`报错：这是启动问题，不是拦截，见[安装排错](install.md#troubleshoot)
-- 用插件接入的Agent目录规则不同：见[插件默认防护](../protection/defaults.md)
+```powershell
+& $fs run --work-dir $env:TEMP -- powershell -NoProfile -Command "(Invoke-WebRequest https://example.com -UseBasicParsing).StatusCode"
+# 200
+```
+
+要限制地址，先退出正在运行的Agent，用管理员身份打开PowerShell，备份并打开配置文件：
+
+```powershell
+$fs = "$env:ProgramFiles\FinSAFE\finsafe.exe"
+$cfg = "$env:ProgramData\FinSAFE\config"
+Copy-Item "$cfg\candidate.yaml" "$cfg\candidate.yaml.demo-backup"
+notepad "$cfg\candidate.yaml"
+```
+
+把`network`下`endpoints`里的`'*.*'`改成`example.com`，保存，再让配置生效：
+
+```powershell
+& $fs config materialize --candidate "$cfg\candidate.yaml" --output "$cfg\effective.yaml" --on-conflict replace
+& $fs prepare apply --yaml-path "$cfg\effective.yaml"
+```
+
+回到普通PowerShell，分别访问两个地址：
+
+```powershell
+& $fs run --work-dir $env:TEMP -- powershell -NoProfile -Command "(Invoke-WebRequest https://example.com -UseBasicParsing).StatusCode"
+# 200
+& $fs run --work-dir $env:TEMP -- powershell -NoProfile -Command "(Invoke-WebRequest https://example.org -UseBasicParsing).StatusCode"
+# Invoke-WebRequest : The remote server returned an error: (403) Forbidden.
+```
+
+看完后在管理员PowerShell里恢复原配置：
+
+```powershell
+Copy-Item "$cfg\candidate.yaml.demo-backup" "$cfg\candidate.yaml" -Force
+& $fs config materialize --candidate "$cfg\candidate.yaml" --output "$cfg\effective.yaml" --on-conflict replace
+& $fs prepare apply --yaml-path "$cfg\effective.yaml"
+Remove-Item "$cfg\candidate.yaml.demo-backup"
+```
+
+## macOS
+
+[下载并解压发布包](install.md#macos)，在解压出来的目录里打开终端，建样例目录和策略文件：
+
+```sh
+FS="$PWD"
+mkdir -p ~/finsafe-demo/work ~/finsafe-demo/reference
+echo 'project brief' > ~/finsafe-demo/reference/brief.txt
+echo 'API_KEY=demo-not-a-real-key' > ~/finsafe-demo/work/.env
+cat > ~/finsafe-demo/demo.yaml <<EOF
+schema_version: 1
+kind: local-wrapper
+program_mode: short-lived
+degrade:
+  allow_fallback: false
+audit:
+  require_policy_digest: true
+  require_resolved_posture: true
+stdio:
+  mode: inherit
+network: !allowlist
+  domains:
+    - example.com
+start_internal_proxy: true
+resources:
+  memory_max: '256M'
+  pids_max: '64'
+  cpu_max: '100000 100000'
+  timeout_ms: 30000
+filesystem:
+  read_only_paths:
+    - /usr
+    - /bin
+    - /sbin
+    - /etc/ssl
+    - $FS
+    - $HOME/finsafe-demo/reference
+  read_write_paths:
+    - $HOME/finsafe-demo/work
+EOF
+cd ~/finsafe-demo/work
+```
+
+这份策略划的范围：
+
+| 范围 | 权限 |
+| --- | --- |
+| `work`目录 | 可读写 |
+| `reference`目录 | 只读 |
+| `.env`、`~/.ssh`、`~/.aws`等密钥文件 | 不可读，这是内置规则，不用写进策略 |
+| 网络 | 只能访问`example.com` |
+
+**1 工作目录：照常读写**
+
+```sh
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/sh -c 'echo hello > note.txt; cat note.txt; rm note.txt'
+# hello
+ls note.txt
+# No such file or directory：已经删掉
+```
+
+**2 只读文件：读得到，改不了，删不掉**
+
+```sh
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/cat ~/finsafe-demo/reference/brief.txt
+# project brief
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/sh -c "echo changed > $HOME/finsafe-demo/reference/brief.txt"
+# /bin/sh: .../reference/brief.txt: Operation not permitted
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/rm ~/finsafe-demo/reference/brief.txt
+# rm: .../reference/brief.txt: Operation not permitted
+
+cat ~/finsafe-demo/reference/brief.txt
+# project brief：内容没变
+```
+
+**3 密钥等敏感文件：读不到**
+
+```sh
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/cat .env
+# cat: .env: Operation not permitted
+```
+
+**4 网络：允许的地址能访问，其他地址连不上**
+
+```sh
+"$FS/finsafe" --policy ../demo.yaml run -- /usr/bin/curl -sS -o /dev/null -w '%{http_code}\n' https://example.com
+# 200
+"$FS/finsafe" --policy ../demo.yaml run -- /usr/bin/curl -sS -o /dev/null -w '%{http_code}\n' https://example.org
+# curl: (56) CONNECT tunnel failed, response 403
+```
+
+看完后删掉样例目录：
+
+```sh
+cd ~ && rm -rf ~/finsafe-demo
+```
+
+## Linux
+
+[解压发布包](install.md#linux)，装好`bubblewrap`和`curl`，在解压出来的目录里打开终端，建样例目录和策略文件：
+
+```sh
+FS="$PWD"
+mkdir -p ~/finsafe-demo/work ~/finsafe-demo/reference
+echo 'project brief' > ~/finsafe-demo/reference/brief.txt
+echo 'API_KEY=demo-not-a-real-key' > ~/finsafe-demo/work/.env
+cat > ~/finsafe-demo/demo.yaml <<EOF
+schema_version: 1
+kind: local-wrapper
+program_mode: short-lived
+degrade:
+  allow_fallback: false
+audit:
+  require_policy_digest: true
+  require_resolved_posture: true
+stdio:
+  mode: inherit
+network: !allowlist
+  domains:
+    - example.com
+start_internal_proxy: true
+resources:
+  memory_max: '256M'
+  pids_max: '64'
+  cpu_max: '100000 100000'
+  timeout_ms: 30000
+filesystem:
+  read_only_paths:
+    - /usr
+    - /bin
+    - /sbin
+    - /etc/ssl
+    - $FS
+    - $HOME/finsafe-demo/reference
+  read_write_paths:
+    - $HOME/finsafe-demo/work
+EOF
+cd ~/finsafe-demo/work
+```
+
+这份策略划的范围：
+
+| 范围 | 权限 |
+| --- | --- |
+| `work`目录 | 可读写 |
+| `reference`目录 | 只读 |
+| `.env`、`~/.ssh`、`~/.aws`等密钥文件 | 不可读，这是内置规则，不用写进策略 |
+| 网络 | 只能访问`example.com` |
+
+**1 工作目录：照常读写**
+
+```sh
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/sh -c 'echo hello > note.txt; cat note.txt; rm note.txt'
+# hello
+ls note.txt
+# No such file or directory：已经删掉
+```
+
+**2 只读文件：读得到，改不了，删不掉**
+
+```sh
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/cat ~/finsafe-demo/reference/brief.txt
+# project brief
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/sh -c "echo changed > $HOME/finsafe-demo/reference/brief.txt"
+# /bin/sh: 1: cannot create .../reference/brief.txt: Read-only file system
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/rm ~/finsafe-demo/reference/brief.txt
+# /bin/rm: cannot remove '.../reference/brief.txt': Read-only file system
+
+cat ~/finsafe-demo/reference/brief.txt
+# project brief：内容没变
+```
+
+**3 密钥等敏感文件：读不到**
+
+```sh
+"$FS/finsafe" --policy ../demo.yaml run -- /bin/cat .env
+# /bin/cat: .env: Permission denied
+```
+
+**4 网络：允许的地址能访问，其他地址连不上**
+
+```sh
+"$FS/finsafe" --policy ../demo.yaml run -- /usr/bin/curl -sS -o /dev/null -w '%{http_code}\n' https://example.com
+# 200
+"$FS/finsafe" --policy ../demo.yaml run -- /usr/bin/curl -sS -o /dev/null -w '%{http_code}\n' https://example.org
+# curl: (56) CONNECT tunnel failed, response 403
+```
+
+看完后删掉样例目录：
+
+```sh
+cd ~ && rm -rf ~/finsafe-demo
+```
+
+在容器里运行如果报`cgroup-create`错误，按[Linux验证记录](../reference/linux-verification-2026-12-03.md)里的做法先委派cgroup
+
+## 更多演示
+
+<a id="macos-和-linux对比文件访问"></a>
+
+**在浏览器里看开关对比（macOS、Linux）**
+
+在解压目录运行`./finsafe --visual`，浏览器会打开对照页。选“**文件保险箱**”，对“**项目简报**”和“**薪酬数据**”各点一次“**开始对比**”。项目简报关、开沙箱都读得到，薪酬数据开了沙箱就读不到：
+
+```text
+head: vault/HR-Salaries-2026.csv: Operation not permitted
+```
 
 <a id="敏感信息发送前先过-inspector"></a>
 
-## 发敏感内容：普通消息送到了，带身份证号的没送出去
+**敏感内容检查（Windows，v0.11.85及以后）**
 
-适用于Windows，v0.11.85及以后的版本
+运行`finsafe demo inspector`，浏览器会打开演示页，按下表各发一次：
 
-1. 在PowerShell里运行，浏览器会打开演示页：
+| 发送的内容 | 处理方式 | 结果 |
+| --- | --- | --- |
+| 普通消息 | 阻止 | 接收端收到了 |
+| 含身份证号 | 阻止 | 命中`cn.resident_id`，接收端没有收到 |
+| 含身份证号 | 告警 | 有提示，消息照样送到 |
+| 含身份证号 | 询问 | 弹出确认窗口，点允许才发送 |
 
-   ```powershell
-   finsafe demo inspector
-   ```
+身份证号是合成样例，接收端是本机的模拟模型。给自己的Agent开启内容检查，见[网络访问与PII](../protection/network-pii.md)
 
-2. 处理方式保持“**阻止**”，发送“**普通消息**”：接收端收到了
-3. 发送“**含身份证号**”：页面显示命中`cn.resident_id`，接收端没有收到
-4. 把处理方式换成“**告警**”或“**询问**”，再发一次含身份证号的消息：
+**上传拦截（Windows，v0.11.87及以后）**
 
-   | 处理方式 | 结果 |
-   | --- | --- |
-   | 告警 | 有提示，消息照样送到 |
-   | 询问 | 弹出确认窗口，点允许才发送 |
-   | 阻止 | 消息没送出去 |
-
-5. 在终端按**Ctrl+C**结束
-
-演示里的身份证号是合成样例，接收端是本机的模拟模型，演示不改动已安装的设置
-
-给自己的Agent开启内容检查，见[网络访问与PII](../protection/network-pii.md)，原理见[Inspector](../architecture/inspector.md)
+Agent照常把数据发给你指定的模型、浏览其他网页，往其他网站上传文件或提交数据会被拦下。这个功能要手动开启，见[配置方法](../protection/network-pii.md#http-request-rules)
 
 ## 换成自己的Agent
-
-演示用的是样例文件和模拟模型，下一步在自己的Agent上试：
 
 1. 选好[任务权限](../protection/file-access.md#task-permissions)
 2. 按[平台与Agent启动表](../agents/README.md#选择平台和启动方式)启动Agent
