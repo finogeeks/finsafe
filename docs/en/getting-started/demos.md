@@ -4,7 +4,7 @@
 
 These examples check file operations and model requests. File permissions determine which files a process can read or delete; Inspector applies content policy to sensitive text waiting to be sent. Complete installation and host setup, then choose your platform.
 
-Start with a comparison that needs no Agent login. Keep the allowed result, the denied result and the independently observed effect together. This page extends existing recipes; it reports no new product trial. The [Windows](../reference/windows-verification-2026-12-03.md), [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md) records identify what was actually tested.
+Start with a comparison that needs no Agent login. Keep the allowed result, the denied result and the independently observed effect together. The [Windows](../reference/windows-verification-2026-12-03.md), [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md) records identify what was actually tested.
 
 ## macOS and Linux: compare file access
 

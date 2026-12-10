@@ -35,7 +35,7 @@ After the platform setup below, follow this route before using real project or s
 2. Choose [permissions for your task](../protection/file-access.md#task-permissions), inspect the selected entry's [defaults and separately enabled controls](../protection/defaults.md#enable-separately), and activate through its supported workflow.
 3. Use the [Agent launch table](../agents/README.md#select-a-platform-and-a-launch-route), then perform the [Agent-route self-check](../protection/verify.md#agent-route-check). Record the actual execution Host and request path; a component demo does not complete this step.
 
-If a step fails, use [troubleshooting](#troubleshoot) and retain the original error. Platform/version evidence stays with each recipe; this route adds no new installed-version acceptance.
+If a step fails, use [troubleshooting](#troubleshoot) and retain the original error.
 
 ## Windows
 

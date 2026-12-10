@@ -4,7 +4,7 @@
 
 Define the pilot's tasks, resource boundaries, owners and acceptance evidence before agreeing to a rollout. Use the plan below, the [fillable acceptance worksheet](acceptance.md) and the [authorization and policy governance record](governance.md) to produce a reviewable project scope.
 
-These are planning documents. This update adds no product, Agent, sandbox, performance, UI or native-confirmation test. A pilot plan is not a completed acceptance result.
+These are planning documents. A pilot plan is not a completed acceptance result.
 
 ## Read capability status correctly {#capability-status}
 

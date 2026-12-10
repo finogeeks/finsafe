@@ -37,7 +37,7 @@ flowchart TD
 2. 选择[任务权限](../protection/file-access.md#task-permissions)，核对该入口的[默认值与需单独启用的控制](../protection/defaults.md#enable-separately)，通过受支持流程生效。
 3. 按 [Agent 启动表](../agents/README.md#选择平台和启动方式)接入，再完成 [Agent 路由自检](../protection/verify.md#agent-route-check)。记录实际执行 Host 和请求路径；组件演示不能完成这一步。
 
-步骤失败时，按[排错入口](#troubleshoot)保留原始错误并处理。各配方保留自己的平台／版本证据；这条路径没有新增已安装版本验收。
+步骤失败时，按[排错入口](#troubleshoot)保留原始错误并处理。
 
 ## Windows
 
