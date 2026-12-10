@@ -105,12 +105,8 @@
 .fs-no { background: var(--vp-c-danger-soft); color: var(--vp-c-danger-1); }
 .vp-doc .fs-card > p { margin: 8px 0; color: var(--vp-c-text-2); font-size: .875rem; line-height: 1.7; }
 .vp-doc .fs-card > p:last-child { margin: auto 0 0; padding-top: 8px; font-weight: 600; }
-.fs-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; align-items: start; }
-.fs-limits { padding: 16px 20px; border-left: 3px solid var(--vp-c-warning-1); border-radius: 0 8px 8px 0; background: var(--vp-c-warning-soft); font-size: .9375rem; }
-.vp-doc .fs-limits p:first-child { margin-top: 0; }
-.vp-doc .fs-limits p:last-child { margin-bottom: 0; }
 @media (max-width: 959px) {
-  .fs-hero, .fs-split, .fs-cards-three { grid-template-columns: minmax(0, 1fr); }
+  .fs-hero, .fs-cards-three { grid-template-columns: minmax(0, 1fr); }
   .fs-hero { gap: 24px; }
 }
 @media (max-width: 639px) {
