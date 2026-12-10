@@ -17,9 +17,15 @@ in the private upstream repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
   technical details where they help the reader decide, act, or verify a result.
 - Use tables for comparisons and Mermaid for useful flows or relationships.
   Follow the existing site components when presentation needs more than Markdown.
-- Keep mechanisms, delivered features, effective defaults, and observed results
-  distinct. State the platform, product entry, version, and evidence limits
-  that affect a claim.
+- State current behavior directly. Name the platform and version a page applies
+  to once, under its title. Do not claim more than the records show.
+- Keep test records out of guides. Test dates, host builds, hashes, and failed
+  runs belong in the record pages under `reference/`. A guide has one short
+  Limits box that links to them.
+- A new or rewritten page declares a page type and stays within the word and
+  hedge-phrase limits of that type. `npm run check` enforces them. A person
+  must pass a reader test before the page is done. See
+  [finsafe-write-docs](skills/finsafe-write-docs/SKILL.md).
 
 ## Repository map and task guides
 
