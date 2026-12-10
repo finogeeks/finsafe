@@ -66,7 +66,9 @@ for (const locale of locales) {
     const owners = sections.filter((section) => section.owns(page))
     assert.equal(owners.length, 1, `Each page is in exactly one section: ${route}`)
     const html = await read(route)
-    assert.deepEqual(sidebarStructure(html), menus.get(owners[0]), `Each page shows the sidebar of its section: ${route}`)
+    // The language home page is a landing page: it has the top navigation and no sidebar.
+    assert.deepEqual(sidebarStructure(html), page === 'index' ? [] : menus.get(owners[0]),
+      `Each page shows the sidebar of its section: ${route}`)
     const active = /<a\b(?=[^>]*\bclass="[^"]*VPNavBarMenuLink[^"]*\bactive\b)[^>]*>([\s\S]*?)<\/a>/.exec(html)?.[1] ?? ''
     assert.equal(active.replace(/<[^>]+>/g, '').trim(), owners[0].labels[locale],
       `The top navigation highlights the section of the page: ${route}`)
