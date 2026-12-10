@@ -6,7 +6,7 @@ FinShield limits which files a protected process can read or change, and which s
 
 ## Connect the task to its effective controls
 
-Start with the [task-based selection guide](../overview/README.md#choose-controls), then trace the [execution boundary and data flow](../architecture/README.md#execution-boundaries). For each required control, use the capability guide below to identify its setting and prerequisites, check the selected entry's [defaults](defaults.md), and follow [configuration activation](configuration.md). A configurable field, a bundled default and an observed result answer different questions.
+Start with the [task-based selection guide](../overview/selection-guide.md), then trace the [execution boundary and data flow](../architecture/README.md#execution-boundaries). For each required control, use the capability guide below to identify its setting and prerequisites, check the selected entry's [defaults](defaults.md), and follow [configuration activation](configuration.md). A configurable field, a bundled default and an observed result answer different questions.
 
 Use the dated platform table on this page to locate evidence, including unverified combinations. Windows plugin host networking does not establish inspection; macOS local detector results do not establish model-request coverage; Linux Docker results do not establish native-server or complete-Agent acceptance. The [evidence index](../reference/verification.md) owns those limits. No new product trial is claimed by this connected guide.
 
