@@ -1,29 +1,113 @@
+---
+pageType: task
+---
+
 # Troubleshoot first use
 
 [中文](../../zh-CN/getting-started/troubleshoot.md)
 
 <a id="troubleshoot"></a>
 
-Start at the first failing stage. The checks below connect existing entry-specific procedures; they are not newly tested repairs. Keep the last working configuration, original error, versions and actual process/request result. Change one relevant setting through its supported entry, then repeat the allowed control and affected restriction.
+Find what you see in the list and follow the steps. If the steps do not help, go to [Get help](#get-help)
 
-| Symptom | Check and next action | What to verify before continuing |
-| --- | --- | --- |
-| Command missing, wrong version or startup fails | Confirm the selected executable, architecture and complete package. Check Windows preparation; on macOS/Linux run the documented `probe` / `doctor` and preserve their output. Use [platform setup](install.md#windows) and the corresponding macOS/Linux section | The intended test program actually starts. A helper, YAML or cgroup failure before execution is not a denied operation |
-| Authorization repeats, or saved settings seem inactive | Distinguish [FinShield authorization, Agent tool confirmation and content approval](../protection/configuration.md#which-approval-am-i-giving). Check the selected configuration/identity and [activation or failed-apply recovery](../protection/configuration.md#if-application-fails) | A new protected Host/server uses the intended effective settings; a new chat or reopened TUI may reuse an old process |
-| Agent login or model call fails | Check the ordinary Agent's documented login/model route, then compare its protected route. Check only the required account-state paths; see [integration recovery](../agents/README.md#check-a-task-and-recover-from-a-failure) | Ordinary and protected failures are recorded separately. Login failure before a tool attempt leaves Agent coverage unverified; do not copy credentials into fixtures or grant the whole home directory |
-| Certificate or proxy error, including `UnknownIssuer` | Identify the actual inspection path and the selected entry's [TLS prerequisites](../protection/network-pii.md#request-checks). Check its certificate setup and client trust; preserve errors if no supported repair is documented | A normal synthetic request succeeds through the intended path with certificate verification enabled. The recorded macOS shortcut failure is not a PII block |
-| Shell, Git, dependency or MCP tool fails | Identify the actual tool executable, runtime, libraries, work/cache paths and [external-service boundary](../agents/README.md#locate-the-tools-that-actually-execute). Adjust only required paths through supported settings; keep denied sensitive fixtures | The tool performs an allowed operation and the relevant denied control still holds. Discovery, `--version` or a connection to an external daemon is insufficient |
-| Website unavailable, or original PII still arrives | Check [destination → TLS → detection → action → redaction](../protection/network-pii.md#request-checks); inspect actual receiver logs and an ordinary control before and after the trial | Distinguish host mode, policy rejection, DNS/outage, detector error and permitted original forwarding. Preserve an unexpected receipt as a failed result |
-| Update appears inactive or breaks startup | Check plugin and native-runtime versions separately. Use that entry's documented update and full exit/reopen flow; see [update/removal](../protection/lifecycle.md#update-and-uninstall). Do not mix helpers/configuration from another release | The selected new process reports its actual version; repeat first-use and task-specific checks. This guide supplies no universal downgrade procedure |
-| Exit leaves a process, file or authorization behind | Follow [stopping and cleanup](../protection/lifecycle.md), identify the actual task children and check them independently; distinguish stopping, disabling, revoking and uninstalling | Do not delete in-use programs or assume parent exit stops every child. macOS/Linux host-network records retain surviving children; files and third-party credentials require separate handling |
-| Error occurs but no denial record appears | Save original output and independently check the file/receiver. Use [records and omissions](../protection/records.md#interpret-the-record-and-its-omissions) for the selected entry | Empty records or `No classified sandbox denials found in the attestation` do not reverse an observed OS denial |
+1. [Command not found, wrong version, or no start](#command)
+2. [Repeated authorization prompt, or a saved setting has no effect](#authorization)
+3. [Agent login or model call fails](#login)
+4. [Certificate or proxy error, including `UnknownIssuer`](#certificate)
+5. [A tool in the Agent fails (shell, Git, dependencies, MCP)](#tool)
+6. [Website not reachable, or sensitive text was sent](#website)
+7. [No change or no start after an update](#update)
+8. [Processes, files or authorization remain after exit](#exit)
+9. [Error, but no denial record](#no-record)
 
-If an allowed control still fails or a forbidden effect succeeds, stop that workflow and use [Get help](#get-help). Include the stage reached and what remains unverified; do not broaden global permissions to make a test pass.
+Three rules:
+
+- Keep the original error, the version numbers and the last configuration that worked
+- Change one thing at a time, then try again
+- If a permitted operation still fails, or a blocked operation succeeds, stop and [get help](#get-help). Do not widen permissions to make it pass
+
+## Command not found, wrong version, or no start {#command}
+
+- Check that the package is for your system and CPU architecture, with all its files
+- Windows: check that preparation is complete ([Windows installation](install.md#windows))
+- macOS, Linux: run `./finsafe probe` and `./finsafe doctor` and keep the output ([macOS](install.md#macos), [Linux](install.md#linux))
+- A helper, YAML or cgroup error before the program starts is a failed start, not a blocked operation
+
+Fixed when your program starts
+
+## Repeated authorization prompt, or a saved setting has no effect {#authorization}
+
+- Find which prompt you see. [FinShield authorization, an Agent tool confirmation and content approval](../protection/configuration.md#which-approval-am-i-giving) are three different things
+- Check that you changed the configuration and identity in use. Then follow [If application fails](../protection/configuration.md#if-application-fails)
+- A new chat or a reopened TUI can still use the old process
+
+Fixed when a new protected Host or server uses your settings
+
+## Agent login or model call fails {#login}
+
+- First log in and call the model through the ordinary entry, as the Agent's documentation shows
+- Then try the protected entry. Record the two results separately. See [Check a task and recover from a failure](../agents/README.md#check-a-task-and-recover-from-a-failure)
+- Check only the account-state paths that login needs. Do not copy credentials into a test file or open the full home directory
+- If it still fails, keep the original error and the versions, and go to [Get help](#get-help)
+
+## Certificate or proxy error, including `UnknownIssuer` {#certificate}
+
+- Find the inspection path that the request uses. Compare it with the [TLS prerequisites](../protection/network-pii.md#request-checks) of that entry
+- Check the certificate settings and that the client trusts the certificate. Do not turn off certificate verification
+- If the documentation gives no repair, keep the original error and go to [Get help](#get-help)
+- The macOS shortcut entry has a recorded TLS failure. That failure is not a block of sensitive text
+
+Fixed when certificate verification is on and an ordinary test request passes on that path
+
+## A tool in the Agent fails (shell, Git, dependencies, MCP) {#tool}
+
+- Find the tool program that runs, and its runtime, libraries, work folder and cache folder. See [Locate the tools that actually execute](../agents/README.md#locate-the-tools-that-actually-execute)
+- Open only the necessary paths, through a supported setting. Keep the sensitive samples denied
+- It is not fixed if you can only find the tool, run `--version`, or connect to an external daemon
+
+Fixed when the permitted operation works and the blocked operation is still blocked
+
+## Website not reachable, or sensitive text was sent {#website}
+
+- Check in this sequence: [destination, TLS, detection, action, redaction](../protection/network-pii.md#request-checks)
+- Read the receiver log. Send an ordinary request before and after the test for comparison
+- Find which case it is: host mode, policy denial, DNS or no network, a detector error, or a policy that permits the original text
+- If original text arrived when it must not, that is a failure. Keep the result
+
+## No change or no start after an update {#update}
+
+- Check the plugin version and the native program version separately
+- Follow the update steps of that entry. Exit fully, then open it again. See [Update and uninstall](../protection/lifecycle.md#update-and-uninstall)
+- Do not mix a helper or a configuration from a different version. There is no general downgrade procedure
+
+Fixed when the new process reports your selected version and you repeated the first-use and task checks
+
+## Processes, files or authorization remain after exit {#exit}
+
+- Stop, disable, revoke and uninstall are four different operations. See [Sessions and cleanup](../protection/lifecycle.md)
+- A child process can continue after the parent exits, also with host networking on macOS and Linux. Check this task's child processes separately
+- Do not delete a program that is still in use
+- Handle files and third-party credentials separately
+
+## Error, but no denial record {#no-record}
+
+- Save the original output
+- Check the actual result in the file or at the receiver separately
+- See [Interpret the record and its omissions](../protection/records.md#interpret-the-record-and-its-omissions) for what this entry does not record
+
+If the record is empty, or shows `No classified sandbox denials found in the attestation`, the operating-system denial that you saw is still valid
 
 ## Get help {#get-help}
 
-Use [Records and diagnostics](../protection/records.md) to find the evidence interface delivered for your platform and collect a small sanitized excerpt. Missing or empty records do not prove that no operation occurred.
+Find the record for your platform in [Records and diagnostics](../protection/records.md) and take a short redacted excerpt. With no record or an empty record, keep the original error
 
-When opening a [GitHub Issue](https://github.com/finogeeks/finsafe/issues/new/choose), include the product version, OS and CPU architecture, test-program version (Agent name/version for integration issues), execution entry, reproduction steps, expected and actual results, and redacted errors or logs.
+Report in [GitHub Issues](https://github.com/finogeeks/finsafe/issues/new/choose). Include:
 
-Do not submit customer information, keys, session tokens, or complete sensitive conversations. Report sensitive security issues privately through your existing Finogeeks support channel.
+- Product version
+- Operating system and CPU architecture
+- Agent name and version (or the version of the tested program)
+- The entry that you started it from
+- Steps, expected result and actual result
+- Redacted error text or log
+
+Do not send real customer data, keys, session tokens or a full sensitive conversation. For a sensitive security problem, use your existing Finogeeks support channel
