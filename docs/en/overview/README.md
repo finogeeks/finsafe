@@ -77,7 +77,7 @@ See the [counting method and project relationship](https://safety.finaios.ai/met
 
 - [Install FinShield](../getting-started/install.md).
 - [Try the protection](../getting-started/demos.md).
-- [Choose between FinShield, a built-in sandbox, a container and a gateway](selection-guide.md).
+- [FinShield, a built-in sandbox, Docker or a model gateway: which do you need?](selection-guide.md)
 - [Integrate your own command or application](../development/integration-guide.md).
 - [Understand the security mechanisms](../architecture/README.md).
 
