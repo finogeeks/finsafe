@@ -113,10 +113,50 @@ After an update, close and reopen Kilo to load the new plugin; disabling and ena
 
 ## macOS
 
-1. Download the Apple Silicon archive and `SHA256SUMS` from the same release. Compare the archive’s SHA-256 with its entry in `SHA256SUMS`. If they match, extract it with a Zstandard-capable tool. Keep the files together.
-2. Open a terminal in the directory containing `finsafe`. Run `./finsafe --version` and compare it with the CLI build listed in `release.json`. Run `./finsafe probe` to check sandbox support, then `./finsafe doctor` to check the host setup.
-3. Run `./finsafe --visual` and follow the [file-access comparison](demos.md#macos-and-linux-compare-file-access). Read the project brief and the salary sample with the sandbox off, then repeat with it on. Only the project brief should remain readable.
-4. To start an installed Hermes CLI, run `./finsafe hermes` from the extracted directory, or `finsafe hermes` if you added that directory to `PATH`. For other Agents, see the [compatibility matrix](../agents/compatibility.md).
+1. Open Terminal in an empty folder. With `zstd` on your `PATH`, download and verify the Apple Silicon archive.
+
+   ```sh
+   curl -fsSL --max-time 60 -o SHA256SUMS \
+     https://github.com/finogeeks/finsafe/releases/latest/download/SHA256SUMS
+   tr -d '\r' < SHA256SUMS |
+     awk '$2 ~ /macos-arm64[.]tar[.]zst$/ {print}' > SHA256SUMS.macos
+   archive=$(awk '{print $2}' SHA256SUMS.macos)
+   curl -fL --max-time 60 -o "$archive" \
+     "https://github.com/finogeeks/finsafe/releases/latest/download/$archive"
+   shasum -a 256 -c SHA256SUMS.macos
+   ```
+
+   Extract the archive after its checksum shows `OK`.
+
+   ```text
+   finshield-0.11.87-macos-arm64.tar.zst: OK
+   ```
+
+   ```sh
+   tar -xf "$archive"
+   cd finsafe-*/
+   ```
+
+2. Match the CLI version to `release.json`. In these excerpts, look for the Apple Silicon host and zero errors.
+
+   ```console
+   $ ./finsafe --version
+   finsafe 0.11.48
+   $ ./finsafe probe
+   host: macos aarch64
+   $ ./finsafe doctor
+   host: macos aarch64
+   summary: 0 error, 0 warn, 2 info
+   ```
+
+3. Run `./finsafe --visual` and follow the [file-access comparison](demos.md#macos-and-linux-compare-file-access). With the sandbox off, both files were readable. With it on, the project brief remained readable and the salary file returned this error.
+
+   ```text
+   head: vault/HR-Salaries-2026.csv: Operation not permitted
+   ```
+
+   Press **Ctrl+C** in Terminal to stop the demo.
+4. If Hermes CLI is installed, run `./finsafe hermes` to open its interactive prompt. For other Agents, see the [compatibility matrix](../agents/compatibility.md).
 
 ## Linux
 

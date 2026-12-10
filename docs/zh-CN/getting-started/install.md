@@ -115,10 +115,50 @@ kilo.cmd plugin @finogeeks2026/finshield-kilo@0.11.1-debug.6 --global --force
 
 ## macOS
 
-1. 下载 Apple 芯片版压缩包和同一发行版的 `SHA256SUMS`。计算压缩包的 SHA-256，与清单中该文件的值核对。一致后用支持 Zstandard 的工具解压，保留完整目录。
-2. 在 `finsafe` 所在目录打开终端，用 `./finsafe --version` 核对 `release.json` 中的命令行版本。运行 `./finsafe probe` 检查沙箱支持情况，再用 `./finsafe doctor` 检查系统配置。
-3. 运行 `./finsafe --visual`，按[文件访问对照](demos.md#macos-和-linux对比文件访问)操作。关闭沙箱时，项目简介和薪资样本都应可读；开启后，应只能读取项目简介。
-4. 已安装 Hermes CLI 时，在解压目录运行 `./finsafe hermes`。若已将该目录加入 `PATH`，可直接运行 `finsafe hermes`。其他 Agent 的启动方式见[兼容矩阵](../agents/compatibility.md)。
+1. 在准备存放 FinShield 的空目录中打开终端。解压需要 `zstd`，请确认它在 `PATH` 中。下载校验清单，再按清单中的文件名下载 Apple 芯片版压缩包。
+
+   ```sh
+   curl -fsSL --max-time 60 -o SHA256SUMS \
+     https://github.com/finogeeks/finsafe/releases/latest/download/SHA256SUMS
+   tr -d '\r' < SHA256SUMS |
+     awk '$2 ~ /macos-arm64[.]tar[.]zst$/ {print}' > SHA256SUMS.macos
+   archive=$(awk '{print $2}' SHA256SUMS.macos)
+   curl -fL --max-time 60 -o "$archive" \
+     "https://github.com/finogeeks/finsafe/releases/latest/download/$archive"
+   shasum -a 256 -c SHA256SUMS.macos
+   ```
+
+   看到文件名后显示 `OK` 再解压。
+
+   ```text
+   finshield-0.11.87-macos-arm64.tar.zst: OK
+   ```
+
+   ```sh
+   tar -xf "$archive"
+   cd finsafe-*/
+   ```
+
+2. 核对 CLI 版本是否与 `release.json` 中的构建一致。`probe` 应识别出 Apple 芯片，`doctor` 的汇总应为零错误。以下是三条命令及输出节选。
+
+   ```console
+   $ ./finsafe --version
+   finsafe 0.11.48
+   $ ./finsafe probe
+   host: macos aarch64
+   $ ./finsafe doctor
+   host: macos aarch64
+   summary: 0 error, 0 warn, 2 info
+   ```
+
+3. 运行 `./finsafe --visual`，做[文件访问对照](demos.md#macos-和-linux对比文件访问)。关闭沙箱时，两份文件都可读。开启后，项目简介仍可读，读取薪资样本时出现以下错误。
+
+   ```text
+   head: vault/HR-Salaries-2026.csv: Operation not permitted
+   ```
+
+   回到终端按 **Ctrl+C** 结束演示。
+4. 已安装 Hermes CLI 时，运行 `./finsafe hermes` 进入交互界面。其他 Agent 的启动方式见[兼容矩阵](../agents/compatibility.md)。
 
 ## Linux
 
