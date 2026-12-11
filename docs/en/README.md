@@ -171,7 +171,7 @@ After the installation, do the [protection self-check](protection/verify.md): on
 
 | You want to know | Start here |
 | --- | --- |
-| What FinShield controls | [Product overview](overview/README.md), [protection scope](protection/README.md) |
+| What FinShield controls | [Why use FinShield](overview/README.md), [protection scope](protection/README.md) |
 | How to change the protection settings | [Configuration and activation](protection/configuration.md), [CLI reference](reference/cli-configuration.md) |
 | How the sandbox works on each system | [Security mechanisms](architecture/README.md), [Windows](overview/windows.md), [Linux and macOS](overview/linux-macos.md), [illustrated overview](overview/finshield.html) |
 | What was tested | [Verification evidence](reference/verification.md), <a href="/en/blog/">technical blog</a>, <a href="/en/blog/appcontainer-child-processes.html">AppContainer tool chain compatibility tests</a>, [documentation and article collection](reference/collection.md) |

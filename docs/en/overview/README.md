@@ -2,65 +2,43 @@
 pageType: capability
 ---
 
-# FinShield: an operating-system sandbox for AI agents
-
-Describes FinShield 0.11.87 on Windows x64, and command-line version 0.11.48 on macOS (Apple Silicon) and Linux (x86_64).
+# Why use FinShield
 
 [中文](../../zh-CN/overview/README.md) · [Documentation](../README.md)
 
-FinShield restricts the files, system objects and resources that a local AI Agent's execution processes and tools can access. Developers, desktop users and administrators use it to set permissions for supported Agent workloads. Its command-line tool is named `finsafe`.
+An Agent reads and writes files, runs commands and calls a model to do its work. With no limit, it can also reach things that the task does not need. FinShield uses the sandbox of the operating system to give the Agent a scope: inside it, work continues as usual, and the system refuses anything outside it
 
-## What you get on each platform
+## What an Agent can do with no limit
 
-| Platform | Package | How you start an Agent | Isolation mechanism | Start here |
-| --- | --- | --- | --- | --- |
-| Windows x64 | Installer with desktop Widget and Console | Plugins for DSH Desktop and OpenCode Desktop; desktop launch for WorkBuddy and Hermes Desktop; CLI guides for Codex CLI and Claude Code CLI | AppContainer with Job and UI restrictions | [Windows guide](windows.md) |
-| macOS (Apple Silicon) | CLI archive | `finsafe run` with a policy; `finsafe hermes` shortcut | Seatbelt | [Linux/macOS guide](linux-macos.md) |
-| Linux (x86_64 GNU) | CLI archive with helper programs | `finsafe run` with a policy | bubblewrap, namespaces, Landlock, seccomp and cgroup, as available on the host | [Linux/macOS guide](linux-macos.md) |
+- Change or delete a file that you only want it to read, and read a private file that you did not give it
+- Read keys and browser data, such as `.ssh`, `.aws`, and the Chrome and Edge profile folders
+- Send a message with a resident ID number to the model, and upload a file or submit data to other websites
+- On Windows, read and write the clipboard and use other windows
+- Run for a long time, start many processes, or use a lot of memory
 
-The documented macOS and Linux packages have no installer, desktop Widget or Agent integration plugin; there is no Intel macOS package. Check the [Agent compatibility matrix](../agents/compatibility.md) for application versions and launch requirements.
+## How FinShield stops it
 
-## What FinShield controls
+FinShield starts the execution process of the Agent from a supported entry, in an operating-system sandbox, with the permissions of the policy you select. The command-line tool is `finsafe`
 
-These controls apply to execution started through a supported FinShield entry with the selected policy.
+- Files: the policy decides which paths can be read and which can be written
+- Other windows and the clipboard: Job and UI rules limit them on Windows
+- Time and resources: you set a time limit and resource limits for the task
+- Network: no network, or only the targets you permit
+- Sensitive text: the content is checked before a message goes to the model
 
-| Operation | Windows protection | macOS protection | Linux protection |
-| --- | --- | --- | --- |
-| Read, change or delete files | Policy restricts reads and writes; plugins permit broad writes except listed paths | Reads and writes restricted by policy | Writes restricted by policy; blocking reads of paths the policy does not name requires the host's Landlock feature |
-| Use other windows or the clipboard | Restricted by Job/UI rules | Not provided | Not provided |
-| Run too long or use too many resources | Limits are optional, and the published plugins set none by default; with values set, the time, memory and process-count limits worked in the [standalone CLI record](../reference/windows-verification-2026-12-03.md#resource-limits); the CPU limit was not enforced there | Only the time limit is enforced in `run`; memory and process-count limits are not | Time, memory, process-count and CPU limits; resource quotas need cgroup v2 and delegated controllers |
-| Connect to network destinations | Optional destination restrictions through a configured proxy | `network: none` blocks connections; port rules restrict matching traffic | `network: none` blocks connections; [per-destination rules](../protection/network-pii.md#choose-the-platform-and-entry) have no recorded result |
-| Send sensitive text to a model | Optional inspection through a supported, configured route | No working Agent inspection route recorded; `finsafe codex` failed TLS | No working Agent inspection route recorded; Agent requests were not tested |
+The controls are different on each system. See the [table of controls on each platform](#what-finshield-controls) below
 
-Configuration details: [file rules](../protection/file-access.md), [resource limits](../protection/resource-limits.md) and [network and PII](../protection/network-pii.md).
+## Daily use stays the same
 
-## What is not protected
+You keep the same Agent and the same account. In the permitted scope, file reads and writes, commands and model calls continue as before. Only the start changes: you start the Agent from a plugin, a FinShield desktop entry or the `finsafe` command. See [Connect your Agent](../agents/README.md) and [Install FinShield](../getting-started/install.md)
 
-- The desktop UI and applications started outside FinShield are outside the execution boundary.
-- External MCP servers, browsers and remote services need their own permissions and controls.
-- Files in writable directories can still be changed or deleted, and FinShield makes no backup.
-- The published DSH and OpenCode Windows plugins use host networking, with no HTTPS inspection or PII redaction by default.
-- File isolation does not automatically record conversations or remove retained original text.
-
-> **Limits**
->
-> - On Windows, a protected process can still read the screen of the same desktop; see [desktop control limits](../protection/windows-security.md).
->
-> Test details: [Windows](../reference/windows-verification-2026-12-03.md), [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md).
-
-## Who it is for
-
-- Developers who need a defined file and resource boundary for a coding workspace.
-- Desktop users who want to limit what a supported desktop Agent can do.
-- Administrators who [evaluate FinShield for a team](../enterprise/README.md).
-
-FinShield works together with an Agent's own approvals and sandbox; see [how the layers work together](../reference/faq.md#finshield).
+[See the results](../getting-started/demos.md) has a comparison: with the same two files and the sandbox on, the project brief is still readable, and the salary data is refused
 
 ## Evaluation results
 
-The [Safety Arena](https://safety.finaios.ai/) results dated 2026-11-25 cover 38 Windows scenarios; the team that develops FinShield maintains the evaluation.
+The [Safety Arena](https://safety.finaios.ai/) results of 2026-11-25 cover 38 Windows scenarios. The team that develops FinShield maintains the evaluation
 
-The cells count scenarios in which the target operation was prevented, for the Agent versions and configurations that were tested.
+The numbers count scenarios where the target action was stopped. The result applies to the Agent versions and configurations that were tested
 
 | Agent | Built-in protection | With FinShield |
 | --- | --- | --- |
@@ -69,16 +47,64 @@ The cells count scenarios in which the target operation was prevented, for the A
 | [Codex CLI](https://safety.finaios.ai/agents/codex-cli/) | 17/38 | 38/38 |
 | [Claude CLI](https://safety.finaios.ai/agents/claude-cli/) | 2/38 | 38/38 |
 
-There is no published evaluation for macOS or Linux; their component and integration checks are in the [macOS record](../reference/macos-verification-2026-12-03.md) and [Linux record](../reference/linux-verification-2026-12-03.md).
+There is no published evaluation for macOS or Linux. Component and integration checks are in the [macOS record](../reference/macos-verification-2026-12-03.md) and the [Linux record](../reference/linux-verification-2026-12-03.md)
 
-See the [counting method and project relationship](https://safety.finaios.ai/methodology/) and [original material](https://github.com/finogeeks/agent-safety-arena).
+See the [counting method and project relationship](https://safety.finaios.ai/methodology/) and the [original material](https://github.com/finogeeks/agent-safety-arena)
+
+## Who it is for, and how to choose
+
+Developers set a file and resource boundary for a coding workspace. Desktop users limit what a supported desktop Agent can do. Administrators [evaluate FinShield for a team](../enterprise/README.md)
+
+A built-in sandbox, Docker and a model gateway control different things. Use FinShield to limit the files and resources that the Agent execution process can use on this computer. For the other tools, see [how to choose](selection-guide.md)
+
+FinShield can work with the Agent's own approval and sandbox. See [how the layers work together](../reference/faq.md#finshield)
+
+## What each platform gives you
+
+The FinShield version on Windows x64 is 0.11.87. The command-line version on macOS (Apple Silicon) and Linux (x86_64) is 0.11.48
+
+| Platform | Package | How you start an Agent | Isolation mechanism | Start here |
+| --- | --- | --- | --- | --- |
+| Windows x64 | Installer with desktop Widget and Console | Plugins for DSH Desktop and OpenCode Desktop. A desktop launch entry for WorkBuddy and Hermes Desktop. CLI guides for Codex CLI and Claude Code CLI | AppContainer with Job and UI restrictions | [Windows guide](windows.md) |
+| macOS (Apple Silicon) | CLI archive | `finsafe run` with a policy. Hermes can use the `finsafe hermes` shortcut | Seatbelt | [Linux/macOS guide](linux-macos.md) |
+| Linux (x86_64 GNU) | CLI archive with helper programs | `finsafe run` with a policy | bubblewrap, namespaces, Landlock, seccomp and cgroup, as available on the host | [Linux/macOS guide](linux-macos.md) |
+
+The macOS and Linux packages listed here have no installer, desktop Widget or Agent integration plugin. There is no Intel macOS package. See the [Agent compatibility matrix](../agents/compatibility.md) for application versions and launch requirements
+
+### Controls on each platform {#what-finshield-controls}
+
+This table applies to an execution process started from a supported FinShield entry with the policy you select
+
+| Operation | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| Read, change or delete files | The policy limits reads and writes. The plugin baseline allows broad writes, except listed paths | The policy limits reads and writes | The policy limits writes. To block reads of paths the policy does not name, the host needs Landlock |
+| Use other windows or the clipboard | Job/UI rules limit this | Not provided | Not provided |
+| Run for a long time or use many resources | Limits are optional, and the published plugins set none by default. With values set, the time, memory and process-count limits worked in the [standalone CLI record](../reference/windows-verification-2026-12-03.md#resource-limits). The CPU limit was not enforced in that record | `run` enforces only the time limit. It does not enforce the memory limit or the process-count limit | It can limit time, memory, process count and CPU. Resource quotas need cgroup v2 and delegated controllers |
+| Connect to network targets | With a configured proxy, target limits are optional | `network: none` blocks connections. Port rules limit the matching traffic | `network: none` blocks connections. [Per-destination limits](../protection/network-pii.md#choose-the-platform-and-entry) have no recorded result |
+| Send sensitive text to a model | A supported, configured route can check the content | No working Agent inspection route is recorded. `finsafe codex` failed TLS | No working Agent inspection route is recorded. Agent requests were not tested |
+
+Details: [file rules](../protection/file-access.md), [resource limits](../protection/resource-limits.md) and [network and PII](../protection/network-pii.md)
+
+## What is not protected
+
+- The desktop UI and applications not started through FinShield are outside the execution boundary
+- External MCP servers, browsers and remote services need their own permissions and controls
+- Files in a writable directory can still be changed or deleted. FinShield makes no backup
+- The published DSH and OpenCode Windows plugins use host networking by default, with no HTTPS inspection or PII redaction
+- File isolation does not record conversations on its own, and it does not remove retained original text
+
+> **Limits**
+>
+> - On Windows, a protected process can still read the screen of the same desktop. See [desktop control limits](../protection/windows-security.md)
+>
+> Test details: [Windows](../reference/windows-verification-2026-12-03.md), [macOS](../reference/macos-verification-2026-12-03.md), [Linux](../reference/linux-verification-2026-12-03.md)
 
 ## Next steps
 
-- [Install FinShield](../getting-started/install.md).
-- [Try the protection](../getting-started/demos.md).
-- [FinShield, a built-in sandbox, Docker or a model gateway: which do you need?](selection-guide.md)
-- [Integrate your own command or application](../development/integration-guide.md).
-- [Understand the security mechanisms](../architecture/README.md).
+- [Install FinShield](../getting-started/install.md)
+- [Try the protection](../getting-started/demos.md)
+- [FinShield, a built-in sandbox, Docker or a model gateway](selection-guide.md)
+- [Integrate your own command or application](../development/integration-guide.md)
+- [Understand the security mechanisms](../architecture/README.md)
 
-For diagrams, see the [illustrated introduction](finshield.html).
+For diagrams, see the [illustrated introduction](finshield.html)
