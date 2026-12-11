@@ -54,7 +54,7 @@ Windows的[DSH](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/d
 | --- | --- |
 | [Windows](../reference/windows-verification-2026-12-03.md#run-与-self-confine-文件检查)，个人CLI 0.11.84的`run`和`self-confine` | 两种入口都在测试工作区写入并读回了`FINSHIELD107-ALLOWED`，主机也读到了同一标记。只读样例能读，覆盖和删除都失败。读取预先设为拒绝的样例也失败。结果只适用于这台主机上已准备的路径。受保护的Codex 0.152.0在工具运行前认证失败 |
 | [macOS](../reference/macos-verification-2026-12-03.md#通过-run-完成的-agent-文件与-host-network-检查) 26.6.1 arm64，v0.11.85包中的可执行文件0.11.48 | Codex 0.152.0通过显式host网络的`run`和Seatbelt读取参考文件，覆盖、删除和读取未声明的敏感路径均失败。host网络不提供内容检查 |
-| [Linux](../reference/linux-verification-2026-12-03.md#文件网络与进程检查)，同一发行包和可执行文件0.11.48 | bubblewrap下只读文件覆盖、删除失败；未声明目录和自定义合成凭据仍可读。环境为特权Docker linuxkit、模拟amd64，没有Landlock，也没有已认证的Agent |
+| [Linux](../reference/linux-verification-2026-12-03.md#文件网络与进程检查)，同一发行包和可执行文件0.11.48 | bubblewrap下只读文件覆盖、删除失败；测试选用的未声明目录和自定义合成凭据文件仍可读。环境为特权Docker linuxkit、模拟amd64，没有Landlock，也没有已认证的Agent |
 
 同一份Linux记录还包含另一组原生aarch64 Docker试次。它使用unix-workspace调试程序0.9.105和Landlock ABI 8，拒绝读取工作区外的自定义凭据样例。程序、环境都与上表不同，也没有已认证的Agent任务。判断自己的系统时，要选与平台、版本、入口和有效策略相符的记录
 
