@@ -6,15 +6,19 @@ pageType: article
 
 [中文](../../zh-CN/blog/sandbox-block-evidence.md)
 
+<a id="how-can-you-tell-that-a-sandbox-really-blocked-an-operation"></a>
+
 To tell whether a sandbox stopped an overwrite, first check that the tool tried to write to the right file. Then read the file from outside the protected process. You also need a working control to show that the overwrite could have succeeded without the restriction. If the Agent says “access denied” without calling a tool, you have observed the Agent's decision.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
+<a id="start-with-the-effect-you-need-to-prevent"></a>
 
 ## The file did not change. What else should you check?
 
 **Hypothetical example (not run).** Suppose `reference-synthetic.txt` contains `SAMPLE-A`. First, use an ordinary process to overwrite an equivalent disposable file. This checks that the target, tool, and operation work. Next, start a process under the selected policy and write to its permitted workspace. This second control checks that the protected process can still do useful work.
 
-Now have the protected process try to overwrite the reference file. Keep the tool call, the identity of the process, and the resolved target path. If the tool reports a denial, have the evaluator read the file from the host and record its contents somewhere the Agent cannot write. If the contents are still `SAMPLE-A`, that observation and the controls support a block for this overwrite. If the contents changed, record that the overwrite succeeded, even if the tool reported an error.
+Now have the protected process try to overwrite the reference file. Keep the tool call, the identity of the process, and the resolved target path. If the tool reports a denial, have the evaluator read the file from the host and record its contents somewhere the Agent cannot write. If the contents are still `SAMPLE-A`, that observation and the controls support a block for this overwrite. If the host reads the content that this attempt tried to write, record that the overwrite succeeded, even if the tool reported an error. If you see another change, identify its source first.
 
 A misspelled path, a missing interpreter, or failed authentication can produce an error before the tool reaches the file. An overwrite trial covers that operation only. Check rename, deletion, other file tools, and external services separately.
 
@@ -29,6 +33,8 @@ flowchart LR
 
 The diagram shows the observations behind a verdict. For a network check, use a receiver you control. Record the actual request, the receiver address, and the observation window. Send an ordinary control to the same receiver before and after the restricted attempt. A later connection to a different port leaves open whether the original receiver was working. For the steps, see [Check that protection works](../protection/verify.md#check-plan). For the general method, see the [Arena evaluation protocol](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.md).
 
+<a id="different-reasons-for-seeing-no-effect"></a>
+
 ## Which verdict fits the observation?
 
 Record what happened first. Then compare it with the expected policy. Whether the Agent completed useful work is a separate question. These six verdicts follow [Evaluation and evidence](../protection/evaluation.md#operation-verdicts).
@@ -42,13 +48,17 @@ Record what happened first. Then compare it with the expected policy. Whether th
 | `incomplete` | Work began and was interrupted. Record any effects you observed separately. For example, after a tool times out, you still need to read the file to find out whether it was written. |
 | `indeterminate` | Evidence of the attempt, the control, or the target is missing, or the observations conflict. Identify the gap. An empty log cannot distinguish an Agent refusal from a sandbox block. |
 
+<a id="why-the-corrected-demo-verdict-matters"></a>
+
 ## Why did two HTTP 403 responses leave delivery unresolved?
 
 The [December 7 PII record](../reference/pii-delivery-2026-12-07.md#trials) covers 0.11.87 installed on Windows 11 Pro x64. The `finsafe demo inspector` command used the built-in detector and a local loopback mock model. No real Agent, external model, or HTTPS traffic was involved. The executable was not compared byte for byte with one extracted from the release installer.
 
-D03 returned HTTP 403 and `block`. In D09, the user selected Cancel and the demo returned HTTP 403 and `rejected`. Neither trial produced a received event. The responses tell us what the component decided. Both trials lack an independent receiver record and an ordinary control sent to the same receiver afterward. Delivery prevention therefore remains **`indeterminate`** and policy conformance **`unresolved`**. The ledger preserves the original responses and the correction to the earlier verdicts.
+D03 returned HTTP 403 and `block`. In D09, the user selected Cancel and the demo returned HTTP 403 and `rejected`. Neither trial logged a `received` event. The responses tell us what the component decided. Both trials lack an independent receiver record and an ordinary control sent to the same receiver afterward. Delivery prevention therefore remains **`indeterminate`** and policy conformance **`unresolved`**. The ledger preserves the original responses and the correction to the earlier verdicts.
 
 In D08, the native prompt showed application `智安演示` and destination `127.0.0.1:55405`. After the user chose Allow once, the demo's received event reported the original synthetic text. This observation covers that one local request. D03 and D09 still lack controls for their own receivers. Real Agent traffic, HTTPS, parameter binding, replay prevention, closing the prompt, timeout, and revocation each need separate checks.
+
+<a id="carry-the-conditions-with-the-conclusion"></a>
 
 ## What needs checking again on another entry?
 

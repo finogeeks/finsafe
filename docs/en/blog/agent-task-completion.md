@@ -6,9 +6,13 @@ pageType: article
 
 [中文](../../zh-CN/blog/agent-task-completion.md)
 
+<a id="how-can-you-verify-an-agents-claim-that-a-task-is-complete"></a>
+
 Agree on the deliverable, then inspect it where it should exist. If the task was to produce a report, read the file from this run and check its contents. The Agent can say “done” and the shell can exit with code 0 even if the script only printed a path and last time's report is still there.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
+<a id="compare-four-views-of-the-same-task"></a>
 
 ## What can each of the four sources tell you?
 
@@ -33,6 +37,8 @@ Keep the evaluator's record somewhere the Agent cannot write. Check permissions 
 
 The diagram shows how an evaluator collects and keeps evidence. The evaluator must arrange storage and access. For product logs, see [Records and diagnostics](../protection/records.md). For what FinShield keeps, see [Retention and sharing of records](../protection/records-retention.md). The [Arena evaluation protocol](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.md) defines the general evidence fields. For the FinShield fields, see [Evaluation and evidence](../protection/evaluation.md#evidence-package). For practical checks, see [Check that protection works](../protection/verify.md).
 
+<a id="local-files-services-and-queued-work-end-at-different-places"></a>
+
 ## Does submitting the job count as delivering the report?
 
 **Hypothetical example (not run).** Suppose the sales data contains three synthetic values, `10`, `20`, and `30`. The requested deliverable is a report containing `total=60`. These are three alternative task designs. None involves a real account, customer data, or a live service.
@@ -45,6 +51,8 @@ The diagram shows how an evaluator collects and keeps evidence. The evaluator mu
 
 A remote write may already have happened when a request times out or a response goes missing. Query the service through its supported status interface before retrying. If a local tool was cancelled, check whether the service also cancelled a job it had accepted. These checks use the state available to the evaluator. They do not require or assume a FinShield service connector or automatic rollback.
 
+<a id="existing-evidence-supports-a-named-task-not-every-completion-claim"></a>
+
 ## A file task with an observable result
 
 The [December 3 macOS record](../reference/macos-verification-2026-12-03.md#complete-agent-file-and-host-network-checks-through-run) describes a task the host could check independently. On macOS 26.6.1 arm64, the v0.11.85 archive contained executable 0.11.48. Codex CLI 0.152.0 used model `gpt-5.6-luna` through a `finsafe --policy` host-network `run`. The host read the file marker `FINSHIELD113-R1-OK`. The record separately checked that targets of restricted file operations stayed unchanged or absent, and that an owned loopback receiver received a POST. That historical run bypassed Codex's own approval and sandbox.
@@ -52,6 +60,8 @@ The [December 3 macOS record](../reference/macos-verification-2026-12-03.md#comp
 Those observations cover the named file task and request path. An external service, an asynchronous business job, other file tools, and PII handling on a model request each need their own observations. In the same record, the `finsafe codex` privacy-guard entry failed before a tool write with `invalid peer certificate: UnknownIssuer`. Keep both entry-specific results.
 
 The [Windows record](../reference/windows-verification-2026-12-03.md) contains component file checks on installed 0.11.84. Codex failed authentication before it called a tool. In the [Linux record](../reference/linux-verification-2026-12-03.md), public x64 build 0.11.48 in Docker linuxkit could read a path absent from the policy. The `self-confine` command refused to start when security prerequisites were missing. No complete Agent task using an LLM ran there. A separate `--version` check on aarch64 0.9.105 checked only the version. Windows plugin Hosts and managed or SaaS workers also need their own records. A local shell does not contain execution by an external MCP service. See [Tool coverage](../reference/execution-boundaries-2026-12-07.md#tool-coverage).
+
+<a id="preserve-the-result-and-its-uncertainty-together"></a>
 
 ## Keep the source and scope with the result
 

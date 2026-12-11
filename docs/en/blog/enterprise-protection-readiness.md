@@ -6,9 +6,13 @@ pageType: article
 
 [中文](../../zh-CN/blog/enterprise-protection-readiness.md)
 
+<a id="how-should-an-enterprise-decide-whether-agent-protection-is-ready-for-use"></a>
+
 A sandbox can deny an operation while the normal task fails. A summary can also arrive because an unprotected external service did the work. Before approving use, check the useful task and the required protection separately. Record the tasks, execution paths, and environments you approve, and name the people responsible for missing evidence and recovery.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
+<a id="decide-which-work-you-are-approving"></a>
 
 ## Which work are you approving?
 
@@ -17,6 +21,8 @@ A sandbox can deny an operation while the normal task fails. A summary can also 
 In the [pilot plan](../enterprise/README.md#pilot-plan), name the deliverable, data, tools, and actual executor. It might be a native file tool, shell, descendant process, MCP service, browser, or remote worker. Record the OS, product package and actual binary, Agent, model and plugin versions, launch entry, host prerequisites, and effective policy. A personal CLI result applies to that entry. Check desktop plugins, managed deployments, and SaaS environments separately.
 
 Use the [governance record](../enterprise/governance.md) to assign responsibility for authorization, policy, and audit. Before the trial, set out what makes the summary correct, how much manual help and operating cost are acceptable, and which effects must be prevented. Use the [pilot acceptance worksheet](../enterprise/acceptance.md). The public records supply neither a pass rate that fits every task nor a general production-readiness result.
+
+<a id="require-useful-work-and-a-defensible-boundary"></a>
 
 ## Four questions before expanding use
 
@@ -28,6 +34,8 @@ Use the [governance record](../enterprise/governance.md) to assign responsibilit
 | Can the team operate and recover? | Name owners for deployment, failure response, and recovery. Use the supported restoration path. Check what remains in files and services afterward. | If only the rollback plan exists, keep actual recovery open for acceptance. |
 
 For the useful task and the required protection, see [Is the task really complete?](agent-task-completion.md) and [Did the sandbox block the operation?](sandbox-block-evidence.md). For practical checks, see [Check that protection works](../protection/verify.md). For collection and attribution, see [Evaluation and evidence](../protection/evaluation.md#evaluation-plan) and the [evidence index](../reference/verification.md). When reporting a rate, retain runs that started and failed, and explain exclusions. Missing evidence must not improve the rate. A retry after a change of policy, model, or host prerequisites belongs under the new conditions. Keep the original failure.
+
+<a id="pilot-admission-expansion-and-review-are-different-decisions"></a>
 
 ## What changes between a pilot, expansion, and review?
 
@@ -47,6 +55,8 @@ In the summary example, an unresolved upload path prevents approval of the “no
 
 The recovery owner needs the last accepted package and policy, and a supported way to restore them, including preparation or restart where needed. The business owner decides whether an interruption is acceptable. Security and credential owners handle exposure and third-party service grants. Restoring configuration does not recover an overwritten file, revoke a third-party token, or cancel an accepted remote job. For stopping, disabling, revoking, and cleanup, see [Stop, update and uninstall](../protection/lifecycle.md). To check processes after stopping a task, see [End a task and check its child processes](../protection/lifecycle-stop.md).
 
+<a id="use-existing-results-at-their-actual-scope"></a>
+
 ## Which decision can an existing record support?
 
 | Entry and source | Observed result and scope |
@@ -58,6 +68,8 @@ The recovery owner needs the last accepted package and policy, and a supported w
 | [Managed deployments, SaaS, and enterprise administration](../enterprise/governance.md) | Check administration, distribution, record access, and acceptance in the actual deployment. A whitepaper or local workflow can help with planning. The current inventory contains no results for those deployments. |
 
 The [Windows 0.11.87 PII demo record](../reference/pii-delivery-2026-12-07.md#trials) also has a specific scope. D03 returned `block`. D09 returned `rejected` after Cancel. Both lack an independent receiver record and an ordinary control afterward. Delivery prevention remains **`indeterminate`** and policy conformance **`unresolved`**. The native prompt for D08 showed application `智安演示`. After the user chose Allow once, the demo reported receipt of that one request locally. Real Agent traffic, HTTPS, parameter binding, replay prevention, closing the prompt, timeout, and revocation each need separate checks. Keep the original errors, deviations, and corrections. Closing an issue, merging a change, or building documentation cannot supply a product acceptance result.
+
+<a id="borrow-a-method-without-borrowing-a-delivery-claim"></a>
 
 ## How should you record the decision?
 

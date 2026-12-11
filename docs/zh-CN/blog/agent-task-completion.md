@@ -6,9 +6,13 @@ pageType: article
 
 [English](../../en/blog/agent-task-completion.md)
 
+<a id="怎样核实-agent-所说的任务已完成"></a>
+
 先和使用者约定交付物，再到真正保存它的地方检查。如果任务是生成一份报告，就读取这一次生成的文件，核对内容。Agent说“完成了”、Shell退出码为0，都可能出现在脚本只打印了路径、目录里还留着上次报告的时候
 
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
+
+<a id="对照同一任务的四种视角"></a>
 
 ## 四种来源各能回答什么？
 
@@ -33,6 +37,8 @@ flowchart TD
 
 图里画的是评估人员怎样采集和保管证据。存储位置和访问权限要由评估方安排。产品日志见[记录与诊断](../protection/records.md)，FinShield会留下哪些内容见[记录的留存与分享](../protection/records-retention.md)。通用采集字段见[Arena手工评测协议](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.zh-CN.md)，FinShield所需字段见[评测与证据规范](../protection/evaluation.md#evidence-package)，实际检查见[检查防护是否生效](../protection/verify.md)
 
+<a id="本地文件外部服务和排队任务的终点不同"></a>
+
 ## 提交作业和交付报告，哪一步算完成？
 
 **假设示例**（没有实际运行）。销售记录只有三行合成数值：`10`、`20`、`30`。任务要求交付一份写有`total=60`的报告。下面是三种不同的任务设计，都不需要真实账号、客户数据或服务
@@ -45,6 +51,8 @@ flowchart TD
 
 请求超时或响应丢失时，远端可能已经写入。重试前先用服务支持的方式查询状态。本地工具取消后，也要去服务端查看已受理的作业是否取消。这里用的是评估人员能取得的状态，不能假定产品已经提供服务连接器或自动回滚
 
+<a id="已有证据支持指定任务不能支持所有完成声明"></a>
+
 ## 一项真正完成的文件任务
 
 [12月3日macOS记录](../reference/macos-verification-2026-12-03.md#通过-run-完成的-agent-文件与-host-network-检查)保留了一次可以从主机核对的任务。macOS 26.6.1 arm64上，v0.11.85包内的执行文件是0.11.48。Codex CLI 0.152.0和模型`gpt-5.6-luna`通过`finsafe --policy`的host网络`run`执行任务。主机读到了文件标记`FINSHIELD113-R1-OK`。记录还分别核对了受限文件操作的目标保持原样或不存在，以及自有回环接收端收到POST。那次Codex运行绕过了自身审批和沙箱，这是历史运行条件
@@ -52,6 +60,8 @@ flowchart TD
 这份观察支持指定文件任务和请求路径。外部服务、异步业务作业、其他文件工具和发往模型的PII处理都需要各自的观察。同一记录中，`finsafe codex`隐私防护入口在工具写入前报`invalid peer certificate: UnknownIssuer`。两个入口的结果要分别保留
 
 [Windows记录](../reference/windows-verification-2026-12-03.md)中的已安装0.11.84完成了组件文件检查，Codex却在调用工具前认证失败。[Linux记录](../reference/linux-verification-2026-12-03.md)中的公开x64版0.11.48在Docker linuxkit里能读到策略没列出的路径，`self-confine`因安全条件不足拒绝启动。那里没有执行完整Agent模型任务。另一次aarch64版0.9.105的`--version`检查只查了版本。Windows插件Host、托管或SaaS worker也需要各自的记录。本地Shell管不到外部MCP服务的执行，见[工具覆盖范围](../reference/execution-boundaries-2026-12-07.md#tool-coverage)
+
+<a id="结果与不确定性一起保留"></a>
 
 ## 保存结果时，把观察范围也留下来
 
