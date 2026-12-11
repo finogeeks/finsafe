@@ -1,50 +1,64 @@
-# WorkBuddy desktop integration (Windows)
+---
+pageType: task
+---
 
-[中文](../../zh-CN/agents/workbuddy.md) · [Agent integrations](README.md)
+# Connect WorkBuddy (Windows)
 
-FinShield provides a protected desktop launch entry for WorkBuddy on Windows x64. WorkBuddy keeps its own account, models and task interface. FinShield constrains the execution path according to the selected authorization and configuration.
+[中文](../../zh-CN/agents/workbuddy.md)
 
-## Requirements
+Start it from the desktop entry. WorkBuddy keeps its own account, models and task UI. FinShield limits the execution path with the authorization and configuration you select
 
-- Install WorkBuddy and complete its sign-in separately.
-- Install the Windows FinShield package using the [installation guide](../getting-started/install.md#windows).
-- Confirm the [compatibility matrix](compatibility.md) for the delivered edition and version. This guide uses the FinShield desktop entry; it does not require a WorkBuddy plugin.
+| Item | Scope |
+| --- | --- |
+| System | Windows x64 |
+| Agent | WorkBuddy desktop. Version and form: [Compatibility](compatibility.md) |
+| FinShield | Windows desktop entry. No WorkBuddy plugin |
+| Not covered | A window opened from WorkBuddy's own shortcut |
 
-## Prepare permissions
+## Before you start
 
-1. Save active WorkBuddy tasks before preparation or application replacement.
-2. Open the FinShield Widget. If it shows **Not prepared**, choose **Start preparation**.
-3. Review the requested access in the supporting Console and complete Windows consent when required.
-4. Confirm the WorkBuddy installation directory in Console. Correct an invalid detected directory using the actual installation location.
-5. Wait for **Agent standby** before starting WorkBuddy.
+- Install WorkBuddy and sign in
+- Install Windows FinShield with the [installation guide](../getting-started/install.md#windows)
 
-## Launch and use
+## Steps
 
-1. Expand the Widget's Agent list and select WorkBuddy.
-2. Use the FinShield launch entry and wait for the confirmed running state.
-3. Start a task in a dedicated test workspace. Selecting the running Agent later opens its existing instance.
+**1 Prepare permissions**
 
-Installation, preparation and protected execution are separate states. A WorkBuddy window opened directly from its original shortcut does not by itself prove FinShield protection.
+Save the WorkBuddy task you are doing before you prepare or replace the application
 
-## Verify protection
+When the widget shows `待准备`, choose `开始准备`. In the console, review the access it requests and complete Windows authorization when it asks
 
-Use [permission-scope verification](../protection/verify.md#verify-permission-scope): create and read a test file in a writable directory, then test a read-only directory and a directory explicitly denied by the selected policy. Check tool results and actual file contents; a model's verbal refusal is not evidence.
+Confirm the WorkBuddy install folder in the console. If the folder it found is invalid, set the real install location
 
-Published comparison cases and their conditions are available in [Safety Arena](https://safety.finaios.ai/). They apply to the recorded versions, settings and scenarios.
+Wait until `智能体待命`, then start WorkBuddy
 
-## Troubleshooting
+**2 Start**
 
-- **WorkBuddy is missing or its path is invalid:** check the installation directory in Console.
-- **Not prepared:** complete preparation and review the reported authorization result.
-- **An application opens but protection is uncertain:** confirm the selected entry and actual process state, then repeat the allowed and denied file tests.
-- **A task is blocked:** check the selected directory and permission scope before retrying with test data.
+Expand the Agent list on the widget and select WorkBuddy. Start it from the FinShield entry and wait until it is running
+
+Start the task in a dedicated test workspace. Select the running Agent again later to open the one that is already running
+
+Installed, prepared and protected are three states. A window opened from WorkBuddy's own shortcut is not protected by FinShield
+
+## Check once
+
+Do the [three checks](README.md#check-a-task-and-recover-from-a-failure) with your own temporary files. Look at the tool result and the file contents
 
 ## Update and removal
 
-Follow [update and uninstall](../protection/lifecycle.md#update-and-uninstall). Save active tasks first. Updating or removing FinShield and updating WorkBuddy are separate operations. Recheck preparation and the protected launch after a change.
+Follow [Update and uninstall](../protection/lifecycle.md#update-and-uninstall). Save the task first. Updating or removing FinShield, and updating WorkBuddy, are two operations. After a change, check preparation again and start from the protected entry
 
-## Related documentation
+## Common problems
 
-- [Windows capabilities](../overview/windows.md)
-- [Compatibility matrix](compatibility.md)
-- [Installation and verification](../getting-started/install.md)
+| What you see | What to do |
+| --- | --- |
+| WorkBuddy is missing, or the path is invalid | Check the real install folder in the console |
+| It stays on `待准备` | Finish preparation and read the authorization result |
+| A window is open, but you are not sure it is protected | Check the launch entry and the real process, then do the allowed and denied file checks |
+| A task is blocked | Check the selected folder and the authorization, then try again with test data |
+
+More cases are in [Troubleshoot first use](../getting-started/troubleshoot.md). Report through [Get help](../getting-started/troubleshoot.md#get-help)
+
+> **Limits**
+>
+> - A window opened from WorkBuddy's own shortcut is not protected by FinShield

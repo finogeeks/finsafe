@@ -1,23 +1,33 @@
-# Connect Codex CLI through the command line (Windows)
+---
+pageType: task
+---
 
-[中文](../../zh-CN/agents/codex.md) · [Documentation](../README.md) · [Compatibility matrix](compatibility.md)
+# Connect Codex CLI (Windows)
 
-This guide uses Safety Arena's Windows route: start Codex `app-server` through FinShield, then connect from an ordinary terminal. **Codex CLI integration is supported now and requires no plugin.** It does not cover the Codex desktop app, IDE extension, or Agent verification on Linux/macOS.
+[中文](../../zh-CN/agents/codex.md)
 
-Arena records Codex `0.166.0`; its wrapping specification uses Windows FinShield `0.10.9`. These identify the evaluation route, not fresh installed-version verification for every later release. Repeat checks after an upgrade.
+No plugin. FinShield starts the Codex `app-server`. Your ordinary terminal connects to that server
 
-## Prepare
+| Item | Scope |
+| --- | --- |
+| System | Windows x64 |
+| Agent | Codex CLI. It must support `app-server --listen` and TUI `--remote`. The version in the record of this route is `0.166.0` |
+| FinShield | The version in the record of this route is `0.10.9`. After an upgrade, do the check again. Versions: [Compatibility](compatibility.md) |
+| Not covered | Desktop app, IDE extension, macOS, Linux |
 
-1. [Install Windows x64 FinShield](../getting-started/install.md#windows) and complete preparation and authorization.
-2. Install and sign in to Codex CLI separately. Confirm it works normally. Its version must support `app-server --listen` and TUI `--remote`.
-3. In the FinShield Console, confirm access to the workspace, Codex executable, and required configuration / state directories. Obtain the actual prepared `effective.yaml` path for that installation. Do not reuse a DSH-plugin-specific configuration as a generic Agent configuration or edit generated `effective.yaml` directly.
-4. If permissions change, regenerate the configuration through the product workflow and complete preparation before starting a new session. FinShield does not set up Codex accounts or model providers.
+## Before you start
 
-The standalone installation defaults to `%ProgramFiles%\FinSAFE\finsafe.exe` and `%ProgramData%\FinSAFE\config\effective.yaml`. Follow the [configuration, preparation and verification steps](../development/integration-guide.md#minimal-windows-cli-integration) to locate the installer-generated configuration and confirm a preparation result of `same`. The commands below use those defaults. For a custom installation, use its actual paths; do not substitute a plugin-specific configuration. Replace the workspace placeholder.
+- [Install FinShield](../getting-started/install.md#windows), then finish preparation and authorization
+- Install Codex CLI, sign in, and confirm that it works without FinShield
+- In the console, confirm access to the workspace, the Codex program, and the configuration and state folders. Use the prepared `effective.yaml` for this installation. Do not use a DSH plugin configuration, and do not edit the generated `effective.yaml`
+- After an authorization change, regenerate the configuration in the product, prepare again, then start a new session. FinShield does not set up the Codex account or the model
+- A standalone install defaults to `%ProgramFiles%\FinSAFE\finsafe.exe` and `%ProgramData%\FinSAFE\config\effective.yaml`. Find the installer-generated configuration in [Configuration, preparation and checks](../development/integration-guide.md#minimal-windows-cli-integration). The commands below use those default paths. For a custom install, use the real paths. Do not substitute a plugin configuration. Replace the workspace path with yours
 
-## Start the protected server
+## Steps
 
-Set actual paths in an ordinary PowerShell terminal. Confirm the installation paths below and replace the workspace placeholder. `Get-Command` must find the actual `codex.exe`; an npm `.cmd` / `.ps1` launcher cannot directly replace that EXE.
+**1 Check the paths and the preparation result**
+
+Set the paths in an ordinary PowerShell window. `Get-Command` must find the real `codex.exe`. Do not use the npm `.cmd` or `.ps1` script in place of that EXE
 
 ```powershell
 $finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
@@ -36,18 +46,24 @@ if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw "Works
 & $finshieldExe prepare check --yaml-path $effectiveYaml --json
 ```
 
-Read JSON `result` and continue only when it is `same`; exit code 0 means only that the query succeeded. Resolve missing preparation, configuration mismatches, and diagnostic errors through the product before continuing. Choose an unused local port, for example `8765`, and run in the same terminal:
+Read `result` in the JSON. Continue only when it is `same`. Exit code 0 means the query succeeded. If preparation is missing, the configuration does not match, or the check reports an error, fix it in the product before you start
+
+**2 Start the protected server**
+
+Choose a local port that nothing else is using, for example `8765`. Run this in the same window
 
 ```powershell
 Set-Location -LiteralPath $workspace
 & $finshieldExe self-confine --yaml-path $effectiveYaml --stdio inherit --integration-id codex -- $codexExe app-server --listen ws://127.0.0.1:8765
 ```
 
-Keep the terminal and server running. Confirm the server is listening before connecting. Listen only on loopback. If the port is in use, select another unused port for both commands.
+Keep this window and the server running. Confirm that it is listening, then connect. Listen only on `127.0.0.1`. If the port is in use, change both commands to another free port
 
-## Connect the Codex terminal UI
+**3 Connect the terminal**
 
-Open a second ordinary PowerShell terminal and use the same Codex EXE and workspace:
+<a id="connect-the-codex-terminal-ui"></a>
+
+Open a second ordinary PowerShell window. Use the same Codex EXE and the same workspace
 
 ```powershell
 $codexExe = (Get-Command codex.exe -CommandType Application -ErrorAction Stop).Source
@@ -55,9 +71,9 @@ $workspace = 'C:\YourAuthorizedWorkspace'
 & $codexExe --remote ws://127.0.0.1:8765 -C $workspace --sandbox danger-full-access --ask-for-approval on-request
 ```
 
-The protected `app-server` in the first terminal executes Agent work. The second terminal provides the UI; independent PowerShell commands there do not gain FinShield protection. Keep the `--remote` connection rather than starting an ordinary local session. Do not assume existing desktop / IDE sessions connect to this server.
+The protected `app-server` in the first window does the work. The second window is the UI. PowerShell commands that you type yourself in the second window are not protected by FinShield. Use `--remote` to reach this server. A desktop or IDE session that is already open is not this server
 
-`--sandbox danger-full-access` is the Codex setting Arena uses with the external FinShield boundary. FinShield supplies the execution boundary while `on-request` approval remains. **Use this setting only after confirming the connection targets the protected server.** Do not persist it in global configuration or use the combined approval-and-sandbox bypass flag. No `config.toml` edit is required.
+`--sandbox danger-full-access` gives the execution boundary to FinShield. Approval stays `on-request`. Use this setting only when this connection goes to the protected server. Do not write it into the global configuration. Do not use the switch that skips both approval and the sandbox. You do not need to edit `config.toml`
 
 ```mermaid
 flowchart LR
@@ -65,22 +81,31 @@ flowchart LR
     B --> C[Tools and files within authorized scope]
 ```
 
-## Verify and exit
+## Check once
 
-In a new test session, follow the [permission checks](../protection/verify.md#verify-permission-scope) for writable, read-only, and inaccessible directories. Use nonsensitive test files and inspect actual tool results and file contents. A model's verbal refusal or a listening server does not establish protection.
+Do the [three checks](README.md#check-a-task-and-recover-from-a-failure) with your own temporary files. Look at the tool result and the file contents. A listening server only means the connection is up
 
-`--integration-id codex` only labels record attribution and does not select permissions. PII inspection also needs matching network and content-inspection configuration; this launch command alone does not establish coverage.
+`--integration-id codex` only labels the records. It does not select permissions. This launch command does not turn on PII checks. To check content, configure network and content checks separately
 
-Exit the Codex session in the second terminal, then stop `app-server` in the first and confirm it has exited. When changing configuration, upgrading, or returning to ordinary execution, end the old server and explicitly start a new session so it cannot reuse the old process.
+## Exit
 
-## Troubleshooting
+Exit the Codex session in the second window. Then stop `app-server` in the first window and confirm that the server has exited. When you change the configuration, upgrade, or return to an ordinary run, stop the old server first and start a new session, so you do not connect to the old process
 
-| Symptom | Action |
+<a id="troubleshooting"></a>
+
+## Common problems
+
+| What you see | What to do |
 | --- | --- |
-| EXE missing / only an npm launcher exists | Check the Codex installation and use the full path to its actual native `codex.exe`; do not guess versioned installation paths |
-| `--remote` or `--listen` unsupported | Check that Codex version's help; this guide cannot be used with versions missing those interfaces |
-| Preparation fails or launch is denied | Check the selected installation, effective configuration, and authorized directories; correct through the product and prepare again rather than granting whole-disk access |
-| Cannot connect | Read the first terminal's original error and check the listening address, port, and whether the server exited |
-| Model connection or sign-in fails | Check native Codex sign-in, model configuration, and connectivity first, then sandbox permissions and proxy / certificate settings; do not disclose credentials |
+| No EXE, only an npm launcher | Use the full path of the real `codex.exe`. Do not guess a versioned folder |
+| `--remote` or `--listen` is not supported | Read that version's help. Without those two interfaces, do not use this page |
+| Preparation fails, or start is denied | Check the install, the effective configuration and the authorized folders. Fix them in the product and prepare again. Do not open the whole disk to get past the error |
+| Cannot connect to the server | Read the original error in the first window. Check the listen address, the port and that the server is still running |
+| The model or sign-in fails | Without FinShield, confirm sign-in, the model and the network. Then check authorization, the proxy and the certificate. Do not send credentials |
 
-Implementation basis: [Arena Codex integration](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/codex-finshield-recording.md). For support, include FinShield / Codex versions, launch route, and redacted errors; see [Get help](../getting-started/troubleshoot.md#get-help).
+More cases are in [Troubleshoot first use](../getting-started/troubleshoot.md). Report through [Get help](../getting-started/troubleshoot.md#get-help)
+
+> **Limits**
+>
+> - This page connects Codex CLI on the Windows command line. The desktop app, the IDE extension, macOS and Linux are outside this page
+> - Listen only on `127.0.0.1`. Use `--sandbox danger-full-access` only when connected to this protected server, and do not write it into the global configuration
