@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # AppContainer child-process experiment record
 
 [中文](../../zh-CN/reference/appcontainer-child-process-experiments.md) · [Return to the article](../blog/appcontainer-child-processes.md)
@@ -104,3 +108,201 @@ MCP results cover connection/initialization, discovery and applicable close beha
 The campaign also checked a partial authorization update. After changing only network configuration, the official check returned `filesystem: same`, `network: different`; after reauthorization, both returned `same`. Filesystem digests, authorization receipts, propagation progress and compatibility records stayed unchanged. The network digest changed and the identity stayed fixed, supporting reuse of filesystem authorization in this transition.
 
 Network content inspection, complete model tasks and presentation rendering, and full resource/descendant-lifecycle acceptance are outside these conclusions. Raw logs contain local paths and transient service tokens and are not published as a download. Public reproduction code is not a copy of all author-side raw evidence.
+
+## Native AC diagnostic code and output {#native-diagnostics}
+
+### Python starts Python: NUL fails first
+
+The first case uses `subprocess.Popen()` to start another Python that writes markers to stdout and stderr. `stdin=DEVNULL` supplies no input; two `PIPE` values capture normal and error output separately. `communicate(timeout=8)` waits for completion and reads the results, after which the test checks the exit code and output. The core call is shown below; the complete probe also records process identity and other information:
+
+```python
+import subprocess
+import sys
+
+p = subprocess.Popen(
+    [sys.executable, "-c", "import sys; print('AC_PROBE_OK'); print('AC_PROBE_STDERR', file=sys.stderr)"],
+    stdin=subprocess.DEVNULL,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+    text=True,
+)
+stdout, stderr = p.communicate(timeout=8)
+assert p.returncode == 0
+assert "AC_PROBE_OK" in stdout and "AC_PROBE_STDERR" in stderr
+```
+
+The ordinary-process capture, with identity events omitted and the results organized by output stream, is:
+
+```text
+stdout: AC_PROBE_OK
+stderr: AC_PROBE_STDERR
+returncode: 0
+```
+
+The native AC control did not complete this case. The retained experiment record locates the failure at opening NUL, rather than the output pipe. Its result summary is:
+
+```text
+Open NUL: access denied
+Popen case: fail
+```
+
+On Windows, `DEVNULL` refers to the NUL device, which Python must open first. That access was denied, preventing the subsequent child-process call from completing as expected. **An ordinary Popen call already depends on system objects outside the script directory.**
+
+### Pipe communication: the same parameters, different namespaces
+
+We next test NUL and the pipe types separately so that the first error does not prevent further diagnosis. The probe opens NUL, creates an anonymous pipe, and creates global and LOCAL named pipes. For the named pipes, only the name prefix changes; the remaining parameters stay the same. Run the two calls below separately; the complete probe catches each exception individually:
+
+```python
+import _winapi
+import uuid
+
+def create_pipe(prefix):
+    name = prefix + "ac-probe-" + uuid.uuid4().hex
+    handle = _winapi.CreateNamedPipe(
+        name, 3 | 0x40000000, 0, 1, 65536, 65536, 0, 0
+    )
+    _winapi.CloseHandle(handle)
+
+create_pipe("\\\\.\\pipe\\")
+create_pipe("\\\\.\\pipe\\LOCAL\\")
+```
+
+`3` requests duplex access, and `0x40000000` enables overlapped I/O for asynchronous reads and writes. The observed results are:
+
+| Operation | Ordinary process | Native AC control |
+| --- | --- | --- |
+| Open NUL | success | access denied |
+| Create anonymous pipe | success | success |
+| Create global named pipe | success | WinError 5 |
+| Create LOCAL named pipe | success | success |
+
+The global named pipe returns `WinError 5`, meaning access denied; creation succeeds with the `\\.\pipe\LOCAL\` prefix. **The difference lies in the Windows object namespace.** An application requesting `PIPE` does not necessarily get an anonymous pipe: [CPython 3.12.10's Windows asyncio implementation](https://github.com/python/cpython/blob/v3.12.10/Lib/asyncio/windows_utils.py) generates global `python-pipe` names. [Microsoft's named-pipe documentation](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createnamedpipea#remarks) describes the LOCAL naming requirement for UWP AppContainer processes on Windows 10 version 1709 and later. Our Win32 probes also observe a namespace difference. Granting read access to the script does not change how the runtime creates its pipes, which explains why opening files does not guarantee working communication.
+
+### Node starts Node: execution stalls before spawn returns
+
+The Node case also starts another interpreter, prints a line and sends the child's output back to the parent. Markers before and after `spawn()` distinguish failing to reach the call from the call failing to return:
+
+```javascript
+import { spawn } from 'node:child_process';
+
+console.log('before_spawn');
+const child = spawn(process.execPath, ['-e', "console.log('CHILD_OK')"], {
+  stdio: ['inherit', 'pipe', 'pipe'],
+});
+console.log('spawn_returned');
+child.stdout.pipe(process.stdout);
+child.stderr.pipe(process.stderr);
+child.once('error', error => { console.error(error); process.exitCode = 1; });
+child.once('close', code => { process.exitCode = code ?? 1; });
+```
+
+The initial file-entry run fails during drive-metadata lookup. The retained record contains this error:
+
+```text
+EPERM: operation not permitted, lstat 'D:\'
+```
+
+The probe has not run at this point, so this is not a pipe or IPC result. To examine the child-process call, we use the `node -e` evaluation entry to bypass entry-file loading. Keeping the runtime fixed and changing the standard-stream configuration produces the following stage summary:
+
+| Configuration | Before spawn | After spawn returns | Result |
+| --- | --- | --- | --- |
+| Inherited stdio | `before_spawn` | `spawn_returned` | pass |
+| Piped stdio | `before_spawn` | no `spawn_returned` | terminated by external watchdog after timeout |
+| IPC channel | `before_spawn` | no `spawn_returned` | terminated by external watchdog after timeout |
+
+Inherited stdio completes, showing that this AC environment can create a child. Blocking appears when pipe or IPC is added, narrowing the problem to communication-channel setup. [libuv 1.52.1's Windows pipe implementation](https://github.com/libuv/libuv/blob/v1.52.1/src/win/pipe.c) uses global pipe names and retries `ERROR_ACCESS_DENIED` as a possible name collision. This is consistent with the pipe access denial and `spawn()` not returning, providing a source-supported explanation.
+
+### asyncio starts Python: initialization stalls before the coroutine begins
+
+Finally, we test asynchronous child execution. The code uses `asyncio.create_subprocess_exec()` to start Python and collect output, with `wait_for()` limiting the wait. Compared with synchronous Popen, this also depends on an event loop and asynchronous communication facilities:
+
+```python
+import asyncio
+import subprocess
+import sys
+
+async def main():
+    p = await asyncio.create_subprocess_exec(
+        sys.executable, "-c", "print('CHILD_OK')",
+        stdin=subprocess.DEVNULL,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    stdout, stderr = await asyncio.wait_for(p.communicate(), timeout=8)
+    assert p.returncode == 0 and b"CHILD_OK" in stdout
+
+asyncio.run(main())
+```
+
+The ordinary-process case passes; both direct and Shell execution time out in native AC. To locate the blocked stage, we separately test an empty event loop, `socket.socketpair()` and an asynchronous pipe. The retained diagnostic results are:
+
+| Diagnostic | Ordinary process | Native AC control |
+| --- | --- | --- |
+| Empty event loop | pass | timeout before entering coroutine |
+| `socket.socketpair()` | pass | timeout |
+| `asyncio.windows_utils.pipe()` | pass | WinError 5 |
+
+Faulthandler diagnostics locate the event-loop block at `accept()` inside `_fallback_socketpair()`. The sequence below summarizes the call chain; it is not a complete original stack trace:
+
+```text
+Proactor event-loop initialization
+  → _make_self_pipe()
+  → socket.socketpair()
+  → _fallback_socketpair()
+  → accept(): blocked
+```
+
+The default Windows Proactor loop needs `socket.socketpair()` for its wakeup channel. The tested Python implements it through a local TCP pair. This step did not complete in the native AC control, so the coroutine's child-process code never had a chance to execute. **The eight-second timeout around `communicate()` cannot cover earlier event-loop initialization.** Separately, the direct asynchronous-pipe diagnostic encountered `WinError 5`. These results point to local communication and named pipes respectively; not every asyncio timeout can be attributed to the child-process API itself. [Event-loop implementation](https://github.com/python/cpython/blob/v3.12.10/Lib/asyncio/proactor_events.py) · [socketpair implementation](https://github.com/python/cpython/blob/v3.12.10/Lib/socket.py)
+
+## MXC and FinShield runtime comparison {#runtime-comparison}
+
+MXC completed 12 basic cases: four synchronous Popen standard-stream configurations, bidirectional stdio, multi-part and large output, nested PowerShell calls, and expected-error, timeout and cancellation handling. The 17 incomplete cases involved multiprocessing, nested cmd, Python calling Node, Node file entries and asyncio. The final FinShield retest used the same execution code and completed the defined flows for all 29 basic cases.
+
+### Python multiprocessing and nested calls
+
+The `multiprocessing` case uses `spawn` to create a worker and `Pipe()` to send `ping`, requiring the worker to return the same message and exit. MXC returned `WinError 5`; under FinShield, request/response and exit completed. Related results were:
+
+| Case | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
+| --- | --- | --- | --- |
+| Popen with separate output capture | Failed | Passed | Passed |
+| multiprocessing worker communication | Failed | WinError 5 | Passed |
+| Python → cmd → tool | Failed | Failed | Passed |
+| Python → PowerShell → tool | Failed | Passed | Passed |
+| Python → Node | Failed | Failed | Passed |
+
+Popen success does not resolve compatibility for other calls: multiprocessing requires an additional communication flow, and nested calls pass through another shell or runtime. Use the collector in the public experiment directory to collect individual cases. For example, this MXC multiprocessing command requires `--launcher` to point to a prepared experiment launch configuration:
+
+```powershell
+python examples/appcontainer-child-processes/run.py `
+  --backend mxc `
+  --launcher C:/lab/mxc-launcher.json `
+  --case python.multiprocessing
+```
+
+### Pipes, Node and asynchronous initialization
+
+Standalone diagnostics repeated the native AC diagnostic calls above. They are not additional cases in the 29-case total:
+
+| Diagnostic | Native AC control | MXC 1.0.1 | FinShield 0.11.72 |
+| --- | --- | --- | --- |
+| Open NUL | Access denied | Succeeded | Succeeded |
+| Create anonymous pipe | Succeeded | Succeeded | Succeeded |
+| Create global named pipe | WinError 5 | WinError 5 | Succeeded |
+| Create LOCAL named pipe | Succeeded | Succeeded | Succeeded |
+| Node evaluation entry, pipe / IPC | Timeout | Timeout | Passed |
+| `asyncio.windows_utils.pipe()` | WinError 5 | WinError 5 | Passed |
+
+FinShield's Node basic cases ran through normal file entries. All 12 passed, covering `spawn`, `exec`, `execFile`, `fork`, bidirectional communication, multi-part and large output, calling Python and expected-error handling. The pipe case received the expected output, the IPC case received a `ping` reply, and process exit was checked afterward. These final-report event excerpts omit fixed probe identifiers:
+
+```json
+{"event":"result","case":"spawn-pipe","status":"pass","details":{"stdio":"pipe","output_asserted":true}}
+{"event":"result","case":"fork-ipc","status":"pass","details":{}}
+```
+
+The MXC and native AC empty-event-loop and `socket.socketpair()` diagnostics timed out in `_fallback_socketpair()` at `accept()`. The main MXC experiment allowed outbound networking and denied inbound traffic. A further explicit request for ingress and host loopback returned this SDK error before program startup:
+
+```text
+network.ingress.hostLoopback='allow' is not supported by this version of Windows; host-loopback ingress requires native ProcessContainer support
+```
+
+The requested loopback configuration was unavailable for that system/backend combination. FinShield's two asyncio basic cases used the default event loop and original execution code to start children, check stdout/stderr and exit normally, without an IPv6 substitution to obtain a pass.
