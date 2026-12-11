@@ -40,7 +40,7 @@ $finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
 | `self-confine --yaml-path <path>` | 明确选择这次Windows执行使用的有效配置，不依赖安装的默认目标。文件存在不代表已经授权，用`prepare check`查询准备状态 | Windows | [Windows CLI接入示例](../development/integration-cli-example.md#准备并启动) |
 | `prepare check --yaml-path <path> --json` | 查询准备结果，不修改权限。退出码0不等于准备结果匹配。读JSON：`result`为`same`才匹配；为`incomplete`时，查看`differences`和原始错误 | Windows | 其余取值见[完成准备](../protection/configuration-windows.md#prepare-windows-configuration)。之后还要在受保护进程中按[检查防护是否生效](../protection/verify.md)测试实际权限 |
 | `--stdio inherit` | 写在`run`或`self-confine`后面，继承输入和输出。交互式Agent示例要写上它 | Windows | [Windows CLI接入示例](../development/integration-cli-example.md#准备并启动) |
-| `--stdio capture` | 写在`run`或`self-confine`后面，捕获标准输入输出，不继承终端。已安装的Windows 0.11.84里，非交互`run --json`示例用它采集执行envelope。不要加到交互式Agent会话 | Windows | [在Windows采集运行记录](../protection/records-collect-windows.md) |
+| `--stdio capture` | 写在`run`或`self-confine`后面，捕获标准输入输出，不继承终端。已安装的Windows 0.11.84里，非交互`run --json`示例用它采集JSON执行记录。不要加到交互式Agent会话 | Windows | [在Windows采集运行记录](../protection/records-collect-windows.md) |
 | `--integration-id <id>` | 写在执行子命令后面，标记运行记录从哪来。它不选择权限、桌面默认值或Agent适配，改标签不会多出保护 | Windows | [Windows CLI接入示例](../development/integration-cli-example.md#准备并启动) |
 | `--` | 后面写要启动的程序及其参数，不要把程序自己的参数写进FinSAFE参数区 | Windows | [Windows CLI接入示例](../development/integration-cli-example.md#准备并启动) |
 | `--windows-ui-*`、`--windows-desktop` | 受支持的Windows执行入口上的启动选项，不是Candidate里的同名字段 | Windows | [UI权限](../protection/windows-security.md#cli-如何表达-ui-权限) |
