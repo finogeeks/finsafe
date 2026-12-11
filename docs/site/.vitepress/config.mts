@@ -19,7 +19,7 @@ function sections(language: 'en' | 'zh-CN') {
       activeMatch: `^${prefix}(?:$|overview/(?:$|selection-guide$)|enterprise/|resources/)`,
       items: [
         group('The product', '了解产品', [
-          item('Product overview', '产品概览', 'overview/'),
+          item('Why use FinShield', '为什么用FinShield', 'overview/'),
           item('Compare with built-in sandboxes, Docker and model gateways', '和内置沙箱、Docker、模型网关怎么选', 'overview/selection-guide'),
         ]),
         group('Enterprise', '企业方案', [

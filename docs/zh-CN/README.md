@@ -171,7 +171,7 @@ Agent和账号都用原来的
 
 | 想了解 | 看这里 |
 | --- | --- |
-| FinShield能控制什么 | [产品概览](overview/README.md)、[防护范围](protection/README.md) |
+| FinShield能控制什么 | [为什么用FinShield](overview/README.md)、[防护范围](protection/README.md) |
 | 怎样改防护设置 | [配置项作用与生效](protection/configuration.md)、[CLI参考](reference/cli-configuration.md) |
 | 沙箱在各系统上怎样工作 | [安全原理](architecture/README.md)、[Windows](overview/windows.md)、[Linux与macOS](overview/linux-macos.md)、[图解](overview/finshield.html) |
 | 实际测过什么 | [验证证据](reference/verification.md)、<a href="/zh-CN/blog/">技术博客</a>、<a href="/zh-CN/blog/appcontainer-child-processes.html">AppContainer工具链兼容实测</a>、[文档与文章合集](reference/collection.md) |
