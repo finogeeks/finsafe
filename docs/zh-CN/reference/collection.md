@@ -109,9 +109,9 @@ pageType: reference
 | E1 — [Windows 12月3日](windows-verification-2026-12-03.md) | 已安装0.11.84的文件、资源、负载结果；受保护Codex 0.152.0在工具前认证失败；CPU上限未启用。单独的0.11.85演示、准备观察不是0.11.87 Agent验收 |
 | E2 — [macOS 12月3日及后续](macos-verification-2026-12-03.md) | v0.11.85压缩包、可执行版本0.11.48；特定Codex host网络任务与shell检查。privacy-guard TLS失败，Hermes、Claude登录、审计与子进程清理限制保留。成功Codex条件披露了绕过Agent自身沙箱、审批，不推断为普通确认流程验收 |
 | E3 — [Linux 12月3日及后续](linux-verification-2026-12-03.md) | 特权Docker linuxkit中公开x64 0.11.48允许未声明自定义路径读取；无Landlock，`self-confine` 失败关闭。独立aarch64 0.9.105结果不能修复它。保留cgroup启动失败及清理残留；无Linux Agent LLM验收 |
-| E4 — [AppContainer](appcontainer-child-process-experiments.md) 与 [Git Bash](msys-git-bash-experiments.md) | Windows 0.11.72兼容记录：分别为29个机制、六条入口流程、69项功能检查。保留0.11.65准备失败、超时、Bash异常及不同DLL、授权条件。MCP初始化不是工具调用，功能总数不是防护分数 |
+| E4 — [AppContainer](appcontainer-child-process-experiments.md) 与 [Git Bash](msys-git-bash-experiments.md) | Windows 0.11.72兼容记录：AppContainer完成29个机制用例和6条入口流程，Git Bash完成69项功能检查。保留0.11.65准备失败、超时、Bash异常及不同DLL、授权条件。MCP初始化不是工具调用，功能总数不是防护分数 |
 | E5 — [12月7日PII、审批台账](pii-delivery-2026-12-07.md#trials) | 仅已安装Windows 0.11.87本机HTTP演示。D03、D09保留 `block`、`rejected`，交付 `indeterminate`、符合性 `unresolved`。D08在“允许一次”后报告原文接收；提示应用名为 `智安演示`、目标为 `127.0.0.1:55405`。没有独立旁路、阻止后正常对照、真实Agent模型请求体、HTTPS、完整到期、关闭、撤销、准确率语料或产品留存验收 |
-| E6 — [12月7日工具、生效、指标审阅](execution-boundaries-2026-12-07.md)、[缺失试验索引](verification.md#待补验证) | 公开0.11.87契约审阅未新增试验。共享worktree隔离、通用原生、MCP覆盖、连接撤销、延迟、固定正常任务完成率与操作人成本仍缺少对应试验。定义的1 MiB启动、文件测量是独立负载，不是通用开销。托管、SaaS需要自己的交付契约与证据 |
+| E6 — [12月7日工具、生效、指标审阅](execution-boundaries-2026-12-07.md)、[缺失试验索引](verification.md#待补验证) | 公开0.11.87契约审阅未新增试验。共享worktree隔离、通用原生工具与MCP覆盖、连接撤销、延迟、固定正常任务完成率与操作人成本仍缺少对应试验。定义的1 MiB启动、文件测量是独立负载，不是通用开销。托管、SaaS需要自己的交付契约与证据 |
 
 [声明与记录](verification.md#claim-record-map)列出每项结论的试验入口和更正。Windows的[跟踪项因重复关闭](https://github.com/finogeeks/finsafe/issues/111#issuecomment-7371960758)，另一项[按维护者要求关闭](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698)。两项记录都保留原测试版本。新版本的结果需要另附带日期的记录
 
@@ -121,6 +121,6 @@ pageType: reference
 
 当时的站点有7个导航栏目、1张首页精选实验卡片、14对双语文章。审阅核对了42对规范页面的标题、参与者、示例、版本、数字、结论和限制，并逐项辨别译文占位符、标点和重复说明。14对文章的产品与Agent版本一致，D03/D09的更正、D08的应用名及历史失败和二进制来源均有保留。英文Git Bash卡片补明WorkBuddy使用CodeBuddy内核；实验范围只到被测入口
 
-Node.js 24.22.1下的`npm ci`通过，报告5项已有依赖问题（2低、2中、1高），依赖未改动`npm run check`通过14项内容准备与分类测试，构建168个HTML页面，核对本地链接、资源、锚点、canonical与双向语言链接、JSON-LD、sitemap、robots、机器目录和损坏产物拒绝检查。静态HTML检查覆盖首页、博客、参考页、清单、侧栏、语言链接、发现导出、全部50行及文章归属`git diff --check`通过，生成产物未提交
+Node.js 24.22.1下的`npm ci`通过，报告5项已有依赖问题（2低、2中、1高），依赖未改动。`npm run check`通过14项内容准备与分类测试，构建168个HTML页面，核对本地链接、资源、锚点、canonical与双向语言链接、JSON-LD、sitemap、robots、机器目录和损坏产物拒绝检查。静态HTML检查覆盖首页、博客、参考页、清单、侧栏、语言链接、发现导出、全部50行及文章归属。`git diff --check`通过，生成产物未提交
 
 这些数字属于当次静态检查。交互、响应式布局、客户端语言切换、发布、线上地址、搜索收录与AI引用都未测试；当次也未运行产品、Agent、沙箱、原生提示、性能或界面试验，未变更产品配置
