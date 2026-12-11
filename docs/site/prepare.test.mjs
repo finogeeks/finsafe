@@ -230,7 +230,7 @@ test('component guides, cross-document links and diagrams remain on the document
     await writeFile(join(component, 'diagram.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>')
     const imports = [
       { source: 'integrations/dsh/windows/README.md', destination: 'en/agents/dsh.md', lead: 'Read [Operation](OPERATIONS.md#setup) first.' },
-      { source: 'integrations/dsh/windows/OPERATIONS.md', destination: 'en/agents/dsh-operations.md' },
+      { source: 'integrations/dsh/windows/OPERATIONS.md', destination: 'en/agents/dsh-operations.md', pageType: 'reference' },
       { source: 'docs/site/translations/README-zh.md', linkSource: 'integrations/dsh/windows/README-zh.md', translationOf: 'integrations/dsh/windows/README.md', destination: 'zh-CN/agents/dsh.md' },
       { source: 'integrations/dsh/windows/OPERATIONS-zh.md', translationOf: 'integrations/dsh/windows/OPERATIONS.md', destination: 'zh-CN/agents/dsh-operations.md' },
     ]
@@ -239,6 +239,10 @@ test('component guides, cross-document links and diagrams remain on the document
       unpublishedReferences: ['integrations/dsh/windows/internal.md', 'integrations/dsh/windows/missing.png'],
       publicAssets: ['integrations/dsh/windows/diagram.svg'] })
     assert.match(await readFile(join(output, 'en/index.md'), 'utf8'), /\(agents\/dsh.md\)/)
+    const operation = await readFile(join(output, 'en/agents/dsh-operations.md'), 'utf8')
+    assert.match(operation, /^---\npageType: reference\n---\n\n# Operation/)
+    assert.match(await readFile(join(output, 'public/en/agents/dsh-operations.md'), 'utf8'), /pageType: reference/)
+    assert.equal(await readFile(join(component, 'OPERATIONS.md'), 'utf8'), '# Operation\n## Setup\n')
     const guide = await readFile(join(output, 'en/agents/dsh.md'), 'utf8')
     assert.match(guide, /^# DSH\n\nRead \[Operation\]/)
     assert.match(guide, /\(dsh-operations.md#setup\)/)

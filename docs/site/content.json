@@ -7,20 +7,28 @@
       "linkSource": "integrations/dsh/windows/README.md"
     },
     {
-      "source": "integrations/dsh/windows/OPERATIONS.md",
-      "destination": "en/agents/dsh-operations.md"
+      "source": "docs/site/guides/dsh/OPERATIONS.md",
+      "destination": "en/agents/dsh-operations.md",
+      "pageType": "reference",
+      "linkSource": "integrations/dsh/windows/OPERATIONS.md"
     },
     {
-      "source": "pii-plugins/README.md",
-      "destination": "en/development/pii.md"
+      "source": "docs/site/guides/pii/README.md",
+      "destination": "en/development/pii.md",
+      "pageType": "capability",
+      "linkSource": "pii-plugins/README.md"
     },
     {
-      "source": "pii-plugins/docs/debugging.md",
-      "destination": "en/development/pii-debugging.md"
+      "source": "docs/site/guides/pii/debugging.md",
+      "destination": "en/development/pii-debugging.md",
+      "pageType": "task",
+      "linkSource": "pii-plugins/docs/debugging.md"
     },
     {
-      "source": "pii-plugins/examples/redactor/README.md",
-      "destination": "en/development/pii-redactor.md"
+      "source": "docs/site/guides/pii/redactor.md",
+      "destination": "en/development/pii-redactor.md",
+      "pageType": "task",
+      "linkSource": "pii-plugins/examples/redactor/README.md"
     },
     {
       "source": "docs/site/guides/dsh/README-zh.md",
@@ -29,20 +37,28 @@
       "linkSource": "integrations/dsh/windows/README-zh.md"
     },
     {
-      "source": "integrations/dsh/windows/OPERATIONS-zh.md",
-      "destination": "zh-CN/agents/dsh-operations.md"
+      "source": "docs/site/guides/dsh/OPERATIONS-zh.md",
+      "destination": "zh-CN/agents/dsh-operations.md",
+      "pageType": "reference",
+      "linkSource": "integrations/dsh/windows/OPERATIONS-zh.md"
     },
     {
-      "source": "pii-plugins/README-zh.md",
-      "destination": "zh-CN/development/pii.md"
+      "source": "docs/site/guides/pii/README-zh.md",
+      "destination": "zh-CN/development/pii.md",
+      "pageType": "capability",
+      "linkSource": "pii-plugins/README-zh.md"
     },
     {
-      "source": "pii-plugins/docs/debugging-zh.md",
-      "destination": "zh-CN/development/pii-debugging.md"
+      "source": "docs/site/guides/pii/debugging-zh.md",
+      "destination": "zh-CN/development/pii-debugging.md",
+      "pageType": "task",
+      "linkSource": "pii-plugins/docs/debugging-zh.md"
     },
     {
-      "source": "pii-plugins/examples/redactor/README-zh.md",
-      "destination": "zh-CN/development/pii-redactor.md"
+      "source": "docs/site/guides/pii/redactor-zh.md",
+      "destination": "zh-CN/development/pii-redactor.md",
+      "pageType": "task",
+      "linkSource": "pii-plugins/examples/redactor/README-zh.md"
     },
     {
       "source": "docs/site/guides/dsh/architecture.md",
@@ -58,26 +74,30 @@
     {
       "source": "integrations/dsh/windows/THIRD-PARTY-NOTICES.md",
       "destination": "en/reference/dsh-notices.md",
-      "title": "DSH Windows plugin third-party notices"
+      "title": "DSH Windows plugin third-party notices",
+      "pageType": "record"
     },
     {
       "source": "docs/site/translations/dsh/THIRD-PARTY-NOTICES-zh.md",
       "destination": "zh-CN/reference/dsh-notices.md",
       "title": "DSH Windows 插件第三方声明",
       "translationOf": "integrations/dsh/windows/THIRD-PARTY-NOTICES.md",
-      "linkSource": "integrations/dsh/windows/THIRD-PARTY-NOTICES-zh.md"
+      "linkSource": "integrations/dsh/windows/THIRD-PARTY-NOTICES-zh.md",
+      "pageType": "record"
     },
     {
       "source": "integrations/dsh/windows/bin/README.md",
       "destination": "en/reference/dsh-native-components.md",
-      "title": "DSH native component update compatibility"
+      "title": "DSH native component update compatibility",
+      "pageType": "record"
     },
     {
       "source": "docs/site/translations/dsh/bin/README-zh.md",
       "destination": "zh-CN/reference/dsh-native-components.md",
       "title": "DSH 原生组件更新兼容性",
       "translationOf": "integrations/dsh/windows/bin/README.md",
-      "linkSource": "integrations/dsh/windows/bin/README-zh.md"
+      "linkSource": "integrations/dsh/windows/bin/README-zh.md",
+      "pageType": "record"
     },
     {
       "source": "docs/site/guides/opencode/README.md",
@@ -104,42 +124,52 @@
     {
       "source": "integrations/opencode/windows/THIRD-PARTY-NOTICES.md",
       "destination": "en/reference/opencode-notices.md",
-      "title": "OpenCode Windows plugin third-party notices"
+      "title": "OpenCode Windows plugin third-party notices",
+      "pageType": "record"
     },
     {
       "source": "docs/site/translations/opencode/THIRD-PARTY-NOTICES-zh.md",
       "destination": "zh-CN/reference/opencode-notices.md",
       "title": "OpenCode Windows 插件第三方声明",
       "translationOf": "integrations/opencode/windows/THIRD-PARTY-NOTICES.md",
-      "linkSource": "integrations/opencode/windows/THIRD-PARTY-NOTICES-zh.md"
+      "linkSource": "integrations/opencode/windows/THIRD-PARTY-NOTICES-zh.md",
+      "pageType": "record"
     },
     {
-      "source": "pii-plugins/docs/protocol.md",
-      "destination": "en/development/pii-protocol.md"
+      "source": "docs/site/guides/pii/protocol.md",
+      "destination": "en/development/pii-protocol.md",
+      "pageType": "reference",
+      "linkSource": "pii-plugins/docs/protocol.md"
     },
     {
-      "source": "docs/site/translations/pii/protocol-zh.md",
+      "source": "docs/site/guides/pii/protocol-zh.md",
       "destination": "zh-CN/development/pii-protocol.md",
       "translationOf": "pii-plugins/docs/protocol.md",
-      "linkSource": "pii-plugins/docs/protocol-zh.md"
+      "linkSource": "pii-plugins/docs/protocol-zh.md",
+      "pageType": "reference"
     },
     {
-      "source": "pii-plugins/docs/integration.md",
-      "destination": "en/development/pii-integration.md"
+      "source": "docs/site/guides/pii/integration.md",
+      "destination": "en/development/pii-integration.md",
+      "pageType": "task",
+      "linkSource": "pii-plugins/docs/integration.md"
     },
     {
-      "source": "docs/site/translations/pii/integration-zh.md",
+      "source": "docs/site/guides/pii/integration-zh.md",
       "destination": "zh-CN/development/pii-integration.md",
       "translationOf": "pii-plugins/docs/integration.md",
-      "linkSource": "pii-plugins/docs/integration-zh.md"
+      "linkSource": "pii-plugins/docs/integration-zh.md",
+      "pageType": "task"
     },
     {
       "source": "CONTRIBUTING.md",
-      "destination": "en/reference/contributing.md"
+      "destination": "en/reference/contributing.md",
+      "pageType": "reference"
     },
     {
       "source": "CONTRIBUTING-zh.md",
-      "destination": "zh-CN/reference/contributing.md"
+      "destination": "zh-CN/reference/contributing.md",
+      "pageType": "reference"
     }
   ],
   "aliases": {
