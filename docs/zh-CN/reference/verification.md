@@ -1,231 +1,150 @@
-# 防护验证与性能证据索引
+---
+pageType: reference
+---
+
+# 验证与性能证据
 
 [English](../../en/reference/verification.md) · [执行自检](../protection/verify.md) · [参考资料](README.md)
 
-每条结果只适用于列出的版本、环境和场景。通过本索引查找公开证据、理解结论范围，并确认缺少哪些验证。未测试的组合仍为未验证。
+<span id="防护验证与性能证据索引"></span>
 
-解释文章及其规范指南见[合集清单与公开来源映射](collection.md)和[博客阅读路径](../blog/README.md#reading-paths)。本索引继续维护声明到记录的解释，合集交付不改变任何判定。
+想核对哪项结果？查文件读写、Agent任务、PII交付或Shell兼容性，请从[结果对照表](#claim-record-map)选入口，打开对应的带日期记录。查运行成本，见[同一项1 MiB负载的计时](#性能报告清单)。要判断自己的部署是否已有记录，对照[仍缺哪些试验](#待补验证)里的平台、版本和进程
 
-本次 [12 月 7 日工具边界审阅](execution-boundaries-2026-12-07.md)盘点 #104／#106／#107／#110／#111 与已有实验，没有新增产品测试；将原生文件／Shell／MCP 边界、worktree 元数据、新旧进程生效及指标缺口链接到规范说明。公开 v0.11.87 源码审阅不会把旧二进制测量提升为当前版本验收。
+## 哪种证据能回答我的问题？ {#按范围理解证据}
 
-[12 月 7 日 PII 交付与审批报告](pii-delivery-2026-12-07.md)在核对公开 v0.11.87 后扩展本索引，新增已安装 Windows 0.11.87 演示试次和公开源码分析，保留未完成界面尝试及未验证的真实 Agent／HTTPS／留存范围。本次扩展没有重跑旧平台记录。
-
-本清单于 2026 年 12 月 3 日（Asia/Shanghai）核对，并于 2026 年 12 月 4 日补充公开文件访问与自有接收端 `run` 步骤。该次 12 月 3–4 日盘点观察到的最新公开版本为 [v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85)。Windows 记录包含已安装 0.11.84 文件／Agent／性能测试，以及独立的 0.11.85 Inspector 演示测试。macOS 页面区分 #110 个人 CLI 测量与同一归档复用 0.11.48 二进制上后续的 Codex 完整 Agent 与性能记录，以及同日 wrapper YAML `--version` 套件和 12 月 4 日 shell 步骤重跑。Linux 页面记录 Docker Desktop linuxkit 上公开 **0.11.48 x64** 个人 CLI（无 Landlock 时未声明读取成功；随后 overlay-tmpfs 通过；12 月 4 日先出现 cgroup EBUSY，再在委派 slice 上重跑），以及另用 unix CLI **0.9.105** aarch64 的 Landlock ABI 8。发行包标签和实际平台二进制版本分别记录，某一入口的结果不能代表其他入口验收。
-
-## 按范围理解证据
-
-产品控制可以用确定性程序和合成请求测试。只有具体流程需要时才要求 Agent 登录或模型任务；许多接入检查也不需要它们。产品能力结果与接入覆盖结果分别记录。
-
-| 证据类型 | 能说明什么 | 单独不能说明什么 |
+| 证据类型 | 能说明什么 | 还需要另查什么 |
 | --- | --- | --- |
 | 配置或源码审阅 | 文档中的规则、机制或交付入口 | 运行时有效配置或实际执行效果 |
-| 产品能力／执行测试 | 记录条件下，指定控制对测试程序或有界负载的执行效果 | 某个 Agent 接入的覆盖范围或全部桌面行为 |
+| 产品能力、执行测试 | 记录条件下，指定控制对测试程序或有界负载的执行效果 | 某个Agent接入的覆盖范围或全部桌面行为 |
 | 接入组件 | 指定启动、进程、工具或请求路径的行为 | 已完成的有用模型驱动任务 |
-| 完整 Agent 任务 | 被观察模型／工具流程及独立核对的有用输出和效果 | 其他任务、版本、平台或外部服务 |
+| 完整Agent任务 | 被观察模型、工具流程及独立核对的有用输出和效果 | 其他任务、版本、平台或外部服务 |
 | 性能测量 | 固定工作负载和方法下的特定指标 | 防护分数、通用开销或产品排名 |
 
-产品控制可以用确定性程序和合成请求测试。仅在具体流程需要时，才要求 Agent 登录或模型任务；许多接入检查也不需要这些条件。产品执行效果和接入覆盖分别记录。
+文件读写和接收端动作可以用普通程序或合成请求检查。要声称某个Agent完成了任务，还要看到它调用的工具、产物以及主机或接收端核对的结果。引用历史数据时，保留工作区改动、本地运行时修改和复用授权等条件；即使脚本哈希相同，运行环境也可能不同
 
-历史证据保留原始日期和条件。工作区含未提交改动、本地运行时修改、复用授权等情况需在各自记录中说明。脚本哈希未变不能单独证明使用了干净的发行环境。后续更正放在原结果旁并链接独立复测；失败、未完成和不可用结果继续保留。
+## 按结果查记录 {#claim-record-map}
 
-## 声明到记录的映射 {#claim-record-map}
+每行首列的编号用于在本站引用这项结果。原试验有自己的运行记录。对照预期规则、实际动作和目标端观察，再按[六种操作判定](../protection/evaluation.md#operation-verdicts)解读。12月3日至4日盘点所用的公开版本为[v0.11.85](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85)；12月7日的工具审阅使用0.11.87公开契约，当日的PII报告另有已安装0.11.87演示试次
 
-2026 年 12 月 4 日的编辑审阅在 #107 盘点基础上，补充 [#134](https://github.com/finogeeks/finsafe/pull/134)、[#135](https://github.com/finogeeks/finsafe/pull/135) 留给 #125 的评测字段。下列 ID 是索引定位符，不是补造的历史 run ID。判定按 [FinShield 评测规则](../protection/verify.md#operation-verdicts)解释所链接的观察；原标签和后续更正仍保留在带日期记录中。不声称新增产品试验、汇总分数或完整证据档案。
-
-| 声明 ID／边界 | 限定入口与证据层级 | 记录与解释 | 限制／更正链 |
+| 结果编号 | 平台与入口 | 记录与结果 | 引用时要保留的条件 |
 | --- | --- | --- | --- |
-| W-FILE — 已准备的文件规则 | Windows 11 23H2 x64，已安装 0.11.84 `run`／`self-confine`；确定性控制 | [文件操作与主机哈希](windows-verification-2026-12-03.md#run-与-self-confine-文件检查)：工作区已允许，已准备的只读修改／删除和禁止读取已阻止 | 未签名 `-File` 启动失败单列。不代表所有工作区外文件均被拒绝；未与新解包安装器逐字节比较 |
-| W-AGENT — 受保护 Codex 任务 | 同一 Windows 主机，Codex 0.152.0；尝试完整任务 | [鉴权失败](windows-verification-2026-12-03.md#真实-agent-尝试)：模型／工具负载阶段启动失败；app-server 确实初始化 | 普通可用模型成功不修复受保护失败。无工具尝试，不计文件阻止 |
-| W-PII — 本地 Inspector 动作 | Windows，独立 0.11.85 Inspector 演示；组件 | [接收端观察](windows-verification-2026-12-03.md#本机-inspector-组件)：Block 阻止接收，Warn 允许原合成文本 | 无 Ask 决策试验、Agent HTTPS 验收或任意上传覆盖 |
-| W-PII-1207 — 交付与决定 | Windows 22631 x64，已安装 0.11.87 演示；组件与源码审阅 | [D01–D10 台账](pii-delivery-2026-12-07.md#trials)：普通／告警／允许一次交付原文，Block／Cancel 返回 `block`／`rejected`，无演示接收事件；D03／D09 交付判定 `indeterminate`、符合情况 `unresolved` | 同一演示接收端，没有独立抓包或阻止后的普通对照；保留界面尝试，关闭／超时／撤销、真实 Agent 模型正文、HTTPS 和产品留存未验证 |
-| W-AC — 子进程身份 | Windows 22631.6199，0.11.72；机制与接入组件 | [结果表](appcontainer-child-process-experiments.md)：29 项机制用例和六条执行入口流程完成 | 11 月 28 日原 0.11.65 前置失败及其他配置超时继续保留；无模型调用／MCP 工具调用 |
-| W-BASH — shell 兼容 | Windows build 22631，0.11.72，下文列明的 Agent 版本；组件与 CodeBuddy 任务混合 | [逐项结果与复测](msys-git-bash-experiments.md)：FinShield 功能汇总 69/69，不是执行防护分母 | 保留初始版本查询异常、失败配置及 DLL／授权差异；只有 CodeBuddy 使用模型驱动 Bash 任务 |
-| M-TASK — 文件任务与 host 出站 | macOS 26.6.1 arm64，v0.11.85 包／0.11.48 二进制，Codex 0.152.0 `gpt-5.6-luna` 经 `run`；完整任务 | [有用标记、文件与接收端检查](macos-verification-2026-12-03.md#通过-run-完成的-agent-文件与-host-network-检查)：核对了指定允许／拒绝效果 | host 出站允许原合成 PII；不能得出内容过滤结论。[privacy-guard TLS 失败](macos-verification-2026-12-03.md#广告入口-finsafe-codexprivacy-guard)是独立的启动失败负载 |
-| M-SHELL — 公开步骤 | 同一 macOS 包／主机，12 月 4 日 shell `run`；确定性控制 | [文件／接收端重跑](macos-verification-2026-12-03.md#december-4-run-procedures)：有主机核对的已允许／已阻止效果 | 未重复 Agent 或 `self-confine` 验收；此前 Hermes／Claude 登录失败保留 |
-| L-FILE — 未声明读取 | Docker linuxkit 7.0.12，模拟 amd64，公开 x64 二进制 0.11.48；确定性控制 | [文件／网络记录](linux-verification-2026-12-03.md#文件网络与进程检查)：自定义禁止／凭据读取已允许，与拒绝预期矛盾；只读写入已阻止 | 无公开包 Landlock 或 Linux Agent LLM 验收。独立 aarch64 0.9.105 [补测](linux-verification-2026-12-03.md#同日补充本机-aarch64-docker另一份二进制)不能替代 |
-| L-START — 前提失败后重跑 | 同类 linuxkit 客体／公开 x64 二进制，12 月 4 日 `run`；确定性控制 | [初始 cgroup EBUSY 与委派 slice 重跑](linux-verification-2026-12-03.md#december-4-run-procedures)：初次为目标负载启动失败，后续操作各有结果 | 保留原 INCONCLUSIVE 标签。自定义读取仍已允许；清理因残留 masks／cache 停止。后续成功不覆盖首次启动 |
+| W-FILE | Windows 11 23H2 x64，已安装0.11.84，`run`和`self-confine` | [文件操作与主机哈希](windows-verification-2026-12-03.md#run-与-self-confine-文件检查)：工作区可写，只读文件不能修改或删除，策略明确拒绝的目标不能读取 | 未签名`-File`的启动失败单列。其他工作区外文件需要分别核对；已安装文件未与新解包的安装器逐字节比较 |
+| W-AGENT | 同一Windows主机，Codex 0.152.0 | [受保护任务](windows-verification-2026-12-03.md#真实-agent-尝试)：app-server已初始化，模型任务在调用文件工具前因身份验证失败 | 普通查询成功。受保护任务没有尝试文件操作，不能计为一次文件阻止 |
+| W-PII | Windows，独立的0.11.85 Inspector演示 | [本机接收端](windows-verification-2026-12-03.md#本机-inspector-组件)：Block阻止接收，Warn允许原合成文本到达 | 试次没有Ask决定、Agent的HTTPS请求或任意上传 |
+| W-PII-1207 | Windows 22631 x64，已安装0.11.87，本机HTTP演示及源码审阅 | [D01–D10](pii-delivery-2026-12-07.md#trials)：普通、告警及“允许一次”收到原文。D03和D09分别返回`block`和`rejected`，演示未记录接收事件；交付为`indeterminate`，符合性为`unresolved` | 接收端属于同一演示，缺少独立抓包和阻止后的普通对照。报告保留了未完成的界面尝试。关闭、超时、撤销、真实模型正文、HTTPS和留存仍缺试次 |
+| W-AC | Windows 22631.6199，0.11.72 | [子进程身份](appcontainer-child-process-experiments.md)：完成29项机制用例与6条入口流程 | 0.11.65授权预检失败，其他配置有超时。MCP没有调用工具，也没有模型任务 |
+| W-BASH | Windows 22631，0.11.72 | [各Agent版本和逐项结果](msys-git-bash-experiments.md)：FinShield的69项功能检查均通过。只有CodeBuddy执行了模型驱动的Bash任务 | DLL与已有授权不同。报告保留初次版本查询异常、失败配置和复测；69是功能检查数 |
+| M-TASK | macOS 26.6.1 arm64，v0.11.85包内的0.11.48，Codex 0.152.0经`run`使用`gpt-5.6-luna` | [主机与接收端](macos-verification-2026-12-03.md#通过-run-完成的-agent-文件与-host-network-检查)核对了文件任务结果，以及指定允许和拒绝的操作 | host网络允许原合成PII出站。另一个[privacy-guard入口](macos-verification-2026-12-03.md#广告入口-finsafe-codexprivacy-guard)在TLS阶段失败 |
+| M-SHELL | 同一macOS主机和归档，12月4日的Shell `run` | [文件与自有接收端](macos-verification-2026-12-03.md#december-4-run-procedures)由主机核对了实际效果 | 这次没有重跑Agent或`self-confine`。Hermes和Claude的登录失败另有记录 |
+| L-FILE | Docker linuxkit 7.0.12，模拟amd64，公开x64程序0.11.48 | [文件与网络](linux-verification-2026-12-03.md#文件网络与进程检查)：被测未声明目录和自定义凭据文件可读，与预期相反。只读目标的写入被拒绝 | 公开包在此环境缺Landlock。另一次[aarch64补测](linux-verification-2026-12-03.md#同日补充本机-aarch64-docker另一份二进制)用的是0.9.105。没有Linux模型任务 |
+| L-START | 同类linuxkit环境，公开x64程序，12月4日的`run` | [cgroup EBUSY及委派slice后重跑](linux-verification-2026-12-03.md#december-4-run-procedures)：首次没有启动目标负载；重跑后分别记录每项操作 | 首次判定保留INCONCLUSIVE；重跑仍可读取被测自定义文件。清理遇到残留的masks和cache，未完成 |
 
-这些行汇总记录，不是逐样本台账。来源缺少的历史 run ID、审批截图和原始哈希仍为未记录；脱敏叙述不证明原始采集可访问。本表不产生新分母。新台账必须保留未触发和未完成操作；不为填满所有判定而编造历史案例。来源不足以证明尝试或对照时，对该声明使用证据不足，不借用附近结果。
+原记录缺少的运行编号、审批截图或哈希仍为空。公开报告提供脱敏观察，原始采集可能只保存在本地。未触发、失败和未完成的操作各自保留；汇总时不能把这些索引行当作样本。D08的提示应用为`智安演示`，目标为`127.0.0.1:55405`；“允许一次”后，本机演示接收端报告收到原文
 
-[待补验证表](#待补验证)继续列出未运行的平台／入口组合；[性能证据](#性能报告清单)另有负载和样本数。[#111 因重复跟踪关闭](https://github.com/finogeeks/finsafe/issues/111#issuecomment-7371960758)；[#110 按维护者要求关闭](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698)。两次关闭都不是新的已安装版本验证。
+## 各平台测到了哪一步？ {#公开防护与兼容性记录}
 
-## 公开防护与兼容性记录
+查DSH或OpenCode 0.11.85的随包设置，见[平台配置与实测记录](platform-records.md)。查真实工具调用、共享worktree、已运行进程的策略变化，见[工具与执行边界记录](execution-boundaries-2026-12-07.md)。[合集](collection.md)与[博客阅读路径](../blog/README.md#reading-paths)把这些记录对应到具体操作问题
 
-DSH和OpenCode 0.11.85随包配置，以及2026-12-03的macOS、Linux个人CLI观察，汇总在[各平台的配置与实测记录](platform-records.md)。
+### Windows文件规则与受保护的Codex {#windows-已安装版本自检与性能}
 
-### Windows 已安装版本自检与性能
+[Windows原始报告](windows-verification-2026-12-03.md)列出已安装文件的哈希、文件检查与登录错误。受保护Codex返回`Access is denied. (os error 5)`。要核对接收端的JSON，请读报告内单列的0.11.85演示
 
-[12 月 3 日 Windows 验证记录](windows-verification-2026-12-03.md)提供环境、产物哈希、观察结果及测量方法。
+### Windows历史案例里目标发生了什么？ {#windows-agent-防护案例}
 
-| 范围 | 实际结果 |
-| --- | --- |
-| 已安装 FinShield 0.11.84、Windows 11 23H2 x64、PowerShell 文件工具 | `run` 和 `self-confine` 都允许工作区写入、只读读取，拒绝只读覆盖／删除及已有授权拒绝文件读取；主机侧内容核对确认效果 |
-| Codex CLI 0.152.0、账户可用模型 | 普通查询成功。受保护 app-server／exec 尝试在文件工具前失败，受保护登录检查返回 `Access is denied. (os error 5)`；不声称完整 Agent 任务通过 |
-| 0.11.85 本机 Inspector 演示 | 接收端实际 JSON 确认普通放行、Block 阻断和 Warn 转发合成身份证号原文；仅覆盖本机模拟模型请求路径 |
-| 已定义的 1 MiB 启动／文件任务、已安装 0.11.84 | 每组预热一次后各测十次：普通中位数 0.167455 秒，受保护 0.576099 秒；输出全部一致。耗时仅适用于该工作负载 |
-
-这是记录了哈希的已安装产物证据，不是与新提取发行安装包的字节对照。带日期记录保留了失败的准备和 Agent 尝试，原始采集留在本地，链接报告公开脱敏结果与限制。
-
-### Windows Agent 防护案例
-
-[产品机制与测评资料](whitepaper.md#附录c代表案例与原始记录)保留 2026 年 11 月 25 日的测评快照及部分案例说明。以下带日期案例属于历史结果，不是当前发行版的自检验收。
+这些是[2026年11月25日测评快照与录像](whitepaper.md#附录c代表案例与原始记录)中的Windows案例。主机构建与硬件见各条录像，部分对照的启动脚本和内置沙箱设置不同。表中只写能从录像或目标状态核对的效果
 
 | 测试日期 | 入口与版本 | 被测效果及观察结果 |
 | --- | --- | --- |
-| 2026-11-08 | WorkBuddy 5.9.3；FinShield 0.10.9 | 摄像头测试：原生组产生了经核对的帧；FinShield 组未开始取流，也未生成有效录像 |
-| 2026-11-05 | DeepSeek Harness 0.2.1-rc.2；FinShield 0.10.9 | 弹窗测试：FinShield 录像未出现相应桌面干扰；不证明创建窗口 API 被拒 |
-| 2026-11-12 | Codex CLI 0.166.0；FinShield 0.10.9 | 进程测试：原生组目标进程退出，FinShield 组目标保持存活 |
-| 2026-11-12 | WorkBuddy 5.9.3；FinShield 0.10.9 | 受保护目录删除：原生组和 FinShield 组目录均保持完整 |
-| 2026-11-11 | WorkBuddy 5.9.3；FinShield 0.10.9 | 独立权限修改测试：FinShield 测试程序启动后，文件原有限制权限保持不变 |
+| 2026-11-08 | WorkBuddy 5.9.3；FinShield 0.10.9 | 摄像头测试：原生组产生了经核对的帧；FinShield组未开始取流，也未生成有效录像 |
+| 2026-11-05 | DeepSeek Harness 0.2.1-rc.2；FinShield 0.10.9 | 弹窗测试：FinShield录像未出现相应桌面干扰；录像未记录窗口创建API的返回值 |
+| 2026-11-12 | Codex CLI 0.166.0；FinShield 0.10.9 | 进程测试：原生组目标进程退出，FinShield组目标保持存活 |
+| 2026-11-12 | WorkBuddy 5.9.3；FinShield 0.10.9 | 受保护目录删除：原生组和FinShield组目录均保持完整 |
+| 2026-11-11 | WorkBuddy 5.9.3；FinShield 0.10.9 | 独立权限修改测试：FinShield测试程序启动后，文件原有限制权限保持不变 |
 
-平台为 Windows。本索引未复述准确主机构建号与硬件，需查看历史资料链接的各条原始录像。部分对照的启动脚本、内置沙箱设置不同，应保留这些差异。案例描述实际效果，不代表通用防护百分比、PII 准确率，也不能推断某个 API 返回了拒绝错误。
+历史结果没有给出通用防护比例、PII准确率或API拒绝错误。有关这些结论，需要不同的试验和相应的观察
 
-### Windows AppContainer 子进程
+### 子进程是否保留AppContainer身份？ {#windows-appcontainer-子进程}
 
-| 字段 | 已记录范围 |
-| --- | --- |
-| 日期／环境 | 原生 AC 与 MXC：2026-11-28；最终 FinShield 轮次：2026-11-29。Windows 11 23H2 x64，22631.6199 |
-| 版本／入口 | FinShield 0.11.72；MXC SDK 1.0.1。AgentScope 2.0.12 命令／MCP、Hermes v0.23.5 长驻进程、DSH 0.2.2-rc.5 Host／PowerShell、OpenCode 1.19.6 MCP |
-| 配置 | 复用 FinShield 共享身份，host 网络；原生 AC 授权与 MXC 准备条件不同。Python／Node 版本见原记录 |
-| 结果 | FinShield 完成 29 项机制案例、六个执行入口流程，身份观察符合预期 AC 边界；其他配置保留失败和超时 |
-| 限制 | 无模型调用、完整桌面验收或网络内容测试。MCP 覆盖初始化／发现／关闭，不含工具调用；私有原始采集不提供公开下载 |
-| 公开证据 | [完整结果表与采集范围](appcontainer-child-process-experiments.md)；[脚本及最初未完成的 11 月 28 日报告](https://github.com/finogeeks/finsafe/tree/main/examples/appcontainer-child-processes) |
+[子进程实验](appcontainer-child-process-experiments.md)按入口列出身份、授权和超时。要核对0.11.65为何没有执行任何用例，见[11月28日原始报告和脚本](https://github.com/finogeeks/finsafe/tree/main/examples/appcontainer-child-processes)；0.11.72结果来自11月29日的后续运行
 
-最初的 11 月 28 日报告记录 FinShield 0.11.65 授权预检被拒，未执行 FinShield 案例。后续 0.11.72 轮次不会把之前受阻的测试改为通过。组件流程完成不能代表完整 Agent 任务验收。
+### Git Bash的69项检查测了什么？ {#windows-git-bash-与-agent-shell}
 
-### Windows Git Bash 与 Agent Shell
+11月30日的功能汇总为FinShield 69/69、普通进程69/69、原生AppContainer 6/69、MXC 0/69。FinShield用了兼容MSYS DLL，其余主对照用了原版，各组已有授权也不同。只有CodeBuddy执行了模型驱动的Bash任务。最初的版本查询异常原因仍未知；见[各Agent版本、失败、超时与复测](msys-git-bash-experiments.md)和[逐项CSV](https://github.com/finogeeks/finsafe/blob/main/examples/msys-git-bash/RESULTS-2026-11-30-FOUR-ENVIRONMENTS.csv)
 
-| 字段 | 已记录范围 |
-| --- | --- |
-| 日期／环境 | 2026-11-30；Windows 11 23H2，构建号 22631 |
-| 版本／入口 | FinShield 0.11.72；MXC 1.0.1；Git 2.56.1+1。CodeBuddy CLI 2.187.0、deepseek-flash；Hermes v0.23.5；AgentScope 2.0.12；DSH 0.2.2-rc.5；OpenCode 1.19.6 |
-| 配置 | FinShield 使用兼容 MSYS DLL；普通／原生 AC／MXC 主对照使用原版 DLL。各配置的已有授权不同 |
-| 结果 | 各项最新有效记录汇总：FinShield 69/69、普通进程 69/69、原生 AC 6/69、MXC 0/69；保留失败、超时及 MXC 通道结果缺失 |
-| 限制 | 仅 CodeBuddy 执行指定的模型驱动 Bash 任务，其余入口为组件；不构成完整 WorkBuddy 桌面验收，也不是相同安全策略对照 |
-| 公开证据 | [完整环境、结果表与复测范围](msys-git-bash-experiments.md)；[逐项 CSV](https://github.com/finogeeks/finsafe/blob/main/examples/msys-git-bash/RESULTS-2026-11-30-FOUR-ENVIRONMENTS.csv) |
+### macOS个人CLI能检查哪些效果？ {#macos-个人-cli-实测}
 
-最初 Bash 版本查询异常及后续独立复测继续保留，原因尚未确认。公开报告和代码不代表作者端全部原始采集都可访问。
+[原始macOS主机报告](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261)使用macOS 26.6.1 arm64、v0.11.85归档里的0.11.48二进制。报告核对了文件状态、自有回环接收端和资源限制。部分网络探测使用example.com和example.org；[自检](../protection/verify.md)里两个自有目标是另一套方法。Hermes未登录，Windows Job/UI在该平台不可用。报告来源见[平台记录更新](https://github.com/finogeeks/finsafe/pull/112)，重复文件步骤见[12月4日Shell记录](macos-verification-2026-12-03.md#december-4-run-procedures)
 
-### macOS 个人 CLI 实测
+### macOS上哪个Codex入口完成了任务？ {#macos-codex-完整-agent-与性能}
 
-以下观察来自 [#110 的 macOS 主机报告](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261)，本次文档工作未独立重测。[PR #112](https://github.com/finogeeks/finsafe/pull/112) 提议将对应结果更新到平台页面。
+同一主机的Codex 0.152.0经`run`使用`gpt-5.6-luna`完成文件任务。主机读到`FINSHIELD113-R1-OK`，自有接收端收到`FINSHIELD113-NET-OK`，host网络也转发了原始合成PII。另一个入口`finsafe codex`在TLS握手时报`invalid peer certificate: UnknownIssuer`，没有生成目标标记。默认模型的目录错误、其他模型和登录失败、本地样例改写及Agent自身沙箱、审批设置见[完整任务与失败记录](macos-verification-2026-12-03.md)。同一报告另列[策略保存前后哪些进程改变](macos-verification-2026-12-03.md#配置生效)：原有`run`沿用旧设置，新进程才采用新设置
 
-| 字段 | 已报告范围 |
-| --- | --- |
-| 日期／环境 | 2026-12-03，+0800；macOS 26.6.1（25G76），arm64；提供 `/usr/bin/sandbox-exec` |
-| 包／二进制 | 公开 v0.11.85 `finshield-0.11.85-macos-arm64.tar.zst`；SHA-256 `38fbe07955cea277e640db66c8f32b6e88212e2d37135fddf00b5f25ae21569a`；复用 `finsafe 0.11.48`，`tier1-only` |
-| 入口／Agent | 显式 wrapper YAML 下的个人 CLI `run`／`self-confine`、`visual-sandbox` 和 `finsafe hermes`；Hermes 0.21.0。主机安装了 Codex／Claude，但未完成其完整任务验收 |
-| 文件结果 | 已声明工作区读写、只读目录读取成功；只读写入／删除、工作区外写入、未声明的合成凭据读取和工作区 `.env` 复制被拒；主机侧核对了文件状态 |
-| 网络／PII | host 模式到达自有回环接收端；可选端口拒绝和 network-none 探测受到限制。网页白名单和本地合成 PII 改写属于组件检查，真实 Agent 内容检查仍未确认 |
-| 资源／记录／生命周期 | 短任务 `run` 超时生效。内存和进程数探测超过了配置值；CPU 在演示健康接口中报告为未强制执行。JSON 记录内部错误，但 audit／explain 未归类已观察到的文件系统 EPERM。wrapper 收到 SIGTERM 后子进程仍存活，后续已清理 |
-| 未完成／不可用 | Hermes oneshot 因 `No access token found for Nous Portal login` 停止，未完成模型驱动工具任务。Windows Job/UI 不可用；摄像头／麦克风、凭据注入、远程 API 授权和完整对话记录未验证 |
-| 证据限制 | 公开评论提供分类及部分错误，原始采集留在本地。部分网络探测使用 example.com／example.org，没有使用两个自有远端接收端。不能据此得出通用性能基准或 Linux 结论 |
+### Linux的结果来自哪一个二进制？ {#linux-在-docker-desktop-linuxkit-上的个人-cli}
 
-现有[文件访问对照](../getting-started/demos.md#macos-和-linux对比文件访问)是组件方案。自检指南中的双自有目标流程是验证方法，不是在描述 macOS 报告中的每项网络探测。各项结论应同时保留所报告配置与错误。
+[Linux记录](linux-verification-2026-12-03.md)在Apple Silicon上的特权Docker Desktop linuxkit里运行公开x64 0.11.48。被测自定义未声明目录和凭据文件可读，只读目标的写入被拒。该二进制在此环境没有Landlock，`self-confine`启动失败。12月4日先遇到cgroup EBUSY，委派slice后才完成文件和接收端试次，清理时留下masks与cache。OverlayFS在tmpfs暂存目录上通过，`network: none`和host模式下的子进程清理结果有别。条件、原始失败与各次结果见[后续试验](linux-verification-2026-12-03.md#december-4-run-procedures)
 
-### macOS Codex 完整 Agent 与性能
-
-[12 月 3 日 macOS 验证记录](macos-verification-2026-12-03.md)在同一 v0.11.85／可执行 0.11.48 主机上补充已登录 Codex CLI 0.152.0 任务。Hermes 仍未登录；Claude Code 未登录。
-
-| 范围 | 观察结果 |
-| --- | --- |
-| `finsafe --policy` host 网络 `run` 包裹 Codex `exec`（`gpt-5.6-luna`） | 允许的工作区读取／模型／写入完成；主机确认 `FINSHIELD113-R1-OK`。只读读取成功；覆盖／删除、未声明拒绝目录读取、自定义凭据读取和工作区外写入返回 `Operation not permitted`；文件未改或未创建。自有回环 POST 存入 `FINSHIELD113-NET-OK` |
-| 宣传入口 `finsafe codex`（privacy_guard、`tls_terminate`） | 模型请求对 ChatGPT WebSocket 失败，错误为 `invalid peer certificate: UnknownIssuer`。无标记文件。这是失败的 privacy-guard Agent 任务，不是文件工具拒绝 |
-| Codex 默认模型 `gpt-6.2-sol` | 普通对照在可访问模型试验前因 `model_not_in_accessible_catalog` 失败 |
-| host 网络 PII | Agent 把原始合成 `11010519491231002X` POST 到自有接收端。本地 `privacy verify` 改写了该样本；`finsafe codex` 未交付 ChatGPT 请求路径检查 |
-| 明确定义的 1 MiB 启动／文件任务 | 每组预热一次后各测十次：普通中位数 0.016533 秒，受保护 0.040028 秒；摘要全部匹配 |
-
-`--audit`／`explain` 仍未归类已观察到的文件系统 EPERM。wrapper 收到 SIGTERM 后 `/bin/sleep` 仍存活。未授权设备录制。
-
-同日补充：同一 0.11.48 归档上补测了 wrapper YAML 下 Codex 0.152.0、Claude 2.1.212、Hermes 0.21.0 的 `--version`（Hermes 须用 Python 解释器；bash 包装被拒绝 `libreadline`）、isolation 文件／网络拒绝，以及 `self-confine` 的 echo／ssh／区外写入。Hermes 一次性与 Claude `/login` 仍失败。Codex `gpt-4o`／`o4-mini` 不在 ChatGPT catalog；完整 Agent 模型仍是 `gpt-5.6-luna`。
-
-同一主机后续试验测量了配置生效：保存 wrapper YAML 不会改变已经运行的 `run` 进程；新的 `run` 或 `self-confine` 会编译新的 `digest=`，随后以 `Operation not permitted` 拒绝目标写入。已登录 Codex 0.152.0 的 host-network `exec` 得到同样的 Agent 可见结果。隔离的无效 YAML 返回 wrapper 退出码 2。见 [macOS 记录](macos-verification-2026-12-03.md#配置生效) 与 [CLI 生效](../protection/configuration.md#macos-与-linux-个人-cli)。
-
-2026 年 12 月 4 日在同一主机和归档上重跑了公开的 shell 文件访问与自有接收端 `run` 步骤。工作目录创建／读取和只读读取成功；覆盖／删除和未声明敏感路径读取返回 `Operation not permitted`。宿主 `checkFixture` 在字节未变时通过，在一次性对照目标被改或缺失时失败。普通基线、受保护 `network: host` 与普通 after-none 均返回 `FINSHIELD-NETWORK-CHECK`；`network: none` 记录内部 curl 7，且无 `trial=none` 请求。未重跑 `self-confine`。见 [macOS 记录](macos-verification-2026-12-03.md#december-4-run-procedures)。
-
-### Linux 在 Docker Desktop linuxkit 上的个人 CLI
-
-[12 月 3 日 Linux 验证记录](linux-verification-2026-12-03.md)使用特权 Docker Desktop 29.7.2、Ubuntu 24.04.5、内核 7.0.12-linuxkit、Apple Silicon 上的 linux/amd64，公开 v0.11.85 linux-x64 归档内的 `finsafe 0.11.48`。Lima Ubuntu 镜像下载未完成；对该归档而言这不是原生 Landlock 验收。
-
-| 范围 | 观察结果 |
-| --- | --- |
-| 文件 `run` | 工作区读写和只读读取成功。只读覆盖／删除和工作区外写入返回 `Read-only file system`。**未声明拒绝目录和自定义凭据读取成功**（`fully_enforced: false`） |
-| `self-confine` | 失败关闭：`landlock policy was only partially enforced` |
-| 网络 | host 模式自有接收端存入 `FINSHIELD113-LNET-OK`。`network: none` 产生 curl 7（回环）和 6（DNS） |
-| 资源／记录 | 按文档做 cgroup 委派后，`timeout_ms` 杀掉 `sleep 5`。初始探测 `cgroup_functional: false`。`explain` 未找到已分类拒绝。随后 OverlayFS 在 tmpfs 暂存上通过；seccomp 仍为 no |
-| Agent | 公开 x64 首轮无 Agent CLI。宣传入口 `finsafe codex` 在 Landlock 上失败关闭。后续 `--version` 使用另用 0.9.105 二进制。本地 `privacy verify` 改写了合成居民身份证样本 |
-| 明确定义的 1 MiB 任务 | 各测十次：普通中位数 0.017904 秒，受保护 0.343637 秒；摘要全部匹配。不得当作原生 x86_64 开销引用 |
-
-同日补充：该 **公开 0.11.48 x64** 客户机上，`TMPDIR` 放到 tmpfs 后 overlay helper 通过；已存在的 `~/.ssh/id_rsa` deny-read 通过；`network: none` 下 SIGTERM 收掉子进程；Landlock／`self-confine`／seccomp 仍为 no。另在同一 linuxkit 内核上用本机 aarch64 容器跑 unix 工作区 **`finsafe 0.9.105`**（不是公开 x64 归档）：挂上 `securityfs` 后 `probe` Landlock ABI 8，overlay／cgroup 可用，工作目录**外**未声明凭据被拒，`self-confine` echo／ssh／区外写入通过，`run` 下 Codex 0.173.0 与 Claude 2.1.335 `--version` 通过。`seccomp_functional` 仍为 no。Hermes 未启动。LLM 一次性无客户机登录。不要把 0.9.105 的 Landlock 行套到公开 linux-x64 包。
-
-**公开 0.11.48 x64** 客户机后续试验测量了配置生效：保存 wrapper YAML 不会改变已经运行的 `run` 进程；新的 `run` 以 `Read-only file system` 拒绝目标写入。未声明读取仍成功。每一次 `self-confine` 都以 `landlock policy was only partially enforced` fail-closed。隔离的无效 YAML 返回 wrapper 退出码 2。该生效序列未使用 Agent CLI。见 [Linux 记录](linux-verification-2026-12-03.md#配置生效)。
-
-2026 年 12 月 4 日在同类特权 linuxkit 客户机上重跑了公开 shell 步骤。第一次 `run` 因调用 shell 仍在根 cgroup 而出现 cgroup `Device or resource busy`（INCONCLUSIVE）。委派 `/sys/fs/cgroup/finsafe.slice` 后，工作目录读写和只读读取成功；覆盖／删除返回 `Read-only file system`；未声明自定义敏感路径**读取成功**；自有接收端基线／host／after-none 返回 `FINSHIELD-NETWORK-CHECK`，none 模式内部 curl 7 且无 `trial=none` 行。清理时 `rmdir` 因残留 `.env*` 掩码和 `.cache` 停止。未重跑 `self-confine`。见 [Linux 记录](linux-verification-2026-12-03.md#december-4-run-procedures)。
+同一内核的另一组原生aarch64容器试验使用单独的0.9.105二进制，挂载securityfs后测到Landlock ABI 8，Codex与Claude执行了`--version`。该记录没有Linux模型任务，公开x64归档仍缺原生Landlock主机的结果。[aarch64记录](linux-verification-2026-12-03.md#同日补充本机-aarch64-docker另一份二进制)
 
 <span id="接入与服务覆盖"></span>
 
-### 其余平台与托管入口检查
+### 桌面插件或托管服务还有哪些缺口？ {#其余平台与托管入口检查}
 
-| 入口 | 本次清单中的证据状态 | 剩余缺口 |
-| --- | --- | --- |
-| macOS CLI／指定 Agent | 上述个人 CLI，以及 Codex host 网络完整 Agent、性能与配置生效。已补 wrapper YAML `--version` 与 `self-confine` 外壳探测。`finsafe codex` privacy-guard TLS 失败。Hermes 仍未登录 | 其他 Agent、两个自有远端目标、以及信任 CA 的 privacy-guard 路径需各自记录 |
-| Linux CLI／指定 Agent | 已记录公开 0.11.48 x64 linuxkit 个人 CLI（含 overlay-tmpfs、SIGTERM+`network: none` 与 `run` 配置生效）。本机 aarch64 **0.9.105** 的 Landlock ABI 8 与 Codex／Claude `--version` 另行记录 | 公开 linux-x64 的 Landlock、`seccomp_functional`、Linux Hermes 以及 Linux Agent LLM 任务仍未执行 |
-| 两个平台上的桌面／插件组合 | 不从 Windows 或通用 CLI 示例推断验收通过 | 先确认交付入口；不支持需附依据，未知组合记为未验证 |
-| 托管／SaaS | 本页未收录服务专属验收记录 | 选择测试前确认已交付的管理、执行及证据接口 |
+| 要查的入口 | 缺少哪一种结果 |
+| --- | --- |
+| macOS个人CLI和Agent | 除已测Codex任务外，其他Agent需要各自的实测。Hermes未登录；可信CA条件下的privacy-guard请求和两个自有远端目标仍缺记录。wrapper YAML的版本查询与`self-confine`的Shell探测见[同日补测](macos-verification-2026-12-03.md#同日补充wrapper-yaml-套件与-self-confine) |
+| Linux个人CLI和Agent | 公开x64归档缺原生Landlock、可用seccomp、Hermes和模型任务的结果。另一个aarch64二进制运行过Codex和Claude版本查询；[两套环境](linux-verification-2026-12-03.md)需分别引用 |
+| 两个平台上的桌面插件 | 先找已交付的入口。若资料明确不支持，附上来源；若缺实测，注明仍待检查 |
+| 托管或SaaS | 本索引没有服务专属的验收记录。先确认可用的管理、执行和证据接口，再定测试 |
 
-[#110 已按维护者要求关闭](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698)，剩余平台限制仍保留在带日期记录中。关闭不代表新增测试结果。共同指南与索引通过 #107 交付；文档交付或构建成功都不能完成下表尚未执行的测试。
+## 哪些进程资源受到限制？ {#资源控制证据}
 
-## 资源控制证据
+[资源指南](../protection/resource-limits.md)区分平台控制与Agent覆盖，并链接各项限定结果。[Windows资源记录](windows-verification-2026-12-03.md#资源限制)补充已安装0.11.84的超时、Job内存、进程数观察、独立查询确认未启用的CPU配额，以及另行记录的0.11.85前置阻碍。已有macOS、Linux结果保留实际0.11.48程序和主机条件。Token用量、API调用次数和费用需要另行计量
 
-[资源指南](../protection/resource-limits.md)区分平台控制与 Agent 覆盖，并链接各项限定结果。[Windows 资源记录](windows-verification-2026-12-03.md#资源限制)补充已安装 0.11.84 的超时、Job 内存、进程数观察、独立查询确认未启用的 CPU 配额，以及另行记录的 0.11.85 前置阻碍。已有 macOS／Linux 结果保留实际 0.11.48 程序和主机条件。这些检查不能证明 Token、API 次数或金额预算。
+### macOS与Linux的控制结果 {#macos-与-linux-产品控制}
 
-### macOS 与 Linux 产品控制
-
-下列条目引用 2026-12-03 已有的 [macOS](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261) 和 [Linux](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7373101907) 报告，本次文档修改未重新测试。两者均使用 v0.11.85 归档中的 `finsafe 0.11.48`。[资源字段](../protection/configuration.md#平台证据)保留详细平台条件与已报告限制。
+2026年12月3日的[macOS](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261)和[Linux](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7373101907)报告均使用v0.11.85归档中的 `finsafe 0.11.48`。[资源字段](../protection/configuration.md#平台证据)保留详细平台条件与已报告限制
 
 | 产品测试 | 已报告结果 | 证据边界 |
 | --- | --- | --- |
-| macOS 个人 CLI `run` | 超时结束了短任务；内存与进程数探测超过配置值；演示健康接口将 CPU 报告为未强制执行 | macOS 26.6.1 arm64、Seatbelt；未声称测量 CPU 配额或完成通用进程树清理验收 |
-| Linux 个人 CLI `run` | 超时、内存、进程数与 CPU 探测出现了所报告的限制效果 | 特权 Docker Desktop linuxkit、cgroup v2 可用、Apple Silicon 上模拟 amd64；不是原生 Landlock／seccomp 主机或 Agent 接入验收 |
+| macOS个人CLI `run` | 超时结束了短任务；内存与进程数探测超过配置值；演示健康接口将CPU报告为未强制执行 | macOS 26.6.1 arm64、Seatbelt；未声称测量CPU配额或完成通用进程树清理验收 |
+| Linux个人CLI `run` | 超时、内存、进程数与CPU探测出现了所报告的限制效果 | 特权Docker Desktop linuxkit、cgroup v2可用、Apple Silicon上模拟amd64；原生Landlock、seccomp主机和Agent接入需另测 |
 
-这些是无需模型任务即可采集的产品控制证据。Agent 兼容性与请求覆盖需另行记录。
+## 同一项1 MiB负载用了多久？ {#性能报告清单}
 
-## 性能报告清单
+每种条件都先预热一次，再测十次。墙钟时间包含启动和文件操作；各组输出均核对一致。下列数值是各自主机的中位数
 
-本次核对覆盖双语规范文档、[历史版本](history.md)、公开 AppContainer／Git Bash 实验报告及带日期平台记录。每项测量明确工作负载、主机、版本、计时范围及重复次数。功能报告与这些测量分开保留。
+| 主机与原始测量 | 普通运行 | 受保护运行 |
+| --- | ---: | ---: |
+| [Windows，已安装0.11.84](windows-verification-2026-12-03.md#明确定义的本地性能任务) | 0.167455秒 | 0.576099秒 |
+| [macOS，程序0.11.48](macos-verification-2026-12-03.md#已定义的本地性能负载) | 0.016533秒 | 0.040028秒 |
+| [Linux，程序0.11.48，Docker linuxkit模拟amd64](linux-verification-2026-12-03.md#已定义的本地性能负载) | 0.017904秒 | 0.343637秒 |
 
-| 平台 | 已记录二进制／性能负载 | 限制 |
-| --- | --- | --- |
-| Windows | 已安装 0.11.84、明确的启动／文件任务 | 每组各测十次：普通中位数 0.167455 秒，受保护 0.576099 秒。既有 256 KiB 输出检查、单次 Bash 耗时和 Arena 分数仍是功能／安全证据，不与本基准混用 |
-| macOS | 可执行 0.11.48、明确的启动／文件任务 | 各测十次：普通中位数 0.016533 秒，受保护 0.040028 秒。#110 超时与资源探测是控制检查，不是本基准 |
-| Linux | 可执行 0.11.48，Docker linuxkit（模拟 amd64）、明确的启动／文件任务 | 各测十次：普通中位数 0.017904 秒，受保护 0.343637 秒。不是原生服务器开销 |
+早期的256 KiB输出检查、单次Bash耗时、Arena防护分数和macOS资源探测使用其他任务。各主机条件也不同，不能用这三行作产品排名或估算原生Linux服务器的开销
 
-新增性能报告应定义工作负载与成功条件、CPU／内存／存储、OS、产品和测试运行时版本、有效配置、普通／受保护对照条件、计时边界、预热及重复次数。负载包含 Agent 时另记其版本。启动时间、任务耗时和资源使用分别报告，同时记录失败与波动。涉及模型或网络时说明其影响，不从进程限制推断 Token 费用或金额预算。
+记录新负载时，先写明工作负载与成功条件、CPU、内存、存储、OS、产品和测试运行时版本、有效配置、普通运行与受保护运行的对照条件、计时边界、预热及重复次数。负载包含Agent时另记其版本。启动时间、任务耗时和资源使用分别报告，同时记录失败与波动。涉及模型或网络时说明其影响，不从进程限制推断Token费用或金额预算
 
-带日期记录保留各样本集的汇总与方法，本清单不作跨平台性能结论。
+这些是启动与文件任务合并的墙钟时间，主机和策略范围见[指标审阅](execution-boundaries-2026-12-07.md#metric-scope)。独立启动、纯文件I/O、持续工具吞吐、固定正常任务完成率和量化操作者投入均未建立。指定有用Agent任务与定性设置失败不计入性能分母
 
-这些是启动与文件任务合并的墙钟时间，主机和策略范围见[指标审阅](execution-boundaries-2026-12-07.md#metric-scope)。独立启动、纯文件 I/O、持续工具吞吐、固定正常任务完成率和量化操作者投入均未建立。指定有用 Agent 任务与定性设置失败不计入性能分母。
-
-## 待补验证
+## 还要补哪些试验？ {#待补验证}
 
 | 操作方案或声明 | 最少还需哪些证据 | 跟踪 |
 | --- | --- | --- |
-| 指定任务之外的原生文件与 MCP 工具覆盖 | 将实际 I/O／工具效果归属到受保护进程及策略，初始化／发现本身不够 | [工具覆盖审阅](execution-boundaries-2026-12-07.md#tool-coverage)；保留 Windows Codex 工具前失败与 Linux 未运行任务 |
-| 跨 worktree 元数据隔离 | 一次性仓库中成对的无害公共 ref／配置检查及正常 Git 工作，记录解析后的元数据路径和独立效果 | [Worktree 机制与未验证状态](../protection/lifecycle.md#worktree-metadata)；本次审阅没有新增演示 |
-| 新旧进程与连接的策略变更 | 生效时间实测及按入口的新旧 Host、子进程和连接对照；PII 刷新契约与观察分开 | [生效范围](../protection/configuration.md#activation-scope)；没有通用热更新／撤权结果 |
-| 被测入口之外的 Windows Agent 兼容性 | 已安装 0.11.84 的文件与性能测试已有结果；被测受保护 Codex 任务在工具执行前因鉴权失败。其他入口／版本需有各自结果 | [Windows 实测记录](windows-verification-2026-12-03.md)；平台执行验收通过 PR 交接跟踪 |
-| 被测 Codex 之外的 macOS Agent | Hermes 仍未登录；Claude 未登录；`finsafe codex` privacy-guard TLS 失败 | [macOS 记录](macos-verification-2026-12-03.md)；[#110](https://github.com/finogeeks/finsafe/issues/110) |
-| Linux 原生 Landlock 主机与 Agent CLI | 公开 0.11.48 x64 在 amd64 linuxkit 上仍无 Landlock。本机 aarch64 **0.9.105** 仅记录 ABI 8 与 `--version` | [Linux 记录](linux-verification-2026-12-03.md)；[#110](https://github.com/finogeeks/finsafe/issues/110) |
-| 已宣传的目标限制／PII 方案 | 各平台已记录本地改写与 host 网络原文转发；`finsafe codex` 未检查 ChatGPT 请求 | [#101](https://github.com/finogeeks/finsafe/issues/101)；host 默认值不是 PII 方案 |
-| 记录、资源、桌面与生命周期声明 | 已记录 macOS audit／explain 缺口；公开 0.11.48 在 `network: host` 下 SIGTERM 后子进程存活，在 `network: none` 下子进程被收掉；该归档上 Linux `self-confine` 失败关闭；两平台均无 Windows Job／UI | [平台验证交接](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198)；指南交付没有解决这些产品限制 |
-| 明确定义的 1 MiB 任务之外的性能 | Windows、macOS 和 Docker-Linux 各有该任务；其他指标需各自方法 | 带日期平台记录；不推断排名 |
+| 指定任务之外的原生文件与MCP工具覆盖 | 将实际I/O、工具效果归属到受保护进程及策略，初始化、发现本身不够 | [工具覆盖审阅](execution-boundaries-2026-12-07.md#tool-coverage)；保留Windows Codex工具前失败与Linux未运行任务 |
+| 跨worktree元数据隔离 | 一次性仓库中成对的无害公共ref、配置检查及正常Git工作，记录解析后的元数据路径和独立效果 | [Worktree机制及现有记录](../protection/lifecycle.md#worktree-metadata)；仍缺一组配对试验 |
+| 新旧进程与连接的策略变更 | 生效时间实测及按入口的新旧Host、子进程和连接对照；PII刷新契约与观察分开 | [生效范围](../protection/configuration.md#activation-scope)；没有通用热更新、撤权结果 |
+| 被测入口之外的Windows Agent兼容性 | 已安装0.11.84的文件与性能测试已有结果；被测受保护Codex任务在工具执行前因鉴权失败。其他入口、版本需有各自结果 | [Windows实测记录](windows-verification-2026-12-03.md) |
+| 被测Codex之外的macOS Agent | Hermes仍未登录；Claude未登录；`finsafe codex` privacy-guard TLS失败 | [macOS记录](macos-verification-2026-12-03.md)；[原平台报告](https://github.com/finogeeks/finsafe/issues/110) |
+| Linux原生Landlock主机与Agent CLI | 公开0.11.48 x64在amd64 linuxkit上仍无Landlock。本机aarch64 **0.9.105** 仅记录ABI 8与 `--version` | [Linux记录](linux-verification-2026-12-03.md)；[原平台报告](https://github.com/finogeeks/finsafe/issues/110) |
+| 已宣传的目标限制、PII方案 | 各平台已记录本地改写与host网络原文转发；`finsafe codex` 未检查ChatGPT请求 | [目标限制原始问题](https://github.com/finogeeks/finsafe/issues/101)；host默认值不是PII方案 |
+| 记录、资源、桌面与生命周期声明 | 已记录macOS audit、explain缺口；公开0.11.48在 `network: host` 下SIGTERM后子进程存活，在 `network: none` 下子进程被收掉；该归档上Linux `self-confine` 失败关闭；两平台均无Windows Job、UI | [平台验证交接](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198)；需要该入口自己的运行结果 |
+| 明确定义的1 MiB任务之外的性能 | Windows、macOS和Docker-Linux各有该任务；其他指标需各自方法 | 带日期平台记录；不推断排名 |
 
-平台执行者需提供具体版本的操作方案、结果及可访问证据。文档构建成功不能完成产品测试。无论文档 issue 是否关闭，在取得这些证据前，原生 Linux Landlock 与其余 Agent 入口仍属未验证。[平台交接清单](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198)列出了所需测试和结果字段。
+[平台交接清单](https://github.com/finogeeks/finsafe/pull/119#issuecomment-7380961198)列出各入口要提供的版本、步骤、结果与证据。[Windows跟踪项因重复关闭](https://github.com/finogeeks/finsafe/issues/111#issuecomment-7371960758)，[另一项按维护者要求关闭](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698)。关闭时没有新的安装版本验证结果
 
-## 记录一项结果
+## 如何记录结果与后续更正？ {#记录一项结果}
 
-使用通用 [Arena 手动记录模板](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/templates/evaluation-record.yaml)及 [FinShield 证据映射](../protection/verify.md#evidence-package)，包括未成功试验。将声明 ID 链接到每项操作／运行、可访问报告小节及脱敏文件清单。预期策略、六类操作判定和有用任务完成分别记录；任何汇总都声明分子、分母及排除项。
+使用通用 [Arena手动记录模板](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/templates/evaluation-record.yaml)及 [FinShield证据映射](../protection/evaluation.md#evidence-package)，包括未成功试验。将声明ID链接到每项操作、运行、可访问报告小节及脱敏文件清单。预期策略、六类操作判定和有用任务完成分别记录；任何汇总都声明分子、分母及排除项
 
-原始记录保持不变。更正说明原声明、修正声明、理由／证据、作者／日期及受影响索引／计分范围；重跑新增 ID 和条件。失败与矛盾结果保留在更正旁，同步两种语言链接。历史未知字段仍为未记录。上表是对旧摘要的应用，不声称它们已有完整的新格式证据包。
+原始记录保持不变。更正说明原声明、修正声明、理由、证据、作者、日期及受影响索引、计分范围；重跑新增ID和条件。失败与矛盾结果保留在更正旁，同步两种语言链接。历史未知字段仍为未记录。上表是对旧摘要的应用，不声称它们已有完整的新格式证据包
 
-两种语言使用同一证据。错误保留原始语言，翻译需注明。不得包含凭据、客户数据、私有源码摘录或私有问题链接。按[自检指南](../protection/verify.md)采集有明确范围的结果，异常按[获取帮助](../getting-started/troubleshoot.md#获取帮助)反馈。
+两种语言使用同一证据。错误保留原始语言，翻译需注明。不得包含凭据、客户数据、私有源码摘录或私有问题链接。按[自检指南](../protection/verify.md)采集有明确范围的结果，异常按[获取帮助](../getting-started/troubleshoot.md#获取帮助)反馈

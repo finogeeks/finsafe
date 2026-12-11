@@ -1,4 +1,5 @@
 ---
+pageType: reference
 aside: false
 sidebar: false
 pageClass: fs-home
@@ -11,7 +12,7 @@ next: false
 
 # Your Agent works as usual, and only risky operations are stopped
 
-FinShield uses the sandbox of the operating system to give the Agent a scope: inside it, files, commands and model calls work as before, and the system refuses anything outside it
+FinShield uses the operating system’s sandbox to restrict the process that runs your tools. The policy you choose determines which files it can read, where it can write, which commands it can run and what network access it has. Start with the file comparison below, then choose your platform.
 
 <div class="fs-actions">
 
@@ -37,7 +38,7 @@ With the sandbox on, the terminal shows this for the salary data:
 head: vault/HR-Salaries-2026.csv: Operation not permitted
 ```
 
-Real output on macOS, [run it yourself](getting-started/demos.md#macos-and-linux-compare-file-access)
+Real output on macOS, [run it yourself](getting-started/demos.md#macos-and-linux-compare-file-access).
 
 </div>
 </div>
@@ -49,42 +50,52 @@ Real output on macOS, [run it yourself](getting-started/demos.md#macos-and-linux
 <div class="fs-cards">
 <div class="fs-card">
 
-### Read-only files cannot be changed, unauthorized files cannot be read
+<a id="read-only-files-cannot-be-changed-unauthorized-files-cannot-be-read"></a>
 
-- <span class="fs-yes">As usual</span> Create, read and change files in the work folder
-- <span class="fs-no">Stopped</span> Overwrite or delete a read-only file, read a private file that is not authorized
+### Protect read-only files and deny reads of private files
+
+- <span class="fs-yes">As usual</span> Create, read and change files in the work folder.
+- <span class="fs-no">Stopped</span> Overwrite or delete a read-only file, or read a private file the policy explicitly denies.
 
 [Try it with your own files](protection/file-access.md)
 
 </div>
 <div class="fs-card">
 
-### The Agent cannot read keys and browser data
+<a id="the-agent-cannot-read-keys-and-browser-data"></a>
 
-- <span class="fs-yes">As usual</span> Read the files in the project folder
-- <span class="fs-no">Stopped</span> Read `.ssh`, `.aws` and the Chrome and Edge profile folders
+### How Windows plugins protect keys and browser profiles
+
+- <span class="fs-yes">As usual</span> Read the files in the project folder.
+- <span class="fs-no">Stopped</span> Read `.ssh`, `.aws` and Chrome or Edge profiles under a Windows plugin policy that lists those paths as denied.
 
 [Folders that are protected by default](protection/defaults.md)
 
 </div>
 <div class="fs-card">
 
-### Sensitive text is stopped before it goes to the model
+<a id="sensitive-text-is-stopped-before-it-goes-to-the-model"></a>
 
-- <span class="fs-yes">As usual</span> An ordinary message is sent
-- <span class="fs-no">Stopped</span> A message with a resident ID number is not sent, or you can select a warning or a question
+### Choose how to handle sensitive text before sending
 
-[Run `finsafe demo inspector` to see it](getting-started/demos.md#catch-sensitive-text-before-it-is-sent)
+- <span class="fs-yes">As usual</span> An ordinary message reached the local Inspector demo’s mock receiver.
+- <span class="fs-no">Stopped</span> A synthetic ID triggered Block. The demo reported that action for the request.
+
+With Warn or Allow once, the demo receiver reported the original text. The Block trial lacked an independent receiver check, so delivery remains indeterminate.
+
+[Try the local demo](protection/pii.md) · [See the recorded receiver outcomes](reference/pii-delivery-2026-12-07.md#trials)
 
 </div>
 <div class="fs-card">
 
-### Other websites are read-only, uploads are stopped
+<a id="other-websites-are-read-only-uploads-are-stopped"></a>
 
-- <span class="fs-yes">As usual</span> Send data to the model that you specify, browse other websites
-- <span class="fs-no">Stopped</span> Upload a file or submit data to other websites
+### Limit HTTP methods by destination
 
-[You turn this on yourself, see how](protection/network-pii.md#http-request-rules)
+- <span class="fs-yes">As usual</span> With request rules enabled, an exact API destination can allow the methods it needs, such as POST.
+- <span class="fs-no">Stopped</span> If other permitted destinations allow only GET and HEAD without a body, a POST to one of them is denied.
+
+A GET query can still carry text. See [website and request rules](protection/network-rules.md) for the example, applicable versions and HTTPS requirements.
 
 </div>
 </div>
@@ -95,7 +106,7 @@ Real output on macOS, [run it yourself](getting-started/demos.md#macos-and-linux
 
 ## Keep your Agent
 
-Use the same Agent and the same account
+Use the same Agent and the same account.
 
 ![Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot, Kilo, Hermes, OpenCode, DeepSeek Harness, WorkBuddy, Qwen, Doubao and more Python / Node.js agent CLIs](../assets/agent-logos/finshield-agent-icons-light.png)
 
@@ -107,13 +118,13 @@ Use the same Agent and the same account
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | Test plugin |
 | macOS, Linux | Python / Node.js command-line Agents | Start with `finsafe run` |
 
-Supported versions are in the [compatibility matrix](agents/compatibility.md), and [development and integration](development/README.md) tells you how to connect your own program
+Supported versions are in the [compatibility matrix](agents/compatibility.md), and [development and integration](development/README.md) tells you how to connect your own program.
 
 <span id="enterprise-ai-security-governance-whitepaper"></span>
 
 ## Compared with the built-in protection of the Agent
 
-How many of 38 Windows risk scenarios were stopped
+How many of the same 38 Windows risk scenarios did each entry stop? The counts below come from that evaluation.
 
 | Agent | Built-in protection only | With FinShield |
 | --- | --- | --- |
@@ -122,9 +133,9 @@ How many of 38 Windows risk scenarios were stopped
 | Codex CLI | 17/38 | 38/38 |
 | Claude CLI | 2/38 | 38/38 |
 
-The data is from the [Safety Arena](https://safety.finaios.ai/) of 2026-11-25, which the FinShield team maintains; the [method](https://safety.finaios.ai/methodology/) and the [source material](https://github.com/finogeeks/agent-safety-arena) are public
+The data is from the [Safety Arena](https://safety.finaios.ai/) of 2026-11-25, which the FinShield team maintains; the [method](https://safety.finaios.ai/methodology/) and the [source material](https://github.com/finogeeks/agent-safety-arena) are public.
 
-For the things that FinShield does not control, see [what is not protected](overview/README.md#what-is-not-protected); if you are not sure that you need it, read [FinShield, a built-in sandbox, Docker or a model gateway](overview/selection-guide.md)
+For the things that FinShield does not control, see [what is not protected](overview/README.md#what-is-not-protected); if you are not sure that you need it, read [FinShield, a built-in sandbox, Docker or a model gateway](overview/selection-guide.md).
 
 ## Select your system
 
@@ -133,7 +144,7 @@ For the things that FinShield does not control, see [what is not protected](over
 
 ### Windows
 
-An installer with a desktop Widget and a Console, for desktop Agents and command-line Agents
+An installer with a desktop Widget and a Console, for desktop Agents and command-line Agents.
 
 [Windows installation steps](getting-started/install.md#windows)
 
@@ -142,7 +153,7 @@ An installer with a desktop Widget and a Console, for desktop Agents and command
 
 ### macOS
 
-A command-line tool for Apple Silicon: extract it and start the Agent with `finsafe run`
+A command-line tool for Apple Silicon: extract it and start the Agent with `finsafe run`.
 
 [macOS installation steps](getting-started/install.md#macos)
 
@@ -151,14 +162,14 @@ A command-line tool for Apple Silicon: extract it and start the Agent with `fins
 
 ### Linux
 
-A command-line tool for x86_64, install `bubblewrap` first
+A command-line tool for x86_64, install `bubblewrap` first.
 
 [Linux installation steps](getting-started/install.md#linux)
 
 </div>
 </div>
 
-After the installation, do the [protection self-check](protection/verify.md): one operation that must be successful and one that must be refused
+After the installation, do the [protection self-check](protection/verify.md): one operation that must be successful and one that must be refused.
 
 <span id="understand-the-security-mechanisms"></span>
 <span id="understand-finshield-and-configure-protection"></span>
