@@ -1,13 +1,44 @@
+---
+pageType: task
+---
+
 <a id="hermes-desktop"></a>
 
-# Hermes Desktop
+# Connect Hermes Desktop (Windows)
 
 [中文](../../zh-CN/agents/hermes.md)
 
-Before starting Hermes, complete [Windows installation and preparation](../getting-started/install.md#windows).
+Start it from the FinShield desktop entry. You do not need the experimental plugin. The execution Host is protected: it runs in AppContainer. The desktop window stays outside AppContainer and only connects to the Host
 
-On Windows x64, install Hermes Desktop separately, then install and prepare standalone FinShield as above. The Console and Widget discover both registered MSIX and source-installed Hermes Desktop. Confirm the selected executable and native profile, then start it through FinShield's secure launch entry. Use Open to return to the existing desktop instance.
+| Item | Scope |
+| --- | --- |
+| System | Windows x64 |
+| Agent | Hermes Desktop. The console and the widget find registered MSIX installs and source installs |
+| FinShield | Standalone install. Finish [Windows installation and preparation](../getting-started/install.md#windows) first |
+| Not covered | Hermes CLI on macOS and Linux, and the experimental Hermes plugin |
 
-FinShield starts the execution Host in AppContainer and connects the ordinary desktop to it. The desktop UI itself is outside AppContainer. Starting Hermes directly is a different route and does not establish protection. This desktop launcher does not require the experimental Hermes FinShield plugin. Check allowed and denied file operations with [Verify permission scope](../protection/verify.md#verify-permission-scope).
+## Before you start
 
-For Hermes CLI on macOS / Linux, use the current release's CLI help and documented policy examples; the Windows desktop instructions do not apply.
+- Install Hermes Desktop separately first
+- Install standalone Windows FinShield and finish preparation with the [installation guide](../getting-started/install.md#windows)
+
+## Steps
+
+**1 Confirm the program**
+
+In the console or the widget, confirm the selected program and the native profile
+
+**2 Start**
+
+Start it from the FinShield secure launch entry. To return to a desktop that is already open, use `打开`
+
+Hermes opened from its own entry is not protected by FinShield
+
+## Check once
+
+Do the [three checks](README.md#check-a-task-and-recover-from-a-failure) with your own temporary files
+
+> **Limits**
+>
+> - For Hermes CLI on macOS and Linux, use the current release's command-line help and the policy examples. Do not use these Windows desktop steps
+> - Hermes opened from its own entry is not protected by FinShield. This desktop entry does not use the experimental plugin
