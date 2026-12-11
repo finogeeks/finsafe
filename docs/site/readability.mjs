@@ -1,6 +1,5 @@
 // Measures page length and hedge phrases in the Markdown sources.
-// A page that declares `pageType` in its frontmatter must meet the limits of
-// that type. A page without a type is legacy and is reported only.
+// Every published Markdown source must declare a page type and meet its limits.
 import { readFile, readdir } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -52,9 +51,9 @@ export function measure(source, language) {
   return { type, words, hedges }
 }
 
-// Returns the reasons why a typed page fails. A legacy page never fails.
+// Returns missing-type, unknown-type and readability failures.
 export function violations(page) {
-  if (page.type === null) return []
+  if (page.type === null) return ['missing pageType; declare the page type before publication']
   const limit = limits[page.type]
   if (!limit) return [`unknown pageType "${page.type}"; use one of ${Object.keys(limits).join(', ')}`]
   const reasons = []
@@ -86,18 +85,12 @@ export async function collect(repositoryRoot, roots = ['docs/en', 'docs/zh-CN', 
 
 async function main() {
   const pages = await collect(resolve(siteRoot, '../..'))
-  const typed = pages.filter((page) => page.type !== null)
-  const legacy = pages.filter((page) => page.type === null).sort((a, b) => b.hedges - a.hedges || b.words - a.words)
   const row = (page) => `  ${String(page.words).padStart(6)} ${String(page.hedges).padStart(6)}  ${(page.type ?? '-').padEnd(10)} ${page.path}`
   const header = '   words hedges  type       page'
-  if (typed.length) console.log(['Typed pages:', header, ...typed.map(row)].join('\n'))
-  const shown = process.argv.includes('--all') ? legacy : legacy.slice(0, 10)
-  if (shown.length) {
-    console.log([`Legacy pages, reported only (${shown.length} of ${legacy.length}; use --all for every page):`, header, ...shown.map(row)].join('\n'))
-  }
-  const failed = typed.map((page) => [page, violations(page)]).filter(([, reasons]) => reasons.length)
+  console.log(['Pages:', header, ...pages.map(row)].join('\n'))
+  const failed = pages.map((page) => [page, violations(page)]).filter(([, reasons]) => reasons.length)
   for (const [page, reasons] of failed) console.error(`${page.path}: ${reasons.join('; ')}`)
-  console.log(`Readability: ${typed.length} typed pages checked, ${failed.length} over limit; ${legacy.length} legacy pages reported only.`)
+  console.log(`Readability: ${pages.length} pages checked, ${failed.length} invalid.`)
   if (failed.length) process.exitCode = 1
 }
 
