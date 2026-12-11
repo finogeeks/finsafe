@@ -101,6 +101,7 @@ function sections(language: 'en' | 'zh-CN') {
             item('PII developer kit', '开发包', 'development/pii'),
             item('PII protocol', '插件协议', 'development/pii-protocol'),
             item('PII integration', '产品接入', 'development/pii-integration'),
+            item('PII receiver and test fixtures', 'PII接收端与测试样例', 'development/pii-test-fixtures'),
             item('Debugging', '调试指南', 'development/pii-debugging'),
             item('Redactor example', '脱敏插件示例', 'development/pii-redactor'),
           ], true),

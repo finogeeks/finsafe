@@ -17,6 +17,21 @@ export const limits = {
   record: {},
 }
 
+// Imported pages can declare a type in the site manifest while keeping their
+// release-owned source (for example, a license notice) unchanged.
+export function applyPageType(source, type) {
+  if (type === undefined) return source
+  if (!Object.hasOwn(limits, type)) throw new Error(`unknown pageType "${type}"`)
+  const existing = measure(source, 'en').type
+  if (existing !== null && existing !== type) throw new Error(`pageType "${type}" conflicts with source type "${existing}"`)
+  if (existing === type) return source
+  const eol = source.includes('\r\n') ? '\r\n' : '\n'
+  const field = `pageType: ${type}${eol}`
+  return source.startsWith(`---${eol}`)
+    ? source.replace(`---${eol}`, `---${eol}${field}`)
+    : `---${eol}${field}---${eol}${eol}${source}`
+}
+
 // Phrases that qualify a claim without telling the reader what to do. Each
 // language uses one expression, so overlapping phrases count once.
 const hedgePatterns = {
@@ -73,12 +88,28 @@ async function* markdownFiles(root) {
 
 export async function collect(repositoryRoot, roots = ['docs/en', 'docs/zh-CN', 'docs/site/guides']) {
   const pages = []
+  const seen = new Map()
   for (const root of roots) {
     for await (const path of markdownFiles(join(repositoryRoot, root))) {
       const language = languageOf(path)
-      pages.push({ path: relative(repositoryRoot, path).replaceAll('\\', '/'), language,
-        ...measure(await readFile(path, 'utf8'), language) })
+      const source = relative(repositoryRoot, path).replaceAll('\\', '/')
+      const page = { path: source, language, ...measure(await readFile(path, 'utf8'), language) }
+      pages.push(page)
+      seen.set(source, page)
     }
+  }
+  const manifestPath = join(repositoryRoot, 'docs/site/content.json')
+  let manifest
+  try { manifest = JSON.parse(await readFile(manifestPath, 'utf8')) }
+  catch (error) { if (error.code !== 'ENOENT') throw error }
+  for (const document of manifest?.documents ?? []) {
+    if (document.html || !document.source.endsWith('.md')) continue
+    const language = languageOf(document.destination)
+    const source = await readFile(join(repositoryRoot, document.source), 'utf8')
+    const page = { path: document.source, language, ...measure(applyPageType(source, document.pageType), language) }
+    const existing = seen.get(document.source)
+    if (existing) Object.assign(existing, page)
+    else { pages.push(page); seen.set(document.source, page) }
   }
   return pages
 }
