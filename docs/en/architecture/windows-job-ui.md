@@ -1,48 +1,54 @@
+---
+pageType: capability
+---
+
 # Windows desktop interaction and Job UI
 
-[中文](../../zh-CN/architecture/windows-job-ui.md) · [Security principles](README.md) · [Windows protection](../protection/windows-security.md)
+[中文](../../zh-CN/architecture/windows-job-ui.md)
 
-Running a program for an Agent does not necessarily require letting it read the clipboard, change display settings or operate another application's windows. Job UI supplies restrictions on these interactions. File permissions, networking and initial desktop placement remain separate controls.
+An Agent in Windows AppContainer can have permission to write a report while being unable to read the clipboard or change mouse settings. File rules govern the report. Job UI restricts desktop interactions. These settings apply to `run` and `self-confine` entries with grouped UI options. Check your installed version's command help.
 
-**Scope:** Windows AppContainer `run` / `self-confine` launch paths that provide grouped UI options. Confirm the options in the installed version's help. Desktop integrations can supply their own explicit compatibility options; CLI defaults do not establish every plugin's effective settings. This page explains existing public options and introduces no UI control, YAML field or runtime editor.
+<a id="how-job-objects-relate-to-ui-restrictions"></a>
 
-## How Job Objects relate to UI restrictions
+## Which processes share restrictions?
 
-A Windows Job Object can group processes and carry lifecycle, resource and UI restrictions. Job UI controls the interaction boundary. Membership in a Job does not prove a particular UI restriction is enabled; check the Job's effective restrictions as well.
+A Windows Job Object groups processes and can carry lifecycle, resource and UI restrictions. Once you know which Job contains the process, check which UI restrictions the Job actually enables. A desktop plugin may explicitly request compatibility settings for input methods or window sharing. Check its configuration for effective permissions.
 
-For example, suppose an Agent only needs to generate a report in a test directory. Reading the system clipboard or changing mouse settings is not necessary for that task. Job UI can constrain corresponding interactions while file permissions still allow report output in the selected directory. This is an illustrative scenario, not an evaluation result.
+<a id="what-each-restriction-addresses"></a>
 
-## What each restriction addresses
+## What each group restricts
 
-| Category | Effect | What it does not establish |
-| --- | --- | --- |
-| Clipboard read / write | Separately constrains reading clipboard content into the process and writing content out | Read access does not allow writes, and neither option grants permission per user click |
-| External USER handles | Restricts use of USER objects owned outside the Job, affecting corresponding window-message and hook operations | Does not control all file, process, pipe or other kernel handles |
-| Global atoms | Restricts communication through this Windows sharing mechanism | Does not disable all interprocess communication |
-| Desktop and session operations | Constrains corresponding desktop creation / switching and session-exit operations | Does not select the process's initial desktop |
-| System parameters and display settings | Constrains corresponding system-parameter and display changes | Does not cover every setting, registry or device interface |
-| IME and injection-related restrictions | Applies corresponding restrictions on supported Windows builds | Does not prove every keyboard-reading, synthetic-input or injection path is blocked |
+| Group | Effect on the process |
+| --- | --- |
+| Clipboard | Reading and writing the clipboard are separate restrictions. They apply to the process without asking for permission on each click. |
+| External USER handles | Restricts use of USER objects owned outside the Job, affecting corresponding window messages and hooks. Files, processes and pipes use other handles. |
+| Global atoms | Restricts information exchange through the Windows global atom table. Check other forms of interprocess communication separately. |
+| Desktop and session | Restricts corresponding desktop creation, switching and session exit. A separate launch option selects the initial desktop. |
+| System parameters and display | Restricts changes to the corresponding system parameters and display configuration. Other settings, registry keys and device interfaces have their own access requirements. |
+| Input methods and injection | Restricts the corresponding operations on supported Windows builds. Keyboard reading, synthetic input and injection have other paths. |
 
-See [Microsoft's Job UI documentation](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_ui_restrictions) for the basic behavior. AppContainer, object ACLs and Windows integrity boundaries can further constrain specific API access.
+A particular API call also depends on AppContainer, the object's access control list (ACL) and Windows integrity boundaries. See [Microsoft's Job UI documentation](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_ui_restrictions).
 
-## How defaults and compatibility work together
+<a id="how-defaults-and-compatibility-work-together"></a>
 
-On the CLI paths above, omitted UI options enable the restrictions supported by the current Windows host. Changing one group does not release the other groups. `--windows-desktop` controls initial desktop placement separately and defaults to `isolated`.
+## How to allow the operations a GUI needs
 
-[Windows system and desktop protection](../protection/windows-security.md#cli-ui-permissions) owns the full option and value table. Common distinctions are:
+On these CLI entries, omitting UI options enables the restrictions supported by the host. Change only the group the application needs. `--windows-desktop` selects the initial desktop separately and defaults to `isolated`.
 
-- `--windows-ui-clipboard read` removes the read restriction while retaining the write restriction.
-- `--windows-ui-isolation desktop` permits corresponding USER-object and atom-table sharing; it does not select `--windows-desktop inherit`.
-- `--windows-desktop inherit` changes initial desktop sharing without clearing the other UI restrictions by itself.
-- `allow` only removes the corresponding Job UI restriction. It does not grant access still denied by AppContainer, UIPI or object ACLs.
+| Option | What changes at launch |
+| --- | --- |
+| `--windows-ui-clipboard read` | Removes the clipboard read restriction and keeps the write restriction. |
+| `--windows-ui-isolation desktop` | Allows the corresponding USER objects and atom table to be shared. Initial desktop placement stays the same. |
+| `--windows-desktop inherit` | Places the process on the inherited desktop. Other UI restrictions still follow their configuration. |
+| `allow` for one group | Removes that group's Job UI restriction. Access denied by AppContainer, UIPI or an object ACL remains denied. |
 
-A GUI application may need window sharing, clipboard access or IME compatibility. Its integration should supply the required options explicitly and explain the resulting boundary. A working interface does not prove CLI restriction defaults remain intact. Solving one compatibility issue does not require releasing every group.
+For window sharing, copy and paste or input method support, the integration should pass the required options explicitly and say which operations they allow. See the [CLI UI permissions](../protection/windows-security.md#cli-ui-permissions) for all supported values.
 
-## How Windows versions affect the result
+<a id="how-windows-versions-affect-the-result"></a>
 
-FinShield checks host support for the applicable restrictions. The current implementation uses Windows build `22621` as the enablement threshold for the IME-related restriction and `26100` for the injection-related restriction. Omitted options use the host-supported set. Explicitly requesting the corresponding `deny` on an unsupported host produces a launch error.
+## How the Windows build affects launch
 
-Matching numeric masks on different machines is insufficient to establish equivalent protection. Record the Windows build, explicit requests and effective restrictions. If Windows rejects the restrictions, handle the original error rather than reporting success or silently launching with weaker restrictions.
+FinShield enables the input-method restriction starting with Windows build `22621` and the injection-related restriction starting with `26100`. Explicitly requesting the corresponding `deny` on an unsupported host returns a launch error. Keep the original error. A launch with weaker settings would give a different result.
 
 ```mermaid
 flowchart LR
@@ -52,24 +58,27 @@ flowchart LR
     D --> E[Start protected process]
 ```
 
-These options apply when creating a new sandbox Job. A nested call already inside a protected outer run retains the outer configuration. Different inner values do not reconfigure that Job, including values that appear stricter.
+UI settings take effect when FinShield creates a new Job. A nested call inside a protected run inherits the outer Job's settings. Even stricter inner options cannot reconfigure it. When comparing machines, record the Windows build, requested options and effective restrictions. Numeric masks alone can hide host differences.
 
-## How to verify actual interaction
+<a id="how-to-verify-actual-interaction"></a>
 
-Use disposable test programs, a test window and synthetic clipboard content. Record FinShield, test-program and Windows versions, including the build and execution entry. Add Agent details when testing integration compatibility.
+## Checking clipboard and external window access
 
-| Subject | Method and evidence |
+Use a disposable program and a test window you own. Record the FinShield and test-program versions, Windows version and build, and execution entry. If the output includes `windows_job_ui_limits`, keep it alongside the options and operation results.
+
+| Operation | Where to check the result |
 | --- | --- |
-| Clipboard read | Write distinctive test text from the host, attempt to read it from the protected process, and retain the API result and actual returned content |
-| Clipboard write | Write different test text from the protected process and read it independently from the host; a read test does not replace a write test |
-| External-window interaction | Use a host test window you own; record the operation, API result and independently observed effect |
-| Effective restrictions | If the installed output provides `windows_job_ui_limits`, record it with the options and Windows build; the field alone does not establish behavioral testing of every restriction |
-| Application compatibility (separate integration test) | Verify input, copy / paste, ordinary tasks and exit in the final Agent version; a standalone program verifies its tested control, while Agent compatibility needs this additional check |
+| Read the clipboard | Write distinctive synthetic text from the host. Read it from the protected process. Keep the API return value and the actual text received. |
+| Write the clipboard | Write different text from the protected process. Read it independently from the host to distinguish write permission from read permission. |
+| Operate an external window | Perform the specific operation on your own host window. Record the API return value and observe its effect at the window. |
+| Check Agent compatibility | Test input, copy and paste, ordinary work and exit with the final Agent version. Record that version. A standalone program checks only the operations it performs. |
 
-No visible change can also mean the program never ran, its input was wrong or a dependency was missing. Missing denial logs do not prove permission; the current file-denial journal is not a complete Job UI audit.
+If nothing visible happens, confirm that the program ran, received the correct input and had its dependencies. The file-denial journal does not cover all Job UI operations. Keep the actual return value. See [permission verification](../protection/verify.md#verify-permission-scope) and the [compatibility matrix](../agents/compatibility.md).
 
-## Which conclusions need separate proof
+<a id="which-conclusions-need-separate-proof"></a>
 
-Same-desktop `GetDC(NULL)` screen reads are not blocked by the current Job UI mask. A private initial desktop alone does not prove complete isolation of every desktop-access or thread path. This page does not promise complete screenshot prevention, invisibility of all input or disabled IPC.
+## What about screen reads?
 
-This page does not report a new native Windows or installed-Agent acceptance run. Historical cases establish only their recorded platform, versions, permissions and operation results. Continue with [Protection boundaries and verification](../protection/windows-security.md), [Compatibility](../agents/compatibility.md) and [Installation verification](../protection/verify.md#verify-permission-scope).
+> **Limits**
+>
+> The current Job UI mask does not block same-desktop screen reads through `GetDC(NULL)`. Starting on a private desktop also leaves open questions about other desktop, thread, input and interprocess communication paths. See [Windows system and desktop protection](../protection/windows-security.md) and the [platform records](../reference/platform-records.md) for the conditions of each operation.

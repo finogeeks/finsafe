@@ -30,3 +30,17 @@ macOS 个人 CLI 格子依据 2026-12-03 对 [`v0.11.85`](https://github.com/fin
 Linux 个人 CLI 的 `run` 格子依据同一天对 `finshield-0.11.85-linux-x64.tar.zst` 的实测（SHA-256 `496aa373a251e2114cccc268293e5b0c1990e9143967379f2311a41344d9f90e`；可执行文件 **finsafe 0.11.48**，并含 `finsafe-helper`、`finsafe-supervisor`、`finsafe-landlock-shim`）。环境：特权 Docker Desktop 29.7.2，Ubuntu 24.04.5，内核 7.0.12-linuxkit，Apple Silicon 主机上的 linux/amd64 用户态。该公开 x64 客户机 `probe`：bubblewrap 0.9.0 就绪；cgroup 可用；无 Landlock；`seccomp_functional` 为 no。随后 Overlay helper 在 tmpfs 暂存上通过。同一内核上另用 aarch64 unix CLI **0.9.105** 报告 Landlock ABI 8；那不是公开 x64 归档。[Linux 记录](linux-verification-2026-12-03.md)同时保留两者。详见[平台介绍](../overview/linux-macos.md)和[兼容矩阵](../agents/compatibility.md)。
 
 有字段或实现，说明功能怎样工作；有发布版本和受支持入口，说明用户怎样获得它；有测试记录，才说明指定版本、设置和操作下发生了什么。判断自己的环境是否已经验证时，要一起看这三层。[已有测评](../agents/compatibility.md#证据与更新)仍保留原来的条件和测试日期。
+
+## 2026年12月3日的个人CLI测量 {#cli-platform-checks}
+
+[macOS报告](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261)使用上述arm64归档和显式wrapper策略。拒绝80、443端口时，对example.com:443的请求返回curl 7。`network: none`下回环返回curl 7，DNS返回curl 6。`finsafe --visual`的文件保险箱、网站白名单和超时对照符合观察结果。文件访问对照中，开启沙箱后项目简介能读取，薪酬表返回`Operation not permitted`
+
+两端的`timeout_ms: 1500`都结束了`sleep 5`。macOS设置`memory_max: 32M`后仍能分配80 MiB，设置`pids_max: 2`后仍启动了三个额外进程。健康接口报告CPU未强制执行，未测量CPU配额
+
+[Linux报告](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7373101907)使用上述特权Docker linux/amd64环境。`memory_max: 32M`下负载的内部退出码为137。`pids_max: 2`时返回`Can't fork ... Resource temporarily unavailable`。`cpu_max: 10000 100000`（约10%）把两秒忙循环计数从宿主20.2M次降至沙箱2.38M次。`/usr/bin/true`在宿主与沙箱的启动中位数分别为18 ms和292 ms（各10次）。这些数值来自Apple Silicon上的模拟环境，不是原生Linux服务器测量
+
+## OpenCode Desktop插件接口和运行时 {#opencode-runtime}
+
+插件根据公开OpenCode Desktop/SDK `v2.3.0`接口实现，源码提交为`a6b15d33daf6ab7d35569f6d711fdb630b9f04e7`。它使用原生服务注册、Promise RPC和GUI设置页，没有打桌面补丁或添加会话代理。早期插件`0.11.84`的配置使用`read_write`根规则，对指定凭据和浏览器数据路径另设拒绝或只读，网络为`host`，没有通用的`.env`文件名拒绝规则
+
+公开运行时探测使用OpenCode Desktop `2.3.2`、Bun `1.4.4`、SDK `0.11.50`和Koffi `3.1.1`。外部JavaScript、同步FFI和异步原生查询均能运行。这个探测、单元测试及使用替身的页面检查没有覆盖干净用户环境安装或受保护会话。Host交接、绑定和设置页状态见[OpenCode Desktop架构](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/DESIGN-zh.md)

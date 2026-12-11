@@ -1,29 +1,26 @@
-# Inspector: how network requests reach content inspection
+---
+pageType: capability
+---
 
-[中文](../../zh-CN/architecture/inspector.md) · [Architecture and diagrams](README.md) · [Network access, exfiltration, and PII](../protection/network-pii.md)
+<a id="inspector-how-network-requests-reach-content-inspection"></a>
 
-Inspector sits between the application and upstream service, proxies routed requests and inspects supported text according to configuration. It can allow, block, wait for approval or forward a request after valid edits. The request must pass through the proxy, and HTTPS content also requires TLS inspection. Traffic from other programs on the computer is not automatically inspected.
+# Inspector
 
-The following describes Windows configurations that support proxying, TLS and content inspection. The public DSH and OpenCode Windows plugins default to `host` networking, which does not enable Inspector content inspection. For configuration steps, see the [Windows PII integration example](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md); for Agent request coverage, see the [compatibility matrix](../agents/compatibility.md). Check the [product configuration](../protection/configuration.md), release notes and selected execution entry before enabling inspection.
+[中文](../../zh-CN/architecture/inspector.md)
 
-## Try the content path locally
+When an Agent sends text from a file to a model, Inspector can check requests routed through its proxy. Policy can warn, block, wait for approval or forward edited text. The DSH and OpenCode Windows plugins default to `host` networking. To inspect the body, configure the proxy, content policy and HTTPS trust for the entry that sends the request.
 
-Windows builds with the **v0.11.85+** demo support `finsafe demo inspector`. It opens a bilingual page where ordinary text and a synthetic resident ID pass through the existing Inspector content path to a local mock receiver. Compare Warn, Ask and Block without an Agent, API key, YAML or certificate installation. See [the walkthrough](../getting-started/demos.md#catch-sensitive-text-before-it-is-sent). This demonstrates content processing, not HTTPS decryption or real-Agent traffic interception, and does not change installed policy.
+<a id="try-the-content-path-locally"></a>
 
-## What conditions must a request meet?
+## Try inspection with a local mock model
 
-Consider an Agent reading a sample customer file and sending the text to a model. The process involves three kinds of control: file access, connections and content:
+Windows v0.11.85 and later builds that include the demo support `finsafe demo inspector`. Send an ordinary message and a synthetic resident ID from the bilingual demo page to compare Warn, Ask and Block with a local mock receiver. It uses the existing Inspector path without an Agent, API key, YAML or certificate installation. Installed policy stays in place. Check real Agent traffic and HTTPS decryption at your own entry. See the [walkthrough](../getting-started/demos.md#catch-sensitive-text-before-it-is-sent).
 
-| Layer | Question it addresses | Coverage |
-| --- | --- | --- |
-| File permissions | Which files may the Agent read or write? | Readable content may still be sent |
-| Network fencing and destination policy | Is the connection to the destination allowed? | Restricts destinations, not sensitive payload content |
-| Inspector proxying and TLS inspection | Can a routed request enter HTTP content processing? | Handles only routed, supported traffic and formats |
-| Content detection and action policy | How is selected text checked and handled? | Depends on detection categories, finding actions and valid edits |
+<a id="what-conditions-must-a-request-meet"></a>
 
-Windows WFP network fencing and Inspector address network access constraints and inspection of routed requests respectively. The presence of WFP does not prove that HTTPS is decrypted. Proxy configuration alone does not prove that direct connections outside the allowed scope are blocked. Verify both parts for the product you use.
+## How a request reaches Inspector
 
-A request routed through Inspector follows this processing path:
+File rules determine whether the Agent can read the text. Windows WFP rules restrict connections. The proxy applies destination rules to the requests it handles. A request to a reachable model enters text inspection only if it passes through Inspector using a supported protocol and format. Check direct-connection restrictions and proxy receipt separately.
 
 ```mermaid
 flowchart LR
@@ -33,64 +30,63 @@ flowchart LR
     C -->|Policy denial or error that stops the request| E[Return result to application]
 ```
 
-## Why does HTTPS inspection involve certificates?
+<a id="why-does-https-inspection-involve-certificates"></a>
 
-HTTPS normally prevents an intermediary proxy from reading the body. Supported inspection configurations use `mode: proxy` for proxy attachment and `tls_terminate: true` to enable TLS termination. The client establishes TLS with the inspection component, which makes a separate upstream connection. The client must trust the applicable inspection certificate, and the upstream certificate must also be validated.
+## Who does the HTTPS client trust?
 
-This changes the application's HTTPS trust arrangement. Before enabling it, establish the inspection scope, how certificates are installed and removed, and who can access the inspection component and retained records. Use the selected product's supported trust workflow. Do not resolve connection errors by disabling application certificate validation. An installed certificate, enabled field, or running process alone does not prove that a request entered inspection.
+In a supported configuration, `mode: proxy` routes requests through the proxy and `tls_terminate: true` enables TLS termination. The client establishes TLS with Inspector and trusts its inspection certificate. Inspector connects to the upstream service and validates its certificate. Before installing the certificate, confirm the inspection scope, who can access Inspector and its records, and how to remove the certificate. For connection errors, follow the product's trust procedure and keep client certificate validation enabled.
 
-`tls_terminate` and PII are separate settings. Even after TLS processing, invoking a detector requires valid content configuration, a supported model protocol, and applicable text. The public example with `endpoints: ["*.*"]` has a broad destination scope; it is not a strict model-service allowlist.
+PII detection needs its own configuration after you enable `tls_terminate`. The public example uses a broad `endpoints: ["*.*"]` scope. Keep your narrower list if only specific model services should be reachable. Check [configuration](../protection/configuration.md), release notes and the [compatibility matrix](../agents/compatibility.md) for your entry and version.
 
-## What does the detector receive?
+<a id="what-does-the-detector-receive"></a>
 
-FinShield selects the current input from an intercepted outbound model API request, then supplies the selected text to the detector. The public protocol covers supported text from the current user message, or current tool results and the immediately preceding assistant message. A check does not rescan the entire history or the whole disk.
+## Which text reaches the detector?
 
-Images, binary attachments, opaque content, custom protocols, traffic outside the integration, and local files absent from the model request must not be treated as covered by this text detector. Rewriting complex Anthropic Messages tool-result and thinking source mappings is not yet supported. See the [PII protocol](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/protocol.md) for the complete scope. [Network access, exfiltration, and PII](../protection/network-pii.md) owns the finding actions and text boundaries.
+Inspector extracts supported text from the current user message in an outbound model API request, or from current tool results and the immediately preceding assistant message. It does not rescan the full history, disk or files absent from the request. Images, binary attachments, opaque content, custom protocols and unrouted requests fall outside this text check. Rewrite mapping for complex Anthropic Messages tool results and thinking is not supported. See the [PII protocol](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/protocol.md).
 
-Only the first entry in `plugins` is selected. Later entries do not run when the first detector has no finding or fails. An external EXE is a trusted extension outside AppContainer; choosing that EXE is a separate trust decision.
+`plugins` selects only the first entry. Later detectors do not run if the first returns no finding or fails. Choose an external EXE you trust because it runs outside AppContainer.
 
-## What result establishes redaction?
+<a id="what-result-establishes-redaction"></a>
 
-- `warning` permits forwarding. A warning alone does not stop the original text. Forwarding replacement text also requires valid edits from the external plugin, `allow_rewrite`, and successful validation.
-- `block` stops a request with a finding. Permission to rewrite does not override blocking policy.
-- `approval_required` waits for approval of that request. It is not a lasting grant for all later requests.
+## What reaches the receiver after a finding?
 
-The public resident-ID example uses a format regex to change the synthetic value `11010119900101123X` to `110XXX123X`. The input field may still show the original text; inspect the actual forwarded payload. The example does not validate calendar dates or checksums and is not a PII accuracy measurement.
-
-## Retention and forwarding are separate
-
-The public PII template sets `llm_content.retention: true`. When original-text retention is enabled, local records may contain the original even if outgoing text has been redacted. Manage access, retention, and removal according to the selected product. Redaction does not establish that local originals have been deleted.
-
-Content findings, network errors, and conversation retention serve different purposes. A missing record alone does not prove that a request was not sent. An existing record alone does not prove that the upstream received edited content. Verification must connect the application result with a receiver you control or supported records of the actual payload.
-
-## How do saved settings become active?
-
-The public integration example distinguishes desired configuration, effective configuration, and running settings:
-
-1. Updating `candidate.yaml` saves the desired values.
-2. The public example's materialization operation generates `effective.yaml`.
-3. A content refresh affects subsequently processed requests. Requests already being processed keep their previous settings. If Inspector is not running, refresh reports that state; the next normal protected application launch loads the configuration.
-4. Changes to TLS, destination scope, or other permissions can still require the normal authorization workflow. A content refresh does not authorize them.
-
-Windows configurations that support a shared Inspector allow multiple applications for the same user and security domain to share the inspection process. Application exit and Inspector shutdown are separate lifecycle events. After Inspector stops or fails, do not assume a running ordinary application automatically restores its original connections. Follow the reported recovery steps; restart the application and verify again when needed.
-
-See the [redactor integration example](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md) for the complete procedure. It replaces the complete network configuration and backs up files, so preserve any existing narrower destination scope. Materialization or refresh failures report errors. The script does not automatically roll back or equate a saved file with active runtime settings.
-
-## How can you verify the path and diagnose failures?
-
-Use a destination you control and synthetic text. Record FinShield, test-client and platform versions, execution mode and configuration source. For Agent integration coverage, also record the Agent and its actual request path:
-
-| Check | Result to observe |
+| Action | Result |
 | --- | --- |
-| Request path | The particular request enters the selected product's supported inspection path |
-| TLS and destination | Correct client trust; an allowed destination works; a destination denied by the current policy is rejected |
-| Ordinary text | A normal request completes; connection failure is distinguished from policy denial |
-| Findings and blocking | The configured action occurs; a controlled receiver gets no request when it is blocked |
-| Valid edits | The receiver sees the expected replacement, beyond what the input field or plugin preview shows |
-| Tool results | Tool-returned text is tested as well as manually entered text |
-| Configuration refresh | New requests use the new settings; not-running and failure states are reported as observed |
-| Retention | Actual stored content and access scope are checked separately from forwarding |
+| `warning` | Allows forwarding. Replacement text requires valid edits from the external plugin, `allow_rewrite` and successful validation. |
+| `block` | Stops the request with the finding, even when rewriting is allowed. |
+| `approval_required` | Waits for a decision on this request. Later requests follow their own content and policy. |
 
-Detector failure, invalid results, certificate errors, and Inspector unavailability are not clean inspection results. A request format or path outside the scope is not a request checked and found safe. A detector failure, timeout or non-applicable check may allow forwarding to continue; without a valid replacement, the original text may reach the upstream service. **`on_finding: block` specifies the action after a finding; it does not guarantee blocking on every detector failure, timeout, or non-applicable check.** If a use case requires requests to stop on inspection failure too, verify the delivered version's actual failure handling. In the public integration workflow, recompression failures return an HTTP error rather than recovering by discarding edits and sending the original body.
+The public example uses a format regex to replace synthetic ID `11010119900101123X` with `110XXX123X`. The input field may still show the original. Check the payload at the receiver. The example checks neither dates nor checksums and cannot measure PII detection accuracy.
 
-A standalone plugin test checks the detector’s result for the supplied text. After integrating an application, use the table above to check real requests, restart and recovery. See [Configuration explained](../protection/configuration.md) for fields and the [network and content self-check](../protection/verify.md#check-network-and-sensitive-content-handling) for test methods.
+<a id="retention-and-forwarding-are-separate"></a>
+
+## What stays on the machine?
+
+The public template sets `llm_content.retention: true`. Local records may retain the original even when the receiver gets redacted text. Check stored content, who can read it and when it is removed. Findings, network errors and conversation records serve different purposes. Confirm delivery against your own receiver or a record of the actual payload. See [content retention](../protection/records-retention.md).
+
+<a id="how-do-saved-settings-become-active"></a>
+
+## Which requests use a configuration change?
+
+In the [Windows redactor example](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md), edit `candidate.yaml` to save the desired values, then generate `effective.yaml`. The example backs up files and replaces the entire network configuration. Preserve any narrower destination scope. Generation or refresh failures report errors. The script does not roll back automatically.
+
+After a content refresh, newly processed requests use the new settings. Requests in progress keep the old ones. If Inspector is stopped, refresh reports that state. The next normal protected application launch loads the configuration. Changes to TLS, destinations or other permissions may still require authorization.
+
+In configurations that support a shared Inspector, applications in the same security domain under the same user can share its process. Closing an application and stopping Inspector are separate events. After Inspector stops or fails, a running ordinary application may not restore its connection automatically. Follow the reported error, restart the application if necessary and test again.
+
+<a id="how-can-you-verify-the-path-and-diagnose-failures"></a>
+
+## How to distinguish a block, an edit and a connection error
+
+Use a destination you control and synthetic text. Record FinShield, client and platform versions, execution mode and configuration source. For an Agent, also identify its version and the path that actually sends the request.
+
+| Check | What to observe |
+| --- | --- |
+| Connection and TLS | Confirm that the request reached Inspector and the client trusts its certificate. An ordinary request should complete at an allowed destination. A denied destination should return the corresponding error. |
+| Input and tool results | Send manually entered text and tool-returned text separately. For a block, check that the receiver got no request. For an edit, check the replacement text it received. |
+| Refresh and recovery | Send a new request after refresh. Keep the actual stopped, certificate-error or connection-failure result, then check requests after restart and recovery. |
+
+> **Limits**
+>
+> - `on_finding: block` acts on a finding. A detector failure, timeout or inapplicable check may still allow forwarding, including the original text. Invalid results, certificate errors and Inspector unavailability are not clean checks. If failure must stop delivery, test how your installed version handles it.
+> - The public integration returns an HTTP error if recompression fails. It does not discard edits and send the original. A standalone plugin test checks only the supplied text. See the [PII delivery records](../reference/pii-delivery-2026-12-07.md) and [self-check](../protection/verify.md#check-network-and-sensitive-content-handling) for actual delivery and blocking.
