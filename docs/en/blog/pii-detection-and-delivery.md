@@ -59,7 +59,7 @@ Neither D03 nor D09 had an independent receiver log or packet capture, or an ord
 
 ## How can you trace the original?
 
-For a hypothetical rewrite, compare the original in the selected field, the replacement in the outgoing request and the body at the receiver. Seeing `110XXX123X` in a preview tells you what the preview contains. User text and tool results also have different field mappings. The [current-input protocol](../development/pii-protocol.html) does not rescan all history, decode images or inspect every upload
+Suppose the preview shows `110XXX123X` for the synthetic ID above. Find the corresponding field in the outgoing request and in the body the receiver obtained. Compare those values, then check whether another field in the body still contains the full ID. User text and tool results also have different field mappings. The [current-input protocol](../development/pii-protocol.html) does not rescan all history, decode images or inspect every upload
 
 Petros Savvakis describes a case where a label was masked and the actual value remained visible. He checked the output and detector configuration. The corpus and measurements belong to his own system. [Original article](https://www.petrostechchronicles.com/blog/How_I_Measured_The_PII_Layer)
 

@@ -8,7 +8,7 @@ pageType: article
 
 <a id="can-website-restrictions-prevent-sensitive-data-disclosure"></a>
 
-Website restrictions can reduce the destinations an Agent can reach. An allowed model service or repository can still receive content that should stay local. To decide whether a document can be sent safely, check the destination, the request body and the receiving account
+Website restrictions can reduce the destinations an Agent can reach. An allowed model service or repository can still receive content that should stay local. For a document submission, check which repository will receive it, what the request body contains and which other repositories the token can write to
 
 <p class="blog-meta">Public-source analysis · 2026-12-07 · No new product trials</p>
 
@@ -61,5 +61,5 @@ Cloudflare’s April 13, 2026 [Sandbox auth article](https://blog.cloudflare.com
 
 > **Limits**
 >
-> - Even if the workload cannot see a token, limit the repositories its account can access at the service. An allowed HTTP method and path do not by themselves specify business authorization. Remote sessions also require separate revocation after local execution stops
+> - Even if the workload cannot see the token, check which repositories the service lets that token access and whether it can read or write each one. Those permissions still apply when a local rule permits an HTTP method and path. If access must end with the task, revoke the remote session at the service
 > - For the hypothetical task, check [file permissions](file-permissions-and-content-inspection.md) and [local retention](../protection/records-retention.md). Rewriting an outgoing body leaves stored originals intact. The records above cover specific platforms and entries. Managed services, SaaS and other desktop integrations need their own records. [Choose the platform and entry](../protection/network-pii.md#choose-the-platform-and-entry) · [Evidence index](../reference/verification.md)

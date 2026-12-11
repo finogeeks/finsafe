@@ -52,7 +52,7 @@ Windows的[DSH](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/d
 
 | 平台和入口 | 12月3日记录里的文件操作 |
 | --- | --- |
-| [Windows](../reference/windows-verification-2026-12-03.md#run-与-self-confine-文件检查)，个人CLI 0.11.84的`run`和`self-confine` | 已授权的可写样例能操作；只读样例能读，覆盖、删除失败；受拒路径读取失败。这里核对的是指定路径和主机。受保护的Codex 0.152.0在工具运行前认证失败 |
+| [Windows](../reference/windows-verification-2026-12-03.md#run-与-self-confine-文件检查)，个人CLI 0.11.84的`run`和`self-confine` | 两种入口都在测试工作区写入并读回了`FINSHIELD107-ALLOWED`，主机也读到了同一标记。只读样例能读，覆盖和删除都失败。读取预先设为拒绝的样例也失败。结果只适用于这台主机上已准备的路径。受保护的Codex 0.152.0在工具运行前认证失败 |
 | [macOS](../reference/macos-verification-2026-12-03.md#通过-run-完成的-agent-文件与-host-network-检查) 26.6.1 arm64，v0.11.85包中的可执行文件0.11.48 | Codex 0.152.0通过显式host网络的`run`和Seatbelt读取参考文件，覆盖、删除和读取未声明的敏感路径均失败。host网络不提供内容检查 |
 | [Linux](../reference/linux-verification-2026-12-03.md#文件网络与进程检查)，同一发行包和可执行文件0.11.48 | bubblewrap下只读文件覆盖、删除失败；未声明目录和自定义合成凭据仍可读。环境为特权Docker linuxkit、模拟amd64，没有Landlock，也没有已认证的Agent |
 
