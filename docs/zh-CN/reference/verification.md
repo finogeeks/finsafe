@@ -51,6 +51,8 @@
 
 ## 公开防护与兼容性记录
 
+DSH和OpenCode 0.11.85随包配置，以及2026-12-03的macOS、Linux个人CLI观察，汇总在[各平台的配置与实测记录](platform-records.md)。
+
 ### Windows 已安装版本自检与性能
 
 [12 月 3 日 Windows 验证记录](windows-verification-2026-12-03.md)提供环境、产物哈希、观察结果及测量方法。

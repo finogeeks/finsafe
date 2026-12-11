@@ -89,7 +89,7 @@ finsafe demo inspector
 
 本手动对照沿用已记录的 0.11.48 个人 CLI `run` 入口及 host／none 模式。2026 年 12 月 4 日在 macOS 26.6.1 arm64 以及特权 Docker Desktop linuxkit（Ubuntu 24.04.5，模拟 amd64）上重跑了下面含 after-none 对照的替换路径序列。它检查网络可达性，不需要模型、凭据或敏感数据，也不检查 HTTPS、PII 或按目标过滤。
 
-普通宿主上需要 Python 3，受保护环境中需要 `/usr/bin/curl`，并准备此前已正常运行的 wrapper，例如[文件访问 shell 策略](file-access.md#macos可写只读与未声明敏感路径)。Linux 需保留匹配的 helper／supervisor／shim，并满足所选入口的 bubblewrap、namespace 与 cgroup 前提。本流程不安装软件或修改系统信任。选择未占用的回环端口；改变 `18767` 时同步修改所有 URL。
+普通宿主上需要 Python 3，受保护环境中需要 `/usr/bin/curl`，并准备此前已正常运行的 wrapper，例如[文件访问 shell 策略](file-access-macos.md)。Linux 需保留匹配的 helper／supervisor／shim，并满足所选入口的 bubblewrap、namespace 与 cgroup 前提。本流程不安装软件或修改系统信任。选择未占用的回环端口；改变 `18767` 时同步修改所有 URL。
 
 1. 在普通宿主终端创建只含合成响应的目录，并让服务在前台运行：
 
