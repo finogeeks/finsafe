@@ -18,7 +18,7 @@ npm run dev
 
 `npm run check` 运行内容准备与 PR 分类测试，构建网站，检查所有本地链接和资源，并验证 canonical、双向语言关联、sitemap 和抓取入口。站点验收还检查语言导航、防护页面、公开架构范围、客户端元信息及损坏产物的拒绝行为。公开仓库的 Pages 工作流执行这些检查。PR 构建没有部署权限，`main` 构建通过后部署。
 
-`npm run check`的最后一步是`node readability.mjs`。它统计两种语言的正式文档、网站独立维护的指南，以及`content.json`导入的所有Markdown文档的正文字数和限定性短语。每个来源只计一次，导入页按发布路径确定语言。声明了类型的页面超过该类型的上限会导致检查失败，没有类型的页面列为旧页面。页面类型和上限见`skills/finsafe-write-docs/SKILL.md`。运行`npm run readability -- --all`可以列出所有页面
+`npm run check`的最后一步是`node readability.mjs`。它统计两种语言的正式文档、网站独立维护的指南，以及`content.json`导入的所有Markdown文档的正文字数和限定性短语。每个来源只计一次，导入页按发布路径确定语言。所有来源都要声明有效类型；缺少类型、使用未知类型或超过类型上限都会导致检查失败。页面类型和上限见`skills/finsafe-write-docs/SKILL.md`。运行`npm run readability`可以列出所有页面
 
 导入文档可以在清单条目中声明`pageType`。构建会将该字段加入生成的Markdown和公开导出，原文件保持不变，适用于随产品发布的许可声明等共用文档。清单中的类型必须有效；来源已有类型时，两者必须一致。网站单独改写的正文放在`docs/site/guides/`，用`linkSource`保留原文档的相对链接上下文
 

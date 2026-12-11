@@ -33,12 +33,16 @@ test('language follows the path', () => {
   assert.equal(languageOf('docs/en/agents/codex.md'), 'en')
 })
 
-test('a typed page fails over its limits and a legacy page does not', () => {
+test('missing types and exceeded limits fail while records keep their declared exemption', () => {
   const long = { language: 'en', words: limits.quickstart.en + 1, hedges: limits.quickstart.hedges + 1 }
   assert.equal(violations({ ...long, type: 'quickstart' }).length, 2)
-  assert.deepEqual(violations({ ...long, type: null }), [])
+  assert.match(violations({ ...long, type: null })[0], /missing pageType/)
+  assert.match(violations({ language: 'en', words: 0, hedges: 0, type: null })[0], /missing pageType/)
   assert.deepEqual(violations({ ...long, type: 'record' }), [])
   assert.match(violations({ ...long, type: 'guide' })[0], /unknown pageType/)
+  for (const type of ['constructor', '__proto__', 'toString']) {
+    assert.match(violations({ ...long, type })[0], /unknown pageType/)
+  }
 })
 
 test('manifest types preserve imported bodies and cannot override a source type', () => {

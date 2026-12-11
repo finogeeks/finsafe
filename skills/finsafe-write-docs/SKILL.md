@@ -63,10 +63,11 @@ pageType: task
 ---
 ```
 
-`npm run check` fails a typed page that is over a limit. A page without a type
-is a legacy page; the check reports its numbers and does not fail. When a page
-is over its limit, cut it or split it. Do not change the type to get a larger
-limit.
+`npm run check` requires a valid type for every published Markdown source and
+fails a page that is over its limits. Imported shared documents can declare
+their type in the website manifest; see [website maintenance](../../docs/site/README.md).
+When a page is over its limit, cut it or split it. Do not change the type to get
+a larger limit.
 
 A hedge phrase qualifies a claim without telling the reader what to do. The
 check counts phrases such as “does not establish”, “does not prove”, “alone
