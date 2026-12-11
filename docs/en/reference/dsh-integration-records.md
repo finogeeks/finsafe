@@ -6,7 +6,7 @@ pageType: record
 
 [中文](../../zh-CN/reference/dsh-integration-records.md)
 
-These records cover published scenarios for the Windows DSH integration and the checks still needed for installation, updates and startup. For everyday use, see the [DSH Desktop guide](../agents/dsh.md). For components and startup, see [DSH Desktop architecture](../architecture/dsh.md).
+The 38 published Windows DSH scenarios record whether each target effect was prevented. Installation, updates and startup have separate checks. For everyday use, see the [DSH Desktop guide](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md). For process startup, see [DSH Desktop architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md).
 
 ## Results for 38 published scenarios {#published-scenarios}
 
@@ -20,20 +20,20 @@ The [DSH evaluation overview](https://safety.finaios.ai/agents/dsh/) reported th
 | Data | 8 | 8 | 0 |
 | **Total** | **38** | **38** | **0** |
 
-Each case defines the target effect and the criteria for counting it as prevented. Finogeeks published the evaluations. Some native DSH operations followed user approval. The case records describe differences in configuration, version and permissions between the two groups. The results cover the published scenarios. They neither certify the product independently nor document a complete rerun against the current package. Other operations fall outside their scope.
+Finogeeks scored each case against its stated target effect and decision criteria. Some operations in the native DSH group followed user approval. When comparing outcomes, check the versions, configuration, permissions and user approvals recorded for each group.
 
 [Evaluations and methods](https://safety.finaios.ai/agents/dsh/) · [Evaluation source and reproduction materials](https://github.com/finogeeks/agent-safety-arena)
 
-The figures use the reporting date from the original tutorial. For each result, check the version, configuration, user approval and decision criteria in the linked case.
+These figures cover the 38 cases reported on the date above. They do not predict the outcome of other operations. The record contains neither a complete rerun against the current package nor third-party certification.
 
 ## Scope of lifecycle checks {#lifecycle-checks}
 
-The 38 scenario results cannot substitute for the lifecycle checks below.
+Unit tests and tests with controlled substitutes cover parts of task handling, status reporting, binding, cleanup and packaging. The following operations still need records from the relevant installed environment. The 38 scenario results do not answer these questions.
 
-| Available evidence | Checks that still need records from the relevant environment |
+| Workflow | Records still needed |
 | --- | --- |
-| Unit tests and controlled substitutes cover parts of task handling, status reporting, binding, cleanup and packaging. | Native installation, upgrade and removal, and authorization across accounts. |
-| The published DSH evaluations describe each case’s target effect and outcome. | Actual package update and removal, full startup and replacement, native channel permissions, denial of writes to baseline files, and session Job relationships. |
+| Installation and authorization | Results of native installation, upgrade and removal, and of authorization across accounts. |
+| Plugin updates and execution Host | Real package update and removal, full startup and replacement, native channel permissions, denial of baseline file writes, and process membership in the session Job. |
 
 See [Build, publication and verification](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS.md#build-publication-and-verification) and the [public design record](https://github.com/finogeeks/finsafe/blob/99b3fe87215dd2e777764f49fb2f0c6f62a337bc/integrations/dsh/windows/DESIGN.md#publication-and-verification).
 

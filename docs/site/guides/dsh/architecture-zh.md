@@ -5,15 +5,15 @@ pageType: capability
 <span id="dsh-desktop-的-finshield设计与运行"></span>
 <span id="finshield-for-dsh-desktop-design-and-operation"></span>
 
+<a id="dsh-desktop-的保护流程与组件"></a>
+
 # DSH Desktop
 
 [English](DESIGN.md)
 
-FinShield把DSH的执行Host和它的工具进程放进Windows AppContainer。桌面Main，以及负责安装和授权的更新器，仍是普通进程
+在Windows上，DSH的桌面窗口由Main进程运行，Agent和工具由另一个进程（Host）执行。受保护启动时，FinShield把Host和工具进程放进AppContainer。Main和负责安装、授权的更新器仍在沙箱外
 
-要判断保护有没有生效，看当前Host的状态。插件已经安装，还要再看这个状态
-
-这页适用于Windows x64上的DSH Desktop `>=0.2.1-rc.5 <0.3.0`。安装和每天怎么用，见[DSH桌面版](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)
+适用于Windows x64上的DSH Desktop `>=0.2.1-rc.5 <0.3.0`。安装插件和查看当前Host的保护状态，见[DSH桌面版](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)
 
 <span id="组件与所有权"></span>
 <span id="ipc-and-bound-targets"></span>
@@ -24,11 +24,11 @@ FinShield把DSH的执行Host和它的工具进程放进Windows AppContainer。�
 
 | 组件 | 做什么 |
 | --- | --- |
-| DSH Main | 放桌面窗口，沿用原来的账号和会话，作为普通进程运行 |
+| DSH Main | 显示桌面窗口，沿用现有账号和会话，在沙箱外运行 |
 | DSH Host与插件 | Host执行Agent和工具。插件通过DSH Gateway提供页面，并读取当前Host的保护状态。保护启动后，Host在AppContainer里运行 |
 | 独立更新器 | 在AppContainer外运行，用DSH选中的Node。它接收经过认证的固定管理请求，协调原生安装、授权和应用启动 |
 | FinSAFE Node SDK | 随插件带上公共原生DLL和依赖，调用现有产品接口。插件没有另一套原生保护引擎 |
-| 安装器、Prepare、AppSeam与Core | 安装器部署原生软件。Prepare准备权限。AppSeam处理DSH兼容设置和启动。Core执行沙箱隔离 |
+| 安装器、Prepare、AppSeam与Core | 安装器部署原生组件，Prepare为配置中的资源准备权限。AppSeam应用DSH兼容设置并启动应用，Core执行沙箱限制 |
 
 保护中的Host可以连接这次会话里已有的普通更新器。连接失败时，它不能自己再启动一个沙箱外的更新器。插件页面只提交固定的管理操作，不让Host任意启动普通进程。关掉页面，后端和当前保护会话还在运行
 
@@ -43,9 +43,9 @@ FinShield把DSH的执行Host和它的工具进程放进Windows AppContainer。�
 
 ## 从安装准备到受保护的启动
 
-DSH负责插件包的安装、启用和加载。第一次启用时，缺的原生软件用对应版本的完整安装器部署。配置生成和Windows授权在后台继续。准备期间DSH可以保持普通运行。安装进度是目标的准备情况，这次任务还没有因此进入保护
+DSH负责安装、启用和加载插件。第一次启用时，如果缺少原生组件，对应版本的安装器会补齐组件，随后在后台生成配置、办理Windows授权。原先在沙箱外运行的Host仍可继续执行任务；页面上的安装进度显示的是所选版本的准备进度
 
-启动时，插件读取当前Host和选中授权的状态
+每次启动时，插件先看当前Host是否已经进入AppContainer，再根据所选授权是否就绪决定怎样启动
 
 ```mermaid
 flowchart TD
@@ -57,24 +57,26 @@ flowchart TD
     F --> G[新 Host 在 AppContainer 中加载]
 ```
 
-替换启动会停掉旧的Main，再通过AppSeam启动应用，并留下新的Main。新Main仍是普通进程，执行Host进入AppContainer。启动不等待新Host连上管理通道。之后连接失败会显示实际错误，不会自动再做一次替换
+需要替换启动时，旧Main退出，AppSeam重新启动DSH。新Main仍在沙箱外，执行Host进入AppContainer。应用启动时不用等待新Host连上管理通道。如果随后连接失败，页面会显示错误，不会自动再重启一次
 
-在已经运行的普通会话里准备完成以后，保存工作，按页面提示退出DSH，再自己打开。只有选中的原生安装、配置和授权都准备完成，页面才应该提示重新打开。进行中、失败、取消，或还在等系统重启的任务，都还没就绪。下次启动按当时的事实判断，不沿用旧会话里“已保护”的结论
+如果准备工作是在普通会话里完成的，按页面提示保存工作、退出，再手动打开DSH。只有所选原生版本安装完毕、配置已生成、授权已完成，页面才应提示重开。如果任务还在运行、失败、已取消或正在等待系统重启，就还没准备好。重开后查看新Host的保护状态，旧会话的结果不适用于它
 
 <span id="页面观察与呈现"></span>
 <span id="page-observation-and-presentation"></span>
 
+<a id="怎样理解页面状态"></a>
+
 ## 怎样读页面状态
 
-打开**插件 → 已安装 → FinShield**。页面分开显示当前保护、目标准备和操作错误
+打开**插件 → 已安装 → FinShield**。同一页既显示当前Host是否受保护，也显示下一次启动所需的组件准备到了哪一步
 
 | 你看到的 | 怎么读 |
 | --- | --- |
 | 当前Host的AppContainer token | 当前执行Host有没有进入AppContainer。文件规则和网络规则要另外检查 |
-| 选中目标的下载、安装、配置和授权结果 | 下一次启动或更新目标准备到了哪一步。准备完成以后，仍要检查实际启动状态 |
-| 状态读取或操作错误 | 这一次请求失败的原因。整个状态请求失败时，先解决错误，再查当前Host，不沿用别的Host的状态。更新器报错时，仍可能独立读到当前Host的有效token |
+| 所选版本的下载、安装、配置和授权进度 | 这组进度针对下次启动准备使用的版本。完成后，重新打开DSH并查新Host的保护状态 |
+| 读取状态或执行操作时报错 | 如果整个状态请求失败，处理错误后重新查当前Host。如果只是更新器报错，页面仍可能读到当前Host的有效token。不要沿用另一个Host的状态 |
 
-当前Host可以已经受保护，同时另一个版本还在准备，或那次更新失败了。准备页、历史安装记录、更新器在不在，都代替不了当前token。查状态不会自动补做授权，不会恢复更新器，也不会再次替换应用
+旧版本的Host可以继续在沙箱里工作，即使新版还在准备或更新失败了。判断当前Host要看它自己的token；以前的安装记录和正在运行的更新器都无法代替它。查看状态不会重新授权、重启更新器或触发替换启动
 
 <span id="安装实例与路径"></span>
 <span id="policy"></span>
@@ -83,9 +85,11 @@ flowchart TD
 <span id="appseam-设置"></span>
 <span id="策略"></span>
 
+<a id="配置位置与默认规则"></a>
+
 ## 配置放在哪里，默认规则是什么
 
-插件使用单独的`finshield.dsh`安全域。路径按请求的发布版本和Windows已知目录推导。个人版原来的文件、配置和授权都还留着
+插件使用单独的安全域`finshield.dsh`，根据所选版本和Windows已知目录确定安装位置。个人版已有的文件、配置和授权会保留
 
 | 内容 | 默认位置 |
 | --- | --- |
@@ -95,7 +99,7 @@ flowchart TD
 | 插件诊断 | `<DSH_HOME>/finsafe-windows/` |
 | 更新器及依赖 | `%LOCALAPPDATA%/FinSAFE/dsh-updater/<version>/` |
 
-Candidate是待解析的策略输入。原生配置流程生成生效配置，Prepare准备对应的权限。复制插件，或暂存一个新版本，不会多出一份授权。插件里没有原生安装路径这项设置
+原生配置流程把Candidate策略解析成生效配置，再由Prepare准备相应权限。仅仅复制插件或暂存新版，并不会给它增加授权。插件没有用来更改原生安装路径的设置
 
 仓库插件`0.11.84`的默认策略把文件系统根规则设为`read_write`，再对指定的敏感路径设置拒绝或只读。DSH数据、默认工作区和临时目录可写。可写文件仍可能被修改或删除。网络模式是`host`，不会自动打开目的地址过滤、代理、TLS检查、PII脱敏或出站内容过滤。具体路径见[插件默认防护](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/defaults.md)，权限检查见[检查防护是否生效](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/verify.md)
 
@@ -106,18 +110,20 @@ Candidate是待解析的策略输入。原生配置流程生成生效配置，Pr
 
 ## 更新、退出与移除
 
-通过DSH更新插件包。已经加载的插件选择要准备的原生目标版本。不要把更新器自己正在跑的版本当成这个目标。下载会并行尝试配置的公开存储，以及GitHub上的同版本资产，并校验SHA-256。包更新成功、原生准备完成、当前Host用上新版本，要分开看。三件事里完成一件，另外两件不一定已经完成
+在DSH里更新插件包后，由已加载的插件选择需要的原生组件版本。更新器自己的版本号不能用来判断要装哪个版本。下载时，更新器同时尝试配置的公开发布存储和GitHub上的同版本安装包，并校验SHA-256。插件包已更新时，原生组件可能还在安装。等配置和授权完成，重开DSH，再核对实际运行的版本和Host的保护状态
 
-DSH正常退出时，独立更新器随Main退出。更新器退出不会反过来停掉DSH。安装工作跟着更新器停。原生授权流程已经接受的工作，可以自己继续。中断安装可能留下一部分文件或配置。现有记录没有承诺自动检测、修复或回滚，继续操作前先检查这些项目
+正常退出DSH时，Main和更新器都会退出，安装也随更新器停止。单独退出更新器不会关闭DSH，原生授权流程已接受的工作仍可能继续。安装中断后，可能只写入了一部分文件或配置。继续前先检查这些内容，现有记录没有确认它们一定会自动检测、修复或回滚
 
-停用或移除插件，不能把已经在跑的Host移出AppContainer。退出并重新打开以后，新的启动才反映插件加载的变化。清理能够执行时，AppSeam恢复它管理的桌面沙箱字段，pnpm的`storeDir`绑定仍留着。更新器不可用，或清理失败时，覆盖设置可能还在。不要以为下一次普通启动已经恢复了全部原值。这个清理流程没有自动崩溃恢复保证，崩溃后要重新检查这些设置
+停用或移除插件后，正在运行的Host仍留在AppContainer里，直到退出。重开DSH才会使用更改后的插件加载设置。清理成功时，AppSeam恢复它管理的桌面沙箱字段，但pnpm的`storeDir`绑定会保留。如果更新器不可用、清理失败或DSH崩溃，原来的覆盖设置可能仍在，下次普通启动后要重新核对
 
-移除插件包以后，原生软件、下载、日志、配置和授权都还在。原生软件要在对应的Windows已安装应用里卸载，或运行这个安装目录里的`finsafe-uninstall.exe`。卸载选中的用户或安全域ID的授权时，使用同一个ID的别的安装目录也会受影响。不同ID互不影响。步骤见[停用与卸载](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS-zh.md#停用与卸载)
+移除插件包会保留原生组件、下载、日志、配置和授权。要卸载原生组件，在Windows已安装应用中选对应的条目，或运行该安装目录里的`finsafe-uninstall.exe`。撤销所选用户或安全域ID的授权，也会影响使用同一ID的其他安装目录。不同ID互不影响。操作见[停用与卸载](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS-zh.md#停用与卸载)
 
 <span id="dsh-插件已知安全漏洞"></span>
 <span id="publication-and-verification"></span>
 <span id="dsh-plugin-known-security-vulnerabilities"></span>
 <span id="发布与验证"></span>
+
+<a id="已知风险与尚未完成的验收"></a>
 
 ## 已知限制
 
@@ -132,8 +138,10 @@ DSH正常退出时，独立更新器随Main退出。更新器退出不会反过�
 <span id="问题反馈"></span>
 <span id="problem-feedback"></span>
 
-## 集成时要记下什么
+<a id="集成时需要记录的结果"></a>
 
-按[DSH使用说明](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)完成安装和状态检查，再用自己的测试文件核对允许和拒绝。记下DSH、插件、原生FinShield和Windows的版本，使用的配置，当前Host状态，以及原始错误。文件操作成功，只说明这次操作能用。预期中的拒绝，和当前保护状态，要分开记
+## 如何核对一次文件操作
 
-遇到问题，用[公开反馈表](https://github.com/finogeeks/finsafe/issues/new/choose)，提交最小复现和脱敏后的错误信息
+按[DSH桌面版](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)完成安装，记下DSH、插件、原生FinShield和Windows的版本、所用配置及当前Host状态。用自己的测试文件做两次操作：在可写工作区改一份文件，确认新内容已保存；如果有只读测试目录，试着改里面的文件，记下工具返回的错误，并确认原文仍在
+
+如果结果和规则不符，用[公开反馈表](https://github.com/finogeeks/finsafe/issues/new/choose)提交复现所需的最少步骤、两次操作的实际结果和脱敏后的原始错误。把Host状态单独列出，方便区分启动问题和文件规则问题

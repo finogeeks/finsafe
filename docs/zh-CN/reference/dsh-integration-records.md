@@ -6,7 +6,7 @@ pageType: record
 
 [English](../../en/reference/dsh-integration-records.md)
 
-这里汇集Windows版DSH集成已经公开的场景测评，以及安装、更新和启动流程仍需补齐的验收记录。日常操作见[DSH桌面版](../agents/dsh.md)，组件和启动流程见[DSH Desktop](../architecture/dsh.md)
+Windows版DSH的38项公开场景测评记录了每个任务是否被拦住。安装、升级和启动流程有另外的检查记录。安装和日常操作见[DSH桌面版](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)，各进程怎样启动见[DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md)
 
 ## 已公布的38项场景测评 {#published-scenarios}
 
@@ -20,24 +20,22 @@ pageType: record
 | 数据 | 8 | 8 | 0 |
 | **合计** | **38** | **38** | **0** |
 
-防护成功按各案例的目标效果和判定标准计算。测评由Finogeeks发布，部分原生组操作经过用户批准。两组的配置、版本和权限差异写在各案例里。这些是已公开的测试结果，不是对当前发布包重跑的整套测评，也不是第三方认证。它们没有覆盖你可能做的每一次操作
+Finogeeks按每个案例列出的目标效果和判定标准计分。部分DSH原生组操作经过用户批准。比较两个结果时，打开案例看两组各用了什么版本、配置和权限，以及用户批准了哪一步
 
 [测评全集与方法](https://safety.finaios.ai/agents/dsh/zh-CN) · [测评源码与复现材料](https://github.com/finogeeks/agent-safety-arena)
 
-这些数字保留原教程的统计日期。每项结果的版本、配置、用户批准和判定条件，以链接的案例记录为准
+表中数字对应上述日期和38个案例，不能据此判断其他操作都会被拦住。这份记录没有对当前发布包完整重跑38项测评，也没有第三方认证
 
 ## 生命周期检查的覆盖范围 {#lifecycle-checks}
 
-公开的38项场景测评替代不了下列生命周期检查
+单元测试和受控替身测试检查了部分任务处理、状态读取、绑定、清理和打包逻辑。要判断已安装的版本能否完成下面的操作，需要对应环境里的运行记录。38项场景测评没有回答这些问题
 
-公开记录将两类检查分开：
-
-| 已有检查 | 仍需实际环境记录的范围 |
+| 要核对的流程 | 还需要什么记录 |
 | --- | --- |
-| 单元检查和受控替身检查覆盖部分任务、状态、绑定、清理和打包逻辑 | 原生安装、升级、移除和跨账号授权 |
-| 公开DSH场景测评描述各案例的目标效果和判定结果 | 实际包更新和移除、完整启动与替换、原生通道权限、基线文件写入拒绝和会话Job关系 |
+| 安装与授权 | 原生组件安装、升级和移除的结果，以及跨账号授权的结果 |
+| 插件更新与执行Host | 实际更新和移除插件包、完整启动和替换流程、原生通道权限、基线文件的写入拒绝结果，以及进程与会话Job的关系 |
 
-来源：[公开运行说明的构建与验证](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS-zh.md#构建发布与验证)、[公开设计记录](https://github.com/finogeeks/finsafe/blob/99b3fe87215dd2e777764f49fb2f0c6f62a337bc/integrations/dsh/windows/DESIGN.md#publication-and-verification)
+详见[运行说明中的构建与验证](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS-zh.md#构建发布与验证)和[公开设计记录](https://github.com/finogeeks/finsafe/blob/99b3fe87215dd2e777764f49fb2f0c6f62a337bc/integrations/dsh/windows/DESIGN.md#publication-and-verification)
 
 ## 已公开的启动链风险 {#startup-risks}
 
