@@ -1,33 +1,51 @@
-# Integrate FinShield with an AI coding agent
+---
+pageType: task
+---
 
-[中文](../../zh-CN/development/ai-integration.md) · [Development and integration](README.md)
+# Integrate with AI
 
-Give your AI coding agent the operating system, product versions, target application and existing configuration. Ask it to read the matching guides and propose integration steps. Copy the prompt below, then check the configuration through actual operations such as file reads and writes.
+[中文](../../zh-CN/development/ai-integration.md)
 
-## Give the agent the right documents
+Tell the AI coding agent the operating system, the product versions, the target application, and the configuration you already have. Ask it to read the matching guides, and then propose the integration steps
 
-Start with the [English documentation index](https://finshield.finogeeks.club/en/llms.txt), then read individual pages for the task. Give tools complete site URLs so links retain their context.
+You can copy the prompt below. Afterward, check the configuration with a real file read or write
+
+## Documents to give the agent
+
+Start with the [English documentation index](https://finshield.finogeeks.club/en/llms.txt), then read individual pages for the task. Give tools complete site URLs, so each link keeps the context of its page
 
 | Entry | Purpose |
 | --- | --- |
-| [Language entry](https://finshield.finogeeks.club/llms.txt) | Select English or Chinese |
-| [Developer topic index](https://finshield.finogeeks.club/en/development/llms.txt) | Select documents for an integration task |
-| [Full English text](https://finshield.finogeeks.club/en/llms-full.txt) | Read offline or process documents in bulk |
-| [Machine-readable catalog](https://finshield.finogeeks.club/docs.json) | Select document URLs for tools |
+| [Language entry](https://finshield.finogeeks.club/llms.txt) | Use it to select English or Chinese |
+| [Developer topic index](https://finshield.finogeeks.club/en/development/llms.txt) | Use it to select documents for the integration task |
+| [Full English text](https://finshield.finogeeks.club/en/llms-full.txt) | Read it offline, or when you process documents in bulk |
+| [Machine-readable catalog](https://finshield.finogeeks.club/docs.json) | Use it to select document URLs for tools |
 
-These entries are published with the corresponding website release. If one is unavailable, use accessible indexes or individual Markdown pages and record the missing material. For long tasks, read on demand rather than supplying unrelated platforms together.
+These entries are published with the matching website release. If an entry does not open, use another index or Markdown page, and record what is missing. For a long task, read pages as you need them, and do not include the full text of unrelated platforms
 
-The text bundle includes current documentation bodies. Historical snapshots have source links only; images and external links still need network access. The machine catalog identifies language, summary, content kind, canonical page and corresponding Markdown. Standalone diagrams have `null` for their Markdown URL.
+The text bundle contains the current documentation bodies. Historical snapshots list source links only. Images and external links still need network access
 
-## Identify the platform, version and support status first
+The machine catalog states the language, the page summary, the content kind, the canonical page, and the matching Markdown. When a standalone diagram has no Markdown, that field is `null`
 
-Provide the operating system and architecture, FinShield and Agent versions, CLI/desktop/plugin form, intended task and existing configuration entry. Ask the agent to read the [compatibility matrix Markdown](https://finshield.finogeeks.club/en/agents/compatibility.md) and distinguish released integrations, test releases, evaluation evidence and examples only.
+## Confirm the platform, version, and support status first
 
-Windows CLI results do not automatically apply to a desktop edition, IDE or Linux/macOS. The Windows CLI example also requires a prepared effective configuration. If its path is unknown, check the [prerequisites](integration-guide.md#minimal-windows-cli-integration). The public guides do not provide a configuration lookup or creation workflow for every installation; an AI agent must not fill that gap with a guessed path.
+**1 Write down the environment**
 
-## A task prompt to give your agent
+Record the operating system, the architecture, the FinShield version, and the Agent version. Record whether the form is CLI, desktop, or plugin. Also record the task and the configuration entry you already have
 
-Replace the bracketed values. This prompt starts with a reviewable proposal; subsequent execution still follows your existing permissions and normal product authorization.
+**2 Ask the agent to read compatibility first**
+
+Ask it to read the [compatibility matrix Markdown](https://finshield.finogeeks.club/en/agents/compatibility.md) first. It must separate released integrations, test releases, evaluation evidence, and examples only
+
+**3 Confirm the configuration before you reuse a Windows CLI result**
+
+A Windows CLI result does not apply on its own to a desktop edition, an IDE, or Linux and macOS. The Windows CLI example also needs an effective configuration that is already prepared. If you do not know the configuration path, read [Prepare and start](integration-cli-example.md#prepare-and-start) first
+
+The public guides do not include one configuration lookup or creation flow for every installation. When the path is still unknown, do not let the agent fill the steps with a path it guessed
+
+## Give the agent the task prompt
+
+Replace the text in brackets with your environment before you use the prompt. The prompt first produces a plan you can check. When you later run the steps, follow the permissions you already gave and the product's normal authorization
 
 ```text
 Help me integrate FinShield.
@@ -50,14 +68,19 @@ Do not guess interfaces, expand permissions or bypass normal authorization.
 When permission is needed, explain the operation and its scope.
 ```
 
-## Check the generated result
+## Check what the agent produced
 
-Use the [minimal integration example](https://finshield.finogeeks.club/en/development/integration-guide.md) to check the actual EXE, selected configuration and execution process. Use a prepared effective configuration. An existing file or a query exit code of zero does not alone establish that preparation records match.
+- Use the [Windows CLI integration example](integration-cli-example.md) to check the real EXE, the selected configuration, and the execution process
+- Use an effective configuration that is already prepared. If the file exists, or the query exit code is 0, still read `prepare check` and confirm that `result` is `same`
+- In a dedicated test directory, check three results: an allowed write succeeds, a change in the read-only directory is denied, and a denied read is denied
+- Save the original error, and inspect the file state on its own
+- A verbal refusal, a missing path, or a failed launch is not a blocked operation. Read the tool result and the file contents
+- File checks show file permissions. To check Inspector or PII, read the [Inspector Markdown](https://finshield.finogeeks.club/en/architecture/inspector.md) and confirm that the real request uses that path
 
-With dedicated test directories, verify an allowed write, a denied read-only modification and a denied read. Preserve original errors and independently inspect file state. A model's verbal refusal, missing paths and launch failures are not interception evidence. File verification alone does not establish that Inspector or PII is enabled. When needed, read the [Inspector Markdown](https://finshield.finogeeks.club/en/architecture/inspector.md) and confirm the real request path separately.
+## What you can give the agent
 
-## Choose what information to share
+Use synthetic text and redacted diagnostics. Do not put real customer data, secrets, or sensitive conversations in the prompt. Public technical material describes supported integration entries
 
-Use synthetic text and redacted diagnostics. Keep real customer records, secrets and sensitive conversations out of prompts. Public technical material describes supported integration entries. Enterprise deployment, management interfaces and authorization procedures are supplied through the relevant engagement. Contact the team through [enterprise solutions](https://finshield.finogeeks.club/en/enterprise/) to confirm that scope.
+Enterprise deployment, management interfaces, and authorization procedures come with the project delivery. When you need them, contact the team through [enterprise solutions](https://finshield.finogeeks.club/en/enterprise/) and confirm the scope. After an upgrade, check the applicable versions again, and repeat the checks for this integration
 
-After an upgrade, recheck the applicable versions and repeat the checks relevant to this integration. A documentation citation does not establish that a generated command ran successfully.
+After the agent cites a document, confirm that the generated command actually ran
