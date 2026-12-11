@@ -1,35 +1,41 @@
-# Windows 网络隔离与 WFP
+---
+pageType: capability
+---
 
-[English](../../en/architecture/windows-network.md) · [安全原理](README.md) · [网络与 PII](../protection/network-pii.md)
+<a id="windows-网络隔离与-wfp"></a>
 
-Agent 能联网，不代表它的每个请求都经过内容检查。理解 Windows 网络防护，先分清两件事：**连接是否获准，由网络边界约束；获准请求中的文本怎样处理，由实际接入的代理与 Inspector 处理。**
+# Windows网络隔离与WFP
 
-**适用范围：** Windows AppContainer 网络路径。本页说明网络机制和验证方法，不提供新的配置入口。模式、兼容性和检查能力需按所安装的 FinShield 版本及接入指南确认。公开 DSH／OpenCode Windows 插件默认使用 `host`，不因显示“已受保护”就启用网站限制或 PII 检查，见[插件默认防护](../protection/defaults.md)。
+[English](../../en/architecture/windows-network.md)
 
-## WFP 管住哪一层
+Windows用WFP（Windows Filtering Platform）限制AppContainer进程能建立哪些连接。Agent能连接模型时，要检查请求里的文本，还需要让请求经过支持该协议的代理和Inspector。DSH和OpenCode Windows插件默认使用`host`，没有自动启用目标限制或PII检查。见[插件默认配置](../protection/defaults.md)
 
-Windows Filtering Platform（WFP）是 Windows 的网络过滤基础设施。FinShield 的 AppContainer 网络规则使用 Package SID 识别受规则约束的容器身份。规则由准备与授权流程设置，Windows 在相应网络路径上执行允许或拒绝。它们不会因为脚本从 Python 改成 Node.js 就失去作用。[Microsoft WFP 说明](https://learn.microsoft.com/en-us/windows/win32/fwp/about-windows-filtering-platform)
+<a id="wfp-管住哪一层"></a>
 
-网络规则的对象与某一个窗口不同。受保护的执行 Host 及适用子进程、普通桌面 Main、更新器和宿主本机服务，需要分别确认其身份和运行范围。不能把保护一个执行进程理解成整台电脑采用同一套网络策略。
+## Windows根据什么限制连接
 
-例如，假设 Agent 在测试目录中读取一份合成名单，再尝试发送给某个服务：文件读取能否成功由文件权限决定；服务能否连接由网络策略决定；内容是否被阻断或脱敏还要检查实际请求路径。三个结果必须分别验证。
+FinShield在准备和授权时，为AppContainer的Package SID设置网络规则。Windows根据发起连接的容器身份和网络路径放行或拒绝。受保护Host中的脚本从Python换成Node.js，仍受同一身份的网络规则约束。见[Microsoft的WFP说明](https://learn.microsoft.com/en-us/windows/win32/fwp/about-windows-filtering-platform)
 
-## 网络模式怎样影响连接
+先查清谁建立了连接：受保护Host和使用相同受控身份的子进程受对应规则限制，普通桌面Main、更新器和宿主本机服务需要分别核对。比如Agent读取一份合成名单并向服务发送时，先看文件能否读取，再看执行进程能否连到目标，最后查接收端拿到的是原文还是替换文本
 
-Windows 有效配置与旧版通用 CLI 策略的字段格式不同。下表说明意图，不是可直接粘贴进任意 YAML 的配置模板。
+<a id="网络模式怎样影响连接"></a>
 
-| 模式或路径 | 网络作用 | 需要核对的边界 |
-| --- | --- | --- |
-| `host` | 沿用宿主网络，不以此模式建立 FinShield 出站目标围栏 | Windows 防火墙、其他安全产品和网络环境仍可拒绝连接；不自动启用代理或 PII |
-| `none`，在提供该模式的入口中 | 通过网络限制拒绝受保护身份的出站连接 | 需要验证实际执行进程及 IPv4／IPv6、TCP／UDP；不能只测试浏览器是否能联网 |
-| Windows 有效 `proxy` 路径 | 将需要治理的请求接入本机代理，并以网络围栏限制直接外连 | 本机回环通信有兼容性许可；代理目的地限制只治理经过该代理的请求 |
-| 通用 CLI 的 allowlist 策略 | 由对应版本的沙箱网络边界与代理执行目标规则 | 不等同于 Windows Candidate 的字段；先读相应版本的示例和帮助 |
+## 有效网络模式怎样影响请求
 
-准备完成表明所选授权流程已完成；某个请求是否获准，仍需在实际运行中检查。使用正式配置和授权入口修改网络模式，不直接删除 Windows 过滤规则或改身份标识来修复应用连接问题。
+| 模式或策略 | 连接会经过哪里 |
+| --- | --- |
+| `host` | 沿用宿主网络。FinShield不会通过这个模式限制出站目标或开启代理、PII检查。Windows防火墙、其他安全产品或网络环境仍可能拒绝连接 |
+| `none` | 支持这个模式的入口拒绝受保护身份的出站连接。要从实际执行进程测试任务用到的地址族和协议 |
+| Windows有效配置中的`proxy` | 将需要治理的请求接入本机代理，并以网络围栏限制直接外连。代理的目的地规则只处理经过它的请求 |
+| 通用CLI的allowlist策略 | 对应版本的沙箱网络边界和代理执行目标规则。旧版通用策略和Windows Candidate的字段格式不同，填写前查看本机帮助和匹配的样例 |
 
-## WFP、代理和 Inspector 怎样配合
+通过所用入口支持的配置和授权流程更改网络模式。准备完成只说明选定的授权流程已完成，连接结果要看实际请求。出现准备或连接错误时保留原始原因，别通过删除Windows过滤规则、更改身份、放开网络或扩大目标范围来掩盖错误
 
-受保护进程发起连接后，Windows 先检查网络访问权限。获准的连接可能直达目标，也可能经过本机服务或 Inspector，取决于实际网络模式。
+<a id="wfp代理和-inspector-怎样配合"></a>
+
+## 代理和Inspector分别处理什么
+
+Windows先检查受保护进程的连接。按有效模式，获准的连接可以直达目标，也可以经过本机服务或Inspector
 
 ```mermaid
 flowchart LR
@@ -40,28 +46,29 @@ flowchart LR
     B -->|host 等获准直连路径| E
 ```
 
-WFP 不负责把 HTTPS 还原成模型请求文本。代理先处理其支持的连接与目标规则；启用且满足条件的 Inspector 路径再执行 TLS 和内容检查。HTTPS 内容检查需要适用的证书信任、请求格式和配置，见[网络访问、外泄与 PII](../protection/network-pii.md)和[Inspector 原理](inspector.md)。
+代理处理支持的连接和目标规则。WFP不会解密HTTPS。要让Inspector检查正文，客户端需要信任检查证书，还要启用TLS和内容检查，并发送支持的请求格式。见[Inspector](inspector.md)和[网络访问与PII](../protection/network-pii.md)
 
-**本机可达是重要边界。** Windows 有效代理配置允许 TCP／UDP 回环通信，以支持代理和本机应用协作。本机服务可能自行外连或以自己的权限执行操作。因此，不能把“直接外连受限”写成“所有流量必经 Inspector”，也不能只验证一个代理端点就认定本机所有中介路径均已覆盖。具体回环兼容性还受版本、授权结果和 Windows 防火墙影响。
+Windows有效代理配置允许TCP和UDP回环，以便代理和本机程序协作。回环是否可用还取决于版本、授权结果和Windows防火墙。本机服务收到请求后，可能用自己的权限操作或另行外连。因此，即使限制了受保护进程直接外连，也要查清本机中介建立了哪些连接
 
-## 怎样验证网络限制
+<a id="怎样验证网络限制"></a>
 
-使用自有接收端和合成内容，先记录 FinShield、测试客户端、Windows 版本、执行入口及有效网络模式。验证 Agent 接入时，另记 Agent 与实际请求路径。然后分别检查：
+## 怎样验证目标和转发结果
 
-| 测试 | 需要保留的证据 |
+用合成内容和自己控制的接收端，记录FinShield、测试客户端和Windows版本、执行入口及有效模式。测Agent时另记Agent和发起实际请求的路径
+
+| 路径 | 怎样核对 |
 | --- | --- |
-| 允许的远端目标 | 客户端结果与接收端记录；确认预期业务请求能完成 |
-| 范围外的远端目标 | 原始连接或代理错误；接收端确认未收到请求；区分策略拒绝与服务故障 |
-| 代理路径 | 实际请求是否使用选定代理；仅设置代理环境变量不证明客户端采用它 |
-| 本机服务 | 所需回环通信是否可用；本机中介是否产生独立外连 |
-| 内容检查 | 用普通文本和合成敏感文本检查实际转发载荷，而非只看界面状态 |
+| 允许或拒绝的远端目标 | 允许时核对客户端结果和接收端记录。应当拒绝时保留原始连接或代理错误，并确认接收端没有收到请求，以便分辨服务故障 |
+| 指定代理 | 查看真实请求有没有经过所选代理。客户端即使设置了代理环境变量，也可能没有采用它 |
+| 本机服务 | 分别检查任务需要的回环通信和中介服务独立发起的外连 |
+| 内容检查 | 对比普通文本与合成敏感文本，核对接收端实际拿到的载荷，或阻断时未收到请求 |
 
-需要 IPv6、UDP 或某类客户端时，为该路径单独验证。一个 IPv4 TCP 请求被拒绝，不能证明其他协议和地址族都已验证。普通宿主进程能联网也不能单独证明容器网络限制失效。
+<a id="集成时应保留哪些信息"></a>
 
-本页没有重新执行安装后的 Windows 网络验收。站点构建、规则存在或历史测评结果，均不能替代当前安装环境的验证。
+## 集成需要记录什么
 
-## 集成时应保留哪些信息
+记录执行进程、有效模式、授权结果、业务目的地、代理和证书要求。遇到错误时区分Windows连接限制、代理拒绝和TLS失败。配置和接入范围见[配置说明](../protection/configuration.md)、[Agent兼容矩阵](../agents/compatibility.md)和[Windows系统防护](../protection/windows-security.md)
 
-接入方应能说明当前执行进程、有效模式、授权是否完成、业务目的地、代理与证书要求，以及错误来自哪一层。网络准备错误应按原始结果处理；不要通过关闭网络保护、删除规则或扩大目标范围掩盖原因。
-
-继续阅读：[配置项作用与生效](../protection/configuration.md)、[Agent 兼容矩阵](../agents/compatibility.md)、[Windows 系统与桌面防护](../protection/windows-security.md)。
+> **限制**
+>
+> 一个IPv4 TCP请求被拒绝，只覆盖那条路径。需要IPv6、UDP或其他客户端时分别测试。宿主程序能联网也不能用来判断容器连接的结果。各平台与配置的既有记录见[平台记录](../reference/platform-records.md)
