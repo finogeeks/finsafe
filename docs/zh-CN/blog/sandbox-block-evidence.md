@@ -66,7 +66,7 @@ D08中，原生提示显示应用为`智安演示`、目标为`127.0.0.1:55405`�
 | --- | --- |
 | [Windows记录](../reference/windows-verification-2026-12-03.md) | 已安装的0.11.84在准备后做过文件检查。Codex则在调用工具前认证失败，文件检查结果不能转给这次Codex任务 |
 | [macOS记录](../reference/macos-verification-2026-12-03.md) | macOS 26.6.1 arm64上，v0.11.85包内的执行文件是0.11.48。Codex 0.152.0沿host网络完成了指定任务。隐私防护入口的TLS失败要单独保留 |
-| [Linux记录](../reference/linux-verification-2026-12-03.md) | 公开x64版0.11.48在特权Docker linuxkit里拒绝了部分写入，策略没有列出的自定义路径仍能读取。`self-confine`因安全条件不足拒绝启动。另一次aarch64版0.9.105的结果只属于那一版。Linux完整Agent模型任务没有执行 |
+| [Linux记录](../reference/linux-verification-2026-12-03.md) | 公开x64版0.11.48在特权Docker linuxkit里拒绝了部分写入，测试中策略没有列出的自定义路径仍能读取。`self-confine`因安全条件不足拒绝启动。另一次aarch64版0.9.105的结果只属于那一版。Linux完整Agent模型任务没有执行 |
 | [工具与执行边界](../reference/execution-boundaries-2026-12-07.md) | 个人CLI、Windows插件Host、托管或SaaS worker分别使用自己的路径和配置。DSH和OpenCode 0.11.87随附的`network.mode: host`不打开目标过滤或PII检查。要判断某台机器的实际状态，还得看它生效的配置 |
 
 [证据索引](../reference/verification.md#claim-record-map)列出每项结论所用的记录。看源码能解释限制可能怎样实施。要判断产品交付了什么接口、机器用了什么默认值、组件返回什么、完整Agent任务有没有成功，需要对应的观察

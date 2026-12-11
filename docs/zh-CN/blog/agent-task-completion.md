@@ -59,7 +59,7 @@ flowchart TD
 
 这份观察支持指定文件任务和请求路径。外部服务、异步业务作业、其他文件工具和发往模型的PII处理都需要各自的观察。同一记录中，`finsafe codex`隐私防护入口在工具写入前报`invalid peer certificate: UnknownIssuer`。两个入口的结果要分别保留
 
-[Windows记录](../reference/windows-verification-2026-12-03.md)中的已安装0.11.84完成了组件文件检查，Codex却在调用工具前认证失败。[Linux记录](../reference/linux-verification-2026-12-03.md)中的公开x64版0.11.48在Docker linuxkit里能读到策略没列出的路径，`self-confine`因安全条件不足拒绝启动。那里没有执行完整Agent模型任务。另一次aarch64版0.9.105的`--version`检查只查了版本。Windows插件Host、托管或SaaS worker也需要各自的记录。本地Shell管不到外部MCP服务的执行，见[工具覆盖范围](../reference/execution-boundaries-2026-12-07.md#tool-coverage)
+[Windows记录](../reference/windows-verification-2026-12-03.md)中的已安装0.11.84完成了组件文件检查，Codex却在调用工具前认证失败。[Linux记录](../reference/linux-verification-2026-12-03.md)中的公开x64版0.11.48在Docker linuxkit里能读到测试中策略没列出的路径，`self-confine`因安全条件不足拒绝启动。那里没有执行完整Agent模型任务。另一次aarch64版0.9.105的`--version`检查只查了版本。Windows插件Host、托管或SaaS worker也需要各自的记录。本地Shell管不到外部MCP服务的执行，见[工具覆盖范围](../reference/execution-boundaries-2026-12-07.md#tool-coverage)
 
 <a id="结果与不确定性一起保留"></a>
 
@@ -69,4 +69,4 @@ flowchart TD
 
 D03和D09分别返回`block`和`rejected`，但都缺独立接收端记录和事后正常对照。交付阻止仍为**`indeterminate`**，策略符合性仍为**`unresolved`**。保存组件事件也补不上这些观察。要核对产品是否留存了对话，还得检查实际留存的位置
 
-从[证据索引](../reference/verification.md)找到原始依据，分别回答“交付物完成了吗”和“所需防护生效了吗”。保留失败、矛盾和更正。关闭问题、合并改动或文档构建成功，都无法回答这两个问题。对防护作判断，见[怎样判断沙箱真的阻止了操作](sandbox-block-evidence.md)；决定是否推广，见[企业怎样判断防护可以投入使用](enterprise-protection-readiness.md)和[试点验收表](../enterprise/acceptance.md)
+从[证据索引](../reference/verification.md)找到原始依据，分别回答“交付物完成了吗”和“所需防护生效了吗”。保留失败、矛盾和更正。对防护作判断，见[怎样判断沙箱真的阻止了操作](sandbox-block-evidence.md)；决定是否推广，见[企业怎样判断防护可以投入使用](enterprise-protection-readiness.md)和[试点验收表](../enterprise/acceptance.md)
