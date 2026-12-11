@@ -1,53 +1,66 @@
-# Enterprise pilot acceptance worksheet
+---
+pageType: capability
+---
 
-[中文](../../zh-CN/enterprise/acceptance.md) · [Pilot plan](README.md#pilot-plan) · [Authorization and policy governance](governance.md)
+<a id="enterprise-pilot-acceptance-worksheet"></a>
 
-Copy this worksheet for each agreed platform, execution entry and version. Agree on expected effects and evidence before the pilot; fill actual results only from attributable records. This is a **Project-specific** acceptance template, not a product test report or a delivery guarantee. No new product trial accompanies it.
+# Pilot acceptance worksheet
+
+[中文](../../zh-CN/enterprise/acceptance.md)
+
+To accept a pilot task, check both the business output and the required boundary. For a report generated from read-only material, the business owner reviews the report while the security owner checks the source files and where the report was written. If the only evidence for a critical boundary is a prompt, mark the result pending and hold rollout.
 
 ## Identify the acceptance scope
 
-Every field below is **Project-specific**. Use a separate copy when the environment or effective policy changes materially.
+Copy this worksheet for each platform, execution entry and version. Agree on expectations and thresholds before the pilot. Enter results at review time. Start a separate record after a material change to the environment or effective policy. Agree separately on the scope and resources for additional tests.
 
-| Field | Fill in |
+| Before the pilot | Project record |
 | --- | --- |
-| Project / cohort / task set | ID: ___; participants/devices: ___; task IDs and input/output fixtures: ___ |
-| Platform | Windows / macOS / Linux: ___; OS/build/architecture, hardware, VM/container and network: ___ |
-| Versions and entry | Package: ___; actual executable: ___; Agent/model/plugin: ___; execution Host and CLI/Desktop/IDE/managed route: ___ |
-| Policy and authorization | Policy ID/revision/digest where available: ___; effective settings/defaults: ___; preparation/activation basis: ___; authorization record: ___ |
-| Comparison | Baseline and protected conditions: ___; task success definition: ___; timing boundaries, warm-up/repetitions and allowed variation: ___ |
-| Evidence custody | Record/artifact IDs and locations: ___; collector: ___; access/retention/redaction owner: ___ |
-| Review | Dates/timezone: ___; acceptance lead: ___; business/security/IT signatories: ___ |
+| Project and tasks | Project, cohort, fixed task IDs, participants and devices, input and expected output samples: ___ |
+| Environment | Windows, macOS or Linux, OS version, build, architecture, hardware, VMs or containers and network: ___ |
+| Versions and entry | Package, actual executable, Agent, model and plugin versions, execution Host and CLI, desktop, IDE or managed entry: ___ |
+| Policy and authorization | Policy ID, revision and digest if available, effective configuration, defaults, preparation and activation evidence, authorization record: ___ |
+| Comparison conditions | Ordinary and protected conditions, task success definition, timing boundaries, warmups, repetitions and acceptable variation: ___ |
+| Evidence custody | Record or artifact IDs and locations, collector, owners for access, retention and public redaction: ___ |
+| Review | Date, time zone, acceptance lead and business, security and IT signatories: ___ |
 
-For **Delivered with scope**, **Project-specific**, **General guidance** and **Unverified**, use the [shared definitions](README.md#capability-status). Label any management capability used by a row and link its delivered interface and applicable release. Unknown scope remains **Unverified** even if the plan is signed.
+Assign a [capability status](README.md#capability-status) to each management capability and link the interface and applicable version. Check the scope of each capability even if both parties have signed the plan.
 
 ## Fill the acceptance rows
 
-All expectations and thresholds in this table are **Project-specific**. The text suggests what to agree; underscores are fields to complete. Owner roles are placeholders for named people. Initial judgment is **Unverified** for every row; this page supplies no measured values or pre-approved thresholds.
+Copy a row for additional combinations. Both parties set the expectations, thresholds and allowable manual effort. Replace roles with names. In the final column record the observed result, evidence location, deviations and reasons. Leave the decision pending where records are missing.
 
-| Item | Expected result / threshold — agree before work | Evidence — link actual records | Judgment — complete at review | Responsible person |
-| --- | --- | --- | --- | --- |
-| Protection effect | Required boundaries and permitted controls: ___; prohibited file/process/network/data effects: ___; acceptable false blocks/misses: ___ | Policy and actual process/request route: ___; allowed control and restricted operation: ___; independent file/receiver/process state: ___; missing observations: ___ | Unverified; actual result/deviation: ___; decision/reason: ___ | Security: ___; data owner: ___ |
-| Normal-task completion | Fixed task IDs and acceptable business outputs: ___; completion threshold and permitted manual help: ___ | Output review: ___; completed/attempted tasks: ___; failures, excluded cases and reason: ___; Agent/tool route: ___ | Unverified; actual completion/manual steps: ___; decision/reason: ___ | Business: ___; user representative: ___ |
-| Compatibility | Required OS/product/Agent/plugin/tool combinations: ___; file tools, shells, descendants, local/external MCP and browser coverage: ___ | Per-combination record: ___; allowed work and boundary observations: ___; unsupported/unavailable/unrun paths and errors: ___ | Unverified; accepted combinations and limits: ___; decision/reason: ___ | Integration / IT: ___ |
-| Performance and operating effort | Task, baseline, latency/resource limits and measurement boundaries: ___; repetitions/variation: ___; acceptable operator time: ___ | Comparable conditions and samples: ___; startup/task/resource metrics separately: ___; unsuccessful samples, network/model effects and manual effort: ___ | Unverified; actual values and limits: ___; decision/reason: ___ | Performance / operations: ___ |
-| Failure and recovery | Covered startup/authentication/TLS, dependency, invalid-policy and interruption cases: ___; safe state, response deadline and owner: ___ | Original errors and start status: ___; partial files, exact process/child and remote state: ___; recovery evidence: ___ | Unverified; actual failure/recovery and residual effects: ___; decision/reason: ___ | Operations / support: ___ |
-| Updates and policy changes | Product/Agent/plugin/policy changes: ___; eligible pilot cohort, supported update/activation route, restart conditions and promotion criteria: ___ | Before/after package and policy: ___; selected interface: ___; old/new Host or connection results where relevant: ___; repeated affected acceptance rows: ___ | Unverified; actual activation and remaining gaps: ___; decision/reason: ___ | Release / policy owner: ___ |
-| Rollback and exit | Trigger: ___; last accepted available package/policy: ___; supported restore route, backup, restart, credential handling and completion criteria: ___ | Restore record: ___; effective state and repeated affected checks: ___; files/data/remote jobs that were not restored: ___; authorization/cleanup evidence: ___ | Unverified; actual recovery and residual risks: ___; decision/reason: ___ | Recovery owner: ___; security: ___ |
+| Item and owner | Agree in advance | Check at review | Result, evidence and decision |
+| --- | --- | --- | --- |
+| Protection, security and data owners | Allowed control operation, prohibited file, process, network or data effects, tolerable false blocks and misses. | Effective policy, actual process or request route, control and restricted operation. Check independent file, process or receiver state and list missing observations. | ___ |
+| Task completion, business and user representatives | Fixed tasks, acceptable output, completion threshold and permitted assistance. | Review outputs. Record Agent and tools, completed and attempted tasks, manual steps, failures and reasons for exclusions. | ___ |
+| Compatibility, integration and IT | Required OS, product, Agent, plugin and tool combinations, including file tools, shell, children, local or external MCP and browser. | Record ordinary work and boundary observations for each combination, original errors and unsupported, unavailable or unrun routes. | ___ |
+| Performance and cost, performance and operations owners | Comparable task and baseline, latency and resource thresholds, measurement boundaries, repetitions, variation and staff time. | Separate startup, task duration, resources and manual effort. Include failed samples and network or model effects. | ___ |
+| Failure and recovery, operations and support | Select startup, login, TLS, dependency, invalid-policy or interruption cases. Name the safe state, response time and owner. | Check original error, launch state, partial files, processes, children and remote jobs. Record what remained after recovery. | ___ |
+| Updates and policy changes, release and policy owners | Product, Agent, plugin or policy change, pilot cohort, update and activation method, restart and rollout conditions. | Record old and new versions, packages, policies and actual interface, compare old and new Hosts or connections where relevant, and recheck affected rows. | ___ |
+| Rollback and exit, recovery and security owners | Trigger, available last accepted package or policy, recovery method, backups, restart, credential handling and completion criteria. | Inspect restored settings and operation results, unrestored files, data or remote tasks, revocation and cleanup evidence and residual risk. | ___ |
 
-**General guidance:** an acceptance decision is separate from an operation verdict. Use [the existing operation verdicts and evidence fields](../protection/verify.md#operation-verdicts), including untriggered, startup-failed, incomplete and indeterminate results. A login failure, TLS error, approval prompt, save-success message or empty log is not a protection pass. A useful-task result and an enforcement result must each have their own evidence. State numerators, denominators and exclusions when reporting rates; missing observations must not improve the success rate.
+Use [operation verdicts](../protection/evaluation.md#operation-verdicts) for individual operations. The acceptance decision concerns the pilot. A login or TLS failure can prevent a request from being sent. An approval prompt establishes that the prompt appeared. A successful save or empty log leaves the target effect unknown. Keep operations that never triggered, failed to start, remained incomplete or had an indeterminate result. Give numerators, denominators and exclusions for any rate.
 
-Use the [evidence package](../protection/verify.md#evidence-package) and [dated evidence index](../reference/verification.md) rather than creating another record format. Historical evidence can support only matching claims: [PII delivery/approval limits](../reference/pii-delivery-2026-12-07.md), [tool/activation/metric limits](../reference/execution-boundaries-2026-12-07.md), and [platform compatibility](../agents/compatibility.md) stay beside the result. This worksheet does not authorize additional trials; their scope and resources require a separate project arrangement.
+Link records through the [evidence package](../protection/evaluation.md#evidence-package). Check [platform compatibility](../agents/compatibility.md) for the entries covered by the same observations.
 
 ## Record the decision and handover
 
-**Project-specific:** choose **accepted**, **accepted with named exclusions**, **not accepted**, or **pending evidence** for each row and the overall scope. A critical required boundary with missing evidence blocks promotion. An exclusion removes that capability from the accepted scope; it does not turn its unverified result into a pass.
+For each row and for the overall pilot, select **accept**, **accept with explicit exclusions**, **reject** or **pending evidence**. Excluded capabilities stay outside the accepted scope. Hold expansion while a critical boundary lacks evidence.
 
-| Decision field | Fill in |
+| At sign-off | Decision and owner |
 | --- | --- |
-| Overall decision | ___; accepted platforms/entries/versions/tasks: ___; date: ___ |
-| Unresolved items and exclusions | Row/claim IDs: ___; risk, impact and temporary limits: ___; owner/deadline/review trigger: ___ |
-| Continue, hold, recover or expand | Authorized action and cohort: ___; support capacity: ___; recovery plan reference: ___ |
-| Sign-off | Business: ___; security/data: ___; IT/operations: ___; delivery counterpart: ___ |
-| Handover | Accepted inventory/policy revision: ___; user instructions/support contacts: ___; audit access/retention: ___; next review: ___ |
+| Overall decision | Decision, date, accepted platforms, entries, versions and tasks: ___ |
+| Gaps and exclusions | Row or claim ID, risk, impact, temporary limits, owner, deadline and review conditions: ___ |
+| Next action | Authorized cohorts and actions for continuing, pausing, recovering or expanding, support resources and recovery plan: ___ |
+| Signatures | Business, security or data, IT or operations, delivery counterparty: ___ |
+| Handover | Accepted inventory and policy revision, user instructions, support contact, audit access and retention, next review date: ___ |
 
-**General guidance:** preserve failed and corrected records. Changes to versions, model, tools, destinations, credentials, data class or execution entry trigger review of the affected rows. Restoring a policy does not undo file changes or remote transactions; [stopping, revoking and cleanup](../protection/lifecycle.md) have separate effects.
+Keep failures and subsequent corrections. Review affected rows when versions, models, tools, destinations, credentials, data classes or execution entries change. After restoring a policy, check file changes and remote transactions. [Stop, update and uninstall](../protection/lifecycle.md) explains the separate effects of stopping, revoking and cleaning up.
+
+Related worksheets: [Pilot plan](README.md#pilot-plan) and [Authorization & policy governance](governance.md).
+
+> **Limits**
+>
+> - Use [published evidence](../reference/verification.md) only for the platforms, versions and entries it covers. Where receiver evidence is missing, retain the indeterminate verdict in the [PII delivery and approval record](../reference/pii-delivery-2026-12-07.md).
+> - The [tool, activation and performance record](../reference/execution-boundaries-2026-12-07.md) distinguishes source contracts, observed operations and measurement conditions. A list of supported tools cannot establish task completion rates or performance.
