@@ -1,21 +1,24 @@
 ---
+pageType: article
 aside: false
 ---
 
-# 技术博客
+<a id="技术博客"></a>
+
+# 全部文章
 
 [English](../../en/blog/README.md)
 
-这里的文章讲Agent工具在沙箱里怎么运行、插件管哪些操作、文件权限和内容检查怎么配合。每张卡片标明这一篇是实测文章还是分析文章
+想知道Agent在沙箱里能完成什么，先看两篇Windows兼容性实测。下面四组文章按问题解释权限、数据和任务结果，文末可找到相应的操作指南与实验记录
 
 ## 兼容性实测
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · 执行隔离</p><h3>AppContainer 中的 Agent 工具链：兼容性实测</h3><p>对照原生 AC、MXC 1.0.1 与 FinShield 0.11.72，检查 Python、Node.js 子进程及六个实际 Agent 执行入口。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · 执行隔离</p><h3>AppContainer里的Agent工具链</h3><p>四组Windows进程运行同一批Python、Node.js和Agent代码。看子进程在哪一步停下，哪些程序能取回结果并正常退出</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/msys-git-bash-compatibility.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>Git Bash 与 AppContainer：MSYS 兼容性实测</h3><p>区分 MSYS 初始化错误、MXC 超时与兼容 DLL 复测，检查 CodeBuddy 的模型工具调用和 Hermes 的 Shell 组件。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>Git Bash与AppContainer</h3><p>CodeBuddy CLI里的模型调用Bash工具，Hermes测试直接调用Shell组件。两个入口运行的是同一份脚本。看原版MSYS在哪一步停止，以及兼容DLL组的复测结果</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
@@ -23,13 +26,13 @@ aside: false
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/sandbox-block-evidence.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样判断沙箱真的阻止了一次操作？</h3><p>关联正常对照、实际尝试与目标观察，保留 D03/D09 更正后的证据限制。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样判断沙箱真的阻止了操作</h3><p>看工具是否发起操作，对照目标端的变化，再读D03和D09两次演示更正后的结论</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-task-completion.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样核实 Agent 所说的“任务已完成”？</h3><p>对照 Agent 陈述、工具返回、目标状态和评估记录，区分文件、外部服务及异步任务。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样核实“任务已完成”</h3><p>文件改好了、服务收到了请求、队列里的任务结束了，各自要去哪里看结果？</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/enterprise-protection-readiness.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>企业怎样判断 Agent 防护可以投入使用？</h3><p>依据安全、有用输出、有效策略、例外及恢复责任，分别决定试点准入、扩大使用和持续复核。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>企业怎样判断防护可以投入使用</h3><p>试点时怎样同时检查风险操作和正常产出？扩大使用前，看有效策略、例外和恢复责任由谁负责</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
@@ -37,27 +40,29 @@ aside: false
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/script-approval.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>批准一个脚本时，究竟批准了什么？</h3><p>区分业务授权、准备授权、工具确认与内容审批，把提示对应到操作，保留“允许一次”的证据限制。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>批准脚本时批准了什么</h3><p>从业务授权、准备授权、工具确认和内容审批看谁同意了哪项操作，再对照一次“允许一次”的记录</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-credential-custody.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 的凭据应该放在哪里？</h3><p>比较文件、环境变量、凭据存储、短期访问及参考代理注入，说明保管人、服务权限和残留风险。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent的凭据放在哪里</h3><p>比较文件、环境变量、凭据存储、短期访问和代理注入，分清谁能看到密钥、谁能用账号访问服务</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/task-stage-network-permissions.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>依赖准备和任务执行，需要相同的网络权限吗？</h3><p>比较各阶段实际需求与受支持激活点，把旧 Host、子进程、连接及远端工作与已保存设置分开。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>依赖准备和任务执行的网络权限</h3><p>安装依赖和执行任务时需要连哪些服务？切换设置后，还要检查旧Host、子进程、连接和远端任务</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
-## 插件、worktree 与内置沙箱边界
+<a id="插件worktree-与内置沙箱边界"></a>
+
+## 插件、worktree与内置沙箱边界
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/plugin-operation-coverage.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>安装 FinShield 插件后，哪些操作受到保护？</h3><p>沿 DSH、OpenCode 执行 Host、原生文件工具、Shell 子进程、MCP、浏览器与请求路径，区分保护状态与工具验收。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>装了插件后哪些操作受保护</h3><p>沿DSH和OpenCode的执行Host找到运行文件工具、Shell、MCP和浏览器的进程，再追踪请求从哪里发出</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/worktree-protection-boundaries.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>独立 worktree 能保护主仓库吗？</h3><p>依据 Git 官方共享规则，区分独立检出目录与 refs、objects、config、hooks 权限；FinShield 跨 worktree 隔离仍未验证。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>独立worktree能保护主仓库吗</h3><p>Git把检出目录分开，也会共享引用、对象、配置和钩子。现有记录里没有FinShield跨worktree隔离的实测结果</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/built-in-sandbox-boundaries.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 已有内置沙箱，还可能需要哪些保护？</h3><p>以 Claude Code 官方本地 Shell 沙箱为例，按任务比较平台机制、默认值、凭据与边界外服务。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>已有内置沙箱还需要什么保护</h3><p>用Claude Code本地Shell的默认设置，检查任务涉及的平台、凭据和沙箱外的服务</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
@@ -65,25 +70,24 @@ aside: false
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/pii-detection-and-delivery.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>PII 检测命中，是否意味着原始值没有发送？</h3><p>区分检测、告警、审批、阻止、有效改写、实际接收和留存，保留 Windows 演示更正后的判定。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>PII命中就等于没发出去吗</h3><p>追踪Windows演示里的一段合成文本，看检测、告警、审批和改写之后，接收端实际得到了什么</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/file-permissions-and-content-inspection.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>文件权限与敏感内容检查如何配合？</h3><p>沿用户输入、文件读取、工具结果和模型请求解释控制职责，保留 Windows、macOS、Linux 各自的证据限制。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>文件权限与内容检查怎么配合</h3><p>从用户输入、文件读取和工具结果一路跟到模型请求，找到各平台的控制点和已有记录</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/website-restrictions-and-disclosure.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>限制网站访问，能否防止敏感信息泄露？</h3><p>区分目标许可、载荷检查与接收服务账号权限，解释 host 默认值与 HTTPS 证据缺口。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>限制网站访问能防泄露吗</h3><p>允许访问网站以后，谁来检查请求内容、限制接收账号的权限？结合host网络默认值和HTTPS记录看这个问题</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
 ## 按问题找指南和记录 {#reading-paths}
 
-操作步骤看指南，实际结果看带日期的记录。全部文章、公开来源和记录的对应关系见[合集目录](../reference/collection.md)
-
-| 问题和文章 | 指南 | 记录 |
+| 想查什么 | 操作指南 | 记录 |
 | --- | --- | --- |
-| PII命中、文件访问与网站限制 | [网络、PII请求检查](../protection/network-pii.md#request-checks)、[任务权限](../protection/file-access.md#task-permissions)、[Inspector](../architecture/inspector.md) | [PII交付台账](../reference/pii-delivery-2026-12-07.md#trials)、[平台声明映射](../reference/verification.md#claim-record-map) |
-| 插件、worktree与内置沙箱边界 | [Agent入口](../agents/README.md)、[默认值](../protection/defaults.md)、[共享Git元数据](../protection/lifecycle.md#worktree-metadata)、[执行关系图](../architecture/README.md#execution-boundaries) | [工具、worktree审阅](../reference/execution-boundaries-2026-12-07.md)，AppContainer、Git Bash的记录见各自的文章 |
-| 脚本审批、凭据保管与任务阶段 | [生效、审批](../protection/configuration.md)、[数据流](../architecture/README.md#data-flows)、[治理](../enterprise/governance.md) | [审批台账](../reference/pii-delivery-2026-12-07.md#trials)、[生效审阅](../reference/execution-boundaries-2026-12-07.md#activation-evidence) |
-| 阻止证据、任务完成与企业准入 | [自检与判定](../protection/verify.md)、[试点验收](../enterprise/acceptance.md) | [证据索引](../reference/verification.md)、[原始方法与来源](../reference/collection.md#public-sources) |
+| 工具能否在AppContainer里运行？ | [兼容范围](../agents/compatibility.md)、[安装](../getting-started/install.md) | [子进程实验](../reference/appcontainer-child-process-experiments.md)、[Git Bash实验](../reference/msys-git-bash-experiments.md) |
+| 文件、网站和PII分别怎么检查？ | [文件权限](../protection/file-access.md#task-permissions)、[网站与请求规则](../protection/network-rules.md)、[敏感文本](../protection/pii.md)、[Inspector](../architecture/inspector.md) | [PII交付记录](../reference/pii-delivery-2026-12-07.md#trials)、[平台记录索引](../reference/verification.md#claim-record-map) |
+| 插件和worktree各自管哪些操作？ | [Agent接入](../agents/README.md)、[默认防护](../protection/defaults.md)、[共享Git元数据](../protection/lifecycle-parallel.md#worktree-metadata)、[执行关系图](../architecture/README.md#execution-boundaries) | [工具与worktree记录](../reference/execution-boundaries-2026-12-07.md) |
+| 改设置或批准请求后，权限何时生效？ | [修改设置并生效](../protection/configuration.md)、[数据流](../architecture/README.md#data-flows)、[策略治理](../enterprise/governance.md) | [审批记录](../reference/pii-delivery-2026-12-07.md#trials)、[设置生效记录](../reference/execution-boundaries-2026-12-07.md#activation-evidence) |
+| 怎样判断阻止、任务完成和试点结果？ | [防护自检](../protection/verify.md)、[评估与证据](../protection/evaluation.md)、[试点验收](../enterprise/acceptance.md) | [证据索引](../reference/verification.md)、[公开方法和来源](../reference/collection.md#public-sources) |
 
-要接入Agent，看[兼容范围](../agents/compatibility.md)和[安装指南](../getting-started/install.md)
+[合集目录](../reference/collection.md)列出了每篇文章、对应的指南和原始资料
