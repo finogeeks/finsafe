@@ -1,14 +1,22 @@
-# Does a separate worktree protect the main repository?
+---
+pageType: article
+---
 
-[中文](../../zh-CN/blog/worktree-protection-boundaries.md) · [Technical blog](README.md)
+<a id="does-a-separate-worktree-protect-the-main-repository"></a>
 
-**A linked Git worktree separates checked-out files and staging state, but it does not impose permissions that protect the main repository.** Worktrees share repository metadata. Protection depends on what the actual Agent, tools and services can read or write, including that shared metadata.
+# Worktrees and the main repository
+
+[中文](../../zh-CN/blog/worktree-protection-boundaries.md)
+
+An Agent in a linked Git worktree can edit its own files and stage its own changes. With the same identity and effective policy, changing the current directory does not revoke permission to write to the main checkout. The two worktrees also share Git data. Even if files in the main directory look unchanged, there may be changes in the shared data.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
-## A second working directory still belongs to one repository
+<a id="a-second-working-directory-still-belongs-to-one-repository"></a>
 
-Git's [worktree manual](https://git-scm.com/docs/git-worktree) describes multiple checkouts attached to one repository. Each has its own `HEAD` and index. A linked worktree's `.git` file points to its administrative directory; that directory refers back to the common repository directory. The diagram is a **conceptual layout**, not a captured test repository.
+## What belongs to one worktree, and what is shared?
+
+Git's [worktree manual](https://git-scm.com/docs/git-worktree) describes how one repository can contain multiple checkouts. Each has its own `HEAD` and index, where Git stages changes. In a linked worktree, `.git` is a file pointing to that worktree's administrative directory. The administrative directory refers back to the common repository directory. Both checkouts lead back to the same common Git directory, as the diagram shows.
 
 ```mermaid
 flowchart LR
@@ -21,42 +29,46 @@ flowchart LR
     G --> C[Shared config / default hooks]
 ```
 
-The [repository-layout manual](https://git-scm.com/docs/gitrepository-layout) locates objects, refs, configuration and hooks under `$GIT_COMMON_DIR` when applicable. Moving a checkout does not change those files' OS permissions. The main working directory also remains an ordinary filesystem path; a process with permission to write it can address it directly, regardless of its current directory.
+The [repository layout manual](https://git-scm.com/docs/gitrepository-layout) describes when Git reads objects, references, configuration, and hooks from `$GIT_COMMON_DIR`. Moving a checkout does not change the permissions on those locations.
 
-| State | Linked-worktree relationship | Consequence for an Agent task |
-| --- | --- | --- |
-| Checked-out files, index, `HEAD` | Separate checkout and staging state | Ordinary edits can proceed without replacing the main checkout's files or index |
-| Objects | Shared object database | Commits/history use the same store; separate directories do not create separate object authority |
-| Branch/tag refs and `refs/stash` | Generally shared; `refs/bisect`, `refs/worktree`, `refs/rewritten` are per-worktree exceptions | Ref or stash changes can affect what another checkout resolves or retrieves |
-| Repository `config` | Shared by default | A repository-level change can affect later commands in another worktree |
-| Hooks | Common hooks directory by default; location can be changed by configuration | An enabled hook can run when another user operation triggers it |
+| Data | How the worktrees use it |
+| --- | --- |
+| Checked-out files, index, and `HEAD` | Each worktree has its own. Normal edits and staging can proceed in one checkout without replacing the main checkout's files or index. |
+| Objects | Commits and history use a shared object database. Both checkouts access the same store. |
+| Branches, tags, and `refs/stash` | These are generally shared. A change can affect which ref the other checkout resolves or which stash it retrieves. The per-worktree exceptions are `refs/bisect`, `refs/worktree`, and `refs/rewritten`. See Git's [ref sharing rules](https://git-scm.com/docs/git-worktree#_refs). |
+| Repository `config` | It is shared by default. Repository-level changes can affect commands run in another worktree. |
+| Hooks, the programs triggered by Git operations | The hooks directory is shared by default, and configuration can select a different path. Sample hooks are disabled by default. Include enabled hooks and the configuration that selects their location when checking permissions. See [Hooks in the repository layout](https://git-scm.com/docs/gitrepository-layout) and [`core.hooksPath`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath). |
 
-The refs/config distinctions come from Git's [sharing rules](https://git-scm.com/docs/git-worktree#_refs). The [hooks layout](https://git-scm.com/docs/gitrepository-layout) and [`core.hooksPath`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath) describe where Git finds hooks. Sample hooks are disabled by default; the risk concerns a writer able to install an enabled hook or change the configuration that selects one.
+<a id="a-shared-setting-can-outlive-the-agents-checkout"></a>
 
-## A shared setting can outlive the Agent's checkout
+## Why can another checkout be affected after the task ends?
 
-**Hypothetical example:** an Agent working in `task-copy` is allowed to write the common repository configuration. It changes a synthetic author email to `agent@example.invalid`. A later commit from the main checkout could pick up that shared value. Separate checked-out files do not prevent the effect because the changed object is common configuration. This example was not executed for this article.
+**Hypothetical example.** An Agent working in `task-copy` has permission to change the common repository configuration. If it sets a synthetic author email to `agent@example.invalid`, a later commit from the main checkout could pick up that value. Stopping the Agent and deleting the task checkout would leave the value in the common configuration.
 
-A hook adds a different timing issue: if a writer can install an enabled hook or redirect the hooks path, code can be selected for a later Git operation. That operation may run outside the Agent's original process boundary. Deleting the task checkout or stopping the Agent would not by itself reverse a shared configuration change. This is an inference from Git's configuration and hook mechanisms, not a newly reproduced FinShield escape.
+Hooks can also take effect in a later Git operation. The process that runs that operation may belong to another user or sit outside the original Agent's process boundary. Alongside the checked-out files, review who can write to the shared configuration, the enabled hooks, and the configuration that selects them. This follows from Git's behavior. The example supplies no experimental result about a FinShield escape.
 
-The [Fletch article referenced by #130](https://fletch.sh/blog/git-worktrees-vs-clones-for-ai-agents/) prompted the shared-state question. Its author's demonstrations and timing measurements belong to that environment. This article uses Git's official manuals for the mechanism and does not reproduce the demonstrations, borrow their benchmark as a FinShield result, or adopt a universal clone recommendation.
+[Fletch's article about worktrees and clones](https://fletch.sh/blog/git-worktrees-vs-clones-for-ai-agents/) uses demonstrations and timing measurements to explore shared state. Its numbers describe the author's environment. The choice between a worktree and a clone depends on what the task needs to share and who may write it.
 
-## Organization settings do not revoke write access
+<a id="organization-settings-do-not-revoke-write-access"></a>
 
-Git supports `extensions.worktreeConfig` and `git config --worktree` for worktree-specific configuration. They select where a setting lives; they do not stop a process with sufficient permissions from writing common configuration. Likewise, a separate branch name and Git's ordinary refusal to check out an already-used branch help coordinate work without becoming an OS access-control rule. See [worktree configuration](https://git-scm.com/docs/git-worktree#_configuration_file).
+## Which permissions still matter after you separate configuration?
 
-A separate clone can separate refs/config/hooks, but its filesystem permissions still matter. Git's [clone manual](https://git-scm.com/docs/git-clone) also distinguishes local hardlinks, `--no-hardlinks`, and `--shared` object borrowing. An alternate object store can retain a dependency on the source. “Another directory” and “independent writable metadata” are different properties; neither alone establishes that the Agent cannot access the original path or an external Git service.
+With `extensions.worktreeConfig` and `git config --worktree`, a setting can live in an individual worktree. A process with permission to write the common configuration retains that permission. Separate branch names and Git's usual refusal to check out the same branch twice also help coordinate development. File permissions are a separate control. See [Worktree configuration](https://git-scm.com/docs/git-worktree#_configuration_file).
 
-For a coding task, decide which checkout, refs, configuration and hook locations the executor may change. Restricting the common directory also affects legitimate Git operations, which may need to write an index, lock, object or ref. A useful boundary must preserve the intended work while constraining the unwanted operation. The actual policy belongs in the existing [file-access guide](../protection/file-access.md) and [integration entry](../agents/README.md), rather than a second worktree setup recipe here.
+A separate clone can separate refs, configuration, and hooks. Object storage depends on how the clone was made. The [Git clone manual](https://git-scm.com/docs/git-clone) distinguishes local hardlinks, `--no-hardlinks`, and object borrowing with `--shared`. A clone using an alternate object store may still depend on the source repository. Even with entirely separate metadata, the original repository path and any remote Git service each have their own access controls.
 
-## FinShield cross-worktree isolation remains unverified
+For a coding task, identify which checked-out files, refs, configuration, and hook locations the executor needs to modify. Normal Git operations may have to write an index, lock, object, or ref. Restricting the common directory can break normal work as well. For example, suppose the task must stage changes while the main checkout stays read-only. Check both that staging works in the task checkout and that a test file in the main checkout stays unchanged after an attempted edit. To choose the policy, see [File access](../protection/file-access.md) and [Connect your Agent](../agents/README.md).
 
-The [#127 review](../reference/execution-boundaries-2026-12-07.md#worktree-evidence) explicitly leaves Windows, macOS and Linux cross-worktree metadata isolation **unverified**. The [canonical lifecycle page](../protection/lifecycle.md#worktree-metadata) owns that status. Neither a source mechanism nor an independent working directory supplies the missing enforcement result.
+<a id="finshield-cross-worktree-isolation-remains-unverified"></a>
 
-| Existing material | Supported scope | Worktree limit |
-| --- | --- | --- |
-| Windows plugin 0.11.87 [bundled defaults](../protection/defaults.md) | Broad `read_write` baseline plus named exceptions; running policy requires preparation/authorization | No default workspace-only or common-metadata isolation promise |
-| [AppContainer](appcontainer-child-processes.md) and [Git Bash](msys-git-bash-compatibility.md), FinShield 0.11.72 | Recorded child/runtime and named Agent-entry behavior under their different configurations | Not paired common-ref/config access across two worktrees |
-| [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md), public archive 0.11.85 / executable 0.11.48 | Named file fixtures and policies; Linux Docker x64 still allowed undeclared reads without Landlock | File fixtures were not shared-metadata fixtures; they cannot establish cross-worktree enforcement |
+## What has FinShield tested?
 
-No repository demonstration or isolation trial was added for this article. Use a worktree to organize parallel edits; rely on a selected, evidenced execution policy for permissions. The companion [plugin coverage](plugin-operation-coverage.md) and [built-in sandbox](built-in-sandbox-boundaries.md) articles explain why the executor and tool path still matter. [File and content protection](file-permissions-and-content-inspection.md) addresses the separate question of data leaving an accessible repository.
+The [execution boundary record](../reference/execution-boundaries-2026-12-07.md#worktree-evidence) contains no paired check of access to shared metadata from two worktrees on Windows, macOS, or Linux. Cross-worktree metadata isolation remains unverified. For parallel task scope, see [Parallel tasks and Git worktrees](../protection/lifecycle-parallel.md#worktree-metadata). For the differences between stopping a task, revoking access, and cleaning up, see [Stop, update and uninstall](../protection/lifecycle.md).
+
+| Record | Scope |
+| --- | --- |
+| [Windows plugin defaults](../protection/defaults.md) | The `read_write` baseline bundled with 0.11.87 is broad, with named exceptions. Runtime permissions need preparation and authorization. The defaults do not establish a workspace-only writable scope or isolation of shared metadata. |
+| [AppContainer](appcontainer-child-processes.md) and [Git Bash](msys-git-bash-compatibility.md) | FinShield 0.11.72 records child processes, runtimes, and named Agent entries under their respective configurations. There were no paired checks of common refs or configuration from two worktrees. |
+| [macOS](../reference/macos-verification-2026-12-03.md) and [Linux](../reference/linux-verification-2026-12-03.md) | The public v0.11.85 archives contained executable 0.11.48. These records covered particular files and policies. The Linux Docker x64 environment lacked Landlock. The tested undeclared directory and synthetic credential file remained readable. The test files did not cover shared Git metadata. |
+
+When organizing parallel edits with worktrees, check both the executor and its policy. See [What a plugin protects](plugin-operation-coverage.md) and [With a built-in sandbox](built-in-sandbox-boundaries.md). Whether data from an accessible repository can leave the machine depends on the request path. See [File permissions and content inspection](file-permissions-and-content-inspection.md).
