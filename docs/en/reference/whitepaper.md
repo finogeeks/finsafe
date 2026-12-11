@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Mechanisms and Evaluation Archive
 
 [中文](../../zh-CN/reference/whitepaper.md) · [Documentation](../README.md) · [Safety Arena evaluations](https://safety.finaios.ai/)

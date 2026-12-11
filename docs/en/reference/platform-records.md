@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Configuration and test records by platform
 
 [中文](../../zh-CN/reference/platform-records.md)

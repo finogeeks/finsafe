@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # 各平台的配置与实测记录
 
 [English](../../en/reference/platform-records.md)

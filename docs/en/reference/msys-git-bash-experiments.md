@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Git Bash and AppContainer experiment record
 
 [中文](../../zh-CN/reference/msys-git-bash-experiments.md) · [Back to article](../blog/msys-git-bash-compatibility.md)

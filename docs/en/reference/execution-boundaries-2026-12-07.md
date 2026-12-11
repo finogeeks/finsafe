@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Tool boundaries and evidence review — December 7, 2026
 
 [中文](../../zh-CN/reference/execution-boundaries-2026-12-07.md) · [Evidence index](verification.md) · [Agent execution entries](../agents/README.md#locate-the-tools-that-actually-execute)
