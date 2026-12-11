@@ -57,6 +57,11 @@ function sections(language: 'en' | 'zh-CN') {
           item('What FinShield protects', 'FinShield防护什么', 'protection/'),
           item('Plugin defaults', '插件默认防护', 'protection/defaults'),
           item('Change and apply settings', '修改设置并生效', 'protection/configuration'),
+          group('Steps and fields', '步骤与字段', [
+            item('Windows', 'Windows', 'protection/configuration-windows'),
+            item('macOS and Linux', 'macOS和Linux', 'protection/configuration-macos-linux'),
+            item('Configuration fields and activation tables', '配置字段与生效对照', 'protection/configuration-fields'),
+          ], true),
           item('File permissions', '文件权限', 'protection/file-access'),
           group('File checks', '文件检查', [
             item('Windows', 'Windows', 'protection/file-access-windows'),
@@ -64,6 +69,9 @@ function sections(language: 'en' | 'zh-CN') {
             item('Linux', 'Linux', 'protection/file-access-linux'),
           ], true),
           item('Network, outbound data and PII', '网络、外发数据与PII', 'protection/network-pii'),
+          item('Website and request rules', '网站与请求规则', 'protection/network-rules'),
+          item('Sensitive text (PII)', '敏感文本（PII）', 'protection/pii'),
+          item('Network check on macOS and Linux', 'macOS和Linux网络检查', 'protection/network-check-unix'),
           item('Time and resource limits', '运行时限与资源限制', 'protection/resource-limits'),
           item('Windows resource check', 'Windows资源限制检查', 'protection/resource-limits-windows'),
           item('Windows system and desktop protection', 'Windows系统与桌面防护', 'protection/windows-security'),
