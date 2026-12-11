@@ -96,10 +96,41 @@ function sections(language: 'en' | 'zh-CN') {
           ], true),
         ]),
       ] },
+    { ...item('Technical blog', '技术博客', 'blog/'),
+      pages: [],
+      folders: ['blog/'],
+      activeMatch: `^${prefix}blog/`,
+      items: [
+        item('All articles', '全部文章', 'blog/'),
+        group('Compatibility tests', '兼容性实测', [
+          item('Agent tool chains in AppContainer', 'AppContainer里的Agent工具链', 'blog/appcontainer-child-processes'),
+          item('Git Bash in AppContainer', 'Git Bash与AppContainer', 'blog/msys-git-bash-compatibility'),
+        ]),
+        group('Evidence and acceptance', '证据与验收', [
+          item('Did the sandbox block the operation?', '怎样判断沙箱真的阻止了操作', 'blog/sandbox-block-evidence'),
+          item('Is the task really complete?', '怎样核实“任务已完成”', 'blog/agent-task-completion'),
+          item('Is the protection ready for use?', '企业怎样判断防护可以投入使用', 'blog/enterprise-protection-readiness'),
+        ]),
+        group('Approval, credentials and network', '审批、凭据与网络权限', [
+          item('What a script approval covers', '批准脚本时批准了什么', 'blog/script-approval'),
+          item('Where Agent credentials live', 'Agent的凭据放在哪里', 'blog/agent-credential-custody'),
+          item('Network permissions by task stage', '依赖准备和任务执行的网络权限', 'blog/task-stage-network-permissions'),
+        ]),
+        group('Plugins, worktrees and built-in sandboxes', '插件、worktree与内置沙箱', [
+          item('What a plugin protects', '装了插件后哪些操作受保护', 'blog/plugin-operation-coverage'),
+          item('Worktrees and the main repository', '独立worktree能保护主仓库吗', 'blog/worktree-protection-boundaries'),
+          item('With a built-in sandbox', '已有内置沙箱还需要什么保护', 'blog/built-in-sandbox-boundaries'),
+        ]),
+        group('PII, files and outbound data', 'PII、文件与出站数据', [
+          item('PII detection and delivery', 'PII命中就等于没发出去吗', 'blog/pii-detection-and-delivery'),
+          item('File permissions and content inspection', '文件权限与内容检查怎么配合', 'blog/file-permissions-and-content-inspection'),
+          item('Website restrictions and disclosure', '限制网站访问能防泄露吗', 'blog/website-restrictions-and-disclosure'),
+        ]),
+      ] },
     { ...item('Technical reference', '技术参考', 'architecture/'),
       pages: ['overview/windows', 'overview/linux-macos'],
-      folders: ['architecture/', 'blog/', 'reference/'],
-      activeMatch: `^${prefix}(?:architecture/|blog/|overview/(?:windows|linux-macos)$|reference/(?!(?:faq|cli-configuration)$))`,
+      folders: ['architecture/', 'reference/'],
+      activeMatch: `^${prefix}(?:architecture/|overview/(?:windows|linux-macos)$|reference/(?!(?:faq|cli-configuration)$))`,
       items: [
         group('How it works', '工作原理', [
           item('Security mechanisms', '安全原理', 'architecture/'),
@@ -125,9 +156,6 @@ function sections(language: 'en' | 'zh-CN') {
             item('Git Bash and AppContainer experiments', 'Git Bash与AppContainer实验记录', 'reference/msys-git-bash-experiments'),
             item('Technical archive', '产品机制与测评资料（历史）', 'reference/whitepaper'),
           ], true),
-        ]),
-        group('Technical blog', '技术博客', [
-          item('All articles', '全部文章', 'blog/'),
         ]),
         group('Releases and project', '版本与项目', [
           item('Release history', '版本记录', 'reference/changelog'),

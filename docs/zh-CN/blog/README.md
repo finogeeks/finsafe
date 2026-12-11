@@ -6,22 +6,9 @@ aside: false
 
 [English](../../en/blog/README.md)
 
-<p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
+这里的文章讲Agent工具在沙箱里怎么运行、插件管哪些操作、文件权限和内容检查怎么配合。每张卡片标明这一篇是实测文章还是分析文章
 
-这些文章解释 Agent 工具怎样在沙箱中运行、插件保护哪些操作，以及文件权限与内容检查如何配合。机制说明与实验记录分别标注，便于按问题阅读。
-
-[合集目录](../reference/collection.md)提供相关指南、公开来源和带日期的记录。
-
-## 从问题找到指引与证据 {#reading-paths}
-
-| 读者问题／文章 | 正式指引 | 已有证据 |
-| --- | --- | --- |
-| PII 命中、文件访问与网站限制 | [网络／PII 请求检查](../protection/network-pii.md#request-checks)、[任务权限](../protection/file-access.md#task-permissions)、[Inspector](../architecture/inspector.md) | [PII 交付台账](../reference/pii-delivery-2026-12-07.md#trials)、[平台声明映射](../reference/verification.md#claim-record-map) |
-| 插件、worktree 与内置沙箱边界 | [Agent 入口](../agents/README.md)、[默认值](../protection/defaults.md)、[共享 Git 元数据](../protection/lifecycle.md#worktree-metadata)、[执行关系图](../architecture/README.md#execution-boundaries) | [工具／worktree 审阅](../reference/execution-boundaries-2026-12-07.md)，AppContainer、Git Bash 记录由其文章链接 |
-| 脚本审批、凭据保管与任务阶段 | [生效／审批](../protection/configuration.md)、[数据流](../architecture/README.md#data-flows)、[治理](../enterprise/governance.md) | [审批台账](../reference/pii-delivery-2026-12-07.md#trials)、[生效审阅](../reference/execution-boundaries-2026-12-07.md#activation-evidence) |
-| 阻止证据、有用任务完成与企业准入 | [自检与判定](../protection/verify.md)、[试点验收](../enterprise/acceptance.md) | [证据索引](../reference/verification.md)、[原始方法与来源](../reference/collection.md#public-sources) |
-
-卡片保留各篇问题及证据状态。操作步骤看指南，已观察结果看带日期记录，不推断为整个合集的产品验证通过。
+## 兼容性实测
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
@@ -88,4 +75,15 @@ aside: false
 </a>
 </div>
 
-实际接入请查阅[兼容矩阵](../agents/compatibility.md)与[安装指南](../getting-started/install.md)。
+## 按问题找指南和记录 {#reading-paths}
+
+操作步骤看指南，实际结果看带日期的记录。全部文章、公开来源和记录的对应关系见[合集目录](../reference/collection.md)
+
+| 问题和文章 | 指南 | 记录 |
+| --- | --- | --- |
+| PII命中、文件访问与网站限制 | [网络、PII请求检查](../protection/network-pii.md#request-checks)、[任务权限](../protection/file-access.md#task-permissions)、[Inspector](../architecture/inspector.md) | [PII交付台账](../reference/pii-delivery-2026-12-07.md#trials)、[平台声明映射](../reference/verification.md#claim-record-map) |
+| 插件、worktree与内置沙箱边界 | [Agent入口](../agents/README.md)、[默认值](../protection/defaults.md)、[共享Git元数据](../protection/lifecycle.md#worktree-metadata)、[执行关系图](../architecture/README.md#execution-boundaries) | [工具、worktree审阅](../reference/execution-boundaries-2026-12-07.md)，AppContainer、Git Bash的记录见各自的文章 |
+| 脚本审批、凭据保管与任务阶段 | [生效、审批](../protection/configuration.md)、[数据流](../architecture/README.md#data-flows)、[治理](../enterprise/governance.md) | [审批台账](../reference/pii-delivery-2026-12-07.md#trials)、[生效审阅](../reference/execution-boundaries-2026-12-07.md#activation-evidence) |
+| 阻止证据、任务完成与企业准入 | [自检与判定](../protection/verify.md)、[试点验收](../enterprise/acceptance.md) | [证据索引](../reference/verification.md)、[原始方法与来源](../reference/collection.md#public-sources) |
+
+要接入Agent，看[兼容范围](../agents/compatibility.md)和[安装指南](../getting-started/install.md)
