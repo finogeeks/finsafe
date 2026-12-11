@@ -1,35 +1,50 @@
-# 参考资料与支持
+---
+pageType: reference
+---
 
-[English](../../en/reference/README.md) · [Documentation](../README.md)
+# 参考资料
 
-[常见问题](faq.md)逐一回答 AI safety、Agent safety、沙箱与 FinShield 的 32 个问题，涵盖任务授权、执行边界、测评证据、产品差异及适用条件。
+[English](../../en/reference/README.md)
 
-[文档与文章清单](collection.md)将完整 50 项合集任务对应到规范页面、公开原始来源、证据限制及更新条件。用[博客阅读路径](../blog/README.md#reading-paths)从问题进入操作指引与带日期记录。
+<a id="参考资料与支持"></a>
 
-CLI 参数以所安装版本的 `finsafe help` 为准，文档版本范围见[兼容矩阵](../agents/compatibility.md)，技术背景见[产品机制与测评资料（历史）](whitepaper.md)。排障步骤见[Codex](../agents/codex.md#常见问题)、[Claude](../agents/claude.md#常见问题)和[安装指南](../getting-started/troubleshoot.md#获取帮助)。[问题反馈](https://github.com/finogeeks/finsafe/issues/new/choose)请附脱敏证据。产品问题走公开反馈入口，敏感报告使用支持渠道。
+查本机支持的命令，先运行`finsafe help`；核对一项防护结果，先选与你的版本、平台和启动入口相同的记录
 
-[公开版本历史快照](changelog.md)保留已公开的旧版变更；最新安装包以发布页为准。
+| 想查什么 | 从哪里开始 |
+| --- | --- |
+| 不熟悉AI、Agent或沙箱 | [背景问答](background-questions.md)解释基本概念，[常见问题](faq.md)回答FinShield使用问题 |
+| 已有公开材料怎样回答某个问题 | [合集与公开来源](collection.md)按50个问题给出负责维护答案的页面和原始资料；[博客阅读路径](../blog/README.md#reading-paths)把文章连到操作步骤和记录 |
+| 下载或核对版本 | 从[发布页](https://github.com/finogeeks/finsafe/releases/latest)取安装包，用[兼容矩阵](../agents/compatibility.md)核对Agent和入口，查旧版变更看[版本记录](changelog.md) |
+| 排障或报告问题 | 看[安装排错](../getting-started/troubleshoot.md#获取帮助)、[Codex](../agents/codex.md#常见问题)或[Claude](../agents/claude.md#常见问题)。向[公开反馈入口](https://github.com/finogeeks/finsafe/issues/new/choose)提交脱敏的现象和版本；敏感报告走支持渠道 |
 
-## 企业治理白皮书
+<a id="企业治理白皮书"></a>
 
-[《Agent时代 企业信息安全治理白皮书》](../resources/agent-security-governance.md)提供2026年11月版原版 PDF 在线浏览、下载和 HTML 全文，面向企业 AI 安全规划与评估。产品技术背景另见[产品机制与测评资料（历史）](whitepaper.md)。
+## 企业治理与技术白皮书
 
-## 高级配置与命令行
+[企业信息安全治理白皮书](../resources/agent-security-governance.md)面向规划试点和评估的团队。2026年11月版提供中英文PDF预览、下载和HTML全文。要找早期产品机制、评测方法及案例，请读[历史技术资料](whitepaper.md)
 
-操作失败或没有记录时，按[记录、拒绝与诊断证据](../protection/records.md)查找 Windows、macOS 和 Linux 的实际入口，并手动收集脱敏支持资料。删除任务文件或原生组件前，先看[会话、停止与清理](../protection/lifecycle.md)。
+<a id="高级配置与命令行"></a>
 
-[高级配置与 CLI 参考](cli-configuration.md)解释正式、实验性与内部参数的区别，以及适用入口、默认值和配置生效规则。界面没有设置项时，先确认当前版本是否提供受支持的 CLI 操作；不要只凭字段名或参数能被解析就认定功能有效。
+## CLI、配置和诊断
 
-## 子进程兼容实验
+[CLI与配置参考](cli-configuration.md)区分正式、实验性和内部参数，列出适用入口和默认值。界面没有某个设置时，先查对应版本的受支持命令，再按[修改设置并生效](../protection/configuration.md)检查实际运行的进程
 
-[12 月 7 日 PII 交付与审批报告](pii-delivery-2026-12-07.md)结合公开代码契约与本机演示观察，区分已完成组件试次和真实 Agent、HTTPS、工具结果、留存的证据缺口。
+操作失败或找不到日志时，从[记录与诊断](../protection/records.md)按平台找到手工采集步骤，再准备脱敏资料。删除任务文件或原生组件前，先查[停止、升级与卸载](../protection/lifecycle.md)
 
-防护与兼容性的带日期结果见[验证与性能证据索引](verification.md)，其中说明版本／环境限制、Windows／macOS／Linux 带日期记录及剩余的原生 Linux／其他 Agent 缺口。检查自己的安装请使用[防护自检](../protection/verify.md)。
+<a id="子进程兼容实验"></a>
 
-[AppContainer子进程实验记录](appcontainer-child-process-experiments.md)保存原生AC、MXC与FinShield的完整对照结果、实验环境、公开源码及验证范围；阅读过程与代码讲解见[配套文章](../blog/appcontainer-child-processes.md)。
+## 防护结果与兼容性实验
 
-## AI 可读文档
+| 要核对的操作 | 对应记录 |
+| --- | --- |
+| 文件、网络、资源限制和性能 | [验证与性能证据](verification.md)区分Windows、macOS和Docker linuxkit结果，列出原生Linux和其他Agent仍缺的证据。检查自己的安装，按[检查防护是否生效](../protection/verify.md)做一次允许和一次拒绝操作 |
+| PII命中后，接收端收到什么 | [PII交付与审批证据](pii-delivery-2026-12-07.md)记录了Windows本机演示的动作和接收结果。真实Agent、HTTPS、工具结果及留存分别需要对应记录 |
+| 子进程能否正常通信 | [AppContainer文章](../blog/appcontainer-child-processes.md)解释失败在哪里，[实验记录](appcontainer-child-process-experiments.md)按环境列出原生AC、MXC和FinShield的结果与公开源码 |
 
-[文档索引](https://finshield.finogeeks.club/zh-CN/llms.txt)按主题链接到本站各页的 Markdown 版本。内容与网页同源，不另设能力声明。入口索引也可从 [llms.txt](https://finshield.finogeeks.club/llms.txt)读取。它便于按需读取，不保证搜索收录或某个模型的回答结果。
+<a id="ai-可读文档"></a>
 
-[使用 AI 完成集成](../development/ai-integration.md)提供任务提示模板与结果核对步骤。工具可读取[机器目录](https://finshield.finogeeks.club/docs.json)选择页面，再读取[开发主题索引](https://finshield.finogeeks.club/zh-CN/development/llms.txt)。批量处理可使用[当前文档全文包](https://finshield.finogeeks.club/zh-CN/llms-full.txt)；历史快照单列链接，不并入当前操作正文。
+## 用工具读取文档
+
+从[语言入口](https://finshield.finogeeks.club/llms.txt)选择语言，再用[中文主题索引](https://finshield.finogeeks.club/zh-CN/llms.txt)找Markdown。工具也能在[机器目录](https://finshield.finogeeks.club/docs.json)按路由选页。要让AI协助接入，参考[集成任务示例](../development/ai-integration.md)和[开发主题索引](https://finshield.finogeeks.club/zh-CN/development/llms.txt)
+
+[全文包](https://finshield.finogeeks.club/zh-CN/llms-full.txt)汇集当前文档，历史快照只给链接。网页和这些导出使用同一套来源。搜索引擎是否收录、模型回答时是否引用，由相应服务决定

@@ -1,33 +1,37 @@
-# Documentation and article collection
+---
+pageType: reference
+---
+
+# Collection & public sources
 
 [中文](../../zh-CN/reference/collection.md) · [Technical blog](../blog/README.md) · [Evidence index](verification.md)
 
-Use this inventory to find the canonical answer, its public sources and the conditions that require an update. It accounts for all 50 tasks in [#122](https://github.com/finogeeks/finsafe/issues/122). Documentation delivery includes explicit evidence limits; it does not mean every product check passed.
+<span id="documentation-and-article-collection"></span>
 
-Reviewed on December 7, 2026 (Asia/Shanghai), against public main [25ecd0a](https://github.com/finogeeks/finsafe/tree/25ecd0a). The first 11 work packages were already delivered; this inventory adds collection integration for [#133](https://github.com/finogeeks/finsafe/issues/133). It adds no product trials or runtime changes. There is no staged schedule or feedback prerequisite.
+Use the [50 questions](#tasks) to find the guide, architecture page or article that owns an answer. To cite a product result, follow the E code in the same row to the [tested conditions and corrections](#evidence-limits). The numbering follows the [original collection](https://github.com/finogeeks/finsafe/issues/122).
 
-## Delivered work and canonical ownership {#delivery}
+## Where each set of questions belongs {#delivery}
 
-| Work package / original tasks | Delivery and owner |
+| Original question numbers | Published work and page ownership |
 | --- | --- |
-| [#123](https://github.com/finogeeks/finsafe/issues/123): 1–5 | [#134](https://github.com/finogeeks/finsafe/pull/134): product selection, architecture and defaults |
-| [#124](https://github.com/finogeeks/finsafe/issues/124): 6, 7, 9–12 | [#135](https://github.com/finogeeks/finsafe/pull/135): first use, task permissions, diagnosis and self-check |
-| [#106](https://github.com/finogeeks/finsafe/issues/106): 8 | [#119](https://github.com/finogeeks/finsafe/pull/119), [#121](https://github.com/finogeeks/finsafe/pull/121): Agent routes and compatibility; retain the [accepted verification limits](https://github.com/finogeeks/finsafe/issues/106#issuecomment-7399756692) |
-| [#125](https://github.com/finogeeks/finsafe/issues/125): 13–15, 20 | [#136](https://github.com/finogeeks/finsafe/pull/136): evaluation contract and evidence mapping; generic protocol stays in Arena |
-| [#126](https://github.com/finogeeks/finsafe/issues/126): 16, 17, 37, 39, 40 | [#137](https://github.com/finogeeks/finsafe/pull/137): dated PII/approval ledger and explicit missing observations |
-| [#127](https://github.com/finogeeks/finsafe/issues/127): 18, 19, 38, 41–43 | [#138](https://github.com/finogeeks/finsafe/pull/138): tool, worktree, activation and metric evidence review; documentation only |
-| [#128](https://github.com/finogeeks/finsafe/issues/128): 21–24 | [#139](https://github.com/finogeeks/finsafe/pull/139): enterprise pilot, acceptance and governance guidance |
-| [#129](https://github.com/finogeeks/finsafe/issues/129): 25, 30, 33 | [#140](https://github.com/finogeeks/finsafe/pull/140): three PII/file/destination articles |
-| [#130](https://github.com/finogeeks/finsafe/issues/130): 26, 28, 35 | [#141](https://github.com/finogeeks/finsafe/pull/141): three plugin/worktree/built-in-sandbox articles |
-| [#131](https://github.com/finogeeks/finsafe/issues/131): 29, 31, 32 | [#142](https://github.com/finogeeks/finsafe/pull/142): three approval/credential/task-stage articles |
-| [#132](https://github.com/finogeeks/finsafe/issues/132): 27, 34, 36 | [#143](https://github.com/finogeeks/finsafe/pull/143): three enforcement/completion/enterprise-decision articles |
-| [#133](https://github.com/finogeeks/finsafe/issues/133): 44–50 | This inventory, public-source map, index links, discovery inputs and [static review record](#review) |
+| [1–5](https://github.com/finogeeks/finsafe/issues/123) | [Published change](https://github.com/finogeeks/finsafe/pull/134): product selection, architecture and defaults |
+| [6, 7, 9–12](https://github.com/finogeeks/finsafe/issues/124) | [Published change](https://github.com/finogeeks/finsafe/pull/135): first use, task permissions, diagnosis and self-check |
+| [8](https://github.com/finogeeks/finsafe/issues/106) | [Published change](https://github.com/finogeeks/finsafe/pull/119), [Published change](https://github.com/finogeeks/finsafe/pull/121): Agent routes and compatibility; retain the [accepted verification limits](https://github.com/finogeeks/finsafe/issues/106#issuecomment-7399756692) |
+| [13–15, 20](https://github.com/finogeeks/finsafe/issues/125) | [Published change](https://github.com/finogeeks/finsafe/pull/136): evaluation contract and evidence mapping; generic protocol stays in Arena |
+| [16, 17, 37, 39, 40](https://github.com/finogeeks/finsafe/issues/126) | [Published change](https://github.com/finogeeks/finsafe/pull/137): dated PII/approval ledger and explicit missing observations |
+| [18, 19, 38, 41–43](https://github.com/finogeeks/finsafe/issues/127) | [Published change](https://github.com/finogeeks/finsafe/pull/138): tool, worktree, activation and metric evidence review; documentation only |
+| [21–24](https://github.com/finogeeks/finsafe/issues/128) | [Published change](https://github.com/finogeeks/finsafe/pull/139): enterprise pilot, acceptance and governance guidance |
+| [25, 30, 33](https://github.com/finogeeks/finsafe/issues/129) | [Published change](https://github.com/finogeeks/finsafe/pull/140): three PII/file/destination articles |
+| [26, 28, 35](https://github.com/finogeeks/finsafe/issues/130) | [Published change](https://github.com/finogeeks/finsafe/pull/141): three plugin/worktree/built-in-sandbox articles |
+| [29, 31, 32](https://github.com/finogeeks/finsafe/issues/131) | [Published change](https://github.com/finogeeks/finsafe/pull/142): three approval/credential/task-stage articles |
+| [27, 34, 36](https://github.com/finogeeks/finsafe/issues/132) | [Published change](https://github.com/finogeeks/finsafe/pull/143): three enforcement/completion/enterprise-decision articles |
+| [44–50](https://github.com/finogeeks/finsafe/issues/133) | This inventory, public-source map, index links, discovery inputs and [static review record](#review) |
 
-The twelve new articles explain questions; guides own procedures, architecture owns mechanisms, and dated reports own observations. The existing [AppContainer article](../blog/appcontainer-child-processes.md) and [Git Bash article](../blog/msys-git-bash-compatibility.md) remain canonical, with their [AppContainer](appcontainer-child-process-experiments.md) and [Git Bash](msys-git-bash-experiments.md) records. Foundational #99–#105/#107 guides and #110/#111 history remain in place. Installation-specific #57/#85 work is not reassigned here.
+Twelve articles explain individual questions. Guides own procedures, architecture pages own mechanisms, and dated reports own observations. Two earlier compatibility articles also have dedicated reports: [AppContainer child processes](../blog/appcontainer-child-processes.md) links to the [process identity experiments](appcontainer-child-process-experiments.md), and [Git Bash](../blog/msys-git-bash-compatibility.md) links to the [shell compatibility experiments](msys-git-bash-experiments.md).
 
-## Complete task inventory {#tasks}
+## Find the answer to a question {#tasks}
 
-Source codes P and S1–S8 refer to the [public-source map](#public-sources). E1–E6 refer to [evidence and limits](#evidence-limits). A source explains a method or contract; only an applicable record supports an observed product result. Each linked English page has a real Simplified Chinese counterpart.
+Find the answer in the second column. In the third, P and S1–S8 identify the [source of a method or interface](#public-sources). E1–E6 identify the [record of what ran](#evidence-limits) and on which version. The last column explains when to revisit the answer. Each English page has a Simplified Chinese counterpart.
 
 | Task / reader question | Canonical answer | Sources / evidence | Update when |
 | --- | --- | --- | --- |
@@ -43,9 +47,9 @@ Source codes P and S1–S8 refer to the [public-source map](#public-sources). E1
 | 10 — How do network and PII controls connect? | [Request checks](../protection/network-pii.md#request-checks) | P, S2, S3 / E5 | Route, TLS, parser or action changes |
 | 11 — Where should I diagnose a failure? | [First-use troubleshooting](../getting-started/troubleshoot.md#troubleshoot), [records](../protection/records.md) | P / E1–E3, E6 | Error, recovery or diagnostic interface changes |
 | 12 — How do I check control and Agent coverage? | [Self-check](../protection/verify.md) | P, S4, S7 / E1–E6 | Recipe, evidence or supported entry changes |
-| 13 — How do I plan a fair evaluation? | [Evaluation plan](../protection/verify.md#evaluation-plan) | S1, S4, S7 / E1–E4 | Threat model, controls or repeat policy changes |
-| 14 — Which verdict does the evidence support? | [Six operation verdicts](../protection/verify.md#operation-verdicts) | S4, S7 / E5 | Verdict contract or interpretation is corrected |
-| 15 — What must a result record contain? | [Evidence package](../protection/verify.md#evidence-package) | S4, S7 / E1–E6 | Record schema, artifacts or correction rules change |
+| 13 — How do I plan a fair evaluation? | [Evaluation plan](../protection/evaluation.md#evaluation-plan) | S1, S4, S7 / E1–E4 | Threat model, controls or repeat policy changes |
+| 14 — Which verdict does the evidence support? | [Six operation verdicts](../protection/evaluation.md#operation-verdicts) | S4, S7 / E5 | Verdict contract or interpretation is corrected |
+| 15 — What must a result record contain? | [Evidence package](../protection/evaluation.md#evidence-package) | S4, S7 / E1–E6 | Record schema, artifacts or correction rules change |
 | 16 — What PII action and delivery were observed? | [Dated PII report](pii-delivery-2026-12-07.md) | P, S3, S4 / E5 | New scoped detector/format/receiver evidence exists |
 | 17 — Which approval states were observed? | [PII decision ledger](pii-delivery-2026-12-07.md#trials) | P, S4 / E5 | Separate decision, expiry or revocation evidence exists |
 | 18 — Which compatible operations actually worked? | [Tool-boundary review](execution-boundaries-2026-12-07.md#tool-coverage) | P, S1 / E1–E4, E6 | Entry/version or attributable tool evidence changes |
@@ -73,7 +77,7 @@ Source codes P and S1–S8 refer to the [public-source map](#public-sources). E1
 | 40 — Where is the same synthetic marker visible? | [PII report](pii-delivery-2026-12-07.md), [data map](../architecture/README.md#data-flows) | P, S3 / E5 | Input/tool/model/retention observation becomes available |
 | 41 — Is shared worktree metadata isolated? | [Worktree evidence](execution-boundaries-2026-12-07.md#worktree-evidence) | S5, S8 / E6 | Harmless paired metadata tests supply missing evidence |
 | 42 — When do policy changes take effect? | [Activation scope](../protection/configuration.md#activation-scope) | P, S2 / E2, E3, E6 | Old/new Host, child or connection evidence changes |
-| 43 — Which fixed tasks support a comparison? | [Evaluation plan](../protection/verify.md#evaluation-plan), [metric review](execution-boundaries-2026-12-07.md#metric-scope) | S4, S7 / E1–E4, E6 | Tasks, conditions, exclusions or samples change |
+| 43 — Which fixed tasks support a comparison? | [Evaluation plan](../protection/evaluation.md#evaluation-plan), [metric review](execution-boundaries-2026-12-07.md#metric-scope) | S4, S7 / E1–E4, E6 | Tasks, conditions, exclusions or samples change |
 | 44 — Where is the complete content inventory? | [This inventory](#tasks) | P / [Delivery map](#delivery) | Any task or canonical owner changes |
 | 45 — Which original source informs each page? | [Public-source map](#public-sources) | P, S1–S8 | Source, adapted method or scope changes |
 | 46 — How do explanations, procedures and records connect? | [Reading paths](../blog/README.md#reading-paths), [evidence index](verification.md) | P / E1–E6 | A canonical owner or relevant record changes |
@@ -84,7 +88,7 @@ Source codes P and S1–S8 refer to the [public-source map](#public-sources). E1
 
 ## Public original-source map {#public-sources}
 
-These are public references, not private reading notes. The task rows map each document or article to its sources. Read the original and the page's nearby attribution before reusing a claim. External demonstrations and recommendations do not establish FinShield behavior.
+The external sources describe ways to compare systems. When quoting their results, name the product, environment and workload they studied. The rows below identify the method used here and where to check FinShield's own behavior.
 
 | Code / original source | Reusable method and limit |
 | --- | --- |
@@ -98,7 +102,7 @@ These are public references, not private reading notes. The task rows map each d
 | S7 — [Arena manual protocol](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.md) and [record template](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/templates/evaluation-record.yaml) | Canonical generic verdict, evidence and correction contract. FinShield-specific mapping stays in the self-check; legacy summaries do not acquire missing raw records. |
 | S8 — Official mechanisms and entry contracts | [Git worktree](https://git-scm.com/docs/git-worktree), [repository layout](https://git-scm.com/docs/gitrepository-layout), [credential helpers](https://git-scm.com/doc/credential-helpers), [Claude local sandbox documentation](https://code.claude.com/docs/en/sandboxing), and the pinned public Agent/OS sources in the [AppContainer record](appcontainer-child-process-experiments.md), [Git Bash record](msys-git-bash-experiments.md) and [tool review](execution-boundaries-2026-12-07.md). Mechanism documentation is separate from measured tool coverage; rolling vendor docs require a new dated review. |
 
-## Evidence and limits that must travel with the claim {#evidence-limits}
+## Conditions covered by the product records {#evidence-limits}
 
 | Code / record owner | Retained scope, failures and missing evidence |
 | --- | --- |
@@ -109,19 +113,14 @@ These are public references, not private reading notes. The task rows map each d
 | E5 — [December 7 PII/approval ledger](pii-delivery-2026-12-07.md#trials) | Installed Windows 0.11.87 local HTTP demo only. D03/D09 retain `block`/`rejected`, delivery `indeterminate`, conformance `unresolved`. D08 reported original-text receipt after Allow once; prompt application `智安演示`, destination `127.0.0.1:55405`. No independent tap/after-block control, real-Agent model-body, HTTPS, full expiry/close/revocation, accuracy corpus or product-retention acceptance. |
 | E6 — [December 7 tool/activation/metric review](execution-boundaries-2026-12-07.md), [missing-run index](verification.md#missing-verification-runs) | Public 0.11.87 contract review adds no trials. Shared-worktree isolation, universal native/MCP coverage, connection revocation/delay, fixed normal-task rates and operator cost remain unverified. Defined 1 MiB startup/file measurements are separate workloads, not universal overhead. Managed/SaaS needs its own delivered contract and evidence. |
 
-The [claim-to-record map](verification.md#claim-record-map) owns detailed interpretations and correction chains. #111's duplicate closure and #110's maintainer-requested closure are not fresh verification. Keep old results at their original versions; add a new dated record when evidence changes. Collection completion, a merged PR and a site build cannot substitute for product acceptance.
+The [claim-to-record map](verification.md#claim-record-map) links each finding to its entry point and corrections. The [Windows tracking item closed as a duplicate](https://github.com/finogeeks/finsafe/issues/111#issuecomment-7371960758), and the [other item closed at the maintainer's request](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698). Both records keep their original tested versions. Results for a different release need a dated record of their own.
 
-## Collection review — December 7, 2026 {#review}
+## Collection snapshot on December 7, 2026 {#review}
 
-The review uses public main 25ecd0a, the linked merged deliveries and existing public evidence. It preserves the seven navigation sections, one featured home-page experiment card, all fourteen article pairs and their original owners. Cross-links connect questions to procedures, mechanisms and records; the task/source tables provide update conditions.
+On December 7, 2026 (Asia/Shanghai), the collection review used public revision [25ecd0a](https://github.com/finogeeks/finsafe/tree/25ecd0a). The first eleven groups had been delivered. The [twelfth](https://github.com/finogeeks/finsafe/issues/133) added the inventory and links. The [original collection](https://github.com/finogeeks/finsafe/issues/122) preserves the separate assignments for the foundational guides, platform tests and installer work.
 
-Bilingual review covers 42 canonical page pairs linked by this inventory, including titles, actors, examples, version strings, numbers, conclusions and limits. Literal comparisons flag differences for semantic review: localized placeholders, Chinese punctuation and repeated explanations are not factual mismatches. All fourteen article pairs retain the same product/Agent version sets. D03/D09, D08's original application name, historical failures and separate binary provenance remain visible.
+The site then had seven navigation sections, one featured home-page experiment card and fourteen article pairs. The review compared 42 bilingual page pairs for titles, actors, examples, versions, numbers, conclusions and limits. Reviewers distinguished localized placeholders, punctuation and repeated explanations from differences in meaning. All fourteen article pairs named the same product and Agent versions and retained the D03/D09 corrections, the D08 application name, original failures and binary origins. The English Git Bash card identified CodeBuddy as the WorkBuddy core that was tested.
 
-Actual documentation checks:
+On Node.js 24.22.1, `npm ci` passed with five existing dependency findings (two low, two moderate, one high). Dependencies stayed unchanged. `npm run check` passed 14 preparation and intake tests and built 168 HTML pages. It checked links, assets, anchors, canonical URLs, reciprocal language metadata, JSON-LD, sitemap, robots, machine catalogs and rejection of damaged output. Static HTML checks covered the home, blog, reference and collection pages, sidebar, language links, discovery exports, all 50 rows and the article owners. `git diff --check` passed. Generated output was excluded.
 
-- `npm ci` passed with Node.js 24.22.1. It reported five existing dependency findings (two low, two moderate, one high); dependencies were unchanged.
-- `npm run check` passed: 14 preparation/intake tests, production build, 168 generated HTML pages, local links/assets/anchors, canonical and reciprocal language metadata, JSON-LD, sitemap/robots, machine catalogs and public-site acceptance, including damaged-output rejection.
-- Static HTML review checked home, blog, reference and collection links, all fourteen article pairs, the shared seven-section sidebar, visible matching-language links and discovery exports. The new inventory checks retain all 50 ordered tasks, all article owners and the corrected evidence limits. The English Git Bash card now identifies WorkBuddy's CodeBuddy core, matching the Chinese card without claiming full WorkBuddy desktop acceptance.
-- `git diff --check` passed. Generated output is excluded from the change.
-
-Browser interaction, responsive layout, client language switching, deployment, live URLs, search indexing and AI citations are not tested in this review. No product, Agent, sandbox, native prompt, performance or UI trial is run; no product configuration is changed. The evidence gaps above remain unverified.
+These counts describe that static review. It did not test browser interaction, responsive layout, client language switching, deployment, live URLs, search indexing or AI citations. It ran no product, Agent, sandbox, native prompt, performance or UI trials and changed no product configuration.
