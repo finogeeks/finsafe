@@ -41,10 +41,8 @@ const sections = [
   { labels: { en: 'Technical reference', 'zh-CN': '技术参考' }, entry: 'architecture/index',
     owns: (page) => /^(?:architecture\/.+|overview\/(?:windows|linux-macos)|reference\/(?!(?:faq|cli-configuration)$).+)$/.test(page) },
 ]
-// These pages have no sidebar entry. Other pages link to them, or a later change gives them a position.
+// The language home page is the only page without a sidebar entry.
 const pagesWithoutEntry = (page) => page === 'index'
-  || ['architecture/dsh', 'architecture/opencode', 'reference/dsh-notices', 'reference/dsh-native-components',
-    'reference/opencode-notices'].includes(page)
 
 assert.equal((await read('CNAME')).trim(), 'finshield.finogeeks.club')
 assert.equal(await read('googlea9662cdfe1496029.html'), 'google-site-verification: googlea9662cdfe1496029.html')
@@ -56,10 +54,14 @@ for (const locale of locales) {
     .map(([, content]) => content.replace(/<[^>]+>/g, '').trim())
   assert.deepEqual(topLabels, [...sections.map((section) => section.labels[locale]), locale === 'zh-CN' ? '下载' : 'Download'],
     'The top navigation has the four sections and the download link')
-  const menus = new Map()
+  // The sidebar is the same on each page. Its top level is the four sections, in the order of the top navigation.
+  const menu = sidebarStructure(await read(`${locale}/${sections[0].entry}.html`))
+  const starts = menu.flatMap((item, index) => item.tag === 'h2' ? [index] : [])
+  assert.deepEqual(starts.map((index) => menu[index].text), sections.map((section) => section.labels[locale]),
+    'The sidebar has the four sections at its top level')
+  const menus = new Map(sections.map((section, index) => [section, menu.slice(starts[index] + 1, starts[index + 1])]))
   for (const section of sections) {
-    menus.set(section, sidebarStructure(await read(`${locale}/${section.entry}.html`)))
-    assert.ok(menus.get(section).some((item) => item.tag === 'a'), `The section must have a sidebar: ${section.labels.en}`)
+    assert.ok(menus.get(section).some((item) => item.tag === 'a'), `The section must have sidebar entries: ${section.labels.en}`)
   }
   const sectionPages = catalog.pages.map((page) => page.route)
     .filter((route) => route.startsWith(`${locale}/`) && !route.endsWith('-diagram.html'))
@@ -69,14 +71,14 @@ for (const locale of locales) {
     assert.equal(owners.length, 1, `Each page is in exactly one section: ${route}`)
     const html = await read(route)
     // The language home page is a landing page: it has the top navigation and no sidebar.
-    assert.deepEqual(sidebarStructure(html), page === 'index' ? [] : menus.get(owners[0]),
-      `Each page shows the sidebar of its section: ${route}`)
+    assert.deepEqual(sidebarStructure(html), page === 'index' ? [] : menu,
+      `Each page shows the same sidebar: ${route}`)
     const active = /<a\b(?=[^>]*\bclass="[^"]*VPNavBarMenuLink[^"]*\bactive\b)[^>]*>([\s\S]*?)<\/a>/.exec(html)?.[1] ?? ''
     assert.equal(active.replace(/<[^>]+>/g, '').trim(), owners[0].labels[locale],
       `The top navigation highlights the section of the page: ${route}`)
     const href = '/' + route.replace(/index\.html$/, '')
     assert.equal(menus.get(owners[0]).some((item) => item.href === href), !pagesWithoutEntry(page),
-      `Only the listed pages have no sidebar entry: ${route}`)
+      `Each page has a sidebar entry in its section: ${route}`)
   }
   const [, guidesMenu, blogMenu, technicalMenu] = sections.map((section) => menus.get(section))
   const questions = guidesMenu.find((item) => item.href === `/${locale}/reference/faq.html`)
