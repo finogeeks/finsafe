@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { siteOrigin, siteUrl, pageHead, contentHead, renderHead, publicLink } from './.vitepress/site.mjs'
+import { applyPageType } from './readability.mjs'
 
 const siteRoot = dirname(fileURLToPath(import.meta.url))
 const locales = ['en', 'zh-CN']
@@ -205,6 +206,7 @@ export async function prepareContent(docsRoot, output, options = {}) {
         const tail = body.slice(heading.index + heading[0].length)
         body = '# ' + document.section + '\n' + tail.split(/^#{1,3} /m)[0]
       }
+      if (!document.html) body = applyPageType(body, document.pageType)
       if (document.title) body = body.replace(/^# .+$/m, '# ' + document.title)
       if (document.lead) body = body.replace(/^(# .+\n)/, '$1\n' + document.lead + '\n')
       const title = (document.html ? /<title[^>]*>([\s\S]*?)<\/title>/i.exec(body)?.[1]
