@@ -1,30 +1,40 @@
-# Where should Agent credentials live?
+---
+pageType: article
+---
 
-[中文](../../zh-CN/blog/agent-credential-custody.md) · [Technical blog](README.md)
+<a id="where-should-agent-credentials-live"></a>
 
-**Keep reusable credentials under a named custodian outside the workload's readable state when the supported integration permits it. Give the task only the service access it needs, for the time it needs it.** If a client must receive a token, treat that token as available to its code and covered children; a file rule cannot make an already supplied secret disappear.
+# Where Agent credentials live
+
+[中文](../../zh-CN/blog/agent-credential-custody.md)
+
+When the integration permits it, give a named custodian responsibility for reusable credentials and keep them outside the Agent task’s readable state. Grant only the service access the task needs, and end it when it expires. If the client needs the original token, its code and children that inherit the token may use or copy it. Changing file permissions afterward cannot recall the value.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
-## Choose who may read a credential and who may use it
+<a id="choose-who-may-read-a-credential-and-who-may-use-it"></a>
 
-“Stored securely” and “unavailable to the Agent workload” are different properties. A store can protect persistence while still returning a token to an authorized client. Once returned, that client can use or copy it. A proxy can instead retain the secret and perform an allowed request, but then its operator and authorization rules become part of the trusted system.
+## Who can obtain the original value?
 
-The table gives **design guidance**, not FinShield storage options or a deployment recipe. Record issuer, custodian, permitted service actions, expiry/revocation owner and remaining copies in the [governance record](../enterprise/governance.md#authorization-record).
+Start with what the client receives. A credential store can protect a secret on disk. Once an authorized client retrieves the original value, the secret enters its memory. An external proxy can keep the secret and send requests on the client’s behalf. That design depends on the proxy operator and its rules.
 
-| Placement or access pattern | Custody and permission scope | Residual risk to account for |
+The table compares design choices. Check which ones your integration supports. Record the issuer, custodian, permitted service actions, expiry, person responsible for revocation and any remaining copies. [Authorization record](../enterprise/governance.md#authorization-record)
+
+| Choice | Who controls the credential or access | What else needs attention |
 | --- | --- | --- |
-| Credential file, including project configuration | File owner controls location, read permissions and backups; issuer controls token scope | Any permitted reader can copy it. Read-only prevents changes, not disclosure. Copies can remain in Git history, archives or output |
-| Environment variable supplied at launch | Launcher/operator chooses recipients and child environment; issuer controls token scope | The workload can read the supplied value; children can inherit it. Debug output or context may expose it. Removing the launch setting does not erase old process memory |
-| OS credential store or supported secret manager | Store owner controls retrieval; client/helper identity determines who can request a secret | At-rest protection does not establish workload invisibility. If retrieval returns the value to the workload, exposure moves to memory and subsequent uses |
-| Short-lived, narrowly scoped access | Identity provider/issuer controls trust, audience, scope and expiry; operator controls which workload can obtain it | Access can be abused before expiry; a completed remote action and copied output can outlive the token |
-| Trusted proxy injects a credential outside the workload | Proxy operator holds the secret and checks workload identity plus allowed request; service owner controls the receiving account | A permitted request can still be harmful or disclose allowed data. Bypass routes, redirects, responses and proxy logs need their own controls |
+| Project configuration or another file | The file owner controls reads and backups. The issuer controls the token’s scope. | Anyone who can read the value can copy it, even from a read-only file. Git history, archives or output may retain copies. |
+| Environment variable supplied at launch | The launcher selects the receiving process and what its children inherit. | Task code can read the value. Children may inherit it, and debug output or context may record it. Removing the launch setting can leave the value in an existing process’s memory. |
+| OS credential store or secret manager | The store owner controls retrieval. The client or helper identity determines what it can request. | If the interface returns the original value, the client’s memory and subsequent use also need protection. |
+| Short-lived, scoped access | The issuer controls trust, audience, scope and expiry. The operator controls who can obtain access. | Misuse is still possible before expiry. Completed remote actions and copies of output can outlast the token. |
+| Trusted proxy | The proxy holds the credential and checks the task identity and operation. The service controls the receiving account’s permissions. | An allowed request can still cause harm or disclose data the task can read. Check other outbound routes, redirects, responses and proxy logs. |
 
-Git's [official helper inventory](https://git-scm.com/doc/credential-helpers) distinguishes plaintext `store`, memory `cache`, Windows Credential Manager, macOS Keychain and Linux Secret Service helpers. These are Git mechanisms, not FinShield integrations or equivalent guarantees across platforms. GitHub's [OIDC documentation](https://docs.github.com/en/actions/concepts/security/openid-connect) describes exchanging workload identity for short-lived cloud access in **GitHub Actions with a configured trust relationship**. It is an example of issuer-controlled access, not a token service supplied by FinShield.
+Git’s `store` saves plaintext and `cache` keeps values temporarily in memory. Other helpers use Windows Credential Manager, macOS Keychain or Linux Secret Service. The protection depends on Git and the underlying platform. GitHub Actions offers another example. With a configured trust relationship, a workload can exchange its identity for short-lived access from a cloud provider. These are facilities of the respective products. [Git credential helpers](https://git-scm.com/doc/credential-helpers) · [OIDC in GitHub Actions](https://docs.github.com/en/actions/concepts/security/openid-connect)
 
-## Secret invisibility does not decide service authority
+<a id="secret-invisibility-does-not-decide-service-authority"></a>
 
-Cloudflare's [April 13 sandbox authorization article](https://blog.cloudflare.com/sandbox-auth/) shows an outbound Worker selecting a secret by sandbox identity and injecting it for a destination without exposing it to the sandbox. This is an **external reference design**. FinShield credential injection and a corresponding identity-aware proxy interface remain **unverified**, as the [delivery-status inventory](../enterprise/governance.md#establish-the-delivered-scope-first) records.
+## Who decides what the remote service allows?
+
+In Cloudflare’s published design, an outbound Worker selects a secret by sandbox identity and adds it to the request for its destination. The secret stays with the Worker. The diagram illustrates this external design. Check the terms of the particular FinShield delivery for credential injection or a corresponding identity-aware proxy. Current public records do not confirm either capability. [Cloudflare design](https://blog.cloudflare.com/sandbox-auth/) · [Delivered governance capabilities](../enterprise/governance.md#establish-the-delivered-scope-first)
 
 ```mermaid
 flowchart LR
@@ -36,24 +46,30 @@ flowchart LR
     R --> W
 ```
 
-This is a conceptual reference architecture, not a FinShield request path. It separates three claims: the workload cannot read the credential; the proxy permits a particular request; the service grants an action to the credential's identity. None implies the other two. A proxy that checks only a hostname can still permit an unwanted method, path or body at that host. The service's own permissions remain decisive for which records can be read or changed.
+**Hypothetical example.** A reporting task reads a synthetic ledger using `GET /reports/demo` at `reports.example.invalid`. A proxy holds the secret and allows access only to that resource. The service account has read-only access to demo data. In this design, a delete request would face two restrictions. The proxy would refuse it, and the service account would lack delete permission. These are expected outcomes in the example.
 
-**Hypothetical example:** a reporting task may read a synthetic ledger through `GET /reports/demo` at `reports.example.invalid`. The secret stays with a trusted proxy; the hypothetical rule permits that resource only, and the service account has read-only demo access. A request to delete records should fail at the proxy and lack service authority. This is a proposed division of responsibility, not an implemented endpoint, delivered rule or observed denial. Even the allowed response may contain data the workload can save or send elsewhere. Short expiry reduces future use; it cannot retract that response.
+A proxy that checks only the hostname may accept an unwanted method, path or body at that host. The service decides which records the account may read or change. Even a task that never sees the token may save or forward a response. Token expiry cannot recall that response.
 
-## What FinShield's public defaults and records establish
+<a id="what-finshields-public-defaults-and-records-establish"></a>
 
-The reviewed Windows **0.11.87** [DSH Candidate](https://github.com/finogeeks/finsafe/blob/75667ff/integrations/dsh/windows/policy/candidate.yaml) and [OpenCode Candidate](https://github.com/finogeeks/finsafe/blob/75667ff/integrations/opencode/windows/policy/candidate.yaml) include explicit credential-directory exceptions, a broad `filesystem_coverage.root: read_write` baseline and `network.mode: host`. [Plugin defaults](../protection/defaults.md) lists the paths. Those inputs do not establish the installed Effective policy, deny every custom secret location, remove supplied environment tokens or confine an already authenticated external service. Host mode does not activate a credential proxy or content inspection.
+## Which file protections have been observed?
 
-| Existing dated evidence | What it says about custody; limit |
+The Windows DSH and OpenCode `0.11.87` Candidate policies list rules for specific credential directories. Their filesystem root rule is `read_write`, and network mode is `host`. Check the effective policy for your launch, any custom credential paths and any supplied environment variables. An authenticated external service uses its own account. Host mode does not activate a credential proxy or content inspection. [DSH policy](https://github.com/finogeeks/finsafe/blob/75667ff/integrations/dsh/windows/policy/candidate.yaml) · [OpenCode policy](https://github.com/finogeeks/finsafe/blob/75667ff/integrations/opencode/windows/policy/candidate.yaml) · [Plugin default protection](../protection/defaults.md)
+
+| Record | Observed result |
 | --- | --- |
-| [macOS, December 3](../reference/macos-verification-2026-12-03.md) | macOS 26.6.1 arm64, v0.11.85 archive / executable 0.11.48, explicit Seatbelt wrapper: named credential-file denials were observed. This is file access, not a store/broker test. Codex 0.152.0 host-network task results do not prove secret invisibility; the privacy-guard entry failed TLS (`UnknownIssuer`) |
-| [Linux, December 3](../reference/linux-verification-2026-12-03.md) | Public x64 executable 0.11.48 in privileged Docker linuxkit lacked Landlock/seccomp: a workspace `.env` deny held, but an undeclared custom credential file was readable. `self-confine` failed closed. Separate aarch64 0.9.105 results are not acceptance of this package |
-| [Windows PII demo, December 7](../reference/pii-delivery-2026-12-07.md#data-flow) | Installed 0.11.87 local mock-model demo, no Agent/account: collector files retained synthetic inputs. This does not measure product retention, a credential store or token injection. D03/D09 delivery stays `indeterminate`, conformance `unresolved` |
+| [December 3 macOS record](../reference/macos-verification-2026-12-03.md) | On macOS 26.6.1 arm64, the 0.11.48 executable from package v0.11.85 denied access to the selected credential file under an explicit Seatbelt policy. The Codex 0.152.0 host-network task did not test credential visibility. The privacy-guard entry reported the TLS error `UnknownIssuer`. |
+| [December 3 Linux record](../reference/linux-verification-2026-12-03.md) | The public x64 0.11.48 executable in privileged Docker linuxkit lacked Landlock and seccomp. It denied a workspace `.env` read, but an undeclared custom credential file remained readable. `self-confine` failed closed. The separate aarch64 environment used 0.9.105. |
+| [December 7 Windows PII record](../reference/pii-delivery-2026-12-07.md#data-flow) | Installed 0.11.87 used a local mock model without an Agent or account. A capture file retained synthetic input. For D03 and D09, delivery remains `indeterminate` and conformance `unresolved`. The capture did not measure product retention, credential storage or token injection. |
 
-The [#127 review](../reference/execution-boundaries-2026-12-07.md) identifies these gaps without new trials. No cited record establishes credential-store isolation or broker behavior on Windows, macOS or Linux; managed/SaaS custody requires its own delivered contract. PII redaction is not proof that arbitrary authentication headers are removed: the public [plugin contract](https://github.com/finogeeks/finsafe/blob/75667ff/pii-plugins/docs/integration.md) supplies selected text and does not let the detector alter request headers.
+These checks did not test credential-store isolation or proxy behavior on the three systems. Managed and SaaS deployments also need their own delivery terms. The PII detector handles selected text and cannot change request headers. Check the actual request path to find out what happens to authentication headers. [Execution boundary records](../reference/execution-boundaries-2026-12-07.md) · [PII plugin contract](https://github.com/finogeeks/finsafe/blob/75667ff/pii-plugins/docs/integration.md)
 
-## Assign cleanup to the grant's owner
+<a id="assign-cleanup-to-the-grants-owner"></a>
 
-The [data-flow guide](../architecture/README.md#data-flows) connects readable files, tool results, model requests and retained records. A token copied into a prompt, log, response or workspace needs its own handling even after the source is removed. Original-content retention, when enabled on the relevant path, is separate from outbound redaction; actual product storage/deletion remains subject to the [record guide's limits](../protection/records.md).
+## Who withdraws access when the task ends?
 
-The [#102 activation guidance](../protection/configuration.md) and [#105 lifecycle guidance](../protection/lifecycle.md#stop-disable-revoke-delete-and-uninstall) distinguish restarting a process, removing files, revoking FinShield authorization and revoking a third-party credential. None substitutes for all the others. Use the issuer's supported scope, rotation and revocation controls, with an assigned owner for residual files and service-side effects. A [script approval](script-approval.md) should name the access being used; a [stage transition](task-stage-network-permissions.md) should reconsider both destinations and credentials.
+Look for copies in files, tool results, prompts, model responses, logs and the workspace. Even when outgoing content is redacted, check separately whether original-content retention was enabled and who can delete those records. [Data flows](../architecture/README.md#data-flows) · [Retention and sharing of records](../protection/records-retention.md)
+
+Assign responsibility for old processes, remaining files, FinShield authorization and third-party tokens. After restarting a process or cleaning up files, have the issuer scope, rotate or revoke the token through its supported controls. Check which operations already took effect at the service. [Change and apply settings](../protection/configuration.md) · [Stop, update and uninstall](../protection/lifecycle.md) · [Check that protection works](../protection/verify.md)
+
+When approving a script, identify the account it uses. When the task changes stage, review its network access as well. [What a script approval covers](script-approval.md) · [Network permissions by task stage](task-stage-network-permissions.md)
