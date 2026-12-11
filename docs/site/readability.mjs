@@ -54,8 +54,8 @@ export function measure(source, language) {
 // Returns missing-type, unknown-type and readability failures.
 export function violations(page) {
   if (page.type === null) return ['missing pageType; declare the page type before publication']
+  if (!Object.hasOwn(limits, page.type)) return [`unknown pageType "${page.type}"; use one of ${Object.keys(limits).join(', ')}`]
   const limit = limits[page.type]
-  if (!limit) return [`unknown pageType "${page.type}"; use one of ${Object.keys(limits).join(', ')}`]
   const reasons = []
   const maxWords = limit[page.language]
   if (maxWords !== undefined && page.words > maxWords) reasons.push(`${page.words} ${page.language === 'zh' ? 'characters' : 'words'}, limit ${maxWords}`)

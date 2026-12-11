@@ -37,4 +37,7 @@ test('missing types and exceeded limits fail while records keep their declared e
   assert.match(violations({ language: 'en', words: 0, hedges: 0, type: null })[0], /missing pageType/)
   assert.deepEqual(violations({ ...long, type: 'record' }), [])
   assert.match(violations({ ...long, type: 'guide' })[0], /unknown pageType/)
+  for (const type of ['constructor', '__proto__', 'toString']) {
+    assert.match(violations({ ...long, type })[0], /unknown pageType/)
+  }
 })
