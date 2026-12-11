@@ -1,33 +1,49 @@
-# 使用 AI 完成 FinShield 集成
+---
+pageType: task
+---
 
-[English](../../en/development/ai-integration.md) · [开发与集成](README.md)
+# 使用AI完成集成
 
-把操作系统、产品版本、目标应用和已有配置告诉 AI 编程助手，再让它读取对应指南、给出接入步骤。下方提示可以直接复制；执行后，用文件操作等实际结果核对配置是否生效。
+[English](../../en/development/ai-integration.md)
 
-## 给 AI 哪些文档
+把操作系统、产品版本、目标应用和已有配置告诉AI编程助手，让它先读对应的指南，再给出接入步骤。下面的提示可以直接复制。做完之后，用文件读写这类真实操作核对配置是否生效
 
-先提供[中文文档索引](https://finshield.finogeeks.club/zh-CN/llms.txt)，再按任务读取单页。给机器的链接使用完整站点 URL，避免相对路径失去上下文。
+## 交给AI的文档
+
+先给[中文文档索引](https://finshield.finogeeks.club/zh-CN/llms.txt)，再按任务读单页。给工具的链接用完整的站点URL，这样链接还带着所在页面的上下文
 
 | 入口 | 用途 |
 | --- | --- |
-| [语言入口](https://finshield.finogeeks.club/llms.txt) | 选择中文或英文 |
-| [开发主题索引](https://finshield.finogeeks.club/zh-CN/development/llms.txt) | 按集成任务选择相关文档 |
-| [中文全文](https://finshield.finogeeks.club/zh-CN/llms-full.txt) | 需要离线阅读或批量处理时读取 |
-| [机器可读目录](https://finshield.finogeeks.club/docs.json) | 为工具选择文档 URL |
+| [语言入口](https://finshield.finogeeks.club/llms.txt) | 用它选择中文或英文 |
+| [开发主题索引](https://finshield.finogeeks.club/zh-CN/development/llms.txt) | 用它按集成任务挑选文档 |
+| [中文全文](https://finshield.finogeeks.club/zh-CN/llms-full.txt) | 离线阅读或批量处理时读取它 |
+| [机器可读目录](https://finshield.finogeeks.club/docs.json) | 用它为工具选择文档URL |
 
-各入口随对应网站版本发布。访问不到时，使用可访问的索引或单页 Markdown，并记录缺失资料。长任务按需读取，避免把不相关平台的全文一起交给 AI。
+这些入口跟着对应的网站版本一起发布。某个入口打不开时，改用打得开的索引或单页Markdown，并记下缺了哪一份。长任务按需要读取，不要把无关平台的全文一起交给AI
 
-全文包包含当前文档正文；历史快照只列来源链接，图片和外链仍需网络访问。机器目录标明语言、页面摘要、内容类别、规范网页及对应 Markdown；独立图解没有 Markdown 时标为 `null`。
+全文包里是当前文档的正文。历史快照只列出来源链接。图片和外链仍然要有网络才能打开
 
-## 先确定平台、版本与支持状态
+机器目录写明语言、页面摘要、内容类别、规范网页和对应的Markdown。独立图解没有Markdown时，这个字段是`null`
 
-提供操作系统与架构、FinShield 和 Agent 版本、CLI／桌面／插件形态、预期任务及现有配置入口。让 AI 先读[兼容矩阵 Markdown](https://finshield.finogeeks.club/zh-CN/agents/compatibility.md)，区分已发布、测试版、测评验证和仅有示例。
+## 先确认平台、版本和支持状态
 
-Windows CLI 的结果不自动覆盖桌面版、IDE 或 Linux/macOS。使用 Windows CLI 示例还需有已准备的有效配置；如果不知道配置路径，先核对[运行前提](integration-guide.md#最小-windows-cli-接入)。当前公开指南未提供适用于所有安装的配置查询或新建流程，不能让 AI 用猜测的路径补齐步骤。
+**1 把环境写清楚**
 
-## 可以交给 AI 的任务提示
+写上操作系统、架构、FinShield版本和Agent版本。写上形态是CLI、桌面还是插件。再写上要做的任务，以及现有的配置入口
 
-替换方括号后使用。提示先产出可检查方案；后续执行仍遵守你已给出的权限和产品正常授权流程。
+**2 让AI先读兼容范围**
+
+让它先读[兼容范围的Markdown](https://finshield.finogeeks.club/zh-CN/agents/compatibility.md)，分清已发布、测试版、测评验证和仅有示例
+
+**3 先确认配置，再套用Windows CLI的结果**
+
+Windows CLI的结果不会自动用到桌面版、IDE或Linux、macOS。Windows CLI示例还要有一份已经准备好的有效配置。不知道配置路径时，先看[Windows CLI接入示例](integration-cli-example.md#准备并启动)
+
+当前公开指南没有一套能用于每一次安装的配置查询或新建流程。配置路径还不知道时，不要让AI用猜出来的路径把步骤补上
+
+## 把任务提示交给AI
+
+把方括号里的内容换成你的环境后再用。这条提示先给出可以检查的方案。后面真的执行时，仍要遵守你已经给出的权限，以及产品正常的授权流程
 
 ```text
 请帮助我接入 FinShield。
@@ -47,14 +63,19 @@ https://finshield.finogeeks.club/zh-CN/reference/cli-configuration.md
 不要猜测接口、扩大权限或绕过正常授权；需要权限时说明操作和范围。
 ```
 
-## 怎样核对 AI 的输出
+## 核对AI给出的结果
 
-按[最小接入示例](https://finshield.finogeeks.club/zh-CN/development/integration-guide.md)核对真实 EXE、选定配置和执行进程。使用已准备的有效配置；配置文件存在或查询退出码为 0，都不足以证明准备记录匹配。
+- 按[Windows CLI接入示例](integration-cli-example.md)核对真实的EXE、选定的配置和执行进程
+- 使用已经准备好的有效配置。配置文件在，或查询的退出码是0，都还要看`prepare check`的`result`是不是`same`
+- 在专用测试目录里核对三件事：允许的写入成功，只读目录里的修改被拒绝，禁止读取被拒绝
+- 保存原始错误，并单独查看文件现在的状态
+- 模型口头说不能做、路径不存在或启动失败，都不算拦住了。要看工具返回和文件内容
+- 文件核对只说明文件权限。要确认Inspector或PII，另读[Inspector的Markdown](https://finshield.finogeeks.club/zh-CN/architecture/inspector.md)，并核对真实请求有没有走那条路径
 
-在专用测试目录中验证允许写入、只读修改被拒、禁止读取被拒，保存原始错误并独立检查文件状态。模型口头拒绝、路径不存在和启动失败不能代替拦截证据。文件验证也不能证明 Inspector 或 PII 已启用；需要时另读[Inspector Markdown](https://finshield.finogeeks.club/zh-CN/architecture/inspector.md)，确认真实请求路径。
+## 哪些材料适合交给AI
 
-## 哪些资料适合交给 AI
+使用合成文本和脱敏后的诊断。不要把真实客户数据、密钥或敏感对话放进提示。公开技术资料讲的是受支持的接入
 
-使用合成文本和脱敏诊断，不把真实客户数据、密钥或敏感对话放进提示。公开技术资料介绍受支持的接入；企业部署、管理接口和授权操作按项目交付。需要这些能力时，通过[企业方案](https://finshield.finogeeks.club/zh-CN/enterprise/)联系确认范围。
+企业部署、管理接口和授权操作按项目交付。需要这些能力时，通过[企业方案](https://finshield.finogeeks.club/zh-CN/enterprise/)联系并确认范围。升级之后，重新核对适用版本，并重做和这次接入有关的验证
 
-升级后重新核对适用版本，并重做与本次接入相关的验证。AI 引用了文档，也不代表它生成的命令已经运行成功。
+AI引用了文档之后，你仍要确认它生成的命令已经跑成功
