@@ -1,35 +1,39 @@
+---
+pageType: capability
+---
+
 # Windows network isolation and WFP
 
-[中文](../../zh-CN/architecture/windows-network.md) · [Security principles](README.md) · [Network and PII](../protection/network-pii.md)
+[中文](../../zh-CN/architecture/windows-network.md)
 
-An Agent that can connect to the network does not necessarily have its requests inspected. Windows network protection has two separate responsibilities: **network boundaries constrain which connections are permitted; the connected proxy and Inspector determine how supported request content is processed.**
+Windows uses the Windows Filtering Platform (WFP) to limit connections from AppContainer processes. If an Agent can reach a model, inspecting the request text also requires a proxy and Inspector path that supports its protocol. The DSH and OpenCode Windows plugins default to `host` and do not automatically enable destination limits or PII inspection. See [plugin defaults](../protection/defaults.md).
 
-**Scope:** Windows AppContainer network paths. This page explains mechanisms and verification, and does not introduce a configuration interface. Confirm modes, compatibility and inspection support against the installed FinShield version and integration guide. Public DSH / OpenCode Windows plugins default to `host`; a protected status does not enable destination restrictions or PII inspection. See [Plugin defaults](../protection/defaults.md).
+<a id="which-layer-wfp-controls"></a>
 
-## Which layer WFP controls
+## How Windows decides whether to allow a connection
 
-Windows Filtering Platform (WFP) is Windows network-filtering infrastructure. FinShield's AppContainer network rules identify the constrained container through its Package SID. Preparation and authorization establish the rules, and Windows permits or rejects connections on the applicable paths. Switching a script from Python to Node.js does not remove those rules. [Microsoft WFP documentation](https://learn.microsoft.com/en-us/windows/win32/fwp/about-windows-filtering-platform)
+During preparation and authorization, FinShield sets network rules for the AppContainer's Package SID. Windows permits or denies connections according to the originating container identity and network path. A script inside the protected Host remains subject to its identity's rules whether it runs in Python or Node.js. See [Microsoft's WFP documentation](https://learn.microsoft.com/en-us/windows/win32/fwp/about-windows-filtering-platform).
 
-The network-rule subject is different from a visible application window. Confirm the identities and execution scope of the protected Host and applicable descendants, ordinary desktop Main, updaters and host-local services separately. Protecting one execution process does not put the whole computer under the same network policy.
+Identify the process opening the connection. Rules apply to the protected Host and descendants using the same constrained identity. Check the ordinary desktop Main, updater and host-local services separately. If an Agent reads and sends a synthetic contact list, check file access, connectivity from the execution process and then the original or replacement text at the receiver.
 
-For example, suppose an Agent reads a synthetic contact list from a test directory and tries to send it to a service. File permissions determine whether the read succeeds; network policy determines whether the service is reachable; content inspection needs the actual request path to block or redact its text. Verify all three results separately.
+<a id="how-network-modes-affect-connections"></a>
 
-## How network modes affect connections
+## How the effective network mode changes a request
 
-Windows effective configuration and older generic CLI policies use different field formats. This table explains intent; it is not a YAML template to paste into any configuration.
+| Mode or policy | What happens to connections |
+| --- | --- |
+| `host` | Uses host networking. FinShield does not use this mode to restrict outbound destinations or enable a proxy or PII inspection. Windows Firewall, other security products or the network can still reject connections. |
+| `none` | Entries that support this mode deny outbound connections from the protected identity. Test the address families and protocols your task needs from the actual execution process. |
+| `proxy` in Windows effective configuration | Routes governed requests through a local proxy and uses network rules to restrict direct remote connections. Proxy destination rules apply only to traffic that uses it. |
+| Generic CLI allowlist policy | The sandbox network boundary and proxy for that version enforce destinations. Older generic policies and Windows Candidate configurations use different field formats. Check local help and examples for your version. |
 
-| Mode or path | Network behavior | Boundary to check |
-| --- | --- | --- |
-| `host` | Uses host networking without establishing a FinShield outbound destination fence through this mode | Windows Firewall, other security products and the network can still deny connections; proxy and PII do not turn on automatically |
-| `none`, where the entry point provides it | Network restrictions deny outbound connections for the protected identity | Verify the actual execution process, IPv4 / IPv6 and TCP / UDP; testing an ordinary browser is insufficient |
-| Windows effective `proxy` path | Connects governed requests to a local proxy and uses a network fence to constrain direct remote connections | Local loopback communication has compatibility permits; proxy destination rules govern requests that pass through that proxy |
-| Generic CLI allowlist policy | The corresponding version's sandbox network boundary and proxy enforce destination rules | This is not the Windows Candidate field format; read the matching examples and help first |
+Change modes with your entry's supported configuration and authorization workflow. Completed preparation confirms that the selected authorization flow finished. Check the actual request to see whether the connection succeeds. Keep the original preparation or connection error. Deleting Windows filters, changing the identity, disabling protection or expanding destinations can hide its cause.
 
-Completed preparation means the selected authorization workflow completed. Verify the actual request result at runtime. Change network modes through supported configuration and authorization operations; do not repair application connectivity by deleting Windows filters or changing identity labels directly.
+<a id="how-wfp-the-proxy-and-inspector-work-together"></a>
 
-## How WFP, the proxy and Inspector work together
+## What the proxy and Inspector handle
 
-When a protected process opens a connection, Windows checks network access first. A permitted connection can reach the destination directly or pass through a local service or Inspector, depending on the active network mode.
+Windows first checks the connection from the protected process. Depending on the effective mode, an allowed connection can reach a destination directly or through a local service or Inspector.
 
 ```mermaid
 flowchart LR
@@ -40,28 +44,29 @@ flowchart LR
     B -->|Permitted direct path such as host| E
 ```
 
-WFP does not turn HTTPS into model-request text. The proxy handles supported connections and destination rules; an enabled Inspector path performs TLS and content inspection when its requirements are met. HTTPS content inspection needs appropriate certificate trust, request formats and configuration. See [Network access, exfiltration and PII](../protection/network-pii.md) and [Inspector mechanisms](inspector.md).
+The proxy handles supported connections and destination rules. WFP does not decrypt HTTPS. For Inspector to check the body, the client must trust the inspection certificate, TLS and content inspection must be enabled, and the request must use a supported format. See [Inspector](inspector.md) and [network access and PII](../protection/network-pii.md).
 
-**Local reachability is an important boundary.** Windows effective proxy configuration permits TCP / UDP loopback communication for the proxy and local application cooperation. A local service can make its own remote connections or act with its own permissions. Direct remote restrictions therefore do not establish that every request passes through Inspector. Testing a single proxy endpoint does not verify every local intermediary path. Loopback compatibility also depends on the version, authorization outcome and Windows Firewall.
+Windows effective proxy configuration permits TCP and UDP loopback so the proxy and local applications can communicate. Actual loopback access also depends on the version, authorization result and Windows Firewall. A local service may act with its own permissions or open a separate remote connection. Even if the protected process cannot connect directly, check which connections the intermediary opens.
 
-## How to verify network restrictions
+<a id="how-to-verify-network-restrictions"></a>
 
-Use a receiver you control and synthetic content. Record FinShield, test-client and Windows versions, the execution entry and effective network mode. For an Agent integration test, also identify the Agent and actual request path. Then check each path:
+## How to check destinations and forwarding
 
-| Test | Evidence to retain |
+Use synthetic content and a receiver you control. Record FinShield, test-client and Windows versions, execution entry and effective mode. For an Agent, also identify the Agent and the path that actually sends the request.
+
+| Path | What to check |
 | --- | --- |
-| Permitted remote destination | Client result and receiver record; confirm the intended business request completes |
-| Remote destination outside the permitted scope | Original connection or proxy error and confirmation that the receiver saw no request; distinguish policy denial from service failure |
-| Proxy path | Whether the actual request uses the selected proxy; an environment variable alone does not prove the client uses it |
-| Local service | Whether required loopback communication works and whether the intermediary makes independent remote connections |
-| Content inspection | Actual forwarded payloads for ordinary and synthetic sensitive text, rather than UI status alone |
+| Allowed or denied remote destination | For an allowed request, compare the client result with the receiver record. For a denied request, keep the original connection or proxy error and confirm the receiver saw no request. Distinguish the denial from a service failure. |
+| Selected proxy | Check whether the actual request used that proxy. A client may ignore its proxy environment variable. |
+| Local service | Test required loopback communication and check for separate remote connections from the intermediary. |
+| Content inspection | Compare ordinary and synthetic sensitive text. Inspect the received payload, or confirm the receiver got no request when blocking was expected. |
 
-Verify IPv6, UDP and each required client path separately. One rejected IPv4 TCP request does not verify other protocols or address families. An ordinary host process retaining network access does not by itself prove container restrictions failed.
+<a id="what-an-integration-should-retain"></a>
 
-This page does not report a new installed-Windows acceptance run. A website build, the presence of filters and historical evaluation results do not replace verification of the current installation.
+## What to record for an integration
 
-## What an integration should retain
+Record the execution process, effective mode, authorization result, business destinations, proxy and certificate requirements. Distinguish a Windows connection restriction from a proxy denial or TLS failure. See [configuration](../protection/configuration.md), [Agent compatibility](../agents/compatibility.md) and [Windows system protection](../protection/windows-security.md).
 
-An integration should identify its execution process, effective mode, authorization completion, business destinations, proxy and certificate requirements, and the layer reporting an error. Handle network-preparation errors according to the original result. Do not conceal them by disabling protection, deleting rules or expanding destination scope.
-
-Continue with [Configuration and activation](../protection/configuration.md), [Agent compatibility](../agents/compatibility.md) and [Windows system and desktop protection](../protection/windows-security.md).
+> **Limits**
+>
+> A denied IPv4 TCP request covers that path. Test IPv6, UDP or other clients separately when your task needs them. Connectivity from an ordinary host process does not tell you what happened to the container's connection. See the [platform records](../reference/platform-records.md) for tested configurations.
