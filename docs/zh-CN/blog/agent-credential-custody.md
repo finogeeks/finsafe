@@ -1,30 +1,40 @@
-# Agent 的凭据应该放在哪里？
+---
+pageType: article
+---
 
-[English](../../en/blog/agent-credential-custody.md) · [技术博客](README.md)
+<a id="agent-的凭据应该放在哪里"></a>
 
-**在集成支持的前提下，把可重复使用的凭据交给明确的保管人，保存在工作负载无法读取的位置；只向任务提供所需服务访问，期限以任务需要为准。** 如果客户端必须拿到令牌，就应把它视为该客户端代码及覆盖的子进程可以使用的值。文件规则不能使已经传入的秘密消失。
+# Agent的凭据放在哪里
+
+[English](../../en/blog/agent-credential-custody.md)
+
+如果接入方式允许，把能反复使用的凭据交给专人保管，放在Agent任务读不到的地方。任务只拿完成工作所需的服务权限，到期收回。如果客户端必须拿到原始令牌，它和能继承令牌的子进程就可能使用或复制它。事后再改文件权限，收不回已经交出去的值
 
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
 
-## 分别决定谁能读取凭据、谁能使用权限
+<a id="分别决定谁能读取凭据谁能使用权限"></a>
 
-“安全存储”和“Agent 工作负载拿不到凭据”是两种性质。凭据存储可以保护持久化状态，同时仍向获准客户端返回令牌。一旦返回，客户端就能使用或复制它。代理可以保留秘密，代为执行获准请求，但代理运营方及其授权规则也因此成为可信系统的一部分。
+## 谁能拿到原值？
 
-下表是**设计建议**，不是 FinShield 的存储选项或部署配方。请在[治理记录](../enterprise/governance.md#authorization-record)中记下签发方、保管人、允许的服务操作、到期／撤销责任人和残留副本。
+选保管方式前，先问客户端最后拿到什么。凭据库能保护磁盘上的秘密，但获准客户端取回原值后，秘密就进入它的内存。由外部代理代发请求，秘密可以留在代理里，此时要信任代理的运营方和放行规则
 
-| 放置位置或访问方式 | 保管责任与权限范围 | 需要处理的残留风险 |
+下表比较设计选择。具体集成能用哪种，要看交付说明。在[治理记录](../enterprise/governance.md#authorization-record)中写下签发方、保管人、允许的服务操作、到期时间、撤销负责人和可能留下的副本
+
+| 做法 | 谁掌握凭据或权限 | 还要管什么 |
 | --- | --- | --- |
-| 凭据文件，包括项目配置 | 文件所有者控制位置、读取权限和备份；签发方控制令牌范围 | 获准读取者可以复制。只读限制修改，不限制披露。Git 历史、归档或输出可能留有副本 |
-| 启动时传入环境变量 | 启动方／操作者选择接收进程及子进程环境；签发方控制令牌范围 | 工作负载能读取传入值，子进程可能继承。调试输出或上下文可能暴露它。移除启动设置不会擦除旧进程内存 |
-| OS 凭据存储或受支持的秘密管理系统 | 存储所有者控制取用；客户端／helper 身份决定谁能申请秘密 | 静态存储保护不能证明工作负载不可见。若取用会返回原值，暴露点就转移到内存和后续使用 |
-| 短期、有限范围的访问 | 身份提供方／签发方控制信任关系、受众、范围和到期；操作者控制谁能获取 | 到期前仍可能被滥用；已完成的远端操作和复制的输出可以在令牌到期后继续存在 |
-| 可信代理在工作负载外注入凭据 | 代理运营方保管秘密，检查工作负载身份及获准请求；服务所有者控制接收账号 | 获准请求仍可能有害或泄露可读数据。绕过路径、重定向、响应及代理日志各需控制 |
+| 放在项目配置或其他文件里 | 文件所有者管读取和备份，签发方管令牌权限 | 有读取权限就能复制。只读文件仍能泄露原文，Git历史、归档或输出里也可能有副本 |
+| 启动时放进环境变量 | 启动方选择哪个进程取得值以及子进程继承什么 | 任务代码能读原值，子进程可能继承，调试输出或上下文可能记录它。删掉启动设置后，旧进程内存里仍可能有值 |
+| 用操作系统凭据库或秘密管理服务 | 存储方管取用，客户端或helper的身份决定它能申请什么 | 如果接口返回原值，还要管客户端内存和接下来的使用 |
+| 签发短期、有限范围的访问权限 | 签发方管信任关系、接受令牌的服务、权限和期限，操作者管谁能领取 | 到期前仍可能被滥用。远端已完成的操作、已经复制的输出可能保留 |
+| 让可信代理代发 | 代理保管凭据并按任务身份和操作放行，服务方管接收账号权限 | 获准请求仍可能造成损害或带出任务能读的数据。还要检查其他出口、重定向、响应和代理日志 |
 
-Git 的[官方 helper 清单](https://git-scm.com/doc/credential-helpers)区分明文 `store`、内存 `cache`、Windows Credential Manager、macOS Keychain 和 Linux Secret Service helper。它们是 Git 机制，不是 FinShield 集成，也不代表各平台保证相同。GitHub 的 [OIDC 文档](https://docs.github.com/en/actions/concepts/security/openid-connect)说明了在**已配置信任关系的 GitHub Actions** 中，用工作负载身份换取短期云访问。这是由签发方控制访问的例子，不是 FinShield 提供的令牌服务。
+Git的`store`保存明文，`cache`暂存在内存。还有使用Windows Credential Manager、macOS Keychain和Linux Secret Service的helper。它们由Git及对应平台提供，保护方式各不相同。GitHub Actions则能在配置信任关系后，用工作负载身份换取云服务签发的短期访问。这两类例子都要看各自的产品。[Git凭据helper](https://git-scm.com/doc/credential-helpers) · [GitHub Actions的OIDC](https://docs.github.com/en/actions/concepts/security/openid-connect)
 
-## 看不到秘密，不等于服务权限已经受控
+<a id="看不到秘密不等于服务权限已经受控"></a>
 
-Cloudflare 的 [4 月 13 日沙箱授权文章](https://blog.cloudflare.com/sandbox-auth/)展示 outbound Worker 按沙箱身份选择秘密，在访问目标时注入，沙箱拿不到该秘密。这是**外部参考设计**。FinShield 凭据注入及对应的身份感知代理接口仍为**未验证**，见[交付状态盘点](../enterprise/governance.md#先确定已交付范围)。
+## 谁决定远端操作能不能做？
+
+Cloudflare的公开设计让出站Worker按沙箱身份选择秘密，在前往目标的请求中加入凭据。秘密留在Worker里。图中展示这种参考设计。FinShield是否交付凭据注入和对应的身份代理，要看具体交付契约，目前的公开记录没有确认这两项。[Cloudflare设计](https://blog.cloudflare.com/sandbox-auth/) · [已交付的治理能力](../enterprise/governance.md#先确定已交付范围)
 
 ```mermaid
 flowchart LR
@@ -36,24 +46,30 @@ flowchart LR
     R --> W
 ```
 
-这是参考架构的概念图，不是 FinShield 请求路径。它分开了三个结论：工作负载无法读取凭据、代理允许某条请求、服务向该凭据身份授予某项操作。任何一项都不能推导另外两项。代理只检查主机名时，仍可能允许该主机上不需要的方法、路径或请求体。哪些记录能读、能改，最终仍取决于服务自己的权限。
+**假设示例。** 一个报告任务通过`reports.example.invalid`上的`GET /reports/demo`读取合成台账。代理保存秘密，只允许访问这个资源。服务账号也只有演示数据的只读权限。这样设计时，请求删除数据会遇到两层限制：代理不放行，服务账号也没有删除权限。这是预期行为，还没有在这个示例上做实测
 
-**假设示例：**报告任务可以通过 `reports.example.invalid` 的 `GET /reports/demo` 读取合成台账。秘密保存在可信代理中；假设规则仅允许这个资源，服务账号也只有演示数据的只读权限。删除记录的请求应在代理处失败，同时不具备服务权限。这是建议的责任划分，不是已实现的端点、已交付规则或观察到的拒绝。即使是获准响应，其中的数据也可能被工作负载保存或发到别处。短期有效只能减少后续使用，不能收回这份响应。
+仅按主机名放行的代理，仍可能接受同一主机上不需要的方法、路径或请求体。服务最终允许读写哪些记录，要看该账号。即使任务始终看不到令牌，也可能保存或转发读到的响应；令牌到期不会收回响应
 
-## FinShield 公开默认值与记录能说明什么
+<a id="finshield-公开默认值与记录能说明什么"></a>
 
-复核的 Windows **0.11.87** [DSH Candidate](https://github.com/finogeeks/finsafe/blob/75667ff/integrations/dsh/windows/policy/candidate.yaml) 与 [OpenCode Candidate](https://github.com/finogeeks/finsafe/blob/75667ff/integrations/opencode/windows/policy/candidate.yaml) 含有明确的凭据目录例外规则、较宽的 `filesystem_coverage.root: read_write` 基线和 `network.mode: host`。[插件默认值](../protection/defaults.md)列出具体路径。这些输入不能证明某次安装的 Effective 策略，不能拒绝所有自定义秘密位置、移除传入的环境令牌，或约束已登录的外部服务。host 模式不会启用凭据代理或内容检查。
+## 文件防护已经测到了哪里？
 
-| 已有带日期证据 | 对保管问题的说明及限制 |
+Windows版DSH和OpenCode插件`0.11.87`的Candidate策略列出特定凭据目录的规则，文件系统根规则是`read_write`，默认网络模式是`host`。查自己这次启动的Effective策略，另查自定义凭据路径和传入的环境变量。外部已登录服务使用自己的账号。host模式不会启用凭据代理或内容检查。[DSH策略](https://github.com/finogeeks/finsafe/blob/75667ff/integrations/dsh/windows/policy/candidate.yaml) · [OpenCode策略](https://github.com/finogeeks/finsafe/blob/75667ff/integrations/opencode/windows/policy/candidate.yaml) · [插件默认防护](../protection/defaults.md)
+
+| 记录 | 实际观察 |
 | --- | --- |
-| [macOS，12 月 3 日](../reference/macos-verification-2026-12-03.md) | macOS 26.6.1 arm64、v0.11.85 包／可执行文件 0.11.48、显式 Seatbelt wrapper：观察到指定凭据文件拒绝。这是文件访问结果，不是存储／代理试验。Codex 0.152.0 host 网络任务不能证明秘密不可见；privacy-guard 入口发生 TLS 失败（`UnknownIssuer`） |
-| [Linux，12 月 3 日](../reference/linux-verification-2026-12-03.md) | 特权 Docker linuxkit 中的公开 x64 可执行文件 0.11.48 缺少 Landlock／seccomp：工作区 `.env` 拒读生效，但未声明的自定义凭据文件可读。`self-confine` 关闭式失败。另行记录的 aarch64 0.9.105 结果不是本包验收 |
-| [Windows PII 演示，12 月 7 日](../reference/pii-delivery-2026-12-07.md#data-flow) | 已安装 0.11.87 的本地 mock 模型演示，无 Agent／账号：采集文件保留了合成输入。这不测量产品留存、凭据存储或令牌注入。D03／D09 交付仍为 `indeterminate`，符合性为 `unresolved` |
+| [12月3日macOS记录](../reference/macos-verification-2026-12-03.md) | 在macOS 26.6.1 arm64上，v0.11.85包中的0.11.48可执行文件按显式Seatbelt策略拒绝读指定凭据文件。Codex 0.152.0的host联网任务没有测凭据可见性；privacy-guard入口报TLS错误`UnknownIssuer` |
+| [12月3日Linux记录](../reference/linux-verification-2026-12-03.md) | 特权Docker linuxkit里的公开x64版本0.11.48缺少Landlock和seccomp。工作区`.env`拒读，未声明的自定义凭据文件仍能读。`self-confine`未能启动受限任务。另一台aarch64环境测的是0.9.105 |
+| [12月7日Windows PII记录](../reference/pii-delivery-2026-12-07.md#data-flow) | 已安装的0.11.87用了本机模拟模型，没有Agent或账号。采集文件保留了合成输入。D03和D09的交付判定仍为`indeterminate`，符合性为`unresolved`。采集文件说明不了实际产品留存、凭据库或令牌注入 |
 
-[#127 复核](../reference/execution-boundaries-2026-12-07.md)整理了这些缺口，未新增试验。所引记录均不能证明 Windows、macOS 或 Linux 的凭据存储隔离或代理行为；托管／SaaS 的保管方式需要自己的交付契约。PII 脱敏不能证明任意认证头都被移除：公开[插件契约](https://github.com/finogeeks/finsafe/blob/75667ff/pii-plugins/docs/integration.md)只提供选定文本，不能让检测器修改请求头。
+这些检查没有测试三种系统的凭据库隔离或代理行为。托管版和SaaS也要按各自交付确认。PII检测器只处理选定文本，不能改请求头。要判断认证头如何处理，需要查实际请求路径。[执行边界记录](../reference/execution-boundaries-2026-12-07.md) · [PII插件契约](https://github.com/finogeeks/finsafe/blob/75667ff/pii-plugins/docs/integration.md)
 
-## 把清理交给对应授权的责任人
+<a id="把清理交给对应授权的责任人"></a>
 
-[数据流指南](../architecture/README.md#data-flows)连接了可读文件、工具结果、模型请求和留存记录。令牌复制进提示、日志、响应或工作区后，即使删除来源，仍需处理这些副本。相关路径启用原文留存时，留存与出站脱敏是不同问题；实际产品存储／删除仍受[记录指南](../protection/records.md)所述证据限制。
+## 任务结束后，谁负责收回？
 
-[#102 激活指南](../protection/configuration.md)与 [#105 生命周期指南](../protection/lifecycle.md#停止禁用撤销删除与卸载)区分了重启进程、删除文件、撤销 FinShield 授权及撤销第三方凭据。它们不能彼此包办。使用签发方已支持的范围、轮换及撤销控制，并为残留文件和服务侧效果指定责任人。[脚本审批](script-approval.md)应说明使用哪项访问授权；[阶段转换](task-stage-network-permissions.md)应重新考虑目标和凭据。
+先沿着文件、工具结果、提示、模型响应、日志和工作区找副本。出站内容已经脱敏时，也要单独查是否启用了原文留存，以及谁能删除留存记录。[数据流](../architecture/README.md#data-flows) · [记录的留存与分享](../protection/records-retention.md)
+
+为旧进程、残留文件、FinShield授权和第三方令牌分别指定负责人。重启进程或清理文件后，由签发方按服务支持的方式限制范围、轮换或撤销令牌，再查服务侧已经发生的操作。[修改设置并生效](../protection/configuration.md) · [停止、升级与卸载](../protection/lifecycle.md) · [检查防护是否生效](../protection/verify.md)
+
+在[批准脚本时批准了什么](script-approval.md)中核对脚本用哪个账号。任务换阶段时，还要一起核对[依赖准备和任务执行的网络权限](task-stage-network-permissions.md)

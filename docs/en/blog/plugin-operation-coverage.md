@@ -1,18 +1,26 @@
-# Which operations are protected after installing a FinShield plugin?
+---
+pageType: article
+---
 
-[中文](../../zh-CN/blog/plugin-operation-coverage.md) · [Technical blog](README.md)
+<a id="which-operations-are-protected-after-installing-a-finshield-plugin"></a>
 
-**FinShield controls operations performed by the execution processes covered by the selected integration and its effective policy. Installing a plugin, or seeing “protected,” does not establish that every file tool, Shell, MCP server, browser or request is covered.** Start with the process that performs the operation, then follow any service or request it calls.
+# What a plugin protects
+
+[中文](../../zh-CN/blog/plugin-operation-coverage.md)
+
+In DSH and OpenCode on Windows, FinShield protects the backend process that runs Agent tools, called the execution Host. When the plugin shows “protected,” identify who opened the file, started the program, or sent the request. If another service did the work, check that service's identity and permissions too.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
-## The execution Host is the useful starting point
+<a id="the-execution-host-is-the-useful-starting-point"></a>
 
-The two released Windows Desktop plugins below connect FinShield to an execution **Host**, the backend that runs Agent tools. The desktop UI is a separate component. These diagrams explain the documented routes; they are not new process captures. Scope: public plugin source/package **0.11.87**, reviewed at [a8a9dc5](https://github.com/finogeeks/finsafe/tree/a8a9dc5aa66df8cbdf761d327339f9a6931480bc). They do not transfer to macOS, Linux or another Agent form.
+## Which process do the desktop plugins protect?
+
+The two diagrams below show the design in the [public Windows plugin source and package snapshot](https://github.com/finogeeks/finsafe/tree/a8a9dc5aa66df8cbdf761d327339f9a6931480bc) for 0.11.87. The desktop window connects to the Host. A separate updater coordinates native installation and authorization outside AppContainer. Protecting the Host does not bring those components into its AppContainer. On macOS, Linux, or another Agent, check the integration for that entry.
 
 ### DSH Desktop on Windows
 
-The [DSH plugin guide](../agents/dsh.html) specifies Windows x64, DSH `>=0.2.1-rc.5 <0.3.0` and Node `>=24.9.0`. Its [desktop entry](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/src/desktop.js) loads the DSH runtime and observes the current token; [activation](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/updater/common/activation.js) distinguishes an existing AppContainer process from one needing preparation and startup handoff. That is source evidence about entry selection, not a log of every DSH tool.
+The [DSH plugin guide](../agents/dsh.html) requires Windows x64, DSH `>=0.2.1-rc.5 <0.3.0`, and Node `>=24.9.0`. The [desktop entry](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/src/desktop.js) loads the DSH runtime and reads the current process token. The [activation code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/updater/common/activation.js) distinguishes a process already inside AppContainer from one that still needs permission preparation and a handoff to the protected Host.
 
 ```mermaid
 flowchart LR
@@ -26,11 +34,11 @@ flowchart LR
     H -. outbound request .-> N[Host network / external API]
 ```
 
-The intended confinement is Windows AppContainer and the prepared FinShield policy on the execution Host and covered children. A native tool opening files inside that Host uses its permissions directly; it need not start PowerShell. A tool implemented elsewhere needs separate attribution. The [canonical execution guide](../agents/README.md#locate-the-tools-that-actually-execute) owns that distinction and the supported setup.
+The prepared FinShield policy applies to the Host and the children it covers. A native tool that opens a file inside the Host uses the Host's permissions directly. It does not have to start PowerShell. If a different process opens the file, check that process. The source shows how the integration selects a Host. To identify who actually ran a tool, check the operation itself. See [Locate the tools that actually execute](../agents/README.md#locate-the-tools-that-actually-execute).
 
 ### OpenCode Desktop on Windows
 
-The [OpenCode plugin guide](../agents/opencode.html) targets Desktop/SDK **2.3.0**; separate 2.3.2 installed-exit evidence is not full tool acceptance. The public [Host code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/host.js) checks that the native Host PID matches the business Host. Its status reads the actual native identity and omits protected fields when that query fails. [Desktop attachment](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/desktop.js) also handles a reused service. A new window or chat can therefore still use an existing Host.
+The [OpenCode plugin guide](../agents/opencode.html) targets Desktop/SDK 2.3.0. A separate record for 2.3.2 covers exit after installation. The [Host code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/host.js) checks that the native Host PID matches the Host performing the work. A status query reads the native identity. If the query fails, the result omits the protection fields. The [desktop connection code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/desktop.js) can reuse a service, so a new window or chat may still connect to the original Host.
 
 ```mermaid
 flowchart LR
@@ -45,24 +53,28 @@ flowchart LR
     H -. outbound request .-> N[Host network / external API]
 ```
 
-The protected component is the connected execution Host, while Desktop Main remains ordinary. The [configuration activation guide](../protection/configuration.md#activation-scope) distinguishes preparation and reopening from policy changes on existing processes or connections. Source logic and a protection indicator cannot establish when every old child or connection adopted a new rule.
+FinShield protects the connected execution Host. Desktop Main remains an ordinary process. After a policy change, complete the preparation and reopening steps, then check the actual process and connection. A status indicator does not tell you when each existing child or connection picked up the rule. See [Change and apply settings](../protection/configuration.md#activation-scope).
 
-## Follow each operation to its actual executor
+<a id="follow-each-operation-to-its-actual-executor"></a>
 
-| Operation | Process or service to identify | What remains separate |
+## How can you trace a tool call?
+
+| Operation | Where to find the executor | What needs a separate check |
 | --- | --- | --- |
-| Native read, search, edit | Process opening the file; potentially the Host itself | A Shell result does not verify another native tool. No universal per-tool acceptance is present in the reviewed inventory |
-| Shell and descendants | Actual shell executable, Python/Node/build children, identity and effective grants | Successful initialization is compatibility evidence; it does not establish every child operation or tree-cleanup behavior |
-| Local stdio MCP | The launched server process and any descendants | Discovery is not a tool call. A server launched outside the protected chain is not covered merely by its client |
-| HTTP MCP or build daemon | Existing local or remote server with its own identity | Caller connection permission does not constrain the server's files, credentials or remote actions |
-| Browser tool | A new covered browser child, or an already running browser controlled over a connection | Connecting to a browser does not move it into AppContainer; its profile, downloads and authenticated actions need their own boundary |
-| Model, tool HTTP or UI request | The component opening the connection and the route to the destination | A Host indicator does not prove that UI traffic or a separate service's requests pass through an Inspector |
+| Native read, search, or edit | Identify the process opening the file. It may be the Host. | To check a native editor, try an edit with that tool and inspect the file from the host. The records do not test every native tool individually. |
+| Shell and children | Identify the shell and any Python, Node, or build processes it started. Check their identities and effective permissions. | After a child starts, check which files it actually reads or writes. When the task ends, check whether the child exits. |
+| Local stdio MCP | Find the server process that was started and its children. | Discovery lists tools. Look for an actual call to judge the result. A server started outside the protected chain keeps its own permissions when the client connects. |
+| HTTP MCP or build daemon | Identify the existing local or remote service and its identity. | The client may have permission to connect. The service's permissions determine which files and credentials it can use and what it can do remotely. |
+| Browser tool | Distinguish a new, covered browser child from an existing browser controlled over a connection. | An existing browser stays in its original boundary. Check the permissions for its profile, downloads, and signed-in actions. |
+| Model, tool HTTP, or UI request | Identify the component opening the connection and trace the route to its destination. | To establish Inspector coverage, check requests from the UI and independent services separately. |
 
-These are the [#106 integration boundaries](../agents/README.md) and [#127 evidence gaps](../reference/execution-boundaries-2026-12-07.md#tool-coverage), not an additional installation procedure. Other entries, including the [Kilo test plugin](../agents/kilo.html), Hermes Desktop launcher and CLI wrappers, keep their own version and acceptance scope in the [matrix](../agents/compatibility.md). A Windows Desktop result cannot establish macOS/Linux plugin support.
+For other integrations, see [Connect your Agent](../agents/README.md). The [tool coverage record](../reference/execution-boundaries-2026-12-07.md#tool-coverage) identifies both observations and gaps. The [Kilo test plugin](../agents/kilo.html), Hermes Desktop launcher, and CLI wrappers each have their own version requirements. See [Compatibility](../agents/compatibility.md). Windows desktop records apply to the Windows entries they name.
 
-## A file boundary and a request boundary can differ
+<a id="a-file-boundary-and-a-request-boundary-can-differ"></a>
 
-The bundled [DSH](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/policy/candidate.yaml) and [OpenCode](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/policy/candidate.yaml) Candidates declare `filesystem_coverage.root: read_write`, named exceptions and `network.mode: host`. They are policy inputs; the selected installation's Effective policy and authorization determine the running boundary. The default is not workspace-only isolation. Host networking does not activate FinShield destination filtering, TLS inspection or PII redaction. See [plugin defaults](../protection/defaults.md).
+## If the tool can read a file, can it send the text?
+
+The Candidates bundled with [DSH](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/policy/candidate.yaml) and [OpenCode](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/policy/candidate.yaml) specify `filesystem_coverage.root: read_write`, exceptions for named paths, and `network.mode: host`. The default writable scope extends beyond the workspace. The permissions actually in use depend on the selected installation's Effective configuration and authorization. See [Plugin defaults](../protection/defaults.md). Host networking leaves FinShield destination filtering, TLS inspection, and PII redaction off by default. For the controls on a particular request, see [Network, outbound data and PII](../protection/network-pii.md#request-checks).
 
 ```mermaid
 flowchart LR
@@ -74,14 +86,14 @@ flowchart LR
     I --> X
 ```
 
-**Hypothetical example:** a covered file tool reads `report-synthetic.txt` from a permitted writable folder. A Shell tool then POSTs that text to an allowed service. File confinement can be working while that upload remains permitted by host networking. If an external browser performs the upload instead, the browser's own identity and route apply. Neither situation is a new observed FinShield result. The existing [file/content](file-permissions-and-content-inspection.md), [PII delivery](pii-detection-and-delivery.md) and [website restrictions](website-restrictions-and-disclosure.md) articles explain the additional content and receiving-service questions.
+**Hypothetical example.** A covered tool reads `report-synthetic.txt` from a writable directory. A shell then sends the text in a POST to an allowed service. File restrictions could work as intended while host networking still permits the upload. If an external browser uploads the text, its own identity and request route apply. To determine whether the receiver got the original or redacted text, see [File permissions and content inspection](file-permissions-and-content-inspection.md), [PII detection and delivery](pii-detection-and-delivery.md), and [Website restrictions](website-restrictions-and-disclosure.md).
 
-## What the earlier records actually establish
+<a id="what-the-earlier-records-actually-establish"></a>
 
-The [AppContainer article](appcontainer-child-processes.md) retains Windows 11 23H2, FinShield **0.11.72**, 29 mechanism cases and six execution-entry flows. Its AgentScope **2.0.12** and OpenCode **1.19.6** MCP rows initialized, discovered and closed services; they did not invoke MCP tools or complete a model task. The [Git Bash article](msys-git-bash-compatibility.md) retains the November 30 **0.11.72** campaign, compatibility MSYS DLL and differing authorization conditions. CodeBuddy **2.187.0** completed the named model-driven Bash task; the other component entries do not become complete Agent results.
+## Which tools did earlier records cover?
 
-The [December 3 macOS Codex record](../reference/macos-verification-2026-12-03.md#complete-agent-file-and-host-network-checks-through-run) has a separate complete-task result under an explicit host-network `run` policy: archive **0.11.85**, executable **0.11.48**, Codex **0.152.0**. The Windows Codex attempt failed authentication before tools; the public Linux x64 record has no authenticated Agent task. Those records supply no new acceptance for either Desktop plugin above.
+- The [AppContainer record](appcontainer-child-processes.md) covers 29 mechanism checks and six execution-entry flows on Windows 11 23H2 with FinShield 0.11.72. The AgentScope 2.0.12 and OpenCode 1.19.6 MCP entries initialized, discovered tools, and shut down the services. Neither entry called an MCP tool or completed a model task.
+- The [Git Bash record](msys-git-bash-compatibility.md) identifies the compatible MSYS DLL and the different authorization conditions used with FinShield 0.11.72 on November 30. CodeBuddy 2.187.0 completed the specified model-driven Bash task. Other entries cover only the components they tested.
+- In the [December 3 macOS record](../reference/macos-verification-2026-12-03.md#complete-agent-file-and-host-network-checks-through-run), Codex 0.152.0 completed the specified task with an explicit host-network `run` policy. The v0.11.85 archive contained executable 0.11.48. On Windows, Codex failed authentication before calling a tool. The public Linux x64 record contains no authenticated Agent task. Keep results from those entries separate from the two Windows desktop plugins.
 
-Use the [platform and entry guide](../agents/README.md#select-a-platform-and-a-launch-route) to select the delivered route. Rely on the intersection of the covered executor, its effective permissions and the independently recorded operation; keep missing native-tool, browser, MCP and request evidence unverified.
-
-The companion [worktree](worktree-protection-boundaries.md) and [built-in sandbox](built-in-sandbox-boundaries.md) articles apply the same executor-based reasoning to separate checkouts and per-command confinement.
+[Choose the entry you use](../agents/README.md#select-a-platform-and-a-launch-route), then match each tool, browser, MCP call, or request to its executor, effective permissions, and observed result. For a task involving a shared repository or a per-command sandbox, see [Worktrees and the main repository](worktree-protection-boundaries.md) and [With a built-in sandbox](built-in-sandbox-boundaries.md).

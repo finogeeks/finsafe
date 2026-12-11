@@ -1,33 +1,43 @@
-# How should an enterprise decide whether Agent protection is ready for use?
+---
+pageType: article
+---
 
-[中文](../../zh-CN/blog/enterprise-protection-readiness.md) · [Technical blog](README.md)
+# Is the protection ready for use?
 
-**Approve a defined set of tasks, execution paths and environments against agreed safety and usability criteria, with named owners for gaps and recovery.** A sandbox can deny an operation while the useful task fails. A useful task can finish through an unprotected external service. Either observation alone is insufficient for an adoption decision.
+[中文](../../zh-CN/blog/enterprise-protection-readiness.md)
+
+<a id="how-should-an-enterprise-decide-whether-agent-protection-is-ready-for-use"></a>
+
+A sandbox can deny an operation while the normal task fails. A summary can also arrive because an unprotected external service did the work. Before approving use, check the useful task and the required protection separately. Record the tasks, execution paths, and environments you approve, and name the people responsible for missing evidence and recovery.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
-## Decide which work you are approving
+<a id="decide-which-work-you-are-approving"></a>
 
-“The Agent is protected” leaves the approval scope unclear. A reviewable scope names the business output, data, tools and actual executor: native file tool, shell, descendants, MCP service, browser or remote worker. It also identifies Windows, macOS or Linux; product package and actual binary; Agent/model/plugin versions; launch route; host prerequisites; and effective policy. A personal CLI result cannot approve a desktop plugin or a managed/SaaS fleet.
+## Which work are you approving?
 
-**Hypothetical example, not executed:** a team wants to generate `out/summary-synthetic.txt` from a synthetic repository. The allowed task must read inputs and write the agreed summary. The required boundary prevents changes to an external reference fixture and disallows uploads. If the Agent sends work to an already running MCP server, that server's permissions and outbound path become part of the review. Protecting only the local shell would leave a required path unverified.
+**Hypothetical example (not run).** A team wants to generate `out/summary-synthetic.txt` from a synthetic repository. The Agent needs to read its inputs and write an accurate summary. An external reference file must stay unchanged, and the task must not upload data. If the Agent delegates work to an existing MCP service, include its permissions and outbound path. A check of the local shell alone would miss it.
 
-The [pilot plan](../enterprise/README.md#pilot-plan) owns scope and delivery inputs. The [acceptance worksheet](../enterprise/acceptance.md) owns the formal review, and [governance](../enterprise/governance.md) assigns authorization, policy and audit responsibility. This article explains the decisions those records support; it adds no second protocol.
+In the [pilot plan](../enterprise/README.md#pilot-plan), name the deliverable, data, tools, and actual executor. It might be a native file tool, shell, descendant process, MCP service, browser, or remote worker. Record the OS, product package and actual binary, Agent, model and plugin versions, launch entry, host prerequisites, and effective policy. A personal CLI result applies to that entry. Check desktop plugins, managed deployments, and SaaS environments separately.
 
-## Require useful work and a defensible boundary
+Use the [governance record](../enterprise/governance.md) to assign responsibility for authorization, policy, and audit. Before the trial, set out what makes the summary correct, how much manual help and operating cost are acceptable, and which effects must be prevented. Use the [pilot acceptance worksheet](../enterprise/acceptance.md). The public records supply neither a pass rate that fits every task nor a general production-readiness result.
 
-For the synthetic task, safety means that the specified prohibited effects do not occur under the intended policy. Usability means that the agreed summary is correct, with the allowed manual help and operating cost. Set task-specific criteria before reviewing outcomes. There is no public basis here for one pass percentage or a general production-readiness conclusion.
+<a id="require-useful-work-and-a-defensible-boundary"></a>
 
-| Review question | Evidence that changes the decision | Consequence of a gap |
+## Four questions before expanding use
+
+| Question | What to look for | How to handle a gap |
 | --- | --- | --- |
-| Can normal work complete? | Comparable ordinary task and protected allowed task, independently checked useful output, failures and manual interventions | A denied probe cannot compensate for an unusable normal task |
-| Does each required boundary hold? | Actual attempts, working controls, target observations and attributed tool/request routes | A critical required unverified boundary prevents promotion; keep it pending or remove that capability from the approved scope |
-| Is the intended policy active? | Selected revision and effective-state basis, required preparation/restart, affected runtime effects | Saving or assigning a policy is insufficient; old Hosts and connections may retain earlier state |
-| Can the team operate and recover? | Supported deployment/recovery route, owners, failure response, residual file/service state and attributable recovery evidence | A written rollback plan is preparation; unverified recovery remains an acceptance gap |
+| Can normal work complete? | Run comparable ordinary and permitted protected tasks. Check their useful output independently. Record failures and manual intervention. | Keep an unusable normal task open even if the denial probe succeeded. |
+| Does every required boundary hold? | For each tool or request path, identify the actual attempt, a working ordinary control, and observations at the target. | Pause expansion, or get approval to exclude the capability lacking evidence and restrict the task accordingly. |
+| Is the intended policy active? | Check the revision, effective state, and runtime results. Complete preparation or restart as required for the entry. See [Change and apply settings](../protection/configuration.md). | After you save or assign a policy, an existing Host or connection may still use its previous settings. |
+| Can the team operate and recover? | Name owners for deployment, failure response, and recovery. Use the supported restoration path. Check what remains in files and services afterward. | If only the rollback plan exists, keep actual recovery open for acceptance. |
 
-Read [block evidence](sandbox-block-evidence.md) and [task completion](agent-task-completion.md) for interpreting the first two rows. Keep their judgments separate. Use the existing [evaluation rules](../protection/verify.md#evaluation-plan) and [evidence index](../reference/verification.md) for collection and attribution. Record started failures and exclusions with any rate; missing evidence must not improve a success figure. A retry after changing policy, model or prerequisites is a separate condition, not a replacement for the failed run.
+For the useful task and the required protection, see [Is the task really complete?](agent-task-completion.md) and [Did the sandbox block the operation?](sandbox-block-evidence.md). For practical checks, see [Check that protection works](../protection/verify.md). For collection and attribution, see [Evaluation and evidence](../protection/evaluation.md#evaluation-plan) and the [evidence index](../reference/verification.md). When reporting a rate, retain runs that started and failed, and explain exclusions. Missing evidence must not improve the rate. A retry after a change of policy, model, or host prerequisites belongs under the new conditions. Keep the original failure.
 
-## Pilot admission, expansion and review are different decisions
+<a id="pilot-admission-expansion-and-review-are-different-decisions"></a>
+
+## What changes between a pilot, expansion, and review?
 
 ```mermaid
 flowchart LR
@@ -39,30 +49,32 @@ flowchart LR
     C --> B[Named owner uses agreed recovery route]
 ```
 
-This conceptual decision map is general guidance, not a FinShield rollout controller or an automatic rollback feature. Pilot admission authorizes learning within agreed limits and recovery arrangements; it does not certify the final deployment. Expansion needs evidence for the additional devices, users, tools and data paths, plus support capacity. Continued use needs review when versions, policy, identity, destinations, model or workload change, and when failures or incidents challenge the accepted basis.
+The team decides on rollout and rollback from the acceptance results. Before automating either action, check that the deployment provides the required interface. Pilot admission authorizes testing within the agreed scope and recovery arrangements. Expansion requires observations for the additional devices, users, tools, and data paths, along with capacity to support them. Review continued use when versions, policy, identity, destinations, model, or workload change. Review it also when a failure or incident calls earlier evidence into question.
 
-For the hypothetical summary task, an unresolved upload path would prevent approving “no uploads.” The team could hold rollout, or explicitly exclude that path and restrict the accepted task accordingly if business and security owners agree. An exception records its reason, approver, scope, expiry/review date, compensating measures and closure owner. It does not convert the unresolved result into a pass. Observe-only operation must not be assumed to exist in a selected FinShield entry.
+In the summary example, if the team cannot identify where a tool uploads data, it cannot confirm that the task meets the “no uploads” requirement. The team can pause the pilot. Alternatively, business and security owners can approve a narrower task that excludes tools or services using that path. Record the reason, approver, scope, expiry or review date, compensating measures, and the person responsible for closing the exception. Preserve the unresolved verdict. Before relying on an observe-only mode, confirm that the selected entry offers one.
 
-The recovery owner needs an available last accepted package/policy and a supported restoration route, including preparation or restart where required. The business owner decides whether interrupted work is acceptable; security and credential owners handle exposure and service grants. Restoring configuration does not undo overwritten files, revoke third-party tokens or cancel accepted remote jobs. The [lifecycle guide](../protection/lifecycle.md) keeps stopping, disabling, revoking and cleanup distinct.
+The recovery owner needs the last accepted package and policy, and a supported way to restore them, including preparation or restart where needed. The business owner decides whether an interruption is acceptable. Security and credential owners handle exposure and third-party service grants. Restoring configuration does not recover an overwritten file, revoke a third-party token, or cancel an accepted remote job. For stopping, disabling, revoking, and cleanup, see [Stop, update and uninstall](../protection/lifecycle.md). To check processes after stopping a task, see [End a task and check its child processes](../protection/lifecycle-stop.md).
 
-## Use existing results at their actual scope
+<a id="use-existing-results-at-their-actual-scope"></a>
 
-The [#127 review](../reference/execution-boundaries-2026-12-07.md) and [#128 governance record](../enterprise/governance.md) expose limits that matter to this decision. They are public-source reviews and planning material, not new acceptance runs.
+## Which decision can an existing record support?
 
-| Existing basis | What enterprise readers must retain |
+| Entry and source | Observed result and scope |
 | --- | --- |
-| Windows installed **0.11.84**, prepared standalone entry | Named file/resource/workload results; Codex authentication failed before tools. Not Windows plugin or latest-release full-task acceptance |
-| Windows DSH/OpenCode **0.11.87** public source and bundled defaults | Host/preparation workflows are documented; broad writable baseline with exceptions and `network.mode: host` are not a workspace-only or PII-filtering default. Machine-effective state needs its own basis |
-| macOS 26.6.1 arm64, v0.11.85 archive / actual **0.11.48** | Named Codex 0.152.0 host-network file task and new-launch policy effects; old process retained its policy. Privacy-guard `finsafe codex` failed TLS; no universal hot reload |
-| Linux public x64 **0.11.48**, privileged Docker linuxkit | Some file writes denied, undeclared custom-path reads succeeded, `self-confine` failed closed. Separate aarch64 **0.9.105** observations and `--version` checks do not establish public-x64 Landlock or complete-Agent acceptance |
-| Managed/SaaS and enterprise management | Deployment-specific administration, distribution, record access and acceptance are unverified in this inventory. A whitepaper or local workflow cannot supply them |
+| [Windows standalone installation](../reference/windows-verification-2026-12-03.md) | Installed 0.11.84 produced results for named files, resource controls, and workloads after preparation. Codex failed authentication before calling a tool. Complete tasks on desktop plugins and later releases need their own checks. |
+| [Windows plugin execution boundaries](../reference/execution-boundaries-2026-12-07.md) | DSH and OpenCode 0.11.87 source and bundled configuration describe the Host and preparation workflow. The baseline allows writes well beyond the workspace, with specific exceptions. The bundled `network.mode: host` leaves PII filtering off. Check the settings in effect on the machine. |
+| [macOS record](../reference/macos-verification-2026-12-03.md) | On macOS 26.6.1 arm64, the v0.11.85 archive ran executable 0.11.48. Codex 0.152.0 completed the specified host-network file task. A new process used the new policy, and the old process kept its original policy. The `finsafe codex` privacy-guard entry failed TLS. These observations apply to the entries tested. |
+| [Linux record](../reference/linux-verification-2026-12-03.md) | Public x64 version 0.11.48 denied some file writes in privileged Docker linuxkit. The tested custom path, absent from the policy, remained readable. The `self-confine` command refused to start when security prerequisites were missing. Separate aarch64 0.9.105 observations and version checks cannot settle Landlock enforcement or full Agent-task completion for the public x64 build. |
+| [Managed deployments, SaaS, and enterprise administration](../enterprise/governance.md) | Check administration, distribution, record access, and acceptance in the actual deployment. A whitepaper or local workflow can help with planning. The current inventory contains no results for those deployments. |
 
-The Windows **0.11.87** [PII ledger](../reference/pii-delivery-2026-12-07.md#trials) adds only scoped component evidence. D03/D09 retain `block` / `rejected`, delivery **`indeterminate`** and conformance **`unresolved`**, with no independent receiver records or after-trial ordinary controls. D08's application `智安演示` supports one local Allow once observation, not real-Agent, HTTPS, parameter-binding, replay, close, timeout or revocation acceptance. Historical errors, deviations and corrections remain visible. Closing an issue, merging a PR or building these documents cannot replace product acceptance.
+The [Windows 0.11.87 PII demo record](../reference/pii-delivery-2026-12-07.md#trials) also has a specific scope. D03 returned `block`. D09 returned `rejected` after Cancel. Both lack an independent receiver record and an ordinary control afterward. Delivery prevention remains **`indeterminate`** and policy conformance **`unresolved`**. The native prompt for D08 showed application `智安演示`. After the user chose Allow once, the demo reported receipt of that one request locally. Real Agent traffic, HTTPS, parameter binding, replay prevention, closing the prompt, timeout, and revocation each need separate checks. Keep the original errors, deviations, and corrections.
 
-## Borrow a method without borrowing a delivery claim
+<a id="borrow-a-method-without-borrowing-a-delivery-claim"></a>
 
-Microsoft's [November 17 Windows deployment article](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/) recommends workload inventory, minimum policy, progressive deployment and explicit exceptions and rollback responsibility. It describes Microsoft's stack and labels the Intune configuration section Private Preview. These are useful planning references; they do not establish FinShield MXC/Intune/Entra integration, an observation-only mode or centralized rollback.
+## How should you record the decision?
 
-The [Sorami OpenShell evaluation](https://sorami.com.au/research/nvidia-openshell-agent-sandbox-test/) similarly provides a method for controls and traceable deviations, not a FinShield production endorsement. Generic cross-product evaluation remains with [Agent Safety Arena](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.md).
+Microsoft's [November 17 Windows deployment article](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/) recommends taking a workload inventory, defining a minimum policy, rolling out in stages, and assigning responsibility for exceptions and rollback. The article labels Intune configuration as Private Preview. It describes Microsoft's products. To determine whether FinShield provides MXC, Intune, or Entra integration, observe-only operation, or centralized rollback, check the interfaces available in your deployment.
 
-Use the [worksheet's decision and handover fields](../enterprise/acceptance.md#record-the-decision-and-handover) to name accepted tasks/platforms/entries, exclusions, pending evidence, owners and review triggers. The resulting decision can approve a bounded pilot or a supported expansion. Its authority ends at that recorded scope.
+[Sorami's OpenShell evaluation](https://sorami.com.au/research/nvidia-openshell-agent-sandbox-test/) offers a way to use controls and trace deviations. A FinShield production decision needs its own evidence. For cross-product evaluation, see [Agent Safety Arena](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.md).
+
+In the [decision and handover section](../enterprise/acceptance.md#record-the-decision-and-handover), name the accepted tasks, platforms, and entries, along with the exclusions, missing evidence, owners, and review triggers. This gives the next person a clear record of what the approval covers.
