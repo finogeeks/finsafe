@@ -82,15 +82,13 @@
     {
       "source": "docs/site/guides/opencode/README.md",
       "destination": "en/agents/opencode.md",
-      "lead": "Install the FinShield plugin with the CLI bundled in OpenCode Desktop, prepare permissions, restart the app and check protection.",
       "linkSource": "integrations/opencode/windows/README.md"
     },
     {
       "source": "docs/site/guides/opencode/README-zh.md",
       "destination": "zh-CN/agents/opencode.md",
       "translationOf": "integrations/opencode/windows/README.md",
-      "linkSource": "integrations/opencode/windows/README-zh.md",
-      "lead": "使用 OpenCode Desktop 自带 CLI 安装 FinShield 插件，完成权限准备、重启应用并检查保护状态。"
+      "linkSource": "integrations/opencode/windows/README-zh.md"
     },
     {
       "source": "docs/site/guides/opencode/architecture.md",
