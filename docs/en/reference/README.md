@@ -1,35 +1,50 @@
-# Reference and support
+---
+pageType: reference
+---
 
-[中文](../../zh-CN/reference/README.md) · [Documentation](../README.md)
+# Reference
 
-Read [common questions](faq.md) for answers to 32 questions about AI safety, Agent safety, sandboxes and FinShield, covering authorization, execution boundaries, evidence, product differences and selection criteria.
+[中文](../../zh-CN/reference/README.md)
 
-The [documentation and article inventory](collection.md) maps the complete 50-task collection to canonical pages, original public sources, evidence limits and update conditions. Use the [blog reading paths](../blog/README.md#reading-paths) to move from a question to instructions and dated records.
+<a id="reference-and-support"></a>
 
-Use the installed version's `finsafe help` for CLI options, the [compatibility matrix](../agents/compatibility.md) for documented version scope, and the [mechanisms and evaluation archive](whitepaper.md) for technical context. Troubleshooting is included in the [Codex](../agents/codex.md#troubleshooting), [Claude](../agents/claude.md#troubleshooting) and [installation](../getting-started/troubleshoot.md#get-help) guides. [Report a problem](https://github.com/finogeeks/finsafe/issues/new/choose) with redacted evidence. Product defects belong in the public intake; sensitive reports use the support channel.
+For commands available on your machine, start with `finsafe help`. For a protection result, look for a record that matches your version, platform and launch entry.
 
-The [public release history snapshot](changelog.md) preserves historical entries. Use the releases page for current downloads.
+| Question | Where to start |
+| --- | --- |
+| New to AI, Agents or sandboxes? | [Background questions](background-questions.md) explains the concepts. [Common questions](faq.md) covers FinShield itself |
+| Which public source answers a question? | [Collection & public sources](collection.md) maps 50 questions to the pages that own the answers and the original sources. [Blog reading paths](../blog/README.md#reading-paths) connects articles to guides and records |
+| Which version do I need? | Get installers from [releases](https://github.com/finogeeks/finsafe/releases/latest). Check the Agent and entry in the [compatibility matrix](../agents/compatibility.md). Look up older changes in [release history](changelog.md) |
+| Where do I report a problem? | See [installation troubleshooting](../getting-started/troubleshoot.md#get-help), [Codex](../agents/codex.md#troubleshooting) or [Claude](../agents/claude.md#troubleshooting). Report the version and redacted observations through [public intake](https://github.com/finogeeks/finsafe/issues/new/choose). Use support for sensitive reports |
 
-## Enterprise governance whitepaper
+<a id="enterprise-governance-whitepaper"></a>
 
-[Agent-era enterprise information security governance whitepaper](../resources/agent-security-governance.md) provides the November 2026 edition in English and Chinese, with PDF viewing, download and HTML full text. For product mechanisms and scoped evaluations, use the [mechanisms and evaluation archive](whitepaper.md).
+## Governance and technical whitepapers
 
-## Advanced configuration and CLI
+The [enterprise information security governance whitepaper](../resources/agent-security-governance.md) is for teams planning pilots and evaluations. The November 2026 edition includes PDF previews, downloads and full HTML text in English and Chinese. For historical mechanisms, evaluation methods and cases, read the [technical archive](whitepaper.md).
 
-For an operation that failed or produced no record, use [Records, denials and diagnostic evidence](../protection/records.md). It distinguishes available Windows, macOS and Linux interfaces and supplies a manual support-bundle checklist. Use [Sessions, stopping and cleanup](../protection/lifecycle.md) before removing task files or native components.
+<a id="advanced-configuration-and-cli"></a>
 
-[Advanced configuration and CLI reference](cli-configuration.md) explains supported, experimental and internal parameters, their applicable routes, defaults and activation rules. If the interface has no setting, first confirm that your release offers a supported CLI operation. A field name or accepted argument alone does not prove that a feature is active.
+## CLI, configuration and diagnostics
 
-## Child-process compatibility experiments
+The [CLI and configuration reference](cli-configuration.md) distinguishes supported, experimental and internal parameters and lists their entries and defaults. If your interface has no setting, look up the supported command for your release. Then [change and apply settings](../protection/configuration.md) and check the running process.
 
-The [December 7 PII delivery and approval report](pii-delivery-2026-12-07.md) connects public code contracts with local-demo observations. It distinguishes real-Agent, HTTPS, tool-result and retention gaps from the completed component trials.
+If an operation fails or a log is missing, [Records and diagnostics](../protection/records.md) leads to the manual collection steps for each platform. Redact the evidence before sharing it. Check [Stop, update and uninstall](../protection/lifecycle.md) before removing task files or native components.
 
-For dated results across protection and compatibility, start with the [verification and performance evidence index](verification.md). It identifies version/environment limits, dated Windows/macOS/Linux records and remaining native-Linux / other-Agent gaps. To check your own installation, use the [protection self-check](../protection/verify.md).
+<a id="child-process-compatibility-experiments"></a>
 
-The [AppContainer child-process experiment record](appcontainer-child-process-experiments.md) contains complete native AC, MXC and FinShield comparisons, environment details, public sources and verification scope. Read the [companion article](../blog/appcontainer-child-processes.md) for the narrative and code explanations.
+## Protection results and compatibility experiments
 
-## AI-readable documentation
+| What to check | Record |
+| --- | --- |
+| Files, networking, resource limits and performance | [Verification evidence](verification.md) distinguishes Windows, macOS and Docker linuxkit results, and identifies gaps for native Linux and other Agents. To [check your own installation](../protection/verify.md), try one permitted operation and one restricted operation |
+| Which value reached the receiver after a PII finding? | The [PII delivery and approval record](pii-delivery-2026-12-07.md) covers actions and receipt in the Windows local demo. Real Agents, HTTPS, tool results and retention each need evidence from those paths |
+| Can child processes communicate? | The [AppContainer article](../blog/appcontainer-child-processes.md) explains where calls stopped. The [experiment record](appcontainer-child-process-experiments.md) gives results and public sources for native AC, MXC and FinShield by environment |
 
-The [documentation index](https://finshield.finogeeks.club/en/llms.txt) links to each page's Markdown by topic. Content uses the same public sources as the website, without separate capability claims. Start from [llms.txt](https://finshield.finogeeks.club/llms.txt) to select a language. These files support on-demand reading, not guaranteed indexing or answers from a particular model.
+<a id="ai-readable-documentation"></a>
 
-[Integrate with an AI coding agent](../development/ai-integration.md) provides a task prompt and verification steps. Tools can select pages from the [machine catalog](https://finshield.finogeeks.club/docs.json), then read the [developer topic index](https://finshield.finogeeks.club/en/development/llms.txt). Use the [current documentation text bundle](https://finshield.finogeeks.club/en/llms-full.txt) for bulk processing. Historical snapshots are linked separately rather than included as current operating instructions.
+## Read documentation with a tool
+
+Choose a language at the [language index](https://finshield.finogeeks.club/llms.txt), then open the [English topic index](https://finshield.finogeeks.club/en/llms.txt) for Markdown. Tools can select a page by route from the [machine catalog](https://finshield.finogeeks.club/docs.json). For AI-assisted integration, see the [integration task example](../development/ai-integration.md) and [developer topic index](https://finshield.finogeeks.club/en/development/llms.txt).
+
+The [full text bundle](https://finshield.finogeeks.club/en/llms-full.txt) contains current documentation and links separately to historical snapshots. The exports and website use the same sources. Search indexing and model citations depend on the service.

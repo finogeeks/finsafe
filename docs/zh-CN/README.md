@@ -1,4 +1,5 @@
 ---
+pageType: reference
 aside: false
 sidebar: false
 pageClass: fs-home
@@ -11,7 +12,7 @@ next: false
 
 # Agent照常干活，有风险的操作才拦下
 
-FinShield（智安盾）用操作系统自带的沙箱给Agent划一个范围：范围内读写文件、跑命令、调模型都不受影响，越界的操作由系统直接拒绝
+FinShield（智安盾）用操作系统的沙箱约束运行工具的进程。Agent按你选的策略读文件、写工作区、运行命令或访问网络。第一次使用可以先看下面的文件对照，再选自己的系统安装
 
 <div class="fs-actions">
 
@@ -49,42 +50,52 @@ macOS实测输出，[自己跑一遍](getting-started/demos.md#macos-和-linux�
 <div class="fs-cards">
 <div class="fs-card">
 
-### 只读文件改不了，没授权的文件读不到
+<a id="只读文件改不了没授权的文件读不到"></a>
+
+### 只读文件改不了，拒绝读取的文件打不开
 
 - <span class="fs-yes">照常</span> 在工作目录里新建、读取、修改文件
-- <span class="fs-no">拦下</span> 覆盖或删除只读文件，读取没授权的私有文件
+- <span class="fs-no">拦下</span> 覆盖或删除只读文件，读取策略明确拒绝的私有文件
 
 [用自己的文件试一次](protection/file-access.md)
 
 </div>
 <div class="fs-card">
 
-### 密钥和浏览器资料，Agent读不到
+<a id="密钥和浏览器资料agent读不到"></a>
+
+### Windows插件怎样保护密钥和浏览器资料
 
 - <span class="fs-yes">照常</span> 读取项目目录里的文件
-- <span class="fs-no">拦下</span> 读取`.ssh`、`.aws`和Chrome、Edge的用户资料目录
+- <span class="fs-no">拦下</span> 在列出这些拒绝路径的Windows插件配置中，读取`.ssh`、`.aws`和Chrome、Edge的用户资料目录
 
 [默认保护哪些目录](protection/defaults.md)
 
 </div>
 <div class="fs-card">
 
-### 敏感内容在发给模型之前拦下
+<a id="敏感内容在发给模型之前拦下"></a>
 
-- <span class="fs-yes">照常</span> 普通消息正常发出
-- <span class="fs-no">拦下</span> 带身份证号的消息发不出去，也可以改成告警或询问
+### 敏感内容发送前，按策略阻止、告警或询问
 
-[运行`finsafe demo inspector`看一遍](getting-started/demos.md#敏感信息发送前先过-inspector)
+- <span class="fs-yes">照常</span> 本机Inspector演示中，普通消息到达模拟接收端
+- <span class="fs-no">拦下</span> 合成身份证号触发Block，演示返回阻止请求的结果
+
+选择告警或“允许一次”时，演示接收端报告收到原文。Block试次缺少独立的接收端对照，交付结果仍无法确定
+
+[试用本机演示](protection/pii.md) · [哪些接收结果有记录](reference/pii-delivery-2026-12-07.md#trials)
 
 </div>
 <div class="fs-card">
 
-### 其他网站只能读，上传被拦下
+<a id="其他网站只能读上传被拦下"></a>
 
-- <span class="fs-yes">照常</span> 把数据发给你指定的模型，浏览其他网页
-- <span class="fs-no">拦下</span> 往其他网站上传文件、提交数据
+### 按网站限制HTTP请求方法
 
-[需要手动开启，看配置方法](protection/network-pii.md#http-request-rules)
+- <span class="fs-yes">照常</span> 开启请求规则后，可以给一个指定API放行所需方法，例如POST
+- <span class="fs-no">拦下</span> 其余获准目标若只允许无正文的GET和HEAD，向它们发送的POST会被拒绝
+
+GET的查询参数仍可带出文本。见[网站与请求规则](protection/network-rules.md)中的配置示例、适用版本和HTTPS条件
 
 </div>
 </div>
@@ -97,7 +108,7 @@ macOS实测输出，[自己跑一遍](getting-started/demos.md#macos-和-linux�
 
 Agent和账号都用原来的
 
-![Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot、Kilo、Hermes、OpenCode、DeepSeek Harness、WorkBuddy、千问、豆包及更多Python／Node.js Agent CLI](../assets/agent-logos/finshield-agent-icons-light.png)
+![Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot、Kilo、Hermes、OpenCode、DeepSeek Harness、WorkBuddy、千问、豆包及更多Python、Node.js命令行Agent](../assets/agent-logos/finshield-agent-icons-light.png)
 
 | 平台 | Agent | 接入方式 |
 | --- | --- | --- |
@@ -105,7 +116,7 @@ Agent和账号都用原来的
 | Windows | [WorkBuddy](agents/workbuddy.md)、[Hermes Desktop](agents/hermes.md#hermes-desktop) | 从FinShield桌面入口启动 |
 | Windows | [Codex CLI](agents/codex.md)、[Claude Code CLI](agents/claude.md) | 命令行 |
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | 测试版插件 |
-| macOS、Linux | Python／Node.js命令行Agent | 用`finsafe run`启动 |
+| macOS、Linux | Python、Node.js命令行Agent | 用`finsafe run`启动 |
 
 支持的版本见[兼容矩阵](agents/compatibility.md)，接入自己的程序见[开发与集成](development/README.md)
 
@@ -113,7 +124,7 @@ Agent和账号都用原来的
 
 ## 和Agent自带的防护比
 
-38个Windows风险场景里，拦住了多少个
+同一组38个Windows风险场景，各入口分别拦住了多少个？下表给出当次测评的计数
 
 | Agent | 只用自带防护 | 加上FinShield |
 | --- | --- | --- |
@@ -172,7 +183,7 @@ Agent和账号都用原来的
 | 想了解 | 看这里 |
 | --- | --- |
 | FinShield能控制什么 | [为什么用FinShield](overview/README.md)、[防护范围](protection/README.md) |
-| 怎样改防护设置 | [配置项作用与生效](protection/configuration.md)、[CLI参考](reference/cli-configuration.md) |
+| 怎样改防护设置 | [修改设置并生效](protection/configuration.md)、[CLI参考](reference/cli-configuration.md) |
 | 沙箱在各系统上怎样工作 | [安全原理](architecture/README.md)、[Windows](overview/windows.md)、[Linux与macOS](overview/linux-macos.md)、[图解](overview/finshield.html) |
 | 实际测过什么 | [验证证据](reference/verification.md)、<a href="/zh-CN/blog/">技术博客</a>、<a href="/zh-CN/blog/appcontainer-child-processes.html">AppContainer工具链兼容实测</a>、[文档与文章合集](reference/collection.md) |
 | 团队怎样评估和试点 | [企业方案](enterprise/README.md)、[白皮书](resources/agent-security-governance.md) |
