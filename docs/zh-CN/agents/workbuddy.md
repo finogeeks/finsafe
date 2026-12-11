@@ -1,50 +1,64 @@
-# WorkBuddy 桌面接入（Windows）
+---
+pageType: task
+---
 
-[English](../../en/agents/workbuddy.md) · [Agent 接入](README.md)
+# 接入WorkBuddy（Windows）
 
-FinShield 为 Windows x64 上的 WorkBuddy 提供受保护的桌面启动入口。WorkBuddy 继续使用自己的账号、模型和任务界面；FinShield 按选定授权与配置约束执行路径。
+[English](../../en/agents/workbuddy.md)
 
-## 使用条件
+从FinShield的桌面入口启动。WorkBuddy的账号、模型和任务界面都不变，FinShield按你选的授权范围管它的执行
 
-- 单独安装 WorkBuddy 并完成登录。
-- 按[安装指南](../getting-started/install.md#windows)安装 Windows FinShield。
-- 在[兼容矩阵](compatibility.md)中核对所交付版本和形态。本指南使用 FinShield 桌面入口，不要求安装 WorkBuddy 插件。
+| 项 | 范围 |
+| --- | --- |
+| 系统 | Windows x64 |
+| Agent | WorkBuddy桌面版。版本和形态见[兼容范围](compatibility.md) |
+| FinShield | Windows桌面入口。不用装WorkBuddy插件 |
+| 不含 | 从WorkBuddy自己的快捷方式打开 |
 
-## 准备权限
+## 开始前
 
-1. 提前保存正在进行的 WorkBuddy 任务，再进行准备或应用替换。
-2. 打开 FinShield 悬浮控件；显示“待准备”时，选择“开始准备”。
-3. 在辅助控制台检查请求的访问范围；需要时完成 Windows 授权。
-4. 在控制台确认 WorkBuddy 安装目录。自动发现的目录无效时，改为实际安装位置。
-5. 等待“智能体待命”后再启动 WorkBuddy。
+- 单独安装WorkBuddy，并完成登录
+- 按[安装FinShield](../getting-started/install.md#windows)装好Windows版
 
-## 启动与使用
+## 步骤
 
-1. 展开悬浮控件的智能体列表，选择 WorkBuddy。
-2. 通过 FinShield 启动入口运行，等待确认运行状态。
-3. 在专用测试工作区开始任务；之后再次选择运行中的智能体，可打开已有实例。
+**1 准备权限**
 
-安装、准备与受保护运行是不同状态。直接从 WorkBuddy 原厂快捷方式打开窗口，不能据此证明 FinShield 保护已生效。
+准备或替换应用之前，先保存正在做的WorkBuddy任务
 
-## 验证保护
+悬浮控件显示“待准备”时，点“开始准备”。在辅助控制台看它请求的访问范围，需要时完成Windows授权
 
-按[授权范围验证](../protection/verify.md#验证授权范围)操作：先在可写目录创建并读取测试文件，再检查已设为只读及明确禁止访问的目录。核对工具结果与真实文件内容，不能把模型口头拒绝当作防护证据。
+在控制台确认WorkBuddy的安装目录。自动找到的目录无效时，改成实际安装位置
 
-公开对照案例与测试条件见 [Safety Arena](https://safety.finaios.ai/)，结果只对应所记录的版本、配置和场景。
+等到“智能体待命”，再启动WorkBuddy
 
-## 常见问题
+**2 启动**
 
-- **未发现 WorkBuddy 或路径无效：** 在控制台检查实际安装目录。
-- **一直显示待准备：** 完成准备并查看授权操作的实际结果。
-- **窗口已打开，但不确定是否受保护：** 核对所选启动入口和实际进程状态，再执行允许与拒绝两类文件测试。
-- **任务被拦截：** 先检查选定目录及授权范围，再使用测试数据验证。
+展开悬浮控件里的智能体列表，选择WorkBuddy。从FinShield的启动入口运行，等它跑起来
+
+在专用测试工作区里开始任务。之后再选正在运行的智能体，打开的是已经在跑的那一个
+
+装好、准备好、受保护地跑起来，是三件事。从WorkBuddy自己的快捷方式打开的，不在FinShield保护里
+
+## 检查一次
+
+用自己的临时文件做[三件检查](README.md#检查一次任务并处理失败)。看工具结果和文件内容
 
 ## 更新与停用
 
-按[升级与卸载](../protection/lifecycle.md#升级与卸载)处理，并提前保存任务。FinShield 的更新、移除与 WorkBuddy 自身的更新是不同操作；变更后重新核对准备状态和受保护启动。
+按[升级与卸载](../protection/lifecycle.md#升级与卸载)做，先保存任务。更新或移除FinShield，和更新WorkBuddy，是两件事。改完以后，重新核对准备状态，再从受保护的入口启动
 
-## 相关资料
+## 常见问题
 
-- [Windows 防护能力](../overview/windows.md)
-- [兼容矩阵](compatibility.md)
-- [安装与验证](../getting-started/install.md)
+| 你看到的 | 怎么做 |
+| --- | --- |
+| 找不到WorkBuddy，或路径无效 | 在控制台核对实际安装目录 |
+| 一直显示“待准备” | 做完准备，看授权操作的实际结果 |
+| 窗口开了，但不确定是否在保护里 | 核对启动入口和实际进程，再做允许和拒绝两类文件检查 |
+| 任务被拦住 | 先看选定的目录和授权范围，再用测试数据试一次 |
+
+更多情况见[首次使用排错](../getting-started/troubleshoot.md)。反馈见[获取帮助](../getting-started/troubleshoot.md#获取帮助)
+
+> **限制**
+>
+> - 从WorkBuddy自己的快捷方式打开的，不在FinShield保护里
