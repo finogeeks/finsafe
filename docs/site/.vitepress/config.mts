@@ -75,7 +75,7 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
         group('Daily use', '日常使用', [
           item('Check that protection works', '检查防护是否生效', 'protection/verify'),
-          item('Evaluation and evidence', '评测与证据规范', 'protection/verify#evaluation-plan'),
+          item('Evaluation and evidence', '评测与证据规范', 'protection/evaluation'),
           item('Records and diagnostics', '记录与诊断', 'protection/records'),
           item('Stop, update and uninstall', '停止、升级与卸载', 'protection/lifecycle'),
           item('Common questions', '常见问题', 'reference/faq'),
