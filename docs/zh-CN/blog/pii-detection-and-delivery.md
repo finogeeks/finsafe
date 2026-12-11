@@ -1,57 +1,69 @@
-# PII 检测命中，是否意味着原始值没有发送？
+---
+pageType: article
+---
 
-[English](../../en/blog/pii-detection-and-delivery.md) · [技术博客](README.md)
+# PII命中就等于没发出去吗
 
-**不能。命中说明检测器在选定文本中发现了某类内容；原始值是否发送，还取决于处理策略、有效改写，以及实际请求路径和接收结果。** 告警可以伴随原文发送，审批也可以允许发送原文。
+[English](../../en/blog/pii-detection-and-delivery.md)
+
+<a id="pii-检测命中是否意味着原始值没有发送"></a>
+
+命中只说明检测器在选定文本中报告了匹配。Windows演示自己的`received`事件报告：同一个合成号码在告警后原样到达接收端，用户点“允许一次”后也原样到达。要判断原文有没有发出去，得看处理动作、实际发出的请求和接收端收到的正文
 
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
 
-## 检测结果和交付结果回答不同问题
+<a id="检测结果和交付结果回答不同问题"></a>
 
-假设有一条合成消息：`Record: 11010119900101123X`。检测器可能报告这个号码、返回改写后的片段，也可能处理失败。这些结果描述内容处理；应用仍须执行策略，并构造最终离开本机的请求。
+## 从检测命中到接收端，中间发生了什么
 
-公开的[协议类型与校验源码](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/protocol/src/lib.rs)明确区分这些对象：`Finding` 标明类别和 UTF-8 字节范围，`Edit` 提供整个片段的替换文本，`Output` 分别包含 `findings` 和 `edits`。通过编辑引用校验，不能证明已经截获 Agent 请求，也不能证明接收端得到了替换文本。
+**假设示例**：应用准备发送`Record: 11010119900101123X`。按照[公开协议](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/protocol/src/lib.rs)，`Finding`记录类别和UTF-8字节范围，`Edit`给出整段替换文本，`Output`分别保存`findings`和`edits`。检测器可能只报告命中，也可能给出编辑，或者处理失败
 
-| 观察或控制 | 能说明什么 | 仍不能说明什么 |
-| --- | --- | --- |
-| 检测命中 | 检测器为选定文本报告了类别 | 选定文本是否包含全部敏感值 |
-| 告警 | 策略允许转发并告警 | 有效编辑是否替换了原文 |
-| 审批 | 一次决定可以允许发送挂起的请求 | 放行的载荷是原文还是改写文本；后续请求仍需各自处理 |
-| 阻止策略 | 命中后应停止该请求 | 该次操作是否有独立的阻断证据 |
-| 有效改写 | 允许的编辑已通过校验并应用到支持的来源字段 | 实际收到什么，其他字段是否仍含原值 |
-| 实际接收 | 被观察的接收端获得了特定载荷 | 其他请求、本地副本和远端留存 |
-| 本地留存 | 启用的记录来源可以在本地保存内容 | 转发、远端接收及其他副本的删除 |
+| 看到什么 | 接下来要看什么 |
+| --- | --- |
+| 检测器报告命中 | 它只检查选中的文本，先确认这个值在哪个字段里 |
+| 策略发出告警 | `warning`允许转发。如果没有有效改写，原文可以随请求发出 |
+| 请求等待审批 | “允许一次”只放行这次挂起的请求。要看放行了原文还是替换值，还要检查正文 |
+| 策略选择阻止 | `block`要求命中后停止请求，即使检测器同时给出编辑也一样。要确认实际效果，再看接收端 |
+| 编辑通过校验 | 还需要`allow_rewrite: true`、支持的来源字段和允许发送的策略。编辑应用后再比较出站正文 |
+| 接收端收到特定载荷 | 这项观察只对应这次请求和这个接收端。其他字段、本地副本和远端留存还需各自检查 |
 
-具体设置由[命中处理指南](../protection/network-pii.md#pii-命中后怎样处理)维护。单独的 `warning` 允许原文发送；替换还需要有效编辑、`allow_rewrite: true`、支持的来源映射，以及允许发送的策略。即使存在编辑，`block` 仍会阻止命中的请求。检测失败或超时属于另一种情况：`on_finding: block` 不能证明每次失败或不适用的检查都会停止转发，见 [Inspector 失败处理](../architecture/inspector.md#怎样验证和定位失败)。
+检测失败、超时或格式不适用时，失败处理路径可能允许继续转发，原文也可能到达接收端。`on_finding: block`只规定检测**命中后**的动作。见[PII命中后的处理](../protection/pii.md#pii-命中后怎样处理)和[Inspector失败处理](../architecture/inspector.md#怎样验证和定位失败)
 
-## 内置检测器与外部正则样例各说明什么
+<a id="内置检测器与外部正则样例各说明什么"></a>
 
-公开的[外部脱敏样例源码](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs)匹配 `[1-9][0-9]{16}[0-9Xx]`，排除紧邻 ASCII 字母或数字的匹配，默认保留前三位、后四位，中间写入 `XXX`。按源码推导，上述合成消息会得到 `Record: 110XXX123X`。这是**源码推导示例，没有在本次执行**。样例只检查格式，不验证日期或校验码；`confidence: 1.0` 是代码赋值，不是测得的准确率。
+## 外部脱敏样例会怎样处理这个号码
 
-这个样例报告 `example.cn_resident_id`；Windows 演示的内置检测器报告 `cn.resident_id`。[12 月 3 日 macOS 记录](../reference/macos-verification-2026-12-03.md#本机网络与-pii)还保留了样例差异：可执行文件 0.11.48 命中 `11010519491231002X`，公开样例 `11010119900101123X` 却未命中。正则的预期输出和该本地结果都不能代表内置检测器的总体准确率。公开开发包没有提供内置检测器的实现。
+[外部正则样例](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs)匹配`[1-9][0-9]{16}[0-9Xx]`，排除紧邻ASCII字母或数字的匹配。它默认保留前三位和后四位，把中间换成`XXX`。按这段源码推导，例句会变成`Record: 110XXX123X`。样例只检查格式，不校验日期或校验码。`confidence: 1.0`是代码给出的常量
 
-[网络模板](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/network-policy.example.yaml)将外部检测器与 `warning`、`allow_rewrite: true`、`retention: true` 配合使用，需要支持外部处理器的产品构建并完成有效激活。它与内置演示、[Windows 插件默认配置](../protection/defaults.md)分别属于不同入口；默认插件使用 host 网络，不默认启用 PII 检查。
+样例报告`example.cn_resident_id`，Windows演示的内置检测器报告`cn.resident_id`。公开开发包没有内置检测器的实现。[macOS记录](../reference/macos-verification-2026-12-03.md#本机网络与-pii)中，可执行文件0.11.48命中了`11010519491231002X`，没有命中公开样例`11010119900101123X`。这两条输入和正则的预期输出，都不足以计算内置检测器的准确率
 
-## 已有 Windows 演示实际记录了什么
+[网络模板](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/network-policy.example.yaml)为外部检测器设置`warning`、`allow_rewrite: true`和`retention: true`。它需要支持外部处理器的构建和已生效的配置。[Windows插件](../protection/defaults.md)默认使用host网络，未开启PII检查。内置本地演示另有自己的检测器和入口
 
-[12 月 7 日报告](../reference/pii-delivery-2026-12-07.md#trials)使用 Windows 11 Pro x64 上已安装的 0.11.87，通过 `finsafe demo inspector` 运行。每次请求使用内置检测器和演示自带的回环 `local-mock-model` 接收端。已安装 EXE 未与解包后的发行安装程序逐字节比对。这里没有 Agent 或外部模型；演示中的逐请求选择也未改变安装策略。[演示指南](../getting-started/demos.md#敏感信息发送前先过-inspector)维护操作步骤，其中预期动作须与下列带日期观察一起阅读。
+<a id="已有-windows-演示实际记录了什么"></a>
 
-| 试次 | 已记录观察 | 可以支持的解读 |
-| --- | --- | --- |
-| D01，普通文本 / Block | 演示报告原样接收 | 演示范围内的普通对照 |
-| D02，合成号码 / Warn | 命中，并原样接收 | 告警允许发送原文 |
-| D08，Ask / Allow once | 先等待审批，点击后接收到原文 | 本次挂起请求获准发送，没有脱敏 |
-| D03，号码 / Block | `block`、HTTP 403，无 `received` 事件 | 交付判定 `indeterminate`；符合情况 `unresolved` |
-| D09，Ask / Cancel | `rejected`、HTTP 403，无 `received` 事件 | 交付判定 `indeterminate`；符合情况 `unresolved` |
+## Windows演示里实际收到了什么
 
-接收结果由同一个演示报告。D03/D09 没有独立接收端日志或抓包，也没有在各自准确接收端上捕获试次后的普通对照。因此，[#137 的更正](https://github.com/finogeeks/finsafe/pull/137)保留演示状态，撤回此前的阻断判定。缺少 `received` 事件，以及返回 `block`/`rejected`，都不等于独立验证阻断。D08 后来的接收也不能补足另一个临时接收端缺失的对照。关闭窗口、完整超时、重放和撤销仍未验证。
+Windows 11 Pro x64上已安装的0.11.87通过`finsafe demo inspector`，把程序提供的用户消息送往演示自带的回环接收端`local-mock-model`。这里没有Agent或外部模型。每次请求的选择只在演示中生效。安装的EXE没有与从发行安装程序解包的文件逐字节比对。见[试次记录](../reference/pii-delivery-2026-12-07.md#trials)和[演示步骤](../protection/pii.md)
 
-## 沿着原始值继续追踪
+| 试次 | 响应和接收结果 |
+| --- | --- |
+| D01 普通文本、Block | 演示报告原样接收，是普通输入的对照 |
+| D02 合成号码、Warn | 检测命中，演示报告接收了原文 |
+| D08 Ask、允许一次 | 原生提示显示应用`智安演示`、目标`127.0.0.1:55405`。点击后，演示自己的`received`事件报告本次挂起请求的原文送达本地模拟接收端 |
+| D03 合成号码、Block | HTTP 403，`block`，没有`received`事件 |
+| D09 Ask、取消 | HTTP 403，`rejected`，没有`received`事件 |
 
-对于一次**假设的**改写，应比较原始选定片段、应用到出站请求的替换文本和接收端正文。预览中的 `110XXX123X` 只能说明预览内容。即使收到替换值，也不能说明其他字段或较早历史中没有原值：[当前输入协议](../development/pii-protocol.html)不重扫全部历史、不解码图片，也不检查每次上传。用户文本与工具结果还有不同的来源映射；上述演示只提供了用户消息。
+D03和D09都缺少独立接收日志或抓包，结束后也没有在各自的原接收端再发送普通对照。两次交付判定都是`indeterminate`，策略符合性都是`unresolved`。[更正记录](https://github.com/finogeeks/finsafe/pull/137)保留了演示的拒绝响应，撤回了先前的阻断结论。D08使用另一个临时接收端，其结果只适用于那一次放行。关窗、完整超时、重放和撤销仍需单独检查
 
-本地存储是另一道边界。启用原文留存后，记录可能在出站改写后继续保存原文。12 月 7 日采集器保存了合成输入及事件，包括 Block/Cancel 尝试；这些采集文件不能证明产品会话留存已启用。产品实际保存的字节、访问和删除仍未验证，见[记录与留存](../protection/records.md)。
+<a id="沿着原始值继续追踪"></a>
 
-Petros Savvakis 的 [PII 原文](https://www.petrostechchronicles.com/blog/How_I_Measured_The_PII_Layer)描述了遮盖标签却保留实际值的情况。可借鉴的方法是检查输出并记录检测配置，而不是根据命中推断成功。其语料和结果属于作者系统的证据，不能作为 FinShield 结果。
+## 如何核对原文的去向
 
-支持的操作方法和范围见[实际接收核对指南](../protection/network-pii.md#怎样确认没有外发原文)与[带日期证据](../reference/pii-delivery-2026-12-07.md)。检测命中支持检测声明；原始值是否交付，需要实际发送路径上的证据。[文件访问](file-permissions-and-content-inspection.md)和[目标限制](website-restrictions-and-disclosure.md)则回答相邻边界的问题。
+仍用上面的合成号码：如果预览显示`110XXX123X`，就在实际出站请求和接收端正文中找到对应字段，比较两处的值。再检查正文的其他字段里是否还留着完整号码。用户文本和工具结果也有不同的字段映射。[当前输入协议](../development/pii-protocol.html)不重扫全部历史，不解码图片，也不检查每次上传
+
+Petros Savvakis记录过标签被遮盖、实际值仍然保留的情况。他核对了输出和检测配置；语料与测量结果属于他自己的系统。[原文](https://www.petrostechchronicles.com/blog/How_I_Measured_The_PII_Layer)
+
+> **限制**
+>
+> - 启用原文留存后，本地记录可能在改写后继续保存原文。12月7日的采集器保存了合成输入和事件，包括Block、Cancel尝试。要了解产品会话是否留存、保存哪些字节、谁能读取和删除，还要查相应的留存记录。[记录与留存](../protection/records-retention.md)
+> - 要判断自己的请求，按[接收核对指南](../protection/pii.md#怎样确认没有外发原文)核对同一条发送路径。[演示记录](../reference/pii-delivery-2026-12-07.md)的接收观察只覆盖本地模拟模型。文件读取和接收目标分别见[文件权限与内容检查](file-permissions-and-content-inspection.md)、[网站限制](website-restrictions-and-disclosure.md)

@@ -1,57 +1,69 @@
-# Does a PII detection hit mean the original value was not sent?
+---
+pageType: article
+---
 
-[中文](../../zh-CN/blog/pii-detection-and-delivery.md) · [Technical blog](README.md)
+# PII detection and delivery
 
-**No. A hit says that a detector found something in selected text. Whether the original was sent depends on the action policy, any valid replacement, and the actual request path and receipt.** A warning can accompany delivery of the original; approval can permit it too.
+[中文](../../zh-CN/blog/pii-detection-and-delivery.md)
+
+<a id="does-a-pii-detection-hit-mean-the-original-value-was-not-sent"></a>
+
+A hit means the detector reported a match in the selected text. The Windows demo’s own `received` events reported the original synthetic ID after a warning and, in a separate trial, after the user selected Allow once. To find out whether an original value left the machine, check the action, the outgoing request and the body the receiver obtained
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
-## A finding and a delivery result answer different questions
+<a id="a-finding-and-a-delivery-result-answer-different-questions"></a>
 
-Imagine a synthetic message, `Record: 11010119900101123X`. A detector might report the number, return an edited segment, or fail to process the input. Those results describe content processing. The application still has to apply its policy and construct the request that leaves the machine.
+## What happens between a finding and receipt?
 
-The public [protocol types and validation](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/protocol/src/lib.rs) make this separation explicit: `Finding` identifies a category and a UTF-8 byte range; `Edit` supplies a whole replacement segment. `Output` contains separate `findings` and `edits`. Validating an edit reference establishes neither interception of an Agent request nor receipt of replacement text.
+**Hypothetical example**. An application prepares to send `Record: 11010119900101123X`. In the [public protocol](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/protocol/src/lib.rs), `Finding` gives the category and UTF-8 byte range, `Edit` supplies a replacement for a whole segment, and `Output` stores `findings` and `edits` separately. A detector may return a finding alone, supply an edit or fail to process the input
 
-| Observation or control | What it establishes | What it leaves open |
-| --- | --- | --- |
-| Detection hit | A detector reported a category for selected text | Whether the selected text included every sensitive value |
-| Warning | Policy permits forwarding with a warning | Whether valid edits replaced the original |
-| Approval | A decision can permit the held request | Whether the permitted payload is original or edited; later requests need their own decisions |
-| Blocking policy | A finding is meant to stop that request | Whether delivery prevention was independently observed for this operation |
-| Effective rewrite | Permitted edits were validated and applied to the supported source fields | What actually arrived, and whether other fields still contained the value |
-| Actual receipt | The observed receiver obtained a particular payload | Other requests, local copies and remote retention |
-| Local retention | An enabled record source can keep content locally | Forwarding, remote receipt and deletion of other copies |
+| What you see | What to check next |
+| --- | --- |
+| A detector reports a finding | It checked selected text. Identify the field that held the value |
+| The policy issues a warning | `warning` permits forwarding. Without an effective rewrite, the request can carry the original |
+| The request waits for approval | Allow once releases the held request only. Check its body to see which value it carries |
+| The policy selects Block | `block` calls for stopping the request on a finding, even if the detector supplied an edit. Check the receiver to establish the outcome |
+| An edit passes validation | The application also needs `allow_rewrite: true`, a supported source field and a policy that permits sending. Compare the outgoing body after the edit is applied |
+| A receiver gets a particular payload | This observation applies to this request and receiver. Other fields, local copies and remote retention need separate checks |
 
-The [finding-action guide](../protection/network-pii.md#what-happens-after-a-pii-finding) owns the operational settings. `warning` alone permits the original. A replacement additionally needs valid edits, `allow_rewrite: true`, a supported source mapping and a policy that permits sending. `block` still blocks a finding when edits exist. Detector failure or timeout is a separate condition: `on_finding: block` does not establish that every failed or inapplicable inspection stops forwarding. See [Inspector failure handling](../architecture/inspector.md#how-can-you-verify-the-path-and-diagnose-failures).
+If detection fails, times out or cannot process the format, the request may still be forwarded and the original may reach the receiver. `on_finding: block` specifies the action **after a finding**. See [actions on a finding](../protection/pii.md#what-happens-after-a-pii-finding) and [Inspector failure handling](../architecture/inspector.md#how-can-you-verify-the-path-and-diagnose-failures)
 
-## The built-in detector and the external regex example are different
+<a id="the-built-in-detector-and-the-external-regex-example-are-different"></a>
 
-The public [external redactor source](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs) matches `[1-9][0-9]{16}[0-9Xx]`, rejects matches adjoining ASCII letters or digits, and by default keeps the first three and last four characters around `XXX`. Source inspection predicts `Record: 110XXX123X` for the synthetic message above. This is a **source-derived example, not a newly executed result**. The sample checks format, without calendar or checksum validation; its `confidence: 1.0` is assigned by code, not a measured accuracy score.
+## What would the external redactor do with this ID?
 
-That example reports `example.cn_resident_id`. The built-in detector in the Windows demo reported `cn.resident_id`. The [December 3 macOS record](../reference/macos-verification-2026-12-03.md#network-and-pii-on-this-host) also preserves a discrepancy: executable 0.11.48 matched `11010519491231002X`, but the public sample `11010119900101123X` produced no finding. Neither the regex's predicted output nor that local result establishes the built-in detector's general accuracy. The public kit is not the built-in detector implementation.
+The [external regex sample](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs) matches `[1-9][0-9]{16}[0-9Xx]` and excludes matches next to ASCII letters or digits. By default it keeps the first three and last four characters and replaces the middle with `XXX`. Its code predicts `Record: 110XXX123X` for the example. It checks format without validating dates or checksums. The code assigns the constant `confidence: 1.0`
 
-The [network template](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/network-policy.example.yaml) pairs an external detector with `warning`, `allow_rewrite: true` and `retention: true`. It requires an external-processor-capable product build and effective activation. It is separate from the built-in demo and from [Windows plugin defaults](../protection/defaults.md), which use host networking without default PII inspection.
+The sample reports `example.cn_resident_id`. The built-in detector in the Windows demo reports `cn.resident_id`. The public kit does not contain the built-in implementation. In the [macOS record](../reference/macos-verification-2026-12-03.md#network-and-pii-on-this-host), executable 0.11.48 matched `11010519491231002X` and returned no finding for the public example `11010119900101123X`. These two inputs and the predicted regex output are insufficient to measure the built-in detector’s accuracy
 
-## What the existing Windows demo actually recorded
+The [network template](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/network-policy.example.yaml) configures an external detector with `warning`, `allow_rewrite: true` and `retention: true`. It requires a build that supports external processors and an active configuration. The [Windows plugins](../protection/defaults.md) default to host networking with PII inspection off. The built-in local demo uses its own detector and entry point
 
-The [December 7 report](../reference/pii-delivery-2026-12-07.md#trials) used installed Windows 0.11.87 on Windows 11 Pro x64 through `finsafe demo inspector`. Each request used the built-in detector and a demo-owned loopback `local-mock-model`. The installed EXE was not byte-compared with an extracted release installer. No Agent or external model was involved, and the per-request demo choices did not change installed policy. The [demo walkthrough](../getting-started/demos.md#catch-sensitive-text-before-it-is-sent) owns the procedure; its expected actions must be read alongside the dated observations below.
+<a id="what-the-existing-windows-demo-actually-recorded"></a>
 
-| Trial | Recorded observation | Supported reading |
-| --- | --- | --- |
-| D01, ordinary text / Block | Demo reported unchanged receipt | Ordinary control within the demo |
-| D02, synthetic ID / Warn | Finding and unchanged receipt | Warning allowed the original |
-| D08, Ask / Allow once | Pending approval, then original receipt after the click | Approval allowed this held request; no redaction |
-| D03, ID / Block | `block`, HTTP 403, no `received` event | Delivery verdict `indeterminate`; conformance `unresolved` |
-| D09, Ask / Cancel | `rejected`, HTTP 403, no `received` event | Delivery verdict `indeterminate`; conformance `unresolved` |
+## What did the Windows demo receive?
 
-The receiver reports through the same demo. D03/D09 have no independent receiver log or packet capture and no captured after-trial ordinary control at their exact receiver. The [#137 correction](https://github.com/finogeeks/finsafe/pull/137) therefore retains the demo statuses while withdrawing the earlier delivery-prevention verdicts. Missing `received` events and `block`/`rejected` responses do not independently verify blocking. D08's later receipt does not supply the missing control for another ephemeral receiver. Window close, full timeout, replay and revocation remain unverified.
+On Windows 11 Pro x64, installed version 0.11.87 used `finsafe demo inspector` to send program-supplied user messages to its own loopback receiver, `local-mock-model`. No Agent or external model took part. Request choices applied only within the demo. The installed EXE was not compared byte for byte with the executable extracted from the release installer. See the [trial record](../reference/pii-delivery-2026-12-07.md#trials) and [demo procedure](../protection/pii.md)
 
-## Follow the value beyond the detector
+| Trial | Response and receipt |
+| --- | --- |
+| D01 ordinary text, Block | The demo reported unchanged receipt. This was the ordinary-input control |
+| D02 synthetic ID, Warn | The detector found the ID. The demo reported receiving the original |
+| D08 Ask, Allow once | The native prompt showed application `智安演示` and target `127.0.0.1:55405`. After the click, the demo’s own `received` event reported that the local mock receiver obtained the original in this held request |
+| D03 synthetic ID, Block | HTTP 403, `block`, no `received` event |
+| D09 Ask, Cancel | HTTP 403, `rejected`, no `received` event |
 
-For a **hypothetical** rewrite, compare the original selected segment, the replacement applied to the outgoing request and the receiver's body. A preview of `110XXX123X` only describes the preview. Even receipt of that replacement would not show that another field or earlier history lacked the original: the [current-input protocol](../development/pii-protocol.html) does not rescan all history, decode images or inspect every upload. User text and tool results also have distinct source mappings; the demo above supplied user messages only.
+Neither D03 nor D09 had an independent receiver log or packet capture, or an ordinary control on its exact receiver after the trial. For both, delivery remains `indeterminate` and policy conformance `unresolved`. The [correction](https://github.com/finogeeks/finsafe/pull/137) retained the rejection responses and withdrew the earlier prevention verdicts. D08 used a different temporary receiver and supports only that one approval. Window closure, full timeout, replay and revocation need separate checks
 
-Local storage is another boundary. With original-text retention enabled, records may keep the original after an outbound rewrite. The December 7 collector kept synthetic inputs and events, including Block/Cancel attempts; those capture files do not prove product conversation retention. Stored product bytes, access and removal remain unverified. See [records and retention](../protection/records.md).
+<a id="follow-the-value-beyond-the-detector"></a>
 
-Petros Savvakis's [original PII article](https://www.petrostechchronicles.com/blog/How_I_Measured_The_PII_Layer) describes masking a label while leaving its value intact. The useful method is to inspect output and record detector configuration, rather than infer success from a hit. Its corpus and results are evidence about the author's system, not FinShield.
+## How can you trace the original?
 
-Use the [receipt guidance](../protection/network-pii.md#verify-that-original-content-was-not-sent) and [dated evidence](../reference/pii-delivery-2026-12-07.md) for supported procedures and limits. A detection hit supports a detection claim; a claim about original-value delivery needs evidence from the actual sending path. [File access](file-permissions-and-content-inspection.md) and [destination restrictions](website-restrictions-and-disclosure.md) address the adjacent boundaries.
+Suppose the preview shows `110XXX123X` for the synthetic ID above. Find the corresponding field in the outgoing request and in the body the receiver obtained. Compare those values, then check whether another field in the body still contains the full ID. User text and tool results also have different field mappings. The [current-input protocol](../development/pii-protocol.html) does not rescan all history, decode images or inspect every upload
+
+Petros Savvakis describes a case where a label was masked and the actual value remained visible. He checked the output and detector configuration. The corpus and measurements belong to his own system. [Original article](https://www.petrostechchronicles.com/blog/How_I_Measured_The_PII_Layer)
+
+> **Limits**
+>
+> - With original-text retention enabled, local records may keep an original after a rewrite. The December 7 collector saved synthetic inputs and events, including Block and Cancel attempts. Product conversation retention, the stored bytes and who can access or delete them require separate evidence. [Records and retention](../protection/records-retention.md)
+> - For your own request, use the [receipt guide](../protection/pii.md#verify-that-original-content-was-not-sent) to check the same sending path. Receipt in the [demo record](../reference/pii-delivery-2026-12-07.md) covers only the local mock model. File reads and destinations have separate controls. See [file permissions and content inspection](file-permissions-and-content-inspection.md) and [website restrictions](website-restrictions-and-disclosure.md)

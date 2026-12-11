@@ -1,52 +1,65 @@
-# Can website restrictions prevent sensitive-data disclosure?
+---
+pageType: article
+---
 
-[中文](../../zh-CN/blog/website-restrictions-and-disclosure.md) · [Technical blog](README.md)
+# Website restrictions and disclosure
 
-**They can reduce reachable destinations, but permitting or denying websites alone does not establish that sensitive data cannot leave.** An allowed model or collaboration service can still receive sensitive text. Destination permission, payload inspection and the receiving account's permissions answer separate questions.
+[中文](../../zh-CN/blog/website-restrictions-and-disclosure.md)
+
+<a id="can-website-restrictions-prevent-sensitive-data-disclosure"></a>
+
+Website restrictions can reduce the destinations an Agent can reach. An allowed model service or repository can still receive content that should stay local. For a document submission, check which repository will receive it, what the request body contains and which other repositories the token can write to
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
-## A permitted host can serve many accounts and actions
+<a id="a-permitted-host-can-serve-many-accounts-and-actions"></a>
 
-Consider a **hypothetical** task that permits a model endpoint and `api.github.com`, then posts a synthetic document to a repository. The destination check may permit the connection. It does not identify whether that repository is the intended one, whether it is public, or whether the credential can modify other repositories. Likewise, a model request can go to an intended provider while containing a value that should have stayed local.
+## What do the site, body and account controls cover?
 
-| Control | Reader's question | Limit |
-| --- | --- | --- |
-| Destination permission | May this process connect to this destination under the effective policy? | A hostname is not an account, recipient or resource permission |
-| Payload inspection | Does supported selected text trigger an action, or receive valid edits? | A clean result does not prove all content safe; a warning or approval can permit original text |
-| Receiving-service authorization | What may the authenticated account/token do to which resource? | Remote authorization does not establish local file protection or inspection of every request |
-| Credential handling | Can the workload read the credential, or does a trusted component supply it? | Replacing PII in a body is not credential injection or token scoping |
+**Hypothetical example**. A task permits connections to a model service and `api.github.com` and asks the Agent to submit a synthetic document. A successful connection shows that the host is reachable. Check the document for sensitive values, the repository’s visibility and whether the token can modify other repositories
 
-This is why denying a file-sharing hostname can help with one destination without proving the absence of disclosure through an allowed model, repository or API. The [network guide](../protection/network-pii.md#credentials-and-service-side-authorization) owns supported setup and its limits; it supplies no universal website-category deny list or general credential-broker interface.
+| Question | What to check |
+| --- | --- |
+| Which services are reachable? | Read the effective destination policy for the executing process. Denying a file-sharing hostname restricts that destination. Other permitted models, repositories and APIs can still receive requests |
+| What did the document contain when sent? | Content actions apply to selected text. A field may be outside the selection even if there is no finding. A warning or Allow once can deliver the original |
+| Who can act on which repository? | Check the account, token and resource permissions at the receiving service. Remote authorization does not supply local file protection or body inspection |
+| Who can use a credential? | Check whether the workload can read the token and whether a trusted component supplies it. Replacing PII in a request body leaves the token’s permissions unchanged |
 
-## Check which network policy is actually in use
+See [credentials and service-side authorization](../protection/network-pii.md#credentials-and-service-side-authorization) and [website and request rules](../protection/network-rules.md) for supported local settings. The public guides provide no general website-category deny list or credential-broker interface
 
-The public Windows [DSH](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/dsh/windows/policy/candidate.yaml) and [OpenCode](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/opencode/windows/policy/candidate.yaml) configurations use `mode: host`. That baseline does not enable FinShield destination restrictions, proxying or PII inspection. Host and enterprise network rules may still reject a connection. Protected Host status is evidence about an execution entry, not proof of an active website policy. See [plugin defaults](../protection/defaults.md).
+<a id="check-which-network-policy-is-actually-in-use"></a>
 
-The separate public [external-PII template](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/network-policy.example.yaml) selects `mode: proxy`, `tls_terminate: true` and `endpoints: ["*.*"]`. That is a broad destination scope, not a model-only allowlist. Its `warning`, `allow_rewrite: true` and `retention: true` describe different content/storage choices. It needs a matching external-processor-capable build and activation; copying this example over a narrower policy could broaden the permitted scope.
+## Which network path is active?
 
-The public material does not fully specify endpoint matching for apex domains, subdomains, IPs, ports or URL paths. No wildcard syntax beyond that documented example is inferred here. Redirects, API calls and CDNs may use different destinations from the page a user opens. [WFP/network fencing](../architecture/windows-network.md) and the [Inspector proxy](../architecture/inspector.md) have different responsibilities: connection restrictions do not establish content visibility, and a proxy setting does not alone establish that direct connections outside policy are denied.
+The public Windows configurations for [DSH](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/dsh/windows/policy/candidate.yaml) and [OpenCode](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/opencode/windows/policy/candidate.yaml) use `mode: host`. With this default, FinShield does not restrict destinations, proxy connections or inspect PII. Host or enterprise network rules can still deny a connection. Protected Host status identifies the execution entry. Read the network settings to see whether website rules are active. [Plugin defaults](../protection/defaults.md)
 
-## Reading content requires more than reaching the proxy
+A separate [external PII template](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/network-policy.example.yaml) sets `mode: proxy`, `tls_terminate: true` and `endpoints: ["*.*"]`. That broad scope is unsuitable as a model-only allowlist. `warning` controls warnings, `allow_rewrite: true` permits rewriting and `retention: true` enables retention. The template requires a build that supports external processors and settings that have taken effect. Copying it over a narrower policy may broaden the permitted scope
 
-For supported HTTPS inspection, the client must use the inspection path and trust its applicable certificate, and the request must have a supported format. A local HTTP demo has no such TLS acceptance. The public [PII protocol](../development/pii-protocol.html) selects current user text or current tool results and preceding assistant content; it does not scan every upload, image, binary block or all history. File reads absent from a model request are outside that text contract. User input bypasses file-read controls entirely.
+Public documentation does not fully specify how `endpoints` in this PII template matches apex domains, subdomains, IP addresses, ports or URL paths. Use documented syntax and account for redirects, APIs and CDNs that may connect to other destinations. The [Windows network fence](../architecture/windows-network.md) controls connections. The [Inspector proxy](../architecture/inspector.md) handles requests that pass through it. After enabling the proxy, check separately whether out-of-policy direct connections are denied
 
-The [external regex sample](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs) predicts a format-based replacement such as `11010119900101123X` → `110XXX123X`. It lacks calendar/checksum validation and differs from the built-in detector. This source-derived example proves neither effective rewriting nor receipt. The built-in local demo does not redact. [Detection, warning, approval, blocking and delivery](pii-detection-and-delivery.md) must retain their separate meanings.
+<a id="reading-content-requires-more-than-reaching-the-proxy"></a>
 
-Existing records illustrate the limits without establishing universal coverage:
+## When can inspection see an HTTPS body?
 
-| Record / route | Existing observation | What it does not prove |
-| --- | --- | --- |
-| [Windows, December 7](../reference/pii-delivery-2026-12-07.md), installed 0.11.87, local Inspector demo / built-in detector | Warn and Allow once reported original synthetic receipt at the demo-owned mock model | No real-Agent, destination-allowlist or HTTPS acceptance. D03/D09 `block`/`rejected` with no `received` event retain delivery `indeterminate`, conformance `unresolved`; independent receipt evidence and after-trial controls are missing |
-| [macOS, December 3](../reference/macos-verification-2026-12-03.md#network-and-pii-on-this-host), macOS 26.6.1 arm64, v0.11.85 archive / executable 0.11.48, Codex 0.152.0 | Explicit host-network `run` let an Agent-directed tool POST the original synthetic value to an owned receiver; separate `finsafe codex` failed TLS with `invalid peer certificate: UnknownIssuer` | Tool HTTP is not the model-bound body. Local rewrite output and TLS failure do not establish successful model-request inspection |
-| [Linux, December 3](../reference/linux-verification-2026-12-03.md), same release / executable 0.11.48 in privileged Docker linuxkit, emulated amd64 | Shell host-network POST reached an owned receiver; local PII checks ran | No authenticated Agent or HTTPS acceptance; not native Linux coverage |
+The client must use the inspection path, trust the applicable certificate and send a supported request format. The [PII protocol](../development/pii-protocol.html) selects current user text, or trailing tool results and immediately preceding assistant content. It does not inspect every upload, image, binary block or prior message. Files outside a model request fall outside this text selection. Direct user input involves no file read
 
-The [December 4 macOS/Linux host-versus-none follow-up](../protection/network-pii.md#check-one-owned-receiver-on-macos-or-linux) recorded ordinary controls before and after the none-mode attempt. That supports those scoped reachability comparisons. It is not a comparison of permitted and excluded destinations under one allowlist, and contains no HTTPS or PII result. None of these records establishes managed/SaaS or every desktop integration's behavior.
+The [external regex sample](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs) predicts the replacement `110XXX123X` for the synthetic input `11010119900101123X`. It checks format without checking date or checksum. Trace the request to determine what was rewritten and received. The local demo uses a different, built-in detector and does not redact. [Detection and delivery](pii-detection-and-delivery.md)
 
-## Service permissions remain a separate decision
+| Platform and entry | What happened |
+| --- | --- |
+| [Windows](../reference/pii-delivery-2026-12-07.md), installed 0.11.87, local Inspector demo | Warn reported receipt of the synthetic original at the mock model. In D08, the native prompt showed `智安演示`. After Allow once, the demo’s own `received` event reported receipt of the original. D03 returned `block` and D09 returned `rejected`, both without a `received` event. Neither trial had independent receipt evidence or a subsequent ordinary control. Both delivery verdicts remain `indeterminate` and conformance `unresolved`. The demo did not exercise a real Agent, a destination allowlist or HTTPS |
+| [macOS](../reference/macos-verification-2026-12-03.md#network-and-pii-on-this-host) 26.6.1 arm64, v0.11.85 archive, executable 0.11.48 | Under `run` with explicit host networking, Codex 0.152.0 directed a tool to POST the synthetic original to an owned receiver. That HTTP request came from the tool. A separate `finsafe codex` route reported `invalid peer certificate: UnknownIssuer`. Neither local rewrite output nor the TLS failure shows the body received by a model |
+| [Linux](../reference/linux-verification-2026-12-03.md), same release and executable 0.11.48 | On privileged Docker linuxkit with emulated amd64, a host-network Shell POST reached an owned receiver. Local PII checks also ran. There was no authenticated Agent or HTTPS result |
 
-Cloudflare's April 13, 2026 [original Sandbox auth article](https://blog.cloudflare.com/sandbox-auth/) describes trusted outbound handlers that can inject credentials and apply identity-aware request rules, with a separate TLS interception arrangement. It offers a useful design distinction: the workload, the component supplying a credential and the receiving service need not have the same authority. It is a methodological reference, not evidence that FinShield delivers those interfaces.
+The [December 4 macOS and Linux network comparison](../protection/network-check-unix.md#check-one-owned-receiver-on-macos-or-linux) sent ordinary controls before and after the none-mode attempt. This compared reachability under specific host and none configurations. It did not compare allowed and excluded destinations under one allowlist or measure HTTPS or PII handling
 
-For the local FinShield entries above, no general public credential-injection, method/path editor or business-resource authorization setup is established by this review. Hiding a token from a workload would also leave the service's token/account permissions to configure. Allowing `api.github.com`, for example, does not scope a token to one repository. A permitted HTTP method and path would not by themselves establish the intended business authorization either.
+<a id="service-permissions-remain-a-separate-decision"></a>
 
-For the hypothetical document task, choose a supported destination policy, content action and receiving identity according to the data and resource involved. Keep [file permissions](file-permissions-and-content-inspection.md) and [local retention](../protection/records.md) in that decision: an outbound rewrite does not remove stored originals, and stopping local execution does not revoke remote sessions. The [platform/entry guide](../protection/network-pii.md#choose-the-platform-and-entry) and [evidence index](../reference/verification.md) provide the supported procedures and the limits of existing observations.
+## How does the receiving service limit an account?
+
+Cloudflare’s April 13, 2026 [Sandbox auth article](https://blog.cloudflare.com/sandbox-auth/) describes trusted outbound handlers that apply identity-aware rules and supply credentials, with a separate TLS interception arrangement. The workload, the component supplying the credential and the receiving service can each have different permissions. The public Windows 0.11.87 release source supports an explicit `network.request_rules` configuration that limits supported HTTP methods and body size by destination. To check whether a rule takes effect, confirm the delivered version, the proxy path and the actual request result. Public material for these local entries supplies no general method and path editor or setup for Cloudflare-style credential injection or business-resource authorization. [Website and request rules](../protection/network-rules.md)
+
+> **Limits**
+>
+> - Even if the workload cannot see the token, check which repositories the service lets that token access and whether it can read or write each one. Those permissions still apply when a local rule permits an HTTP method and path. If access must end with the task, revoke the remote session at the service
+> - For the hypothetical task, check [file permissions](file-permissions-and-content-inspection.md) and [local retention](../protection/records-retention.md). Rewriting an outgoing body leaves stored originals intact. The records above cover specific platforms and entries. Managed services, SaaS and other desktop integrations need their own records. [Choose the platform and entry](../protection/network-pii.md#choose-the-platform-and-entry) · [Evidence index](../reference/verification.md)

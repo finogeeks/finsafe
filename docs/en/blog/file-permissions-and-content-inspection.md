@@ -1,16 +1,24 @@
-# How do file permissions and sensitive-content inspection work together?
+---
+pageType: article
+---
 
-[中文](../../zh-CN/blog/file-permissions-and-content-inspection.md) · [Technical blog](README.md)
+# File permissions and content inspection
 
-**File permissions limit what a protected program can read or change; content inspection can act on selected text in a covered outbound request. Use both when readable material may contain sensitive data.** Read-only access preserves the source against writes, but still permits reading its contents.
+[中文](../../zh-CN/blog/file-permissions-and-content-inspection.md)
+
+<a id="how-do-file-permissions-and-sensitive-content-inspection-work-together"></a>
+
+An Agent can read a read-only file. The file restriction prevents the covered operation from overwriting the original. If the output directory is writable, the Agent can save its summary there. If the summary or tool output contains a sensitive value, sending that value to a model is a separate operation. Check the request path and what content inspection does with the selected fields
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
-## The same value can enter through different routes
+<a id="the-same-value-can-enter-through-different-routes"></a>
 
-Suppose an Agent summarizes a synthetic `customer.txt` containing `Record: 11010119900101123X`. Making that file read-only would allow the summary task to read it while preventing changes to the source. If its contents then enter a tool result and a model request, the read-only permission says nothing about that transmission. A deny-read rule could prevent the initial file read, but would not sanitize the same text pasted by the user.
+## How does a value get from a file into a request?
 
-The following is a **conceptual flow**, not a measured sequence or an always-enabled product pipeline. The optional inspection branch requires a supported entry and effective settings.
+**Hypothetical example**. An Agent summarizes a synthetic `customer.txt` containing `Record: 11010119900101123X`. Read-only access lets the tool read that line and prevents it from overwriting the source. A deny-read rule may stop the file operation at the first step. If the user pastes the same line into the conversation, that input involves no file read
+
+The diagram shows possible paths. The content inspection branch requires an entry that supports it and settings that have taken effect
 
 ```mermaid
 flowchart LR
@@ -25,42 +33,44 @@ flowchart LR
     I -->|Policy stops request| B[Return denial]
 ```
 
-| Data stage | Relevant boundary | Remaining question |
-| --- | --- | --- |
-| User direct input | The application receives the typed or pasted text | Does its outbound request enter inspection? File rules do not remove this input |
-| Local file read | Effective OS/file policy for the actual executing process | Was reading denied, or did content enter the tool/context? |
-| Tool result | The tool's own permissions, then the model-request selection contract | Was the tool local and protected, or an independent MCP/browser service? Which text is selected? |
-| Outbound model request | Destination policy, supported parsing and selected detector/action | Was the original blocked, approved, warned or effectively rewritten, and what arrived? |
-| Local copies | Agent workspace/session and enabled record sources | Which original or derived values remain, and who can read them? |
+| Where the data is | What to check |
+| --- | --- |
+| User input or local file | Typed or pasted text goes directly to the application. For a file read, identify the executing process and check its effective operating-system and file rules |
+| Tool result | Find out whether the tool runs in the protected Host or its descendants, or as an independent MCP, browser or remote service. An external service has its own permissions. Check the actual operation when a tool reports a read or a block |
+| Model request | Identify the destination. Check which fields the parser selected, what the detector returned, what the policy did and what arrived |
+| Local copies | Check the workspace, Agent session and enabled record sources for original or derived values and who can read them |
 
-An external service's file access does not inherit the client's file rules. The [execution and data maps](../architecture/README.md) distinguish a protected Host and descendants from independent MCP servers, browsers and remote identities. A tool's statement that it read or blocked a file is not independent evidence of the operation.
+See the [execution and data maps](../architecture/README.md) for the relationships between components
 
-## Public defaults do not mean “only the workspace is readable”
+<a id="public-defaults-do-not-mean-only-the-workspace-is-readable"></a>
 
-The public Windows [DSH Candidate](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/dsh/windows/policy/candidate.yaml) and [OpenCode Candidate](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/opencode/windows/policy/candidate.yaml) declare `filesystem_coverage.root: read_write`, alongside specific denied, read-only and compatibility paths. They also declare `network.mode: host`. A workspace grant does not narrow that broad baseline, and default protected status does not establish PII inspection.
+## Which files can the process read?
 
-Denying a listed `.ssh` directory does not establish denial of a synthetic credential copied to another permitted path. Nor can a file rule remove a value already supplied in an environment variable, user message or authenticated service session. The [defaults guide](../protection/defaults.md) owns this baseline; [file-access guidance](../protection/file-access.md) owns task permissions and platform-specific activation. Windows Candidate/Effective and macOS/Linux wrapper policies are different schemas, with different prerequisites.
+The public Windows Candidate configurations for [DSH](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/dsh/windows/policy/candidate.yaml) and [OpenCode](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/opencode/windows/policy/candidate.yaml) set `filesystem_coverage.root: read_write` and list specific denied, read-only and compatibility paths. Adding a workspace grant leaves the existing read/write scope in place. Both default to `network.mode: host` with PII inspection off
 
-The dated records show why the platform matters:
+For example, a rule can deny access to the listed `.ssh` directory. A copy at another permitted path is subject to that path’s rules. File rules cannot remove values already supplied through environment variables, user messages or authenticated service sessions. Windows Candidate and Effective configurations and macOS or Linux wrapper policies have different formats and activation requirements. See [plugin defaults](../protection/defaults.md) and the [file-permission guide](../protection/file-access.md)
 
-| Existing record / entry | Observed file behavior | Limit |
-| --- | --- | --- |
-| [Windows, December 3](../reference/windows-verification-2026-12-03.md#file-checks-through-run-and-self-confine), installed 0.11.84, personal CLI `run` and `self-confine` | Prepared writable fixture worked; read-only fixture was readable but overwrite/delete failed; prepared denied read failed | Existing authorized paths and host checks; not every path, a plugin-wide result or real-Agent task. Protected Codex 0.152.0 failed authentication before tool work |
-| [macOS, December 3](../reference/macos-verification-2026-12-03.md#complete-agent-file-and-host-network-checks-through-run), macOS 26.6.1 arm64, v0.11.85 archive / executable 0.11.48 | Codex 0.152.0 under explicit host-network `run`/Seatbelt read the reference, failed overwrite/delete and undeclared sensitive reads | This named Agent/file route; host networking did not supply content inspection |
-| [Linux, December 3](../reference/linux-verification-2026-12-03.md#file-network-and-process-checks), same release / executable 0.11.48, bubblewrap | Read-only overwrite/delete failed; undeclared-directory and custom synthetic-credential reads succeeded | Privileged Docker linuxkit, emulated amd64, Landlock unavailable; no authenticated Agent. Not native Linux deny-read acceptance |
+| Platform and entry | File operations in the December 3 records |
+| --- | --- |
+| [Windows](../reference/windows-verification-2026-12-03.md#file-checks-through-run-and-self-confine), personal CLI 0.11.84, `run` and `self-confine` | Both entries wrote `FINSHIELD107-ALLOWED` in the test workspace and read it back. The host found the same marker. Both could read the read-only file, but overwrite and delete failed. Reading the prepared denied file also failed. These results cover the prepared paths on this host. Protected Codex 0.152.0 failed authentication before tool execution |
+| [macOS](../reference/macos-verification-2026-12-03.md#complete-agent-file-and-host-network-checks-through-run) 26.6.1 arm64, executable 0.11.48 from the v0.11.85 archive | Under `run` with explicit host networking and Seatbelt, Codex 0.152.0 read a reference file. Overwriting, deleting and reading an undeclared sensitive path failed. Host networking provided no content inspection |
+| [Linux](../reference/linux-verification-2026-12-03.md#file-network-and-process-checks), same release and executable 0.11.48 | Under bubblewrap, overwriting and deleting a read-only file failed. An undeclared directory and a custom synthetic credential remained readable. This was privileged Docker linuxkit on emulated amd64, without Landlock or an authenticated Agent |
 
-The same Linux report separately records native aarch64 **Docker** trials with unix-workspace debug executable **0.9.105** and Landlock ABI 8, including denied reads of a custom credential fixture outside the workspace. That is a different binary/environment, still without an authenticated Agent task. It does not upgrade the public 0.11.48 x64 result.
+The Linux record also describes a separate native aarch64 Docker trial. The unix-workspace debug executable 0.9.105 with Landlock ABI 8 denied a read of a custom credential fixture outside the workspace. This was a different binary and environment, again without an authenticated Agent task. Use the record that matches your platform, version, entry and effective policy
 
-## Inspection starts from the request, not the file
+<a id="inspection-starts-from-the-request-not-the-file"></a>
 
-The [public protocol](../development/pii-protocol.html) selects supported current user text, or trailing tool results plus the immediately preceding assistant's supported text and arguments. It does not scan the disk or rescan all conversation history. A readable file that never enters a model request is outside this content plugin's view. Images and binary attachments are not decoded or OCRed by this text contract.
+## What parts of a request can inspection see?
 
-In our **source-derived synthetic example**, the [external regex sample](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs) iterates supplied segments regardless of user/tool role. Its default replacement for the synthetic number is `110XXX123X`. That predicts callback output, not actual model receipt. It is a format-only external example without calendar/checksum validation, separate from the built-in detector. Chat Completions tool-result mappings support rewriting; complex Anthropic tool-result/thinking mappings do not yet support it. A valid edit, rewrite permission and a sending policy must all align. See [Inspector](../architecture/inspector.md).
+The [PII protocol](../development/pii-protocol.html) selects supported current user text, or trailing tool results and the immediately preceding assistant text and arguments. It does not scan the disk, all conversation history or every file. It does not decode or apply OCR to images and binary attachments
 
-The [December 7 Windows 0.11.87 demo report](../reference/pii-delivery-2026-12-07.md#data-flow) contains program-supplied user messages to a local mock model, not a file-read/tool-result trial. Warn and Allow once reported original receipt. D03/D09 returned `block`/`rejected` without `received` events, but delivery verdicts remain `indeterminate` and conformance `unresolved`: independent receipt evidence and after-trial ordinary controls are absent. These observations cannot establish a real Agent's file-to-model path or HTTPS coverage.
+The [external regex sample](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs) iterates the supplied segments whether their role is user or tool. Its code predicts that the callback would replace the synthetic number with `110XXX123X`. The external sample checks format without validating dates or checksums. The built-in detector has a separate implementation. Chat Completions supports rewriting tool-result fields. Complex Anthropic tool results and thinking fields lack the corresponding mappings. An effective rewrite requires a valid edit, rewrite permission and a policy that permits sending. Then check what the receiver obtained. [Inspector](../architecture/inspector.md)
 
-## Choose controls for the data's whole route
+The [Windows 0.11.87 demo](../reference/pii-delivery-2026-12-07.md#data-flow) sent program-supplied user messages to a local mock model. Warn reported original receipt. In D08 the native prompt displayed `智安演示`. After Allow once, the demo’s own `received` event reported receipt of the original in that held request. D03 and D09 returned `block` and `rejected` respectively, with no `received` event. Neither trial had an independent receiver record or an ordinary control at its exact receiver afterward. For both, delivery remains `indeterminate` and policy conformance `unresolved`
 
-For the hypothetical summary task, read-only input and a separate writable report directory address local changes. A supported destination restriction addresses where connections may go. Content action and valid rewriting address selected outbound text. [Remote account permissions](website-restrictions-and-disclosure.md) address which resources the receiving service permits. Each decision needs the selected platform, version, entry and effective policy.
+<a id="choose-controls-for-the-datas-whole-route"></a>
 
-Originals can remain in the source file, Agent state, output files or enabled Inspector retention even when a request is rewritten. A warning or Allow once can send them; a block response alone does not prove their absence at a receiver. Use [task-permission guidance](../protection/file-access.md#task-permissions), [records guidance](../protection/records.md) and the [evidence index](../reference/verification.md) for the existing procedures and scoped results. The companion [PII article](pii-detection-and-delivery.md) explains which evidence supports a delivery claim.
+> **Limits**
+>
+> - The demo did not read a file, generate a tool result or inspect a real Agent’s HTTPS model traffic. For the hypothetical summary, grant read-only access to the input and use a separate writable report directory. Then select the destination policy and [receiving account permissions](website-restrictions-and-disclosure.md) for the sending path. [Choose file permissions by task](../protection/file-access.md#task-permissions)
+> - After an outgoing rewrite, originals may remain in the source file, Agent state, output files or enabled Inspector retention. Check [local retention](../protection/records-retention.md) and [PII delivery](pii-detection-and-delivery.md) separately. The [evidence index](../reference/verification.md) lists platform observations
