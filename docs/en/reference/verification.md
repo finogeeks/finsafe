@@ -49,6 +49,8 @@ The [missing-run table](#missing-verification-runs) remains the coverage invento
 
 ## Public protection and compatibility records
 
+DSH and OpenCode 0.11.85 bundled configurations, and the 2026-12-03 macOS and Linux personal-CLI observations, are in [Configuration and test records by platform](platform-records.md).
+
 ### Windows installed-version self-check and performance
 
 The [December 3 Windows verification record](windows-verification-2026-12-03.md) contains environment details, artifact hashes, observations and measurement method.
