@@ -57,6 +57,11 @@ function sections(language: 'en' | 'zh-CN') {
           item('What FinShield protects', 'FinShield防护什么', 'protection/'),
           item('Plugin defaults', '插件默认防护', 'protection/defaults'),
           item('Change and apply settings', '修改设置并生效', 'protection/configuration'),
+          group('Steps and fields', '步骤与字段', [
+            item('Windows', 'Windows', 'protection/configuration-windows'),
+            item('macOS and Linux', 'macOS和Linux', 'protection/configuration-macos-linux'),
+            item('Configuration fields and activation tables', '配置字段与生效对照', 'protection/configuration-fields'),
+          ], true),
           item('File permissions', '文件权限', 'protection/file-access'),
           group('File checks', '文件检查', [
             item('Windows', 'Windows', 'protection/file-access-windows'),

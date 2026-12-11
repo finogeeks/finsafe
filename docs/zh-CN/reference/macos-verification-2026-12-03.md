@@ -116,7 +116,7 @@ invalid peer certificate: UnknownIssuer
 | 用该文件重新 `run` | digest `77d0972cc8d143bf8a0ebf92f73ed8f44919ca219cdee08b7c942489efbfbfb5`。目标可读。目标写入失败，错误为 `Operation not permitted`；原始标记 SHA-256 未变。工作区仍可写 |
 | 未声明的已有夹具 | 策略未列出该路径时，`cat` 失败，错误为 `Operation not permitted` |
 | 隔离的无效 YAML | wrapper 退出码 2，`YAML syntax error: did not find expected ',' or ']'`。没有子进程文件。用上一份有效策略重新启动后恢复 |
-| 单独的 `self-confine` | 可写启动写入了目标（digest `fd81937f…`）。新的只读启动拒绝写入，错误为 `Operation not permitted`（digest `546599f1…`），读取仍成功 |
+| 单独的 `self-confine` | 可写启动写入了目标（digest `fd81937fd6cbfc0ab01033f62bcb3634c5477804282d0f4640ee8c4101ff98c1`）。新的只读启动拒绝写入，错误为 `Operation not permitted`（digest `546599f16e381d9a0b507d0d1a45e0f4c96e177b66ad7f2c77f91fe1a1743e97`），读取仍成功 |
 | Codex 0.152.0 host-network `run` | digest 与 shell `run` 两次一致。可写策略：Agent 写入 `FINSHIELD102-R1-OK` 和 `FINSHIELD102-TARGET-OK`。只读新启动：Agent `cat` 成功；`printf … > marker.txt` 退出码 1 且报 `Operation not permitted`；工作区文件 `FINSHIELD102-RO-WS-OK`；主机侧标记未变 |
 
 Codex 使用其文档中的 `--dangerously-bypass-approvals-and-sandbox`，使工具在 FinShield 下执行。这不是 FinShield 设置。这条 host-network 路径没有操作系统／FinShield 授权提示，也没有内容审批界面。未重跑 `finsafe codex` privacy-guard。Hermes 仍未登录。测试子进程已退出；无残留 wrapper。
