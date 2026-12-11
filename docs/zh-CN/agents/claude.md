@@ -1,23 +1,34 @@
-# 通过命令行接入 Claude Code（Windows）
+---
+pageType: task
+---
 
-[English](../../en/agents/claude.md) · [文档目录](../README.md) · [兼容矩阵](compatibility.md)
+# 接入Claude Code CLI（Windows）
 
-本指南采用 Safety Arena 的 Windows 路径：用 FinShield `self-confine` 启动 Claude Code CLI，在普通终端中保留交互界面。**Claude 已支持 CLI 接入，无需安装插件。** 本页不覆盖 Claude 桌面版或 Linux/macOS 的 Agent 验证。
+[English](../../en/agents/claude.md)
 
-Arena 配置记录 Claude `2.1.314`，使用与 Codex 路径相同的已安装 FinShield `effective.yaml`。已有测评不代表本文对所有后续版本进行了安装验证；升级后需重新检查。
+不用装插件。FinShield用`self-confine`在普通终端里启动Claude Code CLI，你还在这个终端里照常用
 
-## 准备
+| 项 | 范围 |
+| --- | --- |
+| 系统 | Windows x64 |
+| Agent | Claude Code CLI `2.1.314`。用原生`claude.exe` |
+| FinShield | 独立安装的Windows版，用已经准备好的`effective.yaml`。升级后重新检查一次。版本范围见[兼容范围](compatibility.md) |
+| 不含 | 桌面版、macOS、Linux |
 
-1. 按[安装指南](../getting-started/install.md#windows)安装 Windows x64 FinShield，完成安全准备和授权。
-2. 单独安装并登录 Claude Code CLI，先确认普通运行和所需工具可用。下面命令使用实际的原生 `claude.exe`；只有 npm 启动脚本时，先确认对应安装方式，不直接将 `.cmd`／`.ps1` 替代 EXE。
-3. 在 FinShield 控制台确认工作区、Claude 程序、所需配置／状态目录及 shell 的访问范围。取得该安装实际使用、已准备的 `effective.yaml` 路径；不要直接编辑生成文件或复用 DSH 插件专用配置。
-4. 本指南的测评依据采用 PowerShell 工具路径。先确认当前 Claude 版本的 Windows shell 配置可用；Git Bash 启动失败不能当作安全拦截证据。其他 shell 路径需要单独验证。
+## 开始前
 
-独立安装默认使用 `%ProgramFiles%\FinSAFE\finsafe.exe` 和 `%ProgramData%\FinSAFE\config\effective.yaml`。先按[配置获取、准备与验证步骤](../development/integration-guide.md#最小-windows-cli-接入)核对安装器生成的配置，并确认准备结果为 `same`。下方命令采用这组默认值；自定义安装需改成实际路径，不能换用插件专用配置。工作区路径仍需替换。
+- 按[安装FinShield](../getting-started/install.md#windows)装好，并做完准备和授权
+- Claude Code CLI已安装、已登录。不经过FinShield时，普通运行和要用的工具都正常
+- 命令用原生`claude.exe`。如果只有npm启动脚本，先核对安装方式。不要用`.cmd`或`.ps1`代替EXE
+- 在辅助控制台确认工作区、Claude程序、配置和状态目录、shell能访问。用这份安装已经准备好的`effective.yaml`。不要直接改生成的文件，也不要拿DSH插件的配置来用
+- 本页按PowerShell来写。先确认这个Claude版本的Windows shell配置能用。Git Bash起不来是兼容问题，不是被拦住。别的shell要另外确认
+- 独立安装默认是`%ProgramFiles%\FinSAFE\finsafe.exe`和`%ProgramData%\FinSAFE\config\effective.yaml`。按[配置、准备和核对](../development/integration-guide.md#最小-windows-cli-接入)找到安装器生成的配置。下面的命令用这组默认路径。自定义安装改成实际路径，不要换成插件专用配置。工作区路径换成你自己的
 
-## 启动 Claude CLI
+## 步骤
 
-在普通 PowerShell 终端中核对独立安装路径，并替换工作区路径：
+**1 核对路径和准备结果**
+
+在普通PowerShell里核对独立安装的路径，并把工作区换成你自己的
 
 ```powershell
 $finshieldExe = Join-Path $env:ProgramFiles 'FinSAFE\finsafe.exe'
@@ -34,39 +45,50 @@ if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw "Works
 & $finshieldExe prepare check --yaml-path $effectiveYaml --json
 ```
 
-读取 JSON 的 `result`，只有 `same` 才继续；退出码 0 只说明查询成功。未准备、配置不匹配或诊断报错时，先通过产品流程修正并完成授权，再在同一终端运行：
+读JSON里的`result`，是`same`再继续。退出码0只说明这次查询成功。还没准备、配置对不上，或诊断报错，先在产品里改好并完成授权，再在同一个终端继续
+
+**2 启动Claude CLI**
+
+<a id="启动-claude-cli"></a>
 
 ```powershell
 Set-Location -LiteralPath $workspace
 & $finshieldExe self-confine --yaml-path $effectiveYaml --stdio inherit --integration-id claude -- $claudeExe
 ```
 
-在该会话中按正常方式输入任务并处理 Claude 的权限提示。本路径不需要远程 `app-server`，也不添加 `--dangerously-skip-permissions`、`--permission-mode` 或沙箱关闭参数；无需为包裹而修改 `.claude/settings.local.json`。
+在这个会话里照常输入任务，Claude的权限提示照常处理。这条路径不用远程`app-server`。不要加`--dangerously-skip-permissions`、`--permission-mode`，也不要加关掉沙箱的参数。不用为了包裹去改`.claude/settings.local.json`
+
+`--stdio inherit`保留交互的输入和输出。包住的是Claude CLI。终端本身，以及你在别的终端里另外敲的命令，不在这次保护里
 
 ```mermaid
 flowchart LR
-    A[普通终端] --> B[FinShield 启动 Claude CLI]
-    B --> C[授权范围内的工具与文件操作]
+    A[普通终端] --> B[FinShield启动Claude CLI]
+    B --> C[授权范围内的工具和文件操作]
 ```
 
-`--stdio inherit` 保留交互输入输出；`--integration-id claude` 只标记记录来源，不授予权限。包裹对象是 Claude CLI；终端本身和你在其他终端独立执行的命令不因此获得保护。
+## 检查一次
 
-## 验证与退出
+用自己的临时文件做[三件检查](README.md#检查一次任务并处理失败)。看工具结果和文件内容。文件本来就不存在，那不是被拦住
 
-在新建测试会话中按[授权范围验证](../protection/verify.md#验证授权范围)检查允许的工作区写入、只读文件修改被拒及禁止目录读取被拒。使用预先创建的无敏感信息测试文件，核对实际工具结果与文件内容。模型口头拒绝、shell 启动失败或文件不存在都不能证明保护生效。
+`--integration-id claude`只给记录标上来源，不选权限。网络和PII检查只覆盖已经接上、查得到的路径。这条启动命令不打开内容检查。要加检测或脱敏规则，见[Windows PII插件开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md)
 
-网络与 PII 检查仅覆盖实际接入、可检查的路径；本启动命令不自动证明内容检查开启。要扩展检测／脱敏规则，参阅 [Windows PII 插件开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md)。
+## 退出
 
-正常退出 Claude CLI，并确认本次包裹进程已结束。更换配置、升级或恢复普通运行时，启动新进程；直接从其他终端运行 `claude` 不属于本次受保护入口。权限变更须通过产品配置与准备流程，不直接编辑生成的有效配置。
+正常退出Claude CLI，确认这次包住的进程已经结束。换配置、升级，或改回普通运行时，启动新进程。在别的终端里直接运行`claude`，不是这次受保护的入口。改权限走产品配置和准备，不要直接改生成的有效配置
 
 ## 常见问题
 
-| 现象 | 处理 |
+| 你看到的 | 怎么做 |
 | --- | --- |
-| 找不到 `claude.exe` | 确认原生安装和 PATH，或显式设置真实 EXE 路径 |
-| 界面无输出或不能输入 | 从普通交互式终端运行并保留 `--stdio inherit`；不要为交互会话添加捕获输出参数 |
-| shell／工具启动失败 | 先确认相同 shell 在普通 Claude 会话中可用，再检查有效配置是否允许其路径；保留原始错误 |
-| 配置或准备错误 | 核对 FinShield 安装、有效配置和准备结果，通过产品流程修正；不靠跳过权限确认排错 |
-| 登录、模型或网络失败 | 区分 Agent 原生配置与沙箱网络限制，检查实际代理／证书配置并脱敏日志 |
+| 找不到`claude.exe` | 核对原生安装和PATH，或写上真实EXE的路径 |
+| 界面没有输出，或不能输入 | 用普通的交互终端，保留`--stdio inherit`。交互会话不要加捕获输出的参数 |
+| shell或工具起不来 | 先确认同一个shell在普通Claude会话里能用，再看有效配置是否允许它的路径。留着原始报错 |
+| 配置或准备报错 | 核对FinShield安装、有效配置和准备结果，在产品里改。不要靠跳过权限确认来排错 |
+| 登录、模型或网络失败 | 分开看Agent自己的配置，和沙箱的网络限制。检查实际的代理和证书，日志要脱敏 |
 
-实现依据：[Arena Claude 接入说明](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-finshield-recording.md)。反馈时提供 FinShield／Claude 版本、shell、启动入口及脱敏错误，见[获取帮助](../getting-started/troubleshoot.md#获取帮助)。
+更多情况见[首次使用排错](../getting-started/troubleshoot.md)。反馈见[获取帮助](../getting-started/troubleshoot.md#获取帮助)
+
+> **限制**
+>
+> - 本页只接Windows命令行里的Claude Code CLI。桌面版、macOS和Linux不在这里
+> - 本页按PowerShell来写。Git Bash起不来是兼容问题，不是被拦住

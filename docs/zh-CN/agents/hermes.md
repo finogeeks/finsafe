@@ -1,13 +1,44 @@
+---
+pageType: task
+---
+
 <a id="hermes-desktop"></a>
 
-# Hermes 桌面接入（Windows）
+# 接入Hermes Desktop（Windows）
 
 [English](../../en/agents/hermes.md)
 
-开始使用 Hermes 前，先完成 [Windows 安装与权限准备](../getting-started/install.md#windows)。
+从FinShield的桌面入口启动，不用装实验插件。受保护的是执行Host，它在AppContainer里。桌面窗口在AppContainer外面，只是连到它
 
-Windows x64 用户先单独安装 Hermes Desktop，再按上文安装并准备独立 FinShield。辅助控制台与悬浮控件可发现已注册的 MSIX 和源码安装的 Hermes Desktop。确认所选程序与原生配置后，通过 FinShield 的安全启动入口运行；后续可用“打开”返回已有桌面实例。
+| 项 | 范围 |
+| --- | --- |
+| 系统 | Windows x64 |
+| Agent | Hermes Desktop。辅助控制台和悬浮控件能发现已注册的MSIX和源码安装 |
+| FinShield | 独立安装。先做完[Windows安装和准备](../getting-started/install.md#windows) |
+| 不含 | macOS和Linux的Hermes CLI、实验性Hermes插件 |
 
-FinShield 将执行 Host 放入 AppContainer，普通桌面连接该 Host；桌面界面本身仍在 AppContainer 外。直接启动 Hermes 是另一条入口，不能据此认定已受保护。该桌面启动方式无需安装实验性的 Hermes FinShield 插件。按[验证授权范围](../protection/verify.md#验证授权范围)检查允许与拒绝两种文件操作。
+## 开始前
 
-macOS／Linux 的 Hermes CLI 请使用当前发行版的命令行帮助和策略示例，勿套用 Windows 桌面步骤。
+- 先单独安装Hermes Desktop
+- 按[安装FinShield](../getting-started/install.md#windows)装好独立的Windows版，并做完准备
+
+## 步骤
+
+**1 确认程序**
+
+在辅助控制台或悬浮控件里确认选中的程序和原生配置
+
+**2 启动**
+
+从FinShield的安全启动入口运行。要回到已经开着的桌面，用“打开”
+
+从Hermes自己的入口直接打开的，不在FinShield保护里
+
+## 检查一次
+
+用自己的临时文件做[三件检查](README.md#检查一次任务并处理失败)
+
+> **限制**
+>
+> - macOS和Linux的Hermes CLI用当前发行版的命令行帮助和策略示例。不要套用本页的Windows桌面步骤
+> - 从Hermes自己的入口直接打开的，不在FinShield保护里。这条桌面入口不用实验插件
