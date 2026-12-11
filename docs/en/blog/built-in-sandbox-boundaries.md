@@ -1,18 +1,28 @@
-# What protection may still be needed with an Agent built-in sandbox?
+---
+pageType: article
+---
 
-[中文](../../zh-CN/blog/built-in-sandbox-boundaries.md) · [Technical blog](README.md)
+<a id="what-protection-may-still-be-needed-with-an-agent-built-in-sandbox"></a>
 
-**Additional protection is useful when a task uses files, credentials, processes, desktop controls or services outside the built-in sandbox's actual boundary.** First identify what the chosen Agent already confines. Then address a specific uncovered operation; adding a second product does not establish complete coverage or compatible nesting.
+# With a built-in sandbox
+
+[中文](../../zh-CN/blog/built-in-sandbox-boundaries.md)
+
+In the local Claude Code CLI, the shell sandbox can confine a script that generates a report. If the Agent changes the report with a native editor, check which files that editor can write. If an external service publishes it, check which account the service uses, where it can send the report, and what it actually sends.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
-## A concrete case: Claude Code's local Shell sandbox
+<a id="a-concrete-case-claude-codes-local-shell-sandbox"></a>
 
-This article selects **local Claude Code CLI**, not Claude Desktop or hosted cloud sessions. Sources are the official documentation reviewed on December 7, 2026 and the public [changelog snapshot beginning with 2.1.337](https://github.com/anthropics/claude-code/blob/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md). The documentation is rolling and does not bind every described setting to that release. It is a documented-behavior comparison, not installed **2.1.337** acceptance. In particular, it does not retroactively describe the built-in settings used in the older FinShield Claude **2.1.314** Arena or **2.1.212** macOS records.
+## What does the local Claude Code CLI put in its sandbox?
 
-The official [sandbox guide](https://code.claude.com/docs/en/sandboxing) confines Shell commands and their children; built-in file/web tools, local MCP servers and hooks run outside that Shell boundary. It lists macOS, Linux and WSL2 support, while native Windows commands run unsandboxed. The following diagrams are **conceptual documented routes**, not observed executions.
+This comparison covers the local CLI described in the official documentation reviewed on December 7, 2026. Claude Desktop and hosted cloud sessions have different entry points. The [public changelog snapshot](https://github.com/anthropics/claude-code/blob/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md) started at 2.1.337. The documentation changes over time and does not tie every setting to that version. The records contain no installed 2.1.337 acceptance test. The earlier FinShield Arena record for Claude 2.1.314 and the macOS record for 2.1.212 each have their own version conditions.
+
+According to the [Claude Code sandbox guide](https://code.claude.com/docs/en/sandboxing), the built-in sandbox confines shell commands and their child processes. Claude's native file and web tools, local MCP servers, and hooks run outside that shell boundary. The diagrams show the documented routes for each platform.
 
 ### macOS local CLI
+
+On macOS, `sandbox-exec` applies Seatbelt. The command and its children run inside the shell boundary, and the sandbox proxy handles network access.
 
 ```mermaid
 flowchart LR
@@ -26,6 +36,8 @@ flowchart LR
 
 ### Linux and WSL2 local CLI
 
+Linux and WSL2 require `bubblewrap` and `socat`. Shell commands run under bubblewrap with a separate network namespace. A local socket connects to the host proxy.
+
 ```mermaid
 flowchart LR
     A[Claude Code CLI outside Shell boundary] --> S[Shell command under bubblewrap]
@@ -38,6 +50,8 @@ flowchart LR
 
 ### Native Windows local CLI
 
+Native Windows commands run outside this built-in shell sandbox. WSL2 commands use the Linux route above. The separate [sandbox-runtime 0.0.83 source](https://github.com/anthropics/sandbox-runtime/tree/0bbebed0aa9a8e628dc4df8bc30293550a1988eb) describes a Windows implementation using a local account, a restricted token, and WFP. That component's source does not establish that the local Claude Code entry delivers those controls.
+
 ```mermaid
 flowchart LR
     A[Claude Code CLI on native Windows] --> S[Commands without built-in Shell confinement]
@@ -46,37 +60,45 @@ flowchart LR
     F -. request .-> E[External service]
 ```
 
-The OS primitives are Seatbelt via `sandbox-exec` on macOS and bubblewrap/network namespaces on Linux/WSL2. Linux/WSL2 need `bubblewrap` and `socat`; WSL2 is not the native Windows process route. The public standalone [sandbox-runtime 0.0.83 source](https://github.com/anthropics/sandbox-runtime/tree/0bbebed0aa9a8e628dc4df8bc30293550a1988eb) separately describes a Windows local-account/restricted-token/WFP implementation. That component mechanism does not establish its delivery in Claude Code's built-in entry.
+<a id="enabled-permitted-and-confined-are-different-states"></a>
 
-## Enabled, permitted and confined are different states
+## Which settings affect a shell call?
 
-The official [settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-enabled) lists `sandbox.enabled: false` by default. `/sandbox` or `sandbox.enabled: true` enables it on an available platform. `failIfUnavailable` defaults to `false`; requesting sandboxing does not by itself require startup to fail when unavailable. `allowUnsandboxedCommands` defaults to `true`, allowing an unsandboxed retry through the permission flow. Setting it to `false` removes that retry path; `excludedCommands` still requires separate review. These are documented settings, not settings observed on a user's machine.
+| Setting to check | Documented behavior |
+| --- | --- |
+| Whether the sandbox is enabled | The [settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-enabled) gives the default as `sandbox.enabled: false`. On a supported platform, use `/sandbox` or `sandbox.enabled: true` to enable it. With the default `failIfUnavailable: false`, the CLI can continue starting if the sandbox is unavailable. |
+| Which commands are confined | By default, `allowUnsandboxedCommands` is `true`, so the permission flow can handle requests to retry outside the sandbox. Setting it to `false` removes that retry path. Check `excludedCommands` separately. Approval mode controls prompting. The OS enforces isolation. |
+| Which settings take effect | A managed value can take precedence over a project setting. To check the actual session, see [Settings scope and precedence](https://code.claude.com/docs/en/settings). A file in the repository is only one source. |
+| Files and networking | With the sandbox enabled, default read access is broad. Writable locations include the working directory, the per-user temporary directory, and added directories, subject to protected-path exceptions. The proxy handles access by domain. The allowed-domain list starts empty. The permission mode determines what happens with other hosts. |
+| Credentials | Environment variables are inherited by default. The [credential settings](https://code.claude.com/docs/en/settings-reference#sandbox-credentials-files) support explicit deny or mask rules for files and environment variables. Check permissions separately for an external file tool or the receiving service account. |
 
-[Settings scope and precedence](https://code.claude.com/docs/en/settings) matter because a managed value can govern a session instead of a project value. Approval mode controls prompts; it is not the OS mechanism. The official [environment comparison](https://code.claude.com/docs/en/sandbox-environments) distinguishes a per-command boundary from enclosing the whole Claude process in a runtime, container or VM. The latter can also constrain its file tools, launched MCP servers and hooks; already running external services keep their own authority.
+A per-command sandbox and a runtime, container, or VM enclosing the entire Claude process cover different operations. The latter can also confine file tools, MCP servers it starts, and hooks. An already running external service keeps its own identity and permissions. See the official [sandbox environment comparison](https://code.claude.com/docs/en/sandbox-environments).
 
-For an enabled Shell sandbox, the guide documents broad default reads, writes to the working directory, per-user temporary directory and added directories subject to protected-path exceptions, plus proxy-mediated domain access. Allowed domains start empty; treatment of other hosts depends on permission mode. Environment variables are inherited. The current [credential settings](https://code.claude.com/docs/en/settings-reference#sandbox-credentials-files) support explicit file/environment deny and mask rules. Thus “built-in sandboxes cannot protect credentials” would be inaccurate. Configured Shell rules still do not establish coverage of an outside file tool or receiving account.
+<a id="choose-the-missing-control-from-the-task"></a>
 
-## Choose the missing control from the task
+## Which control does this task still need?
 
-| Task boundary | Question after enabling the built-in sandbox | Specific additional protection and evidence limit |
-| --- | --- | --- |
-| Files and Git state | Can a native file tool, hook or MCP write somewhere the Shell cannot? Can it change common Git metadata? | A boundary around the actual I/O process can matter. FinShield Windows plugins target the execution Host, but their default writable baseline is broad. [Cross-worktree isolation remains unverified](worktree-protection-boundaries.md) |
-| Network and content | Which component sends the request? Is the allowed destination also allowed to receive this text? | A supported content-inspection path can answer a different question from domain access. FinShield's [plugin host-network default](plugin-operation-coverage.md) does not enable it; current real-Agent HTTPS/PII gaps remain in the [PII article](pii-detection-and-delivery.md) |
-| Credentials | Is a secret readable in files/environment, masked for a request, or available to an external tool? | Use the selected Agent's supported credential controls and a narrowly authorized service identity. The FinShield public material supplies no general credential-broker acceptance; PII edits are not credential injection |
-| Processes and resources | Must the workload stay within a memory/process/runtime bound? What happens to children on exit? | [FinShield resource evidence](../protection/resource-limits.md) includes Windows 0.11.84 Job memory/process limits and timeout, but inactive CPU rate control. macOS 0.11.48 exceeded configured memory/process values; Linux results depend on the recorded Docker/cgroup host. No universal quota or nesting result follows |
-| Desktop and devices | Does the task control the real browser, screen, clipboard or another application? | Local Shell isolation cannot establish the permissions of an existing desktop application. Windows [AppContainer and Job/UI controls](../protection/windows-security.md) address named operations on covered processes; historical effects do not establish every camera, input or UI path |
-| External services | Can a permitted browser, MCP, daemon or API use another identity to act elsewhere? | Configure service-side accounts, resources and authorization. Local process confinement does not revoke remote permissions or contain an independently running server |
+**Hypothetical example.** A task edits a synthetic report and publishes it through an HTTP MCP service. The shell sandbox can confine the script that generates the report. For the native editor, check who has local write access. The remote publisher needs an identity scoped to the intended destination. If the report contains sensitive text, also check the policy on the actual request.
 
-**Hypothetical example:** a task edits a synthetic report and publishes it through an HTTP MCP service. The Shell sandbox can confine a script generating the report, while the native editor and remote publisher follow separate boundaries. A process boundary covering the editor could restrict local writes. The publisher still needs an identity scoped to the intended destination, and any sensitive text needs an evidenced request policy. This is a task analysis, not a tested layered configuration.
+| Part of the task | Control to check |
+| --- | --- |
+| Files and Git | Check which files the native editor, hook, or MCP server can write, including shared Git metadata. FinShield's Windows plugins cover the execution Host, but their default writable scope is broad. Direct evidence of [cross-worktree isolation](worktree-protection-boundaries.md) is still missing. |
+| Network and content | Identify the sender and whether an allowed domain may receive that text. A supported content inspection path needs separate configuration. The [plugin's host-network default](plugin-operation-coverage.md) leaves inspection off. The [PII delivery article](pii-detection-and-delivery.md) describes gaps for real Agent HTTPS and PII handling. For request checks, see [Sensitive text (PII)](../protection/pii.md). |
+| Credentials | Check separately whether a secret is readable in a file or environment variable, masked on a request, or accessible to an external tool. Use the Agent's supported credential controls and restrict the service identity. FinShield's public records contain no general credential-broker acceptance test. Editing PII text and injecting credentials are different operations. |
+| Processes and resources | Check memory, process count, runtime, and children after exit. In the [resource records](../protection/resource-limits.md), Windows 0.11.84 enforced Job memory, process-count, and timeout limits. Its tested entry did not enforce the CPU quota. macOS 0.11.48 exceeded the configured memory and process-count values. The Linux results depend on the recorded Docker and cgroup conditions. Check the particular platform and entry. |
+| Desktop and devices | An existing browser, screen, clipboard, or another application may be outside the shell boundary. Windows [AppContainer and Job/UI controls](../protection/windows-security.md) address specific operations by covered processes. Camera, input, and other UI paths need their own checks. |
+| External services | A permitted browser, MCP server, daemon, or API may act through another account. Restrict the account, resources, and authorization on the service. Local process isolation does not revoke remote permissions or confine an independent service. |
 
-The existing [file and content article](file-permissions-and-content-inspection.md) follows the same data across local permissions and the model request; [website restrictions](website-restrictions-and-disclosure.md) distinguish destination access from receiving-service authority.
+To follow the same text from a local file into a model request, see [File permissions and content inspection](file-permissions-and-content-inspection.md). For what the recipient can do with the data, see [Website restrictions](website-restrictions-and-disclosure.md).
 
-## Existing FinShield records do not prove combined protection
+<a id="existing-finshield-records-do-not-prove-combined-protection"></a>
 
-The [#127 boundary review](../reference/execution-boundaries-2026-12-07.md) inventories evidence without new trials. The [AppContainer](appcontainer-child-processes.md) and [Git Bash](msys-git-bash-compatibility.md) articles preserve FinShield **0.11.72**, component versus complete-task differences, and their original authorization/runtime conditions. They do not test today's Claude built-in configuration together with FinShield.
+## What evidence would show two sandboxes working together?
 
-The [macOS record](../reference/macos-verification-2026-12-03.md) contains a complete **Codex 0.152.0** task through FinShield **0.11.48** host-network `run`, with Codex approval/sandbox bypass disclosed. It does not establish nesting of two active sandboxes. Claude **2.1.212** printed its version but failed login. The [Windows](../reference/windows-verification-2026-12-03.md) protected Codex task failed authentication before tool work; the [public Linux x64](../reference/linux-verification-2026-12-03.md) conditions had no Landlock and no authenticated Agent task. Those failures remain visible when judging extra protection.
+The [execution boundary record](../reference/execution-boundaries-2026-12-07.md) inventories the available evidence. The [AppContainer](appcontainer-child-processes.md) and [Git Bash](msys-git-bash-compatibility.md) articles cover individual components or complete tasks under their particular runtimes and authorization conditions on FinShield 0.11.72. They contain no result for this Claude configuration running with FinShield.
 
-The [Kudelski article referenced by #130](https://kudelskisecurity.com/research/sandboxing-coding-agents) contributes evaluation dimensions, not a FinShield ranking. Its authors explicitly exclude escape testing/security-audit conclusions; its general built-in-feature summary must not replace current Agent-specific documentation. The [Sorami OpenShell study](https://sorami.com.au/research/nvidia-openshell-agent-sandbox-test/) keeps controls and deviations attributable to OpenShell **0.1.2**. [Cloudflare's Sandbox auth design](https://blog.cloudflare.com/sandbox-auth/) separates the workload, credential supplier and receiving service. None establishes a delivered FinShield credential interface or current combined-Agent acceptance.
+In the [macOS record](../reference/macos-verification-2026-12-03.md), Codex 0.152.0 completed the specified task using FinShield 0.11.48 host-network `run`. That trial bypassed Codex's own approval and sandbox, so only the outer sandbox was in scope. Claude 2.1.212 printed its version but failed login. The [protected Windows Codex task](../reference/windows-verification-2026-12-03.md) failed authentication before tool work. The [public Linux x64 record](../reference/linux-verification-2026-12-03.md) had no Landlock and no authenticated Agent task result.
 
-Select controls for the actual task and executor using the [canonical integration guide](../agents/README.md) and [compatibility matrix](../agents/compatibility.md). Extra protection has value where its documented mechanism and scoped evidence address an uncovered operation. Compatibility, effective defaults and a complete Agent result remain separate questions; there is no universal ranking or substitution guarantee.
+The [Kudelski article](https://kudelskisecurity.com/research/sandboxing-coding-agents) describes dimensions to evaluate. Its authors explicitly exclude escape testing and security-audit conclusions. It offers no FinShield ranking. Use the Agent's own documentation for its specific capabilities. The [Sorami study](https://sorami.com.au/research/nvidia-openshell-agent-sandbox-test/) traces controls and deviations to OpenShell 0.1.2. [Cloudflare's design](https://blog.cloudflare.com/sandbox-auth/) distinguishes the workload, credential supplier, and receiving service. These sources help identify checks. FinShield's credential interfaces and a two-sandbox combination still need their own delivery and runtime evidence.
+
+Find the actual task entry in [Connect your Agent](../agents/README.md) and [Compatibility](../agents/compatibility.md). Identify the layer that could control the missing operation, then check its effective defaults, compatibility, and complete-task results separately.
