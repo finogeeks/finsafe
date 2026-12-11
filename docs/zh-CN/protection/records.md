@@ -17,7 +17,7 @@ pageType: capability
 | 平台与入口 | 从哪里开始 | 能看到什么，看不到什么 |
 | --- | --- | --- |
 | Windows个人CLI | 保存`run --json`的输出和stderr，留下这次安装打印的诊断日志位置，再核对实际的文件或进程结果。步骤见[在Windows采集一次记录](records-collect-windows.md) | 已安装的0.11.84给出了`windows_appcontainer`执行envelope。它的帮助说，默认的文件拒绝日志是尽力采集，不覆盖每一个API、子进程和操作，见[Windows系统与桌面防护](windows-security.md) |
-| Windows桌面、DSH、OpenCode | 打开这个接入平时的状态页，留下它的反馈或诊断详情。DSH的[反馈链接](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md#文档与支持)会预先填好插件、版本和状态 | 状态页显示的是现在有没有保护，不是操作记录。这里不给**Protection history（防护历史）**菜单、按时间或应用筛选、事件详情这类界面路径，因为没有哪个版本的记录确认过它们 |
+| Windows桌面、DSH、OpenCode | 打开这个接入平时的状态页，留下它的反馈或诊断详情。DSH的[反馈链接](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md#文档与支持)会预先填好插件、版本和状态 | 状态页显示的是现在有没有保护，不是操作记录。这里不给**Protection history**（防护历史）菜单、按时间或应用筛选、事件详情这类界面路径，因为没有哪个版本的记录确认过它们 |
 | Windows上已配置的Inspector | 用这次安装支持的请求和记录界面，再在你自己的接收端单独核对一次合成请求 | 要先满足[Inspector与留存条件](../architecture/inspector.md)。host网络插件的默认值不采集会话内容 |
 | macOS个人CLI | 保存wrapper的`run --json`标准输出和stderr，再对采集到的envelope运行`explain`。步骤见[在macOS或Linux采集一次记录](records-collect-unix.md) | 0.11.48的Seatbelt记录里有backend、策略digest、超时和内部错误。audit和explain漏掉过一次实际的文件拒绝。现有记录没有确认过和Windows对等的历史界面，见[macOS记录](../reference/macos-verification-2026-12-03.md#记录资源与生命周期) |
 | Linux个人CLI | 保存wrapper的`run --json`标准输出和stderr，以及相关的`probe --json`和`doctor`结果 | 公共0.11.48 linux-x64是在Docker linuxkit上测的，记录里有bubblewrap的backend和digest，`explain`没有分类出拒绝。这不是原生Linux的结果，也不是完整的Agent验收，见[Linux记录](../reference/linux-verification-2026-12-03.md#文件网络与进程检查) |
