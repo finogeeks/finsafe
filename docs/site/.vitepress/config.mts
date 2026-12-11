@@ -80,6 +80,9 @@ function sections(language: 'en' | 'zh-CN') {
           item('Check that protection works', '检查防护是否生效', 'protection/verify'),
           item('Evaluation and evidence', '评测与证据规范', 'protection/evaluation'),
           item('Records and diagnostics', '记录与诊断', 'protection/records'),
+          item('Collect a Windows record', '在Windows采集一次记录', 'protection/records-collect-windows'),
+          item('Collect a macOS or Linux record', '在macOS或Linux采集一次记录', 'protection/records-collect-unix'),
+          item('Retention and sharing of records', '记录的留存与分享', 'protection/records-retention'),
           item('Stop, update and uninstall', '停止、升级与卸载', 'protection/lifecycle'),
           item('End a task', '结束任务并检查子进程', 'protection/lifecycle-stop'),
           item('Parallel tasks and Git worktrees', '并行任务与Git worktree', 'protection/lifecycle-parallel'),
@@ -92,6 +95,7 @@ function sections(language: 'en' | 'zh-CN') {
         group('Developers', '开发与集成', [
           item('Integration overview', '集成概览', 'development/'),
           item('Integration routes & CLI example', '接入方式与CLI示例', 'development/integration-guide'),
+          item('Windows CLI example', 'Windows CLI示例', 'development/integration-cli-example'),
           item('Integrate with AI', '使用AI完成集成', 'development/ai-integration'),
           group('PII plugin development', 'PII插件开发', [
             item('PII developer kit', '开发包', 'development/pii'),
