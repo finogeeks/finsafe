@@ -3,7 +3,7 @@
     {
       "source": "docs/site/guides/dsh/README.md",
       "destination": "en/agents/dsh.md",
-      "title": "DSH Desktop (Windows)",
+      "title": "DSH Desktop",
       "linkSource": "integrations/dsh/windows/README.md"
     },
     {
@@ -25,7 +25,7 @@
     {
       "source": "docs/site/guides/dsh/README-zh.md",
       "destination": "zh-CN/agents/dsh.md",
-      "title": "DSH 桌面版（Windows）",
+      "title": "DSH桌面版",
       "linkSource": "integrations/dsh/windows/README-zh.md"
     },
     {

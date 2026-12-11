@@ -142,6 +142,7 @@ function sections(language: 'en' | 'zh-CN') {
           item('Background questions', '背景问答', 'reference/background-questions'),
           group('Plugin architecture', '插件架构', [
             item('DSH Desktop', 'DSH Desktop', 'architecture/dsh'),
+            item('DSH integration records', 'DSH集成记录', 'reference/dsh-integration-records'),
             item('OpenCode Desktop', 'OpenCode Desktop', 'architecture/opencode'),
           ], true),
         ]),

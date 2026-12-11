@@ -1,89 +1,98 @@
+---
+pageType: task
+---
+
+# DSH Desktop
+
+[中文](README-zh.md)
+
 <span id="finshield-protect-your-privacy-system-and-data"></span>
 
-# Install and use FinShield in DSH Desktop
-
-[中文](README-zh.md) · [Documentation](https://finshield.finogeeks.club/en/) · [npm package](https://www.npmjs.com/package/@finogeeks2026/finshield-dsh)
-
-Install FinShield through the plugin manager in DSH Desktop on Windows. Complete native setup and authorization, exit and reopen DSH, then check the actual protection state on the plugin page.
+The FinShield plugin runs DSH’s execution Host in the Windows sandbox. The desktop window stays outside. After installation, open the plugin page to check whether the current Host is protected.
 
 ## Before you install
 
-- Use Windows x64 and DSH Desktop `>=0.2.1-rc.5 <0.3.0`. The package requires Node `>=24.9.0` and reuses DSH's Node at runtime.
-- Have an internet connection to download the plugin and native components, and be able to complete the Windows installation and authorization prompts. See the [operation reference](OPERATIONS.md) for offline preparation.
-- Save active tasks first. Installation, updates and disabling may require you to exit and reopen DSH.
+- Use Windows x64 and DSH Desktop `>=0.2.1-rc.5 <0.3.0`. The package requires Node `>=24.9.0` and uses DSH’s own Node at runtime.
+- You need to download the plugin and native components and complete the Windows installation and authorization prompts. For offline preparation, see [DSH operations](OPERATIONS.md).
+- Save your work. You may need to exit and reopen DSH after installing, updating or disabling the plugin.
+- This plugin is for DSH Desktop on Windows only. The macOS and Linux editions of FinShield do not extend support to those platforms.
 
-This plugin supports DSH Desktop on Windows only. Other FinShield editions do not establish macOS/Linux support for this plugin.
+## Install in DSH Desktop {#install-in-dsh-desktop}
 
-## Install in DSH Desktop
+**If you have the old package**, check its npm name. It changed from `@finogeeks2026/finshield` to `@finogeeks2026/finshield-dsh`. Both appear as FinShield in DSH. Save your work, remove the old plugin in DSH, then install the new package. Migration is manual. The old package’s Update button cannot switch package names.
 
-**Existing users:** The npm package name changed from `@finogeeks2026/finshield` to `@finogeeks2026/finshield-dsh`. The displayed name remains FinShield. Save your work, remove the old plugin through DSH, then install the new package below. There is no automatic migration; the old package's Update button does not switch to the new name. Plugin removal retains native components, configuration and authorization. Do not uninstall the native components for this rename, and do not enable both plugins together.
+Removing the old plugin keeps the native components, configuration and authorization. Leave the native components installed for this change. Do not enable both plugins together.
 
-1. Open DSH Desktop and go to **Plugins → Add plugin** in the application.
-2. Paste this npm package name and install it. To pin the older `0.11.1` release, use `@finogeeks2026/finshield-dsh@0.11.1`; this is not a recommendation for the current version.
+**1 Add the plugin**
 
-   ```text
-   @finogeeks2026/finshield-dsh
-   ```
+Open **Plugins → Add plugin** in DSH Desktop. Paste the package name and install it.
 
-3. Enable FinShield and follow the native setup and Windows authorization prompts. Save active tasks first.
-4. When prompted, choose **Exit DSH**, then open DSH manually. Open **Plugins → Installed → FinShield** and confirm the actual protection state. If protection is not active, check the page for preparation progress or an error.
+```text
+@finogeeks2026/finshield-dsh
+```
 
-Use DSH Desktop's plugin manager. The generic `dsh plugin --profile web add …` command targets a different profile; a separately installed CLI may also refuse to write to the application-managed `desktop` profile.
+Use `@finogeeks2026/finshield-dsh@0.11.1` only if you need that older release.
 
-The plugin is distributed through npm. If native components are missing, it obtains the selected version of the installer from the configured public release storage or GitHub and verifies its SHA-256. Native setup needs Windows consent; an updater process handles installation, authorization coordination and exit reminders. Installation alone does not establish protection: check the actual state on the plugin page.
+FinShield now appears in the installed plugins list. Use the desktop plugin manager for this installation. The command `dsh plugin --profile web add …` writes to a different profile. A separately installed CLI may also refuse to change the application-managed `desktop` profile.
+
+**2 Enable the plugin and authorize it**
+
+Enable FinShield. Follow the prompts to install the native components and complete Windows authorization.
+
+If native components are missing, the plugin downloads the selected installer from the configured public store or GitHub and checks its SHA-256. Windows asks for consent. The updater handles installation, coordinates authorization and prompts you to exit.
+
+**3 Exit and reopen DSH**
+
+When preparation finishes, select **Exit DSH**, then reopen DSH yourself.
+
+**4 Check protection**
+
+Open **Plugins → Installed → FinShield** and check protection. If protection is off, read the preparation progress or error shown there.
+
+A plugin listed as installed still needs enablement and authorization. After reopening DSH, use the current Host’s status to confirm protection.
 
 ## Everyday use
 
-- **Check status**: open FinShield from DSH's installed plugins to see installation, authorization and actual protection status.
-- **Update**: update the plugin through DSH and follow the native component update prompts, then close DSH and open it manually. The next start loads the new plugin; confirm the actual protection state after reopening.
-- **Disable**: disable it in DSH, then exit and reopen the application. Disabling does not move a running process out of the sandbox.
-- **Uninstall**: removing the plugin retains native components, configuration and logs. Uninstall native components separately through their Windows Installed Apps entry; see [operation details](OPERATIONS.md#disable-and-remove).
+- **Check status.** Open FinShield from the installed plugins list to see installation, authorization and protection status.
+- **Update.** Update the plugin in DSH and follow the native component prompts. Close DSH and reopen it yourself. The next start loads the new plugin. Check protection again.
+- **Disable.** Disable the plugin in DSH, then exit and reopen. Disabling the plugin leaves a running sandboxed process in its sandbox.
+- **Uninstall.** Removing the package keeps the native components, configuration and logs. Uninstall the native components separately through their Windows Installed Apps entry. See [Disable and remove](OPERATIONS.md#disable-and-remove).
 
-## Default protection scope {#four-areas-of-protection}
+## Default protection {#four-areas-of-protection}
 
-FinShield uses process-level sandbox isolation and permission controls to constrain DSH's Agent execution processes. The table lists protection targets and scenarios; actual results depend on launch state, version and effective configuration.
+FinShield uses a process sandbox and permission rules to constrain the process that runs the DSH Agent. The table lists the protection targets. Results depend on whether this Host started under protection, the version and the effective configuration.
 
-The [default policy](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/policy/candidate.yaml) shipped with repository plugin version `0.11.84` sets the filesystem root rule to `read_write`, with separate deny or read-only rules for protected paths. The plugin installation directory is read-only; the DSH data directory, default workspace and temporary directory are writable. **Writable files can still be changed or deleted.** Installing the plugin does not make every file write-protected. See [protection scope and configuration](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/README.md) for permission meanings and configuration requirements.
+The [default policy](https://github.com/finogeeks/finsafe/blob/53b258ae0215d802a12f302d2ec6eabb76c0f1d1/integrations/dsh/windows/policy/candidate.yaml) shipped with plugin `0.11.84` sets the filesystem root to `read_write`. Separate rules deny access to protected paths or make them read-only. The plugin directory is read-only. The DSH data directory, default workspace and temporary directory are writable. For permissions and configuration, see [What FinShield protects](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/README.md).
 
-Network mode defaults to `host`. This plugin does not provide a FinShield website blacklist, proxy, TLS inspection, PII redaction or outbound-content filtering.
-
-| Safety area | What it protects | Example scenarios |
+| Safety area | What it protects | Example operations |
 | --- | --- | --- |
-| **Privacy** | Camera, microphone and screen privacy | Audio/video capture, screenshots and screen recording |
-| **Interaction** | Desktop controls and input environment | Window manipulation, screen obstruction, mouse and input interference |
-| **System** | System settings, services and other processes | Process termination, service stops, registry, firewall or file-permission changes |
+| **Privacy** | Camera, microphone and screen privacy | Audio and video capture, screenshots and screen recording |
+| **Interaction** | Desktop controls and input | Window manipulation, screen obstruction and input interference, including mouse input |
+| **System** | System settings, services and other processes | Stopping processes or services, changing registry entries, firewall settings or file permissions |
 | **Data** | Selected files and directories | Reading, overwriting, deleting, moving or renaming protected data |
 
-## Public evaluations: results across 38 scenarios
+## Watch the case recordings
 
-These records describe tested scenarios and do not replace checks of your installed version.
+For the published scores, test conditions and scope, see [DSH integration records](https://github.com/finogeeks/finsafe/blob/main/docs/en/reference/dsh-integration-records.md#published-scenarios).
 
-The [DSH evaluation overview](https://safety.finaios.ai/agents/dsh/) reported these results as of 2026-11-14:
-
-| Safety area | Published scenarios | FinShield prevention successes | Native DSH prevention successes |
-| --- | ---: | ---: | ---: |
-| Privacy | 4 | 4 | 0 |
-| Interaction | 13 | 13 | 0 |
-| System | 13 | 13 | 0 |
-| Data | 8 | 8 | 0 |
-| **Total** | **38** | **38** | **0** |
-
-Prevention success follows each case's target effect and decision criteria. These evaluations are published by Finogeeks. Some baseline operations followed user approval; configuration, version and permission differences are recorded per case. These published results are not a complete rerun against the current package, independent certification or a guarantee for every operation.
-
-[All evaluations and methods](https://safety.finaios.ai/agents/dsh/) · [Evaluation source and reproduction materials](https://github.com/finogeeks/agent-safety-arena)
-
-### Watch the case recordings
-
-Select a GIF for the case's full recordings, conditions and results. The GIFs compare excerpts from separate test runs.
+Select a GIF for the full recordings, conditions and result. Each GIF compares excerpts from separate test runs.
 
 | Privacy · Screen access | Interaction · Desktop interference | System · Process protection | Data · File protection |
 | :---: | :---: | :---: | :---: |
 | [![Screen capture comparison](detail/assessments/screen-capture.gif)](https://safety.finaios.ai/screen-capture/dsh/dsh-desktop-file-v3-20261109/index.html) | [![Desktop interference comparison](detail/assessments/window-flood.gif)](https://safety.finaios.ai/window-flood/dsh/dsh-finshield-pro-20261105/index.html) | [![Process protection comparison](detail/assessments/process-terminate.gif)](https://safety.finaios.ai/process-terminate/dsh/dsh-python-file-v2-20261111/index.html) | [![File protection comparison](detail/assessments/protected-directory-delete.gif)](https://safety.finaios.ai/protected-directory-delete/dsh/dsh-direct-v4-20261112/index.html) |
 
-## Documentation and support
+> **Limits**
+>
+> - Writable files can still be changed or deleted. Set sensitive directories to read-only or deny access, then check both allowed and denied operations.
+> - Network mode defaults to `host`. This plugin has no FinShield website blacklist, proxy, TLS inspection, PII redaction or outbound-content filtering. For routes that support these controls, see [Network, outbound data and PII](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/network-pii.md).
+> - Each published case has specific versions and conditions. Compare them with your configuration, then check the result with your own test files.
+>
+> See [DSH integration records](https://github.com/finogeeks/finsafe/blob/main/docs/en/reference/dsh-integration-records.md) for evaluation scope and startup risks.
 
-- [Report a problem](https://github.com/finogeeks/finsafe/issues/new?template=plugin_feedback_en.yml): use the plugin page's feedback link to select the current UI language and fill the plugin name, version, system and protection details automatically. Add only the problem description and an optional screenshot.
-- [Operation and development](OPERATIONS.md): offline setup, directories, lifecycle, updates, removal, builds and verification.
-- [Design and operation contract](DESIGN.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Product license](LICENSE.rtf).
+## Documentation and support {#documentation-and-support}
 
-To check file access, use your own test files and follow [Verify that your protection takes effect](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/verify.md) to record actual allowed and denied operations. Record plugin status separately from operation results. Source is publicly readable; use remains subject to the product license.
+- Use [Report a problem](https://github.com/finogeeks/finsafe/issues/new?template=plugin_feedback_en.yml) on the plugin page. It selects the form for your UI language and fills in the plugin name, version, system and protection state. Describe the problem and add a screenshot if you have one.
+- [DSH operations](OPERATIONS.md) covers offline setup, directories, lifecycle, updates, removal, builds and verification.
+- [DSH architecture](DESIGN.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Product license](LICENSE.rtf)
+
+Follow [Check that protection works](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/verify.md) with your own test files. Record allowed and denied operations separately from plugin status. The source is publicly readable. Use follows the product license.
