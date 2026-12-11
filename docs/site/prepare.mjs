@@ -286,33 +286,25 @@ async function main() {
   })
   await cp(join(siteRoot, '.vitepress'), join(output, '.vitepress'), { recursive: true })
   await cp(join(siteRoot, 'public'), join(output, 'public'), { recursive: true })
+  // The site root opens the home page in the browser language. The page content
+  // below is what a browser without JavaScript shows.
+  const openLanguageHome = "(function(){var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();"
+    + "location.replace(new URL(l.indexOf('zh')===0?'zh-CN/':'en/',location.href))})()"
   await writeFile(join(output, 'index.md'), `---
 layout: home
 title: FinShield documentation — choose your language
+head: ${JSON.stringify([['script', {}, openLanguageHome]])}
 hero:
-  name: FinShield
-  text: Documentation
-  tagline: Understand protection defaults, configure supported controls, and verify your Agent.
+  name: FinShield 智安盾
+  text: Agent照常干活，<br>有风险的操作才拦下
+  tagline: Your Agent works as usual, and only risky operations are stopped
   actions:
     - theme: brand
-      text: English documentation
-      link: /en/
-    - theme: alt
       text: 中文文档
       link: /zh-CN/
-features:
-  - title: What FinShield protects
-    details: Read defaults, configuration effects, network access and PII boundaries.
-    link: /en/protection/
-  - title: Get started
-    details: Choose an integration route and verify allowed and denied operations.
-    link: /en/getting-started/install
-  - title: Connect your Agent
-    details: Check Agent forms, platforms, plugin delivery and documented version scope.
-    link: /en/agents/compatibility
-  - title: Understand the boundary
-    details: Read platform capabilities, configuration requirements and limitations.
-    link: /en/overview/
+    - theme: alt
+      text: English documentation
+      link: /en/
 ---
 `)
   console.log(`Prepared ${pages.length} canonical documentation pages in ${output}`)
