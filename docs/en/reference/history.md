@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Historical whitepapers and experiment records
 
 [中文](../../zh-CN/reference/history.md) · [Formal whitepaper](../resources/agent-security-governance.md) · [Documentation](../README.md)

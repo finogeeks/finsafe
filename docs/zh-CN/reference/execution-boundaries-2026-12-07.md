@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # 工具执行边界与证据审阅 — 2026 年 12 月 7 日
 
 [English](../../en/reference/execution-boundaries-2026-12-07.md) · [证据索引](verification.md) · [Agent 执行入口](../agents/README.md#找到实际执行工具的进程)

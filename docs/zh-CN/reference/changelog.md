@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # 更新日志
 
 [English](../../en/reference/changelog.md)

@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Changelog
 
 [中文](../../zh-CN/reference/changelog.md)

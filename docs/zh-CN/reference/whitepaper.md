@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # 产品机制与测评资料（历史）
 
 [English](../../en/reference/whitepaper.md) · [文档目录](../README.md) · [Safety Arena公开测评](https://safety.finaios.ai/zh-cn/)

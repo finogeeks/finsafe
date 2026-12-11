@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Windows 文件、Agent 与 Inspector 验证记录：2026 年 12 月 3 日
 
 [English](../../en/reference/windows-verification-2026-12-03.md) · [证据索引](verification.md) · [自检指南](../protection/verify.md)

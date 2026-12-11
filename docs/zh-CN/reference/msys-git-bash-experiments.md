@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # GitBash与AppContainer实验记录
 
 [English](../../en/reference/msys-git-bash-experiments.md) · [返回文章](../blog/msys-git-bash-compatibility.md)

@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Agent时代 企业信息安全治理白皮书（HTML 全文）
 
 本文为2026年11月版《Agent时代 企业信息安全治理白皮书》的连续网页全文。原始 [PDF 正式版本](/whitepapers/agent-security-governance-2026-11.pdf)为权威版本；本出版物记录其所列日期、版本及研究范围，当前产品的安装、配置和支持状态请查阅现行产品文档。返回[专题介绍](agent-security-governance.md)。

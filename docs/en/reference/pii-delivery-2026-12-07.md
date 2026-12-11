@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # PII delivery, approvals and evidence limits — December 7, 2026
 
 [中文](../../zh-CN/reference/pii-delivery-2026-12-07.md) · [Evidence index](verification.md) · [Network and PII](../protection/network-pii.md)

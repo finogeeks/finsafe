@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Linux personal-CLI verification — December 3, 2026
 
 [中文](../../zh-CN/reference/linux-verification-2026-12-03.md) · [Evidence index](verification.md) · [Self-check guide](../protection/verify.md)

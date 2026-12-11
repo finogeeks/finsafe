@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Windows file, Agent and Inspector verification — December 3, 2026
 
 [中文](../../zh-CN/reference/windows-verification-2026-12-03.md) · [Evidence index](verification.md) · [Self-check guide](../protection/verify.md)
