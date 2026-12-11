@@ -1,52 +1,65 @@
-# 限制网站访问，能否防止敏感信息泄露？
+---
+pageType: article
+---
 
-[English](../../en/blog/website-restrictions-and-disclosure.md) · [技术博客](README.md)
+# 限制网站访问能防泄露吗
 
-**网站限制能减少可达目标，但仅凭允许或拒绝网站，不能证明敏感数据无法外发。** 已许可的模型或协作服务仍可能收到敏感文本。目标许可、载荷检查与接收账号权限分别回答不同问题。
+[English](../../en/blog/website-restrictions-and-disclosure.md)
 
-<p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
+<a id="限制网站访问能否防止敏感信息泄露"></a>
 
-## 一个许可主机可以提供多个账号和操作
+网站限制可以减少Agent能连接的目标。一个获准访问的模型服务或代码仓库，仍可能收到本应留在本地的内容。判断一份文档能否安全发出，要看目标网站、请求正文和接收账号三件事
 
-考虑一个**假设任务**：允许模型端点和 `api.github.com`，随后将合成文档提交到某个仓库。目标检查可能允许连接，却不能据此确认仓库是否符合预期、是否公开，或凭据是否还能修改其他仓库。同样，模型请求可以发往预期提供商，正文却含有本应留在本地的值。
+<p class="blog-meta">公开源码分析 · 2026-12-07 · 未新增产品试验</p>
 
-| 控制 | 读者的问题 | 范围限制 |
-| --- | --- | --- |
-| 目标许可 | 有效策略是否允许该进程连接此目标？ | 主机名不能代表账号、收件人或资源权限 |
-| 载荷检查 | 支持的选定文本是否触发动作，或得到有效编辑？ | 无命中不能证明全部内容安全；告警或审批可以允许原文 |
-| 接收服务授权 | 已认证账号／令牌可以对哪个资源做什么？ | 远端授权不能证明本地文件受保护或所有请求均被检查 |
-| 凭据处理 | 工作负载能读取凭据，还是由可信组件提供？ | 正文 PII 替换不等于凭据注入或令牌限权 |
+<a id="一个许可主机可以提供多个账号和操作"></a>
 
-因此，拒绝一个文件分享主机名可以约束该目标，却不能证明不会经已许可的模型、仓库或 API 泄露。[网络指南](../protection/network-pii.md#凭据与服务端授权)维护支持的设置及限制，没有提供通用网站类别拒绝清单或通用凭据代理接口。
+## 网站、正文和账号分别管什么
 
-## 先确认实际使用的网络策略
+**假设示例**：任务允许Agent连接模型服务和`api.github.com`，并要求它提交一份合成文档。连接成功，只说明这个主机可达。文档里是否有敏感值、仓库是否公开、令牌能否修改其他仓库，需要另外核对
 
-公开 Windows [DSH](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/dsh/windows/policy/candidate.yaml) 和 [OpenCode](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/opencode/windows/policy/candidate.yaml) 配置使用 `mode: host`。这一基线不启用 FinShield 目标限制、代理或 PII 检查；主机和企业网络规则仍可能拒绝连接。Host 受保护状态说明执行入口的情况，不能证明网站策略已启用，见[插件默认值](../protection/defaults.md)。
+| 要判断的事 | 查什么 |
+| --- | --- |
+| 哪些服务可达？ | 看执行进程的有效目标策略。拒绝一个文件分享主机，约束的是这个目标；其他允许的模型、仓库或API仍可能收到请求 |
+| 文档里发送了什么？ | 内容动作只处理选定文本。没有命中也可能有字段未被选中；告警或“允许一次”可以让原文送达 |
+| 谁能操作哪个仓库？ | 在接收服务核对账号、令牌和资源权限。远端授权不会替代本地文件保护或正文检查 |
+| 谁能使用凭据？ | 分清工作进程能否读取令牌，以及是否由受信组件提供令牌。替换正文里的PII不会改变令牌的权限 |
 
-独立的公开[外部 PII 模板](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/network-policy.example.yaml)选择 `mode: proxy`、`tls_terminate: true` 和 `endpoints: ["*.*"]`。这是宽泛目标范围，不能作为仅允许模型服务的清单。`warning`、`allow_rewrite: true` 和 `retention: true` 分别描述不同内容／存储选择。它需要匹配且支持外部处理器的构建和激活；用此样例覆盖较窄策略，可能扩大许可范围。
+支持的本地设置见[凭据与服务端授权](../protection/network-pii.md#凭据与服务端授权)和[网站与请求规则](../protection/network-rules.md)。公开指南没有提供通用的网站类别拒绝清单或凭据代理接口
 
-公开资料没有完整定义顶级域名、子域名、IP、端口或 URL 路径的匹配规则。本文不从已有样例推导其他通配语法。重定向、API 调用和 CDN 可能使用不同于用户所开页面的目标。[WFP／网络围栏](../architecture/windows-network.md)与 [Inspector 代理](../architecture/inspector.md)各有职责：连接限制不能证明内容可见，代理设置也不能单独证明策略外的直连已被拒绝。
+<a id="先确认实际使用的网络策略"></a>
 
-## 能到达代理，还不等于能检查内容
+## 先看正在使用哪条网络路径
 
-支持的 HTTPS 检查要求客户端经过检查路径、信任适用证书，并使用支持的请求格式。本地 HTTP 演示没有这样的 TLS 验收。[公开 PII 协议](../development/pii-protocol.html)选择当前用户文本，或当前工具结果及前序 assistant 内容；它不扫描每次上传、图片、二进制块或全部历史。不在模型请求中的文件读取不属于此文本契约；用户直接输入则完全不经过文件读取控制。
+Windows的[DSH](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/dsh/windows/policy/candidate.yaml)和[OpenCode](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/opencode/windows/policy/candidate.yaml)公开配置都使用`mode: host`。在这个默认设置下，FinShield不限制目标，也不开启代理或PII检查。主机或企业网络仍可能拒绝连接。界面显示Host受到保护，说明的是执行入口；网站规则是否生效，要看实际网络设置。[插件默认值](../protection/defaults.md)
 
-[外部正则样例](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs)可推导格式替换，例如 `11010119900101123X` → `110XXX123X`。它不验证日期／校验码，与内置检测器不同。这个源码示例既不能证明有效改写，也不能证明实际接收。内置本地演示不做脱敏。[检测、告警、审批、阻止和交付](pii-detection-and-delivery.md)必须保留各自含义。
+另一个[外部PII模板](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/network-policy.example.yaml)使用`mode: proxy`、`tls_terminate: true`和`endpoints: ["*.*"]`。目标范围很宽，不能把它当成只允许模型服务的清单。`warning`控制告警，`allow_rewrite: true`允许改写，`retention: true`开启留存。还需要支持外部处理器的构建，并使配置生效。用它覆盖更窄的策略，可能扩大允许的范围
 
-已有记录说明了这些限制，没有建立通用覆盖：
+公开资料没有完整定义这个PII模板的`endpoints`怎样匹配域名根（apex）、子域名、IP、端口或URL路径。选择规则时只使用有说明的语法，并考虑重定向、API和CDN可能连接不同目标。[Windows网络围栏](../architecture/windows-network.md)控制连接，[Inspector代理](../architecture/inspector.md)处理经过代理的请求。开启代理后，策略外的直连是否被拒绝，还要单独检查
 
-| 记录／路径 | 已有观察 | 不能证明什么 |
-| --- | --- | --- |
-| [Windows，12 月 7 日](../reference/pii-delivery-2026-12-07.md)，已安装 0.11.87，本地 Inspector 演示／内置检测器 | Warn 和 Allow once 报告演示自带模拟模型收到合成原文 | 不构成真实 Agent、目标许可清单或 HTTPS 验收。D03/D09 的 `block`/`rejected` 与缺少 `received` 事件仍对应交付 `indeterminate`、符合情况 `unresolved`；缺少独立接收证据和试次后对照 |
-| [macOS，12 月 3 日](../reference/macos-verification-2026-12-03.md#本机网络与-pii)，macOS 26.6.1 arm64，v0.11.85 包／可执行文件 0.11.48，Codex 0.152.0 | 显式 host 网络 `run` 允许 Agent 指示工具将合成原值 POST 到自有接收端；另一条 `finsafe codex` 路径因 `invalid peer certificate: UnknownIssuer` 而 TLS 失败 | 工具 HTTP 不等于发往模型的正文。本地改写输出和 TLS 失败不能证明模型请求已成功检查 |
-| [Linux，12 月 3 日](../reference/linux-verification-2026-12-03.md)，同发行版／可执行文件 0.11.48，特权 Docker linuxkit、模拟 amd64 | Shell 的 host 网络 POST 到达自有接收端；运行过本地 PII 检查 | 没有已认证 Agent 或 HTTPS 验收，不代表原生 Linux 覆盖 |
+<a id="能到达代理还不等于能检查内容"></a>
 
-[12 月 4 日 macOS/Linux host 与 none 后续核对](../protection/network-pii.md#在-macos-或-linux-检查自有接收端)记录了 none 尝试前后的普通对照，支持相应范围内的可达性比较。它没有在同一许可清单下对比允许与排除的目标，也没有 HTTPS 或 PII 结果。上述记录都不能代表托管／SaaS 或所有桌面集成的行为。
+## 什么情况下才能看到HTTPS正文
 
-## 服务权限仍须单独决定
+客户端需要走检查路径、信任适用证书，并发送支持的请求格式。[PII协议](../development/pii-protocol.html)选择当前用户文本，或末尾工具结果和紧邻其前的assistant内容。它不会检查全部上传、图片、二进制块和历史。没有进入模型请求的文件不在这个文本范围内，用户直接输入则没有经过文件读取
 
-Cloudflare 于 2026 年 4 月 13 日发布的 [Sandbox auth 原文](https://blog.cloudflare.com/sandbox-auth/)描述可信出站处理器如何注入凭据、按身份处理请求，并单独解释 TLS 拦截安排。可借鉴的设计区别是：工作负载、提供凭据的组件与接收服务可以拥有不同权限。这是方法参考，不能证明 FinShield 已交付这些接口。
+按[外部正则样例](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs)源码推导，合成输入`11010119900101123X`会改成`110XXX123X`。它只检查格式，不校验日期或校验码。实际出站改写和接收结果要沿请求核对。内置本地演示使用另一种检测器，不做脱敏。[检测与交付](pii-detection-and-delivery.md)
 
-对于上表中的本地 FinShield 入口，本次审阅没有建立通用公开凭据注入、方法／路径编辑器或业务资源授权的设置方法。即使凭据对工作负载不可见，服务端令牌／账号权限仍需配置。例如，允许 `api.github.com` 不会将令牌限定在某一个仓库；允许某个 HTTP 方法和路径，也不能单独证明业务授权符合预期。
+| 平台和入口 | 实际观察 |
+| --- | --- |
+| [Windows](../reference/pii-delivery-2026-12-07.md)，已安装0.11.87，本地Inspector演示 | Warn报告模拟模型收到合成原文。D08中，原生提示显示`智安演示`，点“允许一次”后，演示自己的`received`事件报告收到原文。D03返回`block`，D09返回`rejected`，两次都没有`received`事件。缺少独立接收记录和事后的普通对照，交付判定均为`indeterminate`，策略符合性为`unresolved`。演示没有接入真实Agent、目标许可清单或HTTPS |
+| [macOS](../reference/macos-verification-2026-12-03.md#本机网络与-pii) 26.6.1 arm64，v0.11.85包、可执行文件0.11.48 | Codex 0.152.0通过显式host网络的`run`指示工具，把合成原值POST到自有接收端。这个HTTP请求由工具发出。另一条`finsafe codex`路径报`invalid peer certificate: UnknownIssuer`。本地改写输出与TLS失败都没有给出模型接收到的正文 |
+| [Linux](../reference/linux-verification-2026-12-03.md)，同一发行包、可执行文件0.11.48 | 在特权Docker linuxkit、模拟amd64上，Shell的host网络POST到达自有接收端，也运行过本地PII检查。这里没有已认证的Agent或HTTPS结果 |
 
-对于假设的文档任务，应按数据及资源选择支持的目标策略、内容动作和接收身份。同时考虑[文件权限](file-permissions-and-content-inspection.md)与[本地留存](../protection/records.md)：出站改写不会移除已存原文，停止本地执行也不会撤销远端会话。[平台／入口指南](../protection/network-pii.md#先选择平台与入口)与[证据索引](../reference/verification.md)提供支持的操作方法及已有观察的限制。
+[12月4日的macOS和Linux网络对照](../protection/network-check-unix.md#在-macos-或-linux-检查自有接收端)在none模式尝试前后都发送了普通对照，比较的是特定host和none配置下的可达性。这些试次没有在同一许可清单下比较允许和排除的目标，也没有测量HTTPS或PII
+
+<a id="服务权限仍须单独决定"></a>
+
+## 接收服务怎样限制账号
+
+Cloudflare在2026年4月13日的[Sandbox auth文章](https://blog.cloudflare.com/sandbox-auth/)里介绍了一个方案：受信出站处理器按身份处理请求、提供凭据，另行配置TLS拦截。工作进程、提供凭据的组件和接收服务可以各有权限。Windows 0.11.87的公开源码支持显式配置`network.request_rules`，按目标限制受支持的HTTP方法和正文大小。要确认实际生效，核对交付版本、代理路径和请求结果。公开资料没有给出通用方法和路径编辑器，也没有说明怎样在这些本地入口配置Cloudflare式凭据注入或业务资源授权。[网站与请求规则](../protection/network-rules.md)
+
+> **限制**
+>
+> - 即使工作进程看不到令牌，也要在服务端限制账号能操作的仓库。允许某个HTTP方法和路径还不足以确定具体业务授权。停止本地执行后，远端会话也需要在服务端撤销
+> - 判断假设任务时，还要查[文件权限](file-permissions-and-content-inspection.md)和[本地留存](../protection/records-retention.md)。改写出站正文不会删除已经保存的原文。上述记录各有具体平台和入口，托管服务、SaaS和其他桌面集成都需要相应记录。[选择平台与入口](../protection/network-pii.md#先选择平台与入口) · [证据索引](../reference/verification.md)
