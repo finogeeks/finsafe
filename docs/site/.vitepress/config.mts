@@ -81,6 +81,8 @@ function sections(language: 'en' | 'zh-CN') {
           item('Evaluation and evidence', '评测与证据规范', 'protection/evaluation'),
           item('Records and diagnostics', '记录与诊断', 'protection/records'),
           item('Stop, update and uninstall', '停止、升级与卸载', 'protection/lifecycle'),
+          item('End a task', '结束任务并检查子进程', 'protection/lifecycle-stop'),
+          item('Parallel tasks and Git worktrees', '并行任务与Git worktree', 'protection/lifecycle-parallel'),
           item('Common questions', '常见问题', 'reference/faq'),
           item('Get help', '获取帮助', `getting-started/troubleshoot#${zh ? '获取帮助' : 'get-help'}`),
         ]),
