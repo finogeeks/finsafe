@@ -95,6 +95,7 @@ function sections(language: 'en' | 'zh-CN') {
         group('Developers', '开发与集成', [
           item('Integration overview', '集成概览', 'development/'),
           item('Integration routes & CLI example', '接入方式与CLI示例', 'development/integration-guide'),
+          item('Windows CLI example', 'Windows CLI示例', 'development/integration-cli-example'),
           item('Integrate with AI', '使用AI完成集成', 'development/ai-integration'),
           group('PII plugin development', 'PII插件开发', [
             item('PII developer kit', '开发包', 'development/pii'),

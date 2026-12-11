@@ -1,31 +1,36 @@
-# Development and integration
+---
+pageType: capability
+---
 
-[中文](../../zh-CN/development/README.md) · [Documentation](../README.md)
+# Integration overview
 
-Choose an entry by the task you need to complete. Using an existing plugin, launching a command through the CLI, integrating a host and extending PII processing have different platform, version and support requirements.
+[中文](../../zh-CN/development/README.md)
 
-## Start integrating
+This page shows how to put your own application or Agent under FinShield protection. An existing plugin, a CLI launch, a host integration, and a PII extension are four different jobs. Each one has its own platform, version, and support scope
 
-- [Integration routes and a CLI example](integration-guide.md): choose an Agent, CLI, host SDK or PII extension route; use an existing authorized configuration to run the Windows CLI template and check file permissions.
-- [Integrate with an AI coding agent](ai-integration.md): supply the right documents, environment and task, then review generated steps and record actual results.
-- [Advanced configuration and CLI reference](../reference/cli-configuration.md): distinguish supported, experimental and internal options, then check defaults, precedence and activation.
-- [Compatibility matrix](../agents/compatibility.md): check Agent form, operating system and version scope.
-
-## Understand the security boundaries
-
-| Your question | Technical explanation |
+| I want to | Open this page |
 | --- | --- |
-| Where is network access restricted? | [Windows network isolation and WFP](../architecture/windows-network.md) |
-| Why is desktop interaction restricted? | [Windows desktop interaction and Job UI](../architecture/windows-job-ui.md) |
-| How are requests inspected and redacted? | [Inspector network and content inspection](../architecture/inspector.md) |
-| What does the current plugin enable by default? | [Plugin defaults](../protection/defaults.md), [configuration effects and activation](../protection/configuration.md) |
+| Protect an existing Agent, wrap my own command with the CLI, or integrate a desktop host | [Integration routes & CLI example](integration-guide.md) |
+| Run the CLI template on Windows with an authorized configuration, and check file permissions | [Windows CLI integration example](integration-cli-example.md) |
+| Give an AI coding agent the documents, environment, and task, then check the generated steps and record the actual result | [Integrate with AI](ai-integration.md) |
+| Separate supported, experimental, and internal options, and check defaults, precedence, and activation | [CLI and configuration reference](../reference/cli-configuration.md) |
+| Check the Agent form, the operating system, and the version scope | [Compatibility](../agents/compatibility.md) |
+| Extend sensitive-data detection and redaction | [Developer kit](https://finshield.finogeeks.club/en/development/pii.html), [protocol](https://finshield.finogeeks.club/en/development/pii-protocol.html), [product integration](https://finshield.finogeeks.club/en/development/pii-integration.html), [debugging](https://finshield.finogeeks.club/en/development/pii-debugging.html), [redactor example](https://finshield.finogeeks.club/en/development/pii-redactor.html) |
+| Discuss team deployment, enterprise management, or a specific integration | See [enterprise solutions](../enterprise/README.md), and contact Finogeeks to confirm the delivery scope |
 
-Installation, permission preparation, actual process protection and effective content inspection require separate verification. A component or option in source code does not establish a supported integration interface for your product release.
+## Security boundaries
 
-## Extend PII detection and redaction
+- Where network access is restricted is in [Windows network isolation and WFP](../architecture/windows-network.md)
+- Why desktop interaction is restricted is in [Windows desktop interaction and Job UI](../architecture/windows-job-ui.md)
+- How requests are inspected and redacted is in [Inspector network and content inspection](../architecture/inspector.md)
+- What the current plugin enables by default is in [Plugin default protection](../protection/defaults.md) and [Change and apply settings](../protection/configuration.md)
+- Check installation, permission preparation, actual process protection, and content inspection separately
+- A component or an option in the source is not necessarily an integration interface that your product release supports. Check the support scope of that release
 
-The [Windows PII developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md) owns the SDK, protocol, examples and local workbench. Follow its [debugging guide](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/debugging.md); this navigation does not duplicate the protocol. PII detection/redaction plugins extend content processing and differ from Agent integration plugins. Match the kit and product versions and verify real request coverage. Commercial plugin use requires prior written permission; see the [kit license](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE).
+## Extend PII
 
-## Enterprise integration needs
+The [Windows PII developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md) keeps the SDK, the protocol, the examples, and the local workbench together. Follow its [debugging guide](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/debugging.md) for the development steps
 
-For team deployment, enterprise management or a specific integration, see [enterprise solutions](../enterprise/README.md) and contact Finogeeks to confirm delivery scope.
+A PII detection or redaction plugin extends content processing. It is a different job from an Agent integration plugin. Match the kit version to the product version, and check whether real requests reach inspection
+
+Commercial plugin use needs written permission first. See the [kit license](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE)
