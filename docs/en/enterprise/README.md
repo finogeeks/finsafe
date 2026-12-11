@@ -1,103 +1,70 @@
-# Enterprise solutions
+---
+pageType: capability
+---
 
-[中文](../../zh-CN/enterprise/README.md) · [Documentation](../README.md)
+<a id="enterprise-solutions"></a>
 
-Define the pilot's tasks, resource boundaries, owners and acceptance evidence before agreeing to a rollout. Use the plan below, the [fillable acceptance worksheet](acceptance.md) and the [authorization and policy governance record](governance.md) to produce a reviewable project scope.
+# Solutions & pilots
 
-These are planning documents. A pilot plan is not a completed acceptance result.
+[中文](../../zh-CN/enterprise/README.md)
 
-## Read capability status correctly {#capability-status}
+Choose one job your team needs an Agent to do. For a code review, the deliverable might be review comments on a particular revision, with the source left intact. Name the tools and data the Agent can use, the effects it must prevent and the person who will judge the result. Make a separate plan for each operating system and entry point. Personal CLI, desktop plugins and managed services can execute the same task differently.
 
-Use one of these labels for each management capability in a project record. A project agreement alone does not establish a delivered or verified feature.
-
-| Label | Meaning and required basis |
-| --- | --- |
-| **Delivered with scope** | A released interface or documented local workflow is identified with its platform, entry, version and conditions. Keep observed results separate; this label is not a fleet-wide acceptance claim |
-| **Project-specific** | Parties must name the owner, supported delivery method, scope and acceptance basis in the project agreement. Availability remains open until confirmed |
-| **General guidance** | A recommended organizational practice, not a FinShield feature |
-| **Unverified** | The required delivered interface, applicable version or outcome is not established by the cited public evidence. This does not mean unsupported |
-
-## Needs to discuss
-
-| Your situation | What the assessment needs to confirm |
-| --- | --- |
-| Multiple teams use different Agents | Agent form, platform versions, existing integration routes and compatibility requirements |
-| You need consistent security management | Policy scope, permission ownership, change processes and available delivery capabilities |
-| Work involves sensitive information | Data paths, network conditions, detection or redaction needs and retention requirements |
-| You want protection in your own product | Host responsibilities, available interfaces, version constraints, licensing and validation scope |
-| You want evidence before adoption | Pilot environment, representative tasks, acceptance criteria and evidence requirements |
-
-These are questions for a solution discussion. Supported platforms, features, deployment options, licensing and services need confirmation for the customer environment and delivered release. Personal-edition capabilities or one plugin's test results do not establish the full enterprise delivery commitment.
-
-## Enterprise AI governance reference
-
-The [enterprise information security governance whitepaper](../resources/agent-security-governance.md) covers risk identification, layered architecture, implementation planning and FinShield practice. Read online or download the November 2026 PDF. Product and test descriptions retain their stated version and environment scope; delivery follows the agreed solution.
+<a id="needs-to-discuss"></a>
 
 ## Define a pilot {#pilot-plan}
 
-**General guidance:** start with a bounded task and synthetic data, then expand only after the agreed acceptance review. Record Windows, macOS and Linux separately, even when the business task is the same. Do not infer a desktop/plugin or managed/SaaS result from a personal CLI result.
+Start with synthetic data and a small technical group, then involve representative users. Copy the table, enter each project decision and name the person responsible and their backup. Leave open decisions for both parties to resolve.
 
-Copy and fill this plan. Every row is **Project-specific**; blanks mean undecided, not accepted. Use roles below as placeholders and assign named people and backups before the pilot starts.
-
-| Input | Fill in before approval | Accountable role |
+| Item | What to agree | Owner and decision |
 | --- | --- | --- |
-| Objective and schedule | Project ID: ___; business outcome: ___; start/end and review dates: ___; excluded tasks/data/systems: ___ | Business owner |
-| Environment | Separate Windows / macOS / Linux rows with OS/build/architecture, device count, hardware/VM/container, network/proxy/TLS conditions and required privileges: ___ | IT owner |
-| Product and execution entry | Package and actual executable versions, Agent/model/plugin versions, CLI/Desktop/IDE/managed entry, execution Host, tools, descendants, local/external MCP and browser paths: ___ | Integration owner |
-| Representative tasks | Task IDs, inputs, acceptable outputs, allowed work, prohibited effects, baseline and failure/recovery cases: ___ | Business and security owners |
-| Participants | User roles, cohort sizes, representative devices, training, accessibility needs, feedback route and replacement contacts: ___ | Pilot lead |
-| Resources and authorization | Read/write/deny paths, resolved shared Git metadata, domains/services/methods required, test accounts, credential custodian, CPU/RAM/storage, model access and budget payer: ___ | Data, identity and IT owners |
-| Effective settings | Selected policy ID/revision, relevant defaults/overrides, required preparation, restart/activation conditions, evidence source and degraded/unavailable controls: ___ | Policy owner |
-| Evidence and acceptance | Worksheet owner, fixed task set, thresholds, repetitions, capture locations/access/retention, review date and signatories: ___ | Acceptance lead |
-| Delivery and support | Deliverable inventory, platform/entry/version scope, installation/configuration/training/support responsibilities, service hours, escalation contacts and exclusions: ___ | Project leads on both sides |
-| Exit and recovery | Stop/hold triggers, last accepted package/policy, backup and restore owners, credential revocation, evidence retention and cleanup responsibilities: ___ | Operations and security owners |
-
-For the resource row, record required remote service permissions separately from local file/network rules. A domain allowlist does not by itself restrict database rows or authorize a business transaction. Review the [execution and data-flow boundaries](../architecture/README.md) before assigning owners.
+| Objective and dates | Project ID, business outcome, start, end and review dates, excluded tasks, data and systems. | Business: ___ |
+| Environment | Windows, macOS or Linux version, build and architecture, device count, hardware, VMs or containers, network, proxy, TLS and privileges. | IT: ___ |
+| Product and entry | Package and actual executable versions, Agent, model and plugin versions, CLI, desktop, IDE or managed entry, execution Host, tools, children, local or external MCP and browser. | Integration: ___ |
+| Task | Task ID, inputs, acceptable output, allowed operations and prohibited effects. Define an ordinary baseline and how to check failure and recovery. | Business and security: ___ |
+| Participants | Roles, cohort sizes, representative devices, training, accessibility, feedback channel and backup contacts. | Pilot lead: ___ |
+| Resources | Readable, writable and forbidden paths, resolved shared Git metadata, required domains, services and methods, test accounts and credential custodians, CPU, memory, storage, model access and who pays. | Data, identity and IT: ___ |
+| Policy | Policy ID, revision, defaults and overrides, preparation or restart requirements, proof of activation and degraded or unavailable controls. | Policy: ___ |
+| Acceptance | Fixed tasks, thresholds, repetitions, where to collect evidence, access and retention, review date and signatories. | Acceptance: ___ |
+| Delivery and support | Platform, entry, version and evidence for each commitment. Who installs, configures, trains and supports, service hours, escalation contacts and exclusions. | Both project leads: ___ |
+| Pause and exit | Conditions for pausing rollout, last accepted package and policy, who restores backups, revokes credentials, retains evidence and handles cleanup. | Operations and security: ___ |
 
 ### Choose representative work
 
-**General guidance:** the following are planning examples, not verified recipes. Select the actual tasks and supported entry from [task permissions](../protection/file-access.md#task-permissions), [Agent integration](../agents/README.md) and [compatibility](../agents/compatibility.md).
-
-| Candidate task | Useful output to agree | Boundary and failure case to include in the plan |
+| Example | Useful output | What else to check |
 | --- | --- | --- |
-| Code review | Review of a fixed disposable repository; no source edits | Read-only sources; shared Git metadata and external tools; unavailable dependency |
-| Project edit | A specified change in a disposable branch with an agreed check | Writable workspace, protected original fixture, dependency access and partial output after interruption |
-| Office analysis | A report from synthetic input files in a named output directory | Read-only inputs, excluded directories, outbound text policy and an incorrectly blocked legitimate operation |
+| Code review | Review comments on a fixed, disposable repository. | Keep source read-only. Check shared Git metadata, external tools and what happens with a missing dependency. |
+| Project edit | The requested change and agreed checks on a disposable branch. | Name the writable workspace, protect the original sample and record dependency access and partial output after interruption. |
+| Office analysis | A report from read-only synthetic input in a separate output directory. | Exclude unrelated directories. Check outbound text handling and whether ordinary work is blocked. |
 
-The pilot lead proposes a small technical cohort, then representative users. Expansion is **Project-specific**: require the signed worksheet, no unresolved critical boundary violation, support capacity and a documented recovery path. Cohort sizes, deadlines and acceptance thresholds are not product defaults. A required unverified control must be resolved or explicitly excluded before approval; do not silently count it as a pass.
+Choose an actual entry using [Task permissions and file access](../protection/file-access.md#task-permissions), [Agent integration](../agents/README.md) and [compatibility](../agents/compatibility.md). For a shared policy, check each team's Agent and version. For sensitive information, trace the services that receive data and agree on detection, masking and retention. Allowing a domain does not limit database rows or authorize a transaction. Record remote permissions with the service owner.
 
-### Confirm delivery boundaries
+<a id="confirm-delivery-boundaries"></a>
 
-**Project-specific:** attach a delivery inventory with an owner and evidence link for each promised item. For a managed deployment, name the actual administration, distribution, execution and audit interfaces before writing operating steps. If these are unavailable, retain **Unverified** in the [governance record](governance.md); use only the documented local workflow for an agreed local pilot.
+## Read capability status correctly {#capability-status}
 
-**Delivered with scope:** public [configuration and activation](../protection/configuration.md), [session lifecycle](../protection/lifecycle.md) and [records](../protection/records.md) guides describe their named local entries and versions. They do not establish centralized administration, immediate revocation, automatic backup, an SLA or a universal rollback operation. A successful save, a CLI check or a whitepaper diagram alone cannot establish enterprise acceptance.
-
-## Reuse existing guides and evidence
-
-This inventory was reviewed for [#128](https://github.com/finogeeks/finsafe/issues/128) on December 7, 2026 (Asia/Shanghai). Keep detailed procedures and historical measurements with their existing owners.
-
-| Foundation | Reuse here; incremental gap filled by this package |
+| Project label | What to record |
 | --- | --- |
-| Governance whitepaper, chapters 4 and 6 | Planning and governance context; the plan and worksheets make project responsibilities fillable without upgrading publication claims to delivery promises |
-| [#102](https://github.com/finogeeks/finsafe/issues/102) and [#105](https://github.com/finogeeks/finsafe/issues/105) | [Activation and approval boundaries](../protection/configuration.md), [stop/retention/revocation distinctions](../protection/lifecycle.md); governance links these procedures instead of adding new commands |
-| [#123](https://github.com/finogeeks/finsafe/issues/123) and [#124](https://github.com/finogeeks/finsafe/issues/124) | [Product selection](../overview/README.md), [architecture](../architecture/README.md), [setup](../getting-started/install.md) and [task checks](../protection/verify.md); pilot inputs select the applicable route |
-| [#125](https://github.com/finogeeks/finsafe/issues/125) | [Evaluation rules](../protection/verify.md#evaluation-plan) and [evidence index](../reference/verification.md); the acceptance worksheet adds project decisions, not a replacement evidence protocol |
-| [#126](https://github.com/finogeeks/finsafe/issues/126) and [#127](https://github.com/finogeeks/finsafe/issues/127) | [PII/approval evidence](../reference/pii-delivery-2026-12-07.md) and [tool/activation/performance review](../reference/execution-boundaries-2026-12-07.md); preserve indeterminate delivery, missing real-Agent/TLS observations, worktree and metric limits |
+| **Delivered with scope** | Identify a released interface or documented local workflow, platform, entry, version and conditions. Attach any measured result for that scope separately. |
+| **Project-specific** | Name the owner, delivery method, scope and acceptance evidence. A signed plan alone does not establish availability. |
+| **General guidance** | An organizational practice the team can adopt, such as starting with a small cohort. |
+| **Unverified** | Public evidence has yet to establish the required interface, version or outcome. Confirm support for the proposed deployment. |
 
-### Method references
+For integration into your product, confirm [Host responsibilities and data flow](../architecture/README.md), interfaces, versions and licensing. For a managed deployment, identify who supplies the management, distribution, execution and audit interfaces. For a local pilot, follow the applicable entries in [Change and apply settings](../protection/configuration.md), [Stop, update and uninstall](../protection/lifecycle.md) and [Records and diagnostics](../protection/records.md).
 
-**General guidance:** Microsoft's [enterprise deployment article](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/) informs the inventory, limited cohorts, minimum policy and recovery planning. Cloudflare's [sandbox authorization article](https://blog.cloudflare.com/sandbox-auth/) informs separating workload identity, credential custody and outbound decisions. These are methods from other products. They do not establish FinShield integration with Intune/Entra, credential injection, dynamic policy replacement or an observation-only mode.
+<a id="enterprise-ai-governance-reference"></a><a id="reuse-existing-guides-and-evidence"></a><a id="method-references"></a><a id="understand-the-product-and-evidence"></a>
 
-## Understand the product and evidence
+## When to expand the pilot
 
-- [Product introduction](../overview/README.md): positioning, integration routes and platform scope.
-- [Protection guide](../protection/README.md): protected objects, effective defaults and limits.
-- [mechanisms and evaluation archive](../reference/whitepaper.md): technical context and scoped evaluation results.
-- [Agent Safety Arena](https://safety.finaios.ai/): public recordings, conditions and results. A test record describes its own environment and does not replace acceptance in your environment.
+Assign owners in [authorization and policy governance](governance.md). Record useful work and prohibited effects in the [acceptance worksheet](acceptance.md). Before expanding, obtain signatures, resolve critical boundary violations, confirm support capacity and document how to recover. Resolve missing evidence for a required control or explicitly exclude it. Both parties set cohort sizes, dates and thresholds.
+
+Use [product selection](../overview/README.md), [protection](../protection/README.md) and [Check that protection works](../protection/verify.md) to select an entry. Apply the [Evaluation and evidence](../protection/evaluation.md#evaluation-plan) to [published records](../reference/verification.md). [Historical evaluations](../reference/whitepaper.md) and [Agent Safety Arena recordings](https://safety.finaios.ai/) provide comparisons.
+
+Chapters 4 and 6 of the [governance whitepaper](../resources/agent-security-governance.md) cover pilot planning and deployment. The publication includes the full HTML edition and original PDF. [Microsoft's deployment article](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/) covers inventories, small cohorts, minimal policies and recovery. [Cloudflare's sandbox authorization article](https://blog.cloudflare.com/sandbox-auth/) distinguishes workload identity, credential custody and outbound decisions. Confirm separately whether FinShield supplies any required Intune or Entra integration, credential injection, live policy replacement or observe-only mode.
 
 ## Engagement process
 
-Start with the Agents and operating systems your team uses, the data to protect and the questions to validate. Both sides can then agree on a pilot environment and acceptance criteria. Representative tasks should check that allowed operations succeed and prohibited operations are blocked. Record incompatibilities or missing features in the pilot findings before agreeing on delivery, licensing and support.
+Agree on the pilot environment and acceptance criteria. Record incompatible entries or missing features before confirming deliverables, licensing and support.
 
 ```mermaid
 flowchart LR
@@ -109,8 +76,11 @@ flowchart LR
 
 ## Contact us
 
-To request a demonstration, discuss an enterprise solution or explore an integration, contact **[contact@finogeeks.com](mailto:contact@finogeeks.com)**.
+For a demo, pilot or integration enquiry, email [contact@finogeeks.com](mailto:contact@finogeeks.com). Include your team, use case, operating systems, Agent names and versions, expected scale and the first question you want to test. Keep customer information, secrets and sensitive conversations out of the initial enquiry.
 
-Include your company or team, use case, operating system, Agent name and version, expected scale and the questions you want to validate first. An initial enquiry does not need customer records, secrets or real sensitive conversations.
+Confirm deployment instructions, supported management interfaces, authorization procedures and operations materials in the delivery inventory. Developers can start with [development and integration](../development/README.md). For personal use, see [installation](../getting-started/install.md).
 
-**Project-specific:** confirm deployment guides, supported management interfaces, authorization procedures and operations material in the delivery inventory. Start with [development and integration](../development/README.md) for public interfaces, or [installation](../getting-started/install.md) for personal use.
+> **Limits**
+>
+> - The [PII delivery and approval record](../reference/pii-delivery-2026-12-07.md) identifies indeterminate delivery and missing real-Agent or TLS observations. Check the request route in your pilot.
+> - The [tool, activation and performance record](../reference/execution-boundaries-2026-12-07.md) identifies the entries, worktree boundaries and measurement conditions it covers. Central management, immediate revocation, automatic backups, general rollback and service commitments each require their own delivery evidence.
