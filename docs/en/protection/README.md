@@ -1,107 +1,69 @@
-# What does FinShield protect?
+---
+pageType: capability
+---
 
-[中文](../../zh-CN/protection/README.md) · [Documentation](../README.md)
+# What FinShield protects
 
-FinShield limits which files a protected process can read or change, and which system, desktop and network operations it can perform. Configurations that support content inspection can also detect or process sensitive text sent to a model. It does not automatically protect every program on the computer or provide file backups or undo.
+[中文](../../zh-CN/protection/README.md)
 
-## Connect the task to its effective controls
+FinShield controls the protected Agent process: which files it can read and change, and which system, desktop and network operations it can do. Your normal work with the Agent stays the same
 
-Start with the [task-based selection guide](../overview/selection-guide.md), then trace the [execution boundary and data flow](../architecture/README.md#execution-boundaries). For each required control, use the capability guide below to identify its setting and prerequisites, check the selected entry's [defaults](defaults.md), and follow [configuration activation](configuration.md). A configurable field, a bundled default and an observed result answer different questions.
+Other programs on the computer are not protected automatically. FinShield does not back up files, and it cannot undo a change
 
-Use the dated platform table on this page to locate evidence, including unverified combinations. Windows plugin host networking does not establish inspection; macOS local detector results do not establish model-request coverage; Linux Docker results do not establish native-server or complete-Agent acceptance. The [evidence index](../reference/verification.md) owns those limits. No new product trial is claimed by this connected guide.
+## Four kinds of risk
 
-## Product capabilities
-
-| What you want to control | Capability guide | Conditions to check |
-| --- | --- | --- |
-| File reads and changes | [File access](file-access.md) | Effective path rules, preparation and platform enforcement |
-| System and desktop operations | [Windows system and desktop protection](windows-security.md) | Windows version, execution mode and effective Job/UI permissions |
-| Destinations and sensitive outgoing content | [Network access, exfiltration and PII](network-pii.md) | Network mode, supported protocol, TLS trust and actual inspection path |
-| Runtime, memory, process count and CPU | [Resource fields](resource-limits.md) | Platform, product version, execution mode and host prerequisites; these are FinSAFE controls |
-
-Test a product capability with a small program or synthetic workload in the selected protected execution mode. Agent login or a model-driven task is not required for that test. Separately, an integration test checks that the Agent's work actually reaches the protected processes or inspection path.
-
-## Integration defaults
-
-An integration selects configuration and a launch route. Its defaults describe that integration, rather than every capability of FinSAFE. The public DSH and OpenCode Windows plugins use `network.mode: host` by default; a protected status does not establish website restrictions, HTTPS inspection or PII redaction. Their bundled file rules are described below and in [Plugin defaults](defaults.md).
-
-| Integration | How this guide describes protection |
-| --- | --- |
-| DSH / OpenCode Desktop Windows integration plugins | Default file boundaries and system / desktop protection from the public bundled configurations; networking defaults to `host` |
-| Windows FinShield configurations with content inspection and PII developer integration | Check the effective proxy, TLS, permitted destinations and detector settings; a developer example is not an integration-plugin default |
-| WorkBuddy, Hermes, Codex, Claude and other entries | Check their own [compatibility scope](../agents/compatibility.md); do not apply DSH / OpenCode defaults to them |
-| macOS personal CLI | Use the selected Seatbelt policy and [macOS installation entry](../getting-started/install.md#macos). Personal CLI `run` / `self-confine` / `visual-sandbox` were measured on 2026-12-03. Codex complete-Agent through host-network `run` is in the [macOS record](../reference/macos-verification-2026-12-03.md) |
-| Linux personal CLI | Check the selected policy and [Linux host prerequisites](../getting-started/install.md#linux). Personal CLI `run` was measured on 2026-12-03 in Docker; keep helper/shim from the same archive. Public linux-x64 Agent LLM was not completed. Limits: [Linux record](../reference/linux-verification-2026-12-03.md) |
-| Managed / SaaS deployment, on any platform | Confirm the delivered entry, policy ownership and recording scope through [enterprise solutions](../enterprise/README.md); personal defaults do not establish tenant isolation or service behavior |
-
-## Recorded configurations and results by platform {#compare-protection-by-platform}
-
-The following snapshots preserve integration defaults and observed product tests. They are evidence for the named configurations, not a product-support matrix or a requirement to test every capability through an Agent. See the capability guides above for settings and platform conditions; Agent-specific observations establish only the named integration coverage.
-
-Windows defaults below refer only to **DSH and OpenCode 0.11.85 bundled configurations**, reviewed on 2026-12-03. macOS personal-CLI cells were measured the same day against the public v0.11.85 archive (executable **finsafe 0.11.48**). Linux personal-CLI `run` cells were measured the same day in privileged Docker Desktop against the matching linux-x64 archive (also **finsafe 0.11.48**). There is still no shared default policy for every Agent. **Unverified** means a check is missing, not that a feature is known to be unsupported. Each row links to its detailed guide.
-
-| What you want to control | Windows | macOS | Linux |
+| Your concern | What FinShield does | Check first | Details |
 | --- | --- | --- | --- |
-| [File access](defaults.md) | Writable baseline; listed paths denied/read-only. Changes need a supported [configuration entry](configuration.md). | Explicit wrapper YAML: deny-default Seatbelt. Declared workspace writable; declared read-only readable; undeclared custom credential path and workspace `.env` denied. No shared Agent default. [Conditions](../overview/linux-macos.md). | Explicit wrapper YAML + bubblewrap binds. Workspace writable; declared read-only is a read-only filesystem; undeclared writes denied. Workspace `.env` deny-read worked. On public linux-x64 **without Landlock**, an undeclared custom credential **read succeeded**. On a separate aarch64 unix CLI **with Landlock ABI 8**, the same kind of path **outside** the workdir was denied. [Host conditions](../overview/linux-macos.md). |
-| [Network egress and PII](network-pii.md) | Host network by default. Proxy/TLS/PII require separate supported configuration and request-path checks. | Explicit `network: host` allowed an owned loopback receiver. Host-network Codex forwarded original synthetic PII. Advertised `finsafe codex` TLS failed (`UnknownIssuer`). Optional port deny (80/443) and `network: none` blocked the matching probes. Local `privacy verify` is a separate CLI. | Explicit `network: host` allowed an owned loopback receiver. `network: none` blocked loopback (curl 7) and DNS (curl 6). Agent request coverage and PII inspection were not tested. |
-| [Credential files](defaults.md) | Listed directories denied by default; custom locations need rules. | Undeclared custom location denied by deny-default. Built-in deny-read covers workspace `.env`. Credential injection and remote API authorization unverified. | Workspace `.env` mask denied reads. Existing `~/.ssh/id_rsa` deny-read worked when the file existed. An undeclared custom path stayed readable on public linux-x64 without Landlock, and was denied outside the workdir when Landlock ABI 8 was active on a separate unix CLI. Credential injection unverified. |
-| [Processes and tools](../agents/compatibility.md) | Protected Host and controlled tools; Desktop Main and independent services excluded. | `run` confines the launched program; `self-confine` execs the broker. Codex 0.152.0 completed file tools through host-network `run`. `finsafe hermes` launched Hermes 0.21.0 under Seatbelt. Host UI, browsers and MCP services stay outside. | Public linux-x64: `run` used `linux-desktop-isolated` / bubblewrap; `self-confine` fail-closed. Separate aarch64 unix CLI 0.9.105: `self-confine` echo/ssh/outside-write passed; Codex 0.173.0 and Claude 2.1.335 `--version` under `run`. Not complete-Agent LLM. |
-| [Desktop and devices](windows-security.md) | AppContainer and effective Job/UI settings; same-desktop capture limits remain. | Windows Job/UI unsupported. `finsafe --visual` is a local loopback web UI, not desktop-capture control. Camera/microphone not tested. | Windows Job/UI unsupported. Camera/microphone not tested. |
-| [Records](../architecture/inspector.md) | Inspector path and retention settings required; protected status alone establishes no content recording. | `run --json` records Seatbelt backend, digest, timeout and inner errors. `--audit` / `explain` did not classify an observed filesystem EPERM. Complete conversation recording and Windows Inspector UI unverified. | `run --json` records bubblewrap backend and digest. `explain` found no classified denials. Complete conversation recording and Windows Inspector UI unverified. |
-| [Resource limits](resource-limits.md) | Timeout, memory and process fields default to `max`; CPU enforcement needs verification. | `timeout_ms` killed a short `run`. Memory and process-count probes exceeded the configured values. The demo health interface reported CPU as unenforced; CPU quota was not measured. Linux cgroup quotas do not apply. | `timeout_ms` killed a short `run`. `memory_max: 32M` exited 137; `pids_max: 2` could not fork; `cpu_max` ~10% throttled a 2 s busy loop. Overlay helper failed on nested overlay2 and passed with tmpfs scratch. |
-| [Stopping and cleanup](../getting-started/install.md) | Follow integration procedures; no file undo or third-party credential revocation. | `timeout_ms` stops that `run`. SIGTERM to the wrapper left the child running (reparented to PID 1). End tasks before package removal. | `timeout_ms` stops that `run`. SIGTERM with `network: host` left the child running; with `network: none` the child exited. End tasks before package removal. |
+| Files are read, changed or deleted | Path rules limit reads, changes and deletes | Effective path rules, preparation state, the result on your platform | [File access](file-access.md) |
+| System settings are changed, other processes are stopped, the desktop is recorded or disturbed | Limits the system and desktop operations of the protected process | Windows only. Windows version, execution mode, effective Job/UI permissions | [Windows protection](windows-security.md) |
+| Unwanted websites are reached, or sensitive text is sent out | Limits destinations and inspects sensitive text that goes out | Network mode, a supported protocol, TLS trust, the real inspection path | [Network and PII](network-pii.md) |
+| A task runs too long, or uses all the memory, processes or CPU | Limits run time, memory, process count and CPU | Platform, product version, execution mode, host prerequisites | [Resource limits](resource-limits.md) |
 
-### What the evidence establishes
+These four are controls of the product. Whether an Agent task reaches the protected process or the inspection path depends on the integration. Check it separately
 
-Check Windows defaults against the versioned [DSH configuration](https://github.com/finogeeks/finsafe/blob/febda2c1fec68bee6405d1363c83a6df6578c4c5/integrations/dsh/windows/policy/candidate.yaml) and [OpenCode configuration](https://github.com/finogeeks/finsafe/blob/febda2c1fec68bee6405d1363c83a6df6578c4c5/integrations/opencode/windows/policy/candidate.yaml). These are configuration sources, not a new installed-Agent test.
+## What is protected by default
 
-macOS personal-CLI cells use the 2026-12-03 measurement against [`v0.11.85`](https://github.com/finogeeks/finsafe/releases/tag/v0.11.85) `finshield-0.11.85-macos-arm64.tar.zst` (SHA-256 `38fbe07955cea277e640db66c8f32b6e88212e2d37135fddf00b5f25ae21569a`). That archive reuses the v0.11.48 Apple Silicon CLI (`finsafe 0.11.48`). Host: macOS 26.6.1 (25G76), arm64, `/usr/bin/sandbox-exec` present. Entries: explicit `finsafe --policy` `run` and `self-confine`, `visual-sandbox`, and `finsafe hermes`. A `visual-sandbox` file-vault / web-allowlist / timeout comparison is a component demo, not complete-Agent acceptance. Hermes oneshot LLM work was not completed (missing Nous login). The [macOS Codex record](../reference/macos-verification-2026-12-03.md) adds an authenticated complete-Agent task on the same archive.
+Each route has its own defaults
 
-Linux personal-CLI `run` cells use the same day's measurement against `finshield-0.11.85-linux-x64.tar.zst` (SHA-256 `496aa373a251e2114cccc268293e5b0c1990e9143967379f2311a41344d9f90e`; executable **finsafe 0.11.48**, plus `finsafe-helper`, `finsafe-supervisor`, `finsafe-landlock-shim`). Environment: privileged Docker Desktop 29.7.2, Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 userspace on an Apple Silicon host. `probe` on that public x64 guest: bubblewrap 0.9.0 ready; cgroup functional; Landlock no; seccomp_functional no. Overlay helper later passed with tmpfs scratch. A separate aarch64 unix CLI **0.9.105** on the same kernel reported Landlock ABI 8; that is not the public x64 archive. The [Linux record](../reference/linux-verification-2026-12-03.md) keeps both. Details: [platform overview](../overview/linux-macos.md) and [compatibility matrix](../agents/compatibility.md).
+The public DSH and OpenCode Windows plugins use `network.mode: host`. "Protected" on the screen means only that the process is protected. Website limits, HTTPS inspection and PII redaction are off until you configure them
 
-A field or implementation explains how a feature works. A release and supported entry establish how users obtain it. A test establishes what happened with named versions, settings and operations. Check all three before treating a capability as verified in your environment. Existing [evaluation records](../agents/compatibility.md#evidence-and-updates) retain their original scope and test dates.
+With these two plugins, started from a protected entry, you get these defaults. The full list is in [Plugin defaults](defaults.md)
 
-## What Windows plugin defaults provide
-
-These DSH / OpenCode Windows examples require a protected launch and the matching effective configuration and authorization. They do not describe other integrations' defaults.
-
-| Concern | Protection | Boundary to understand |
+| Concern | Default protection | Where the boundary is |
 | --- | --- | --- |
-| Reading SSH, cloud-service or browser data | The bundled configurations explicitly deny listed sensitive directories, including `.ssh`, `.aws` and Chrome / Edge user profiles | Coverage is by path; custom locations and unlisted files do not automatically receive the same protection |
-| Overwriting or deleting important files | `deny` rejects access; `read_only` permits reads and restricts writes | Writable directories can still be changed or deleted; protection does not supply backups or undo |
-| Recording or desktop interference | AppContainer and effective Job/UI limits constrain device and desktop operations | Does not block every capture method; see [Windows system and desktop protection](windows-security.md) for same-desktop screen-read limits |
-| Terminating other processes or changing system settings | Windows permission boundaries constrain the protected process | A successful evaluation scenario is not a guarantee for every system operation |
-| Visiting websites or sending text to a model | Default integration plugins retain host networking | Their default configuration enables neither a FinShield website blacklist nor PII inspection |
+| SSH, cloud-service or browser data is read | The bundled configuration denies the listed sensitive directories, such as `.ssh`, `.aws`, and the Chrome and Edge profiles | Only the listed paths. A file in another location is not protected in the same way |
+| Important files are overwritten or deleted | `deny` rejects access. `read_only` permits reads and stops writes | Files in a writable directory can still be changed or deleted. No backup, no undo |
+| The desktop is recorded or disturbed | AppContainer and the effective Job/UI limits control devices and desktop operations | Not every capture method is stopped. For same-desktop screen reads, see [Windows protection](windows-security.md) |
+| Other processes are stopped, or system settings are changed | Windows permission boundaries constrain the protected process | One passed evaluation covers that one operation. Check other system operations separately |
+| Websites are visited, or text is sent to a model | The default is the host network | No FinShield website blacklist, and no PII inspection from this configuration |
 
-The [mechanisms and evaluation archive](../reference/whitepaper.md) records conditions and results for tested scenarios. Scenario pass counts do not establish PII detection accuracy.
+For the test conditions and results of these scenarios, see the [mechanisms and evaluation archive](../reference/whitepaper.md). The number of passed scenarios is not a PII detection rate
+
+Defaults of the other routes
+
+| Route | Where to find the defaults |
+| --- | --- |
+| Windows configurations with content inspection, and the PII developer integration | Check the proxy, TLS, permitted destinations and detector in the effective configuration. A developer example is not a plugin default |
+| WorkBuddy, Hermes, Codex, Claude and other entries | See the [compatibility scope](../agents/compatibility.md) of each one first. Do not copy the DSH or OpenCode defaults |
+| macOS personal CLI | Use the Seatbelt policy that you select: [macOS installation](../getting-started/install.md#macos). Results for `run`, `self-confine`, `visual-sandbox` and a full Codex task on the host network: [macOS record](../reference/macos-verification-2026-12-03.md) |
+| Linux personal CLI | Check your policy and the [Linux host prerequisites](../getting-started/install.md#linux). The helper and the shim must come from the same archive as `run`. On public linux-x64, the Agent task with a model was not completed: [Linux record](../reference/linux-verification-2026-12-03.md) |
+| Managed and SaaS deployments, on any platform | Confirm the delivered entry, policy management and record scope in [enterprise solutions](../enterprise/README.md). Personal defaults do not describe tenant isolation or service behavior |
 
 ## Three common questions
 
-**After installation, is only the workspace writable?**
+**After I install the plugin, is only the workspace writable?**
 
-The public plugin configurations set `filesystem_coverage.root` to `read_write`, then declare deny and read-only rules. They do not deny all files outside the workspace by default. Neither configuration has a universal filename-deny rule for `.env`. Check the actual paths and effective rules for important data; see [Default scope](defaults.md).
+No. The public plugins set `filesystem_coverage.root` to `read_write`, then list deny and read-only rules. Files outside the workspace are not denied by default. These two defaults also have no general rule that denies `.env` by file name. For important data, check the real paths and the effective rules in [Plugin defaults](defaults.md)
 
 **Which websites are blocked?**
 
-Neither plugin default supplies a FinShield destination allowlist or website-category filter. Host firewalls, enterprise networks and destination services can still reject requests. Destination restrictions require an integration that supports them and a configured permitted-target set; a “protected” status alone does not establish coverage. See [Website access rules](network-pii.md#which-websites-are-blocked).
+The defaults of these two plugins have no FinShield destination allowlist and no block by website category. A host firewall, an enterprise network or the website can still reject a request. To limit destinations, use a route that supports this function and set the permitted destinations. See [Website access rules](network-pii.md#which-websites-are-blocked)
 
-**If an ID number is detected, is sending always stopped?**
+**If an ID number is detected, is the send always stopped?**
 
-Content inspection must first cover the actual request. After a finding, `warning` permits sending, `block` stops sending, and `approval_required` waits for approval. Redaction also needs valid replacement text and permission to rewrite. See [Finding actions](network-pii.md#what-happens-after-a-pii-finding).
+Not always. Content inspection must be on, and this request must go through it. After a finding, `warning` still sends, `block` stops the send, and `approval_required` waits for approval. Redaction also needs valid replacement text and permission to rewrite. See [What happens after a finding](network-pii.md#what-happens-after-a-pii-finding)
 
-## How configuration changes behavior
-
-- [Plugin defaults](defaults.md): directories, writable scope and protected processes.
-- [File access](file-access.md): platform recipes, writable work, read-only references, sensitive paths and independently checked results.
-- [Configuration explained](configuration.md): path permissions, network, PII and resource fields, with the currently documented configuration entry points.
-- [Windows system and desktop protection](windows-security.md): Job/UI groups, low-level APIs, process and registry access, compatibility tradeoffs and verification limits.
-- [Network access, exfiltration and PII](network-pii.md): permitted destinations, inspection, warnings, blocking, approval and redaction.
-- [Records and diagnostics](records.md): available record interfaces, denial evidence, retention limits and a sanitized support bundle.
-- [Sessions, stopping and cleanup](lifecycle.md): execution exit, retained files, parallel boundaries, authorization and removal.
-
-A product capability, the interface used to configure it, and an effective setting are separate facts. A plugin without a UI control can still use a product capability through another supported configuration interface; check the documented version and execution mode.
-
-## Verify your protection
+## Check it yourself
 
 ```mermaid
 flowchart TD
@@ -111,6 +73,41 @@ flowchart TD
     D --> E[Record versions, configuration and results]
 ```
 
-Start with a file test: create and read a file in an authorized test directory, then check that changing a read-only fixture you own is denied. Inspect the actual file contents and tool result, rather than the model's claim of success or refusal. The [protection self-check](verify.md) explains prerequisites, allowed and denied operations, and result interpretation. If your entry has no way to set up a read-only test directory, record that check as incomplete.
+- Start with one file test. In an authorized test directory, create and read a file. Then try to change a read-only sample that you own
+- Look at the real file content and the tool result. What the model says ("done" or "denied") is not the result
+- If the entry cannot set a read-only test directory, record this check as not complete
+- A small protected program or a synthetic load can test a product control, with no model account and no Agent sign-in. To include an Agent, do the steps again through its tools
+- For network and PII, look at the synthetic text that your own receiver got
 
-You can test product controls with a protected program without a model account. To confirm that an Agent uses those controls, repeat the operations through its tools. For network and PII checks, inspect the synthetic text actually received by a destination you control. See the [evidence index](../reference/verification.md) for recorded version-specific results.
+Steps: [protection self-check](verify.md). Test records by version: [evidence index](../reference/verification.md)
+
+## Where each setting is described
+
+For the four kinds of risk, use the links in the first table. The other pages:
+
+- [Plugin defaults](defaults.md): default directories, writable scope, protected processes
+- [Configuration and activation](configuration.md): path, network, PII and resource fields, and which entries are public
+- [Records and diagnostics](records.md): record entries, denial evidence, retention, sanitized support material
+- [Sessions, stopping and cleanup](lifecycle.md): exit, files that stay, parallel boundaries, authorization and removal
+
+A plugin screen without a switch for a control does not mean that the product lacks it. Look at the other supported configuration entries, the version and the execution mode
+
+To select the protection for a task, use this sequence
+
+1. Use the [task-based selection guide](../overview/selection-guide.md)
+2. Follow the [execution boundary and data flow](../architecture/README.md#execution-boundaries) to confirm the scope
+3. Check the [defaults](defaults.md) of this route, then follow the [configuration activation flow](configuration.md)
+
+Whether a field can be set, what the bundled default is, and what a test showed are three different questions
+
+## Records by platform
+
+<a id="compare-protection-by-platform"></a>
+
+[Records by platform](../reference/platform-records.md) lists, by date and version, the DSH and OpenCode 0.11.85 bundled defaults on Windows, and the personal CLI test results on macOS and Linux
+
+> **Limits**
+>
+> - A check that passes with a small program proves the product control. It does not prove that an Agent task goes through it
+> - End the tasks before you delete the package. File changes and third-party credentials are not undone. See [Sessions, stopping and cleanup](lifecycle.md)
+> - Dated defaults and test results apply only to the listed version and entry

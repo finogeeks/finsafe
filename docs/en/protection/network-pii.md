@@ -99,7 +99,7 @@ To narrow outbound scope, first list required model, repository and API destinat
 
 This manual comparison follows the recorded 0.11.48 personal-CLI `run` entry and its host/none modes. On December 4, 2026 the replacement-path sequence below, including the after-none control, was rerun on macOS 26.6.1 arm64 and in privileged Docker Desktop linuxkit (Ubuntu 24.04.5, emulated amd64). It checks network reachability, without a model, credentials or sensitive data. It does not exercise HTTPS inspection, PII or destination-specific filtering.
 
-Use Python 3 on the ordinary host, `/usr/bin/curl` in the protected environment, and a previously working wrapper such as the [file-access shell policy](file-access.md#macos-writable-read-only-and-omitted-sensitive-paths). On Linux, retain the matching helper/supervisor/shim and meet the selected entry's bubblewrap, namespace and cgroup prerequisites. This sequence does not install software or change system trust. Choose an unused loopback port; update every URL if you change `18767`.
+Use Python 3 on the ordinary host, `/usr/bin/curl` in the protected environment, and a previously working wrapper such as the [file-access shell policy](file-access-macos.md). On Linux, retain the matching helper/supervisor/shim and meet the selected entry's bubblewrap, namespace and cgroup prerequisites. This sequence does not install software or change system trust. Choose an unused loopback port; update every URL if you change `18767`.
 
 1. In an ordinary host terminal, create a directory containing only the synthetic response, then keep the server in the foreground:
 
