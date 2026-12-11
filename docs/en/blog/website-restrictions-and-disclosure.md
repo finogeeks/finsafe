@@ -10,7 +10,7 @@ pageType: article
 
 Website restrictions can reduce the destinations an Agent can reach. An allowed model service or repository can still receive content that should stay local. For a document submission, check which repository will receive it, what the request body contains and which other repositories the token can write to
 
-<p class="blog-meta">Public-source analysis · 2026-12-07 · No new product trials</p>
+<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
 <a id="a-permitted-host-can-serve-many-accounts-and-actions"></a>
 

@@ -10,7 +10,7 @@ pageType: article
 
 An Agent can read a read-only file. The file restriction prevents the covered operation from overwriting the original. If the output directory is writable, the Agent can save its summary there. If the summary or tool output contains a sensitive value, sending that value to a model is a separate operation. Check the request path and what content inspection does with the selected fields
 
-<p class="blog-meta">Public-source analysis · 2026-12-07 · No new product trials</p>
+<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
 <a id="the-same-value-can-enter-through-different-routes"></a>
 

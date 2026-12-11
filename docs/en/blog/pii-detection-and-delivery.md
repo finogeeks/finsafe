@@ -10,7 +10,7 @@ pageType: article
 
 A hit means the detector reported a match in the selected text. The Windows demo’s own `received` events reported the original synthetic ID after a warning and, in a separate trial, after the user selected Allow once. To find out whether an original value left the machine, check the action, the outgoing request and the body the receiver obtained
 
-<p class="blog-meta">Public-source analysis · 2026-12-07 · No new product trials</p>
+<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
 <a id="a-finding-and-a-delivery-result-answer-different-questions"></a>
 
