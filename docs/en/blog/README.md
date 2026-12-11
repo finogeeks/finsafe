@@ -6,22 +6,9 @@ aside: false
 
 [中文](../../zh-CN/blog/README.md)
 
-<p class="blog-eyebrow">FINSHIELD ENGINEERING</p>
+These articles explain how Agent tools run in a sandbox, which operations the plugins protect, and how file permissions and content inspection work together. Each card shows if the article is a recorded experiment or an analysis.
 
-Explore how Agent tools run inside a sandbox, which operations plugins protect, and how file permissions and content inspection work together. The articles combine mechanism explanations with separately identified experiment records.
-
-The [collection index](../reference/collection.md) links related guides, public sources and dated records.
-
-## Follow a question to guidance and evidence {#reading-paths}
-
-| Reader question / articles | Formal guidance | Existing evidence |
-| --- | --- | --- |
-| PII hits, file access and website restrictions | [Network/PII request checks](../protection/network-pii.md#request-checks), [task permissions](../protection/file-access.md#task-permissions), [Inspector](../architecture/inspector.md) | [PII delivery ledger](../reference/pii-delivery-2026-12-07.md#trials), [platform claim map](../reference/verification.md#claim-record-map) |
-| Plugin, worktree and built-in sandbox boundaries | [Agent routes](../agents/README.md), [defaults](../protection/defaults.md), [shared Git metadata](../protection/lifecycle.md#worktree-metadata), [execution map](../architecture/README.md#execution-boundaries) | [Tool/worktree review](../reference/execution-boundaries-2026-12-07.md), AppContainer and Git Bash records linked from their articles |
-| Script approval, credential custody and task stages | [Activation/approval](../protection/configuration.md), [data flows](../architecture/README.md#data-flows), [governance](../enterprise/governance.md) | [Approval ledger](../reference/pii-delivery-2026-12-07.md#trials), [activation review](../reference/execution-boundaries-2026-12-07.md#activation-evidence) |
-| Block evidence, useful task completion and enterprise readiness | [Self-check and verdicts](../protection/verify.md), [pilot acceptance](../enterprise/acceptance.md) | [Evidence index](../reference/verification.md), [original methods and sources](../reference/collection.md#public-sources) |
-
-The cards retain each article's question and evidence status. Follow the guide for an operation and the dated record for its observed result; no collection-wide product pass is inferred.
+## Compatibility tests
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
@@ -88,4 +75,15 @@ The cards retain each article's question and evidence status. Follow the guide f
 </a>
 </div>
 
-For integration, use the [compatibility matrix](../agents/compatibility.md) and [installation guide](../getting-started/install.md).
+## Find the guide and the record for a question {#reading-paths}
+
+Follow the guide for the steps of an operation. Read the dated record for the result. The [collection index](../reference/collection.md) connects all articles, public sources and records.
+
+| Question and articles | Guide | Record |
+| --- | --- | --- |
+| PII hits, file access and website restrictions | [Network and PII request checks](../protection/network-pii.md#request-checks), [task permissions](../protection/file-access.md#task-permissions), [Inspector](../architecture/inspector.md) | [PII delivery ledger](../reference/pii-delivery-2026-12-07.md#trials), [platform claim map](../reference/verification.md#claim-record-map) |
+| Plugin, worktree and built-in sandbox boundaries | [Agent routes](../agents/README.md), [defaults](../protection/defaults.md), [shared Git metadata](../protection/lifecycle.md#worktree-metadata), [execution map](../architecture/README.md#execution-boundaries) | [Tool and worktree review](../reference/execution-boundaries-2026-12-07.md); the AppContainer and Git Bash records are linked from their articles |
+| Script approval, credential custody and task stages | [Activation and approval](../protection/configuration.md), [data flows](../architecture/README.md#data-flows), [governance](../enterprise/governance.md) | [Approval ledger](../reference/pii-delivery-2026-12-07.md#trials), [activation review](../reference/execution-boundaries-2026-12-07.md#activation-evidence) |
+| Block evidence, task completion and enterprise readiness | [Self-check and verdicts](../protection/verify.md), [pilot acceptance](../enterprise/acceptance.md) | [Evidence index](../reference/verification.md), [original methods and sources](../reference/collection.md#public-sources) |
+
+To connect an Agent, use the [compatibility page](../agents/compatibility.md) and the [installation guide](../getting-started/install.md).

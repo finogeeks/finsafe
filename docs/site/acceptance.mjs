@@ -36,11 +36,13 @@ const sections = [
     owns: (page) => /^(?:index|overview\/(?:index|selection-guide)|(?:enterprise|resources)\/.+)$/.test(page) },
   { labels: { en: 'Guides', 'zh-CN': '使用指南' }, entry: 'getting-started/install',
     owns: (page) => /^(?:getting-started\/(?:install|demos|troubleshoot)|(?:agents|protection|development)\/.+|reference\/(?:faq|cli-configuration))$/.test(page) },
+  { labels: { en: 'Technical blog', 'zh-CN': '技术博客' }, entry: 'blog/index',
+    owns: (page) => /^blog\/.+$/.test(page) },
   { labels: { en: 'Technical reference', 'zh-CN': '技术参考' }, entry: 'architecture/index',
-    owns: (page) => /^(?:(?:architecture|blog)\/.+|overview\/(?:windows|linux-macos)|reference\/(?!(?:faq|cli-configuration)$).+)$/.test(page) },
+    owns: (page) => /^(?:architecture\/.+|overview\/(?:windows|linux-macos)|reference\/(?!(?:faq|cli-configuration)$).+)$/.test(page) },
 ]
 // These pages have no sidebar entry. Other pages link to them, or a later change gives them a position.
-const pagesWithoutEntry = (page) => page === 'index' || /^blog\/(?!index$)/.test(page)
+const pagesWithoutEntry = (page) => page === 'index'
   || ['architecture/dsh', 'architecture/opencode', 'reference/dsh-notices', 'reference/dsh-native-components',
     'reference/opencode-notices'].includes(page)
 
@@ -53,7 +55,7 @@ for (const locale of locales) {
   const topLabels = [...topNavigation.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)]
     .map(([, content]) => content.replace(/<[^>]+>/g, '').trim())
   assert.deepEqual(topLabels, [...sections.map((section) => section.labels[locale]), locale === 'zh-CN' ? '下载' : 'Download'],
-    'The top navigation has the three sections and the download link')
+    'The top navigation has the four sections and the download link')
   const menus = new Map()
   for (const section of sections) {
     menus.set(section, sidebarStructure(await read(`${locale}/${section.entry}.html`)))
@@ -76,7 +78,7 @@ for (const locale of locales) {
     assert.equal(menus.get(owners[0]).some((item) => item.href === href), !pagesWithoutEntry(page),
       `Only the listed pages have no sidebar entry: ${route}`)
   }
-  const [, guidesMenu, technicalMenu] = sections.map((section) => menus.get(section))
+  const [, guidesMenu, blogMenu, technicalMenu] = sections.map((section) => menus.get(section))
   const questions = guidesMenu.find((item) => item.href === `/${locale}/reference/faq.html`)
   assert.equal(questions?.text, locale === 'zh-CN' ? '常见问题' : 'Common questions')
   const landing = await read(`${locale}/resources/agent-security-governance.html`)
@@ -88,7 +90,9 @@ for (const locale of locales) {
   for (const slug of ['appcontainer-child-processes']) {
     assert.ok(content.includes(`href="/${locale}/blog/${slug}.html"`), 'Featured articles must open real blog routes')
   }
-  assert.ok(technicalMenu.some((item) => item.href === `/${locale}/blog/`), 'The blog has one sidebar entry in the technical reference')
+  assert.deepEqual(blogMenu.filter((item) => item.tag === 'a').map((item) => item.href).sort(),
+    [`/${locale}/blog/`, ...blogArticles.map((slug) => `/${locale}/blog/${slug}.html`)].sort(),
+    'The blog sidebar lists the blog index and each article')
   const blogIndex = await read(`${locale}/blog/index.html`)
   const collectionRoute = `${locale}/reference/collection.html`
   const collection = await read(collectionRoute)
