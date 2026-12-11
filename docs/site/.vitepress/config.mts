@@ -5,8 +5,8 @@ import metadata from '../metadata.json'
 
 const repo = 'https://github.com/finogeeks/finsafe'
 
-// Each page is in one section. The top bar opens a section; the sidebar shows the section of the page.
-// `pages` are single pages (source path without `.md`), `folders` are complete folders.
+// Each page is in one section. The top bar opens a section and highlights the section of the page.
+// The sidebar is the same on each page: it shows the four sections, and the section of the page is open.
 function sections(language: 'en' | 'zh-CN') {
   const zh = language === 'zh-CN'
   const prefix = `/${language}/`
@@ -14,8 +14,6 @@ function sections(language: 'en' | 'zh-CN') {
   const group = (en: string, cn: string, items: object[], collapsed = false) => ({ text: zh ? cn : en, collapsed, items })
   return [
     { ...item('Why FinShield', '为什么用FinShield', 'overview/'),
-      pages: ['index', 'overview/index', 'overview/selection-guide'],
-      folders: ['enterprise/', 'resources/'],
       activeMatch: `^${prefix}(?:$|overview/(?:$|selection-guide$)|enterprise/|resources/)`,
       items: [
         group('The product', '了解产品', [
@@ -34,8 +32,6 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
       ] },
     { ...item('Guides', '使用指南', 'getting-started/install'),
-      pages: ['getting-started/install', 'getting-started/demos', 'getting-started/troubleshoot', 'reference/faq', 'reference/cli-configuration'],
-      folders: ['agents/', 'protection/', 'development/'],
       activeMatch: `^${prefix}(?:getting-started/(?:install|demos|troubleshoot)$|agents/|protection/|development/|reference/(?:faq|cli-configuration)$)`,
       items: [
         group('Get started', '开始使用', [
@@ -60,28 +56,28 @@ function sections(language: 'en' | 'zh-CN') {
         group('Settings', '防护设置', [
           item('What FinShield protects', 'FinShield防护什么', 'protection/'),
           item('Plugin defaults', '插件默认防护', 'protection/defaults'),
-          item('Configuration & activation', '配置项作用与生效', 'protection/configuration'),
-          item('Task permissions & files', '任务权限与文件访问', 'protection/file-access'),
+          item('Change and apply settings', '修改设置并生效', 'protection/configuration'),
+          item('File permissions', '文件权限', 'protection/file-access'),
           group('File checks', '文件检查', [
             item('Windows', 'Windows', 'protection/file-access-windows'),
             item('macOS', 'macOS', 'protection/file-access-macos'),
             item('Linux', 'Linux', 'protection/file-access-linux'),
           ], true),
-          item('Network & PII', '网络访问、外泄与PII', 'protection/network-pii'),
-          item('Resource limits', '运行时限与资源限制', 'protection/resource-limits'),
+          item('Network, outbound data and PII', '网络、外发数据与PII', 'protection/network-pii'),
+          item('Time and resource limits', '运行时限与资源限制', 'protection/resource-limits'),
           item('Windows resource check', 'Windows资源限制检查', 'protection/resource-limits-windows'),
-          item('Windows protection', 'Windows系统与桌面防护', 'protection/windows-security'),
+          item('Windows system and desktop protection', 'Windows系统与桌面防护', 'protection/windows-security'),
         ]),
         group('Daily use', '日常使用', [
-          item('Protection self-check', '防护自检', 'protection/verify'),
-          item('Evaluation & evidence', '评测与证据规范', 'protection/verify#evaluation-plan'),
-          item('Records & diagnostics', '记录、拒绝与诊断', 'protection/records'),
-          item('Sessions & cleanup', '会话、停止与清理', 'protection/lifecycle'),
+          item('Check that protection works', '检查防护是否生效', 'protection/verify'),
+          item('Evaluation and evidence', '评测与证据规范', 'protection/verify#evaluation-plan'),
+          item('Records and diagnostics', '记录与诊断', 'protection/records'),
+          item('Stop, update and uninstall', '停止、升级与卸载', 'protection/lifecycle'),
           item('Common questions', '常见问题', 'reference/faq'),
           item('Get help', '获取帮助', `getting-started/troubleshoot#${zh ? '获取帮助' : 'get-help'}`),
         ]),
         group('Look up', '查阅', [
-          item('CLI reference', '高级配置与CLI参考', 'reference/cli-configuration'),
+          item('CLI and configuration reference', 'CLI与配置参考', 'reference/cli-configuration'),
         ]),
         group('Developers', '开发与集成', [
           item('Integration overview', '集成概览', 'development/'),
@@ -97,8 +93,6 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
       ] },
     { ...item('Technical blog', '技术博客', 'blog/'),
-      pages: [],
-      folders: ['blog/'],
       activeMatch: `^${prefix}blog/`,
       items: [
         item('All articles', '全部文章', 'blog/'),
@@ -128,8 +122,6 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
       ] },
     { ...item('Technical reference', '技术参考', 'architecture/'),
-      pages: ['overview/windows', 'overview/linux-macos'],
-      folders: ['architecture/', 'reference/'],
       activeMatch: `^${prefix}(?:architecture/|overview/(?:windows|linux-macos)$|reference/(?!(?:faq|cli-configuration)$))`,
       items: [
         group('How it works', '工作原理', [
@@ -140,6 +132,10 @@ function sections(language: 'en' | 'zh-CN') {
           item('Linux and macOS', 'Linux与macOS', 'overview/linux-macos'),
           item('Inspector', 'Inspector', 'architecture/inspector'),
           item('Background questions', '背景问答', 'reference/background-questions'),
+          group('Plugin architecture', '插件架构', [
+            item('DSH Desktop', 'DSH Desktop', 'architecture/dsh'),
+            item('OpenCode Desktop', 'OpenCode Desktop', 'architecture/opencode'),
+          ], true),
         ]),
         group('Test records', '测试记录', [
           item('Verification evidence', '验证与性能证据', 'reference/verification'),
@@ -163,6 +159,11 @@ function sections(language: 'en' | 'zh-CN') {
           item('Collection & public sources', '合集与公开来源', 'reference/collection'),
           item('Contributing', '参与贡献', 'reference/contributing'),
           { text: zh ? '问题反馈' : 'Report a problem', link: `${repo}/issues/new/choose` },
+          group('Third-party notices', '第三方声明', [
+            item('DSH plugin notices', 'DSH插件第三方声明', 'reference/dsh-notices'),
+            item('DSH native components', 'DSH原生组件更新兼容性', 'reference/dsh-native-components'),
+            item('OpenCode plugin notices', 'OpenCode插件第三方声明', 'reference/opencode-notices'),
+          ], true),
         ]),
       ] },
   ]
@@ -176,12 +177,8 @@ function navigation(language: 'en' | 'zh-CN') {
 }
 
 function sidebar(language: 'en' | 'zh-CN') {
-  // VitePress uses the first key that starts the page path, among keys of the same depth.
-  // Single pages come first, so that `reference/faq` wins over `reference/`.
-  const all = sections(language)
-  const keys = (kind: 'pages' | 'folders') => all.flatMap((section) =>
-    section[kind].map((path) => [`/${language}/${path}`, section.items] as const))
-  return Object.fromEntries([...keys('pages'), ...keys('folders')])
+  // One sidebar for the whole site. VitePress opens the section that contains the current page.
+  return sections(language).map(({ text, items }) => ({ text, collapsed: true, items }))
 }
 
 export default defineConfig({
