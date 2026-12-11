@@ -1,29 +1,41 @@
-# What do you approve when you approve a script?
+---
+pageType: article
+---
 
-[中文](../../zh-CN/blog/script-approval.md) · [Technical blog](README.md)
+<a id="what-do-you-approve-when-you-approve-a-script"></a>
 
-**Approve a defined operation: the program and input it will execute, its parameters and targets, the identity that will act, and the permitted side effects. A prompt authorizes only the decision described by that prompt; it does not establish all of those bindings.** A script name such as “build report” leaves too much unspecified to authorize an upload or a production change.
+# What a script approval covers
+
+[中文](../../zh-CN/blog/script-approval.md)
+
+Before you select Allow, check who will do what. Running a reporting script, sending the report to a recipient and changing production data at that service are three distinct operations. A script can keep the same name while a change of file, account or destination changes its effects.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
-## Four decisions can surround one script
+<a id="four-decisions-can-surround-one-script"></a>
 
-Business authorization answers whether the organization permits the work. The other decisions below concern preparation, tool use or sending content. They can all occur in one task without replacing one another. The [governance record](../enterprise/governance.md#authorization-record) assigns their owners; the [configuration guide](../protection/configuration.md#which-approval-am-i-giving) owns the supported product workflows.
+## Who makes each decision?
 
-| Decision | What the approver decides | What that decision alone cannot establish |
-| --- | --- | --- |
-| Business authorization | A named task, data, service actions, responsible person and duration | OS permissions, executable identity or a service token's actual scope |
-| OS / FinShield preparation authorization | Resource permissions for the selected installation/security domain; Windows setup may request administrator consent | Approval of every future script, upload or business transaction |
-| Agent tool confirmation | The proposed tool operation under that Agent/version's confirmation rules | That the tool runs inside the intended Host, or that every script dependency and later operation is shown |
-| Request/content approval | Sending a held, inspected request on a supporting path using `approval_required` | File access, standing destination permission, authorization of all later requests, or remote-service business permission |
+| Who or what asks | What the decision covers |
+| --- | --- |
+| Business owner | Specifies who may work with which data, which service actions they may take and when authorization ends. Check OS permissions and the actual service token scope separately. |
+| Windows or FinShield preparation | Prepares resource permissions for the selected installation and security domain. Windows may ask for administrator consent. Future scripts, uploads and transactions still follow their own approval rules. |
+| Agent tool confirmation | Approves the tool action in the prompt under the rules of that Agent and version. Check which Host runs the tool and which dependencies the script calls. |
+| Request content approval | Decides whether to send one held request on an inspection path that supports `approval_required`. File permissions, subsequent requests and the receiving service account each have their own rules. |
 
-Windows DSH/OpenCode public **0.11.87** plugin contracts concern preparation and protected Host activation. Their bundled `network.mode: host` does **not** enable content approval. A configured Inspector path is separate. macOS personal CLI and Linux personal CLI have their own launch-selected policies, not the Windows preparation workflow. Managed/SaaS approval interfaces remain deployment-specific and unverified here. See [defaults](../protection/defaults.md), [platform activation](../protection/configuration.md) and [execution coverage](plugin-operation-coverage.md).
+The public `0.11.87` DSH and OpenCode plugins on Windows require preparation and a protected Host launch. Their bundled `network.mode: host` does not activate content approval. Inspector requires separate configuration. The macOS and Linux personal CLIs select their policies at launch. For managed or SaaS deployments, check the approval interface in that delivery. [Change and apply settings](../protection/configuration.md) · [What each confirmation approves](../protection/configuration-fields.md#what-each-confirmation-approves) · [Plugin default protection](../protection/defaults.md)
 
-## Connect the visible request to the operation
+<a id="connect-the-visible-request-to-the-operation"></a>
 
-**Hypothetical example, not an executed recipe:** an Agent proposes “run `make-report`.” The intended operation reads `input-synthetic.csv`, writes `out/report.txt` and exits. A different implementation could also upload the input to `reports.example.invalid`, overwrite an existing report, or ask an external MCP service to publish it. The same visible label would then describe materially different work.
+## Match the prompt to the reporting script
 
-For this example, a reviewable decision would identify the script revision/content and interpreter, working directory, input paths, output/overwrite scope, relevant environment inputs, upload method/destination/body if any, and the execution Host and service account. These are **recommended review fields**, not a claim that FinShield presents or binds all of them. A script that reads mutable files, resolves commands from `PATH`, downloads code or starts children can change its effect without changing its short name. Approval should be reconsidered when the defined operation changes; automatic invalidation is unverified.
+**Hypothetical example.** An Agent asks to run `make-report`. The business owner approved reading synthetic data from `input-synthetic.csv`, writing the report to `out/report.txt` and exiting. If the script also overwrites an existing report, uploads the input to `reports.example.invalid` or asks an external MCP service to publish the report, review those actions separately.
+
+Three questions help a reviewer define the operation. The fields that FinShield actually displays and binds depend on the entry.
+
+- **What will run?** Check the script revision or contents, interpreter, working directory and relevant environment variables. A script may read mutable files, resolve commands from `PATH`, download code or start children.
+- **What can change?** Identify inputs, outputs and files the script may overwrite. For uploads, also check the request method, destination and body.
+- **Who executes it?** Identify the actual Host and service account. Review a change of scope yourself. Automatic invalidation of the old approval remains an open question.
 
 ```mermaid
 flowchart TD
@@ -37,27 +49,28 @@ flowchart TD
     E --> S
 ```
 
-This is a conceptual relationship map, not a required prompt order or captured execution. An already running service acts with its own permissions. A new chat can reuse an old Host; a child from that Host is not necessarily a fresh policy launch. The [execution/data-flow map](../architecture/README.md#execution-boundaries) and [lifecycle guide](../protection/lifecycle.md) explain why the actual executor matters. Local approval cannot by itself undo files already written or a job already accepted remotely.
+The diagram shows roles that can participate. The entry determines the sequence of prompts. A new chat may reuse an existing Host. If that Host starts a child, check the child’s policy separately. An external service uses its own permissions. Withdrawing a local approval cannot directly undo a file write or recall a job already accepted by a remote service. [Execution boundaries](../architecture/README.md#execution-boundaries) · [Stop, update and uninstall](../protection/lifecycle.md) · [End a task and check its child processes](../protection/lifecycle-stop.md)
 
-## What Allow once actually showed
+<a id="what-allow-once-actually-showed"></a>
 
-The [December 7 approval record](../reference/pii-delivery-2026-12-07.md#trials), produced for [#126](https://github.com/finogeeks/finsafe/issues/126), used Windows 11 Pro x64, installed **0.11.87**, `finsafe demo inspector`, built-in PII detection and a loopback mock model. There was **no Agent or external model** and no installed-policy change. The EXE was not byte-compared with an extracted release installer.
+## Which request did Allow once release?
 
-In D08, the captured native prompt showed application `智安演示`, destination `127.0.0.1:55405`, an ID category, one-send scope and a countdown. Pending events had no received event; after **Allow once**, the demo reported receipt of the original synthetic text and `allowed`. The captured view did not expose the exact message/body/model. The ledger supplies those parameters, but does not prove that the decision was bound to arbitrary modified parameters. A later D09 prompt is consistent with a one-request choice; it is not a replay-protection test.
+D08 ran on Windows 11 Pro x64 with installed FinShield `0.11.87`, `finsafe demo inspector`, built-in PII detection and a loopback mock model. The demo used no Agent or external model and left the installed policy unchanged. The record includes no byte comparison of the executable with a copy extracted from the release installer. [December 7 approval record](../reference/pii-delivery-2026-12-07.md#trials)
 
-| Record or question | Supported conclusion |
+The D08 prompt showed the application `智安演示`, destination `127.0.0.1:55405`, an identity-document category, one-send scope and a countdown. While the request was pending, the demo reported no receipt. After the user selected **Allow once**, the demo reported receiving the original, unredacted synthetic text and returned `allowed`.
+
+| Question | What the record shows |
 | --- | --- |
-| D08 Allow once | This held synthetic request was reported received after approval; no redaction was observed |
-| D03 Block and D09 Cancel | Demo statuses remain `block` and `rejected`; delivery is **`indeterminate`**, conformance **`unresolved`**, because independent receiver records and an after-trial ordinary control are missing |
-| Changed script/body/arguments/target or reused decision | **Unverified**; no parameter-substitution, cryptographic-binding or replay trial |
-| Full timeout, window close, explicit separate Deny, pending revocation or revocation after sending | **Unverified**; a displayed countdown does not prove expiry enforcement, and Cancel is not a separately observed Deny |
+| Did approval bind all parameters? | The capture did not show the full message, body or model. The ledger lists the parameters. The trial did not substitute parameters, check cryptographic binding or replay a request. A fresh D09 prompt was consistent with a one-request decision. |
+| What reached the receiver after a block or cancellation? | D03 returned `block` and D09 returned `rejected`. Both lacked an independent receiver record and a normal control request afterward. Delivery is `indeterminate` and conformance is `unresolved`. |
+| What happens on timeout, window closure or revocation? | The capture showed the countdown. The trials did not cover a full timeout, closing the window, an explicit Deny action, revoking a pending decision or revoking after sending. |
 
-The public [PII integration contract](https://github.com/finogeeks/finsafe/blob/75667ff/pii-plugins/docs/integration.md) further limits the mechanism: a detector returns findings/edits, not approval decisions, and cannot change destinations or headers. This public contract is not the private implementation of approval binding. [PII hits and delivery](pii-detection-and-delivery.md) explains why an approval event and independent delivery evidence remain different observations.
+The PII detector returns findings or edits. It cannot make approval decisions or change destinations or headers. To determine what a request delivered, check the receiving side. [PII plugin contract](https://github.com/finogeeks/finsafe/blob/75667ff/pii-plugins/docs/integration.md) · [PII detection and delivery](pii-detection-and-delivery.md)
 
-## Keep authorization and its evidence together
+<a id="keep-authorization-and-its-evidence-together"></a>
 
-The [#102](https://github.com/finogeeks/finsafe/issues/102) configuration work and [#105](https://github.com/finogeeks/finsafe/issues/105) lifecycle work were closed on maintainer confirmation of documentation delivery, not fresh installed-version acceptance. The [#127 review](../reference/execution-boundaries-2026-12-07.md#activation-evidence) adds no process/connection revocation trial. [#128 governance guidance](../enterprise/governance.md) records scope, duration, identity and revocation owners without supplying a new management API.
+## Connect the decision to one execution
 
-Microsoft's [November 17 enterprise deployment article](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/) recommends inventorying identities, credentials, tools and destinations and reviewing effective behavior as part of rollout. That is external deployment guidance, not evidence of FinShield integration with Microsoft's management services.
+Keep the visible request, approved operation, identity, duration, policy and actual result together. Identify any missing parameters, executor or final effect. Name an owner for the external service permissions and their revocation. [Authorization record](../enterprise/governance.md#authorization-record) · [Check that protection works](../protection/verify.md)
 
-For an approval decision, keep the visible request, defined operation and applicable policy tied to the same execution record. If parameters, executor or final effects are unavailable, state that limit beside the decision. Use the canonical [approval guide](../protection/configuration.md#which-approval-am-i-giving) for the actual entry, and [credential custody](agent-credential-custody.md) and [task-stage permissions](task-stage-network-permissions.md) for the other grants the script may use.
+Microsoft’s enterprise deployment guidance recommends inventorying identities, credentials, tools and destinations, then checking what happens after deployment. It describes an external deployment method. FinShield’s activation records also lack a trial of immediate process or connection revocation. To identify which account the script can use and which destinations remain available at the next stage, see the two related articles. [Microsoft deployment guidance](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/) · [Activation evidence](../reference/execution-boundaries-2026-12-07.md#activation-evidence) · [Where Agent credentials live](agent-credential-custody.md) · [Network permissions by task stage](task-stage-network-permissions.md)
