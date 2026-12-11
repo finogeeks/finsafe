@@ -1,66 +1,70 @@
-# Choose FinShield integration and controls on Windows
+---
+pageType: capability
+---
 
+<a id="choose-finshield-integration-and-controls-on-windows"></a>
 <a id="finshield-on-windows"></a>
-
 <span id="finshield-windows-product-introduction"></span>
 
-[中文](../../zh-CN/overview/windows.md) · [Product overview](README.md)
+# Windows: integration and controls
 
-FinShield on Windows uses AppContainer and related system access rules to constrain execution processes. First distinguish the desktop UI from the process that runs commands and tools, then check the file, desktop and network settings applied by your integration.
+[中文](../../zh-CN/overview/windows.md)
 
+On Windows, FinShield places the process that runs commands and tools in AppContainer. Identify that process first. Its settings determine which files it can change, which windows it can interact with and which services it can reach. The plugin defaults below apply to the bundled DSH and OpenCode Windows x64 configurations in 0.11.85.
+
+<a id="choose-an-application-entry-point"></a>
 <a id="choose-a-windows-entry"></a>
 
-## Choose an application entry point
+## Which process runs the task?
 
-| Application form | Entry point and scope |
+| Entry point | Where commands run |
 | --- | --- |
-| DSH and OpenCode Desktop | Released Windows x64 plugins; the execution Host is protected and the desktop Main remains an ordinary process |
-| WorkBuddy and Hermes Desktop | FinShield desktop routes; Hermes connects to a protected Host through native configuration, while its UI remains outside isolation |
-| Codex CLI and Claude Code CLI | Their respective CLI guides; Codex TUI connects to a protected app-server, while Claude CLI starts through self-confine |
-| Kilo CLI | Test plugin for the local interactive TUI; session recovery and exit acceptance remain incomplete |
-| Your own command or application | CLI with a prepared configuration, or SDK integration requiring matching versions and application adaptation |
-| Managed / SaaS deployment | Confirm the delivered interface, policy ownership and recording scope through [enterprise solutions](../enterprise/README.md); personal settings do not establish tenant isolation or managed defaults. |
+| DSH and OpenCode Desktop | The Windows x64 plugins protect the execution Host. An ordinary Main process runs the desktop window. |
+| WorkBuddy and Hermes Desktop | Start from the FinShield desktop entry. Hermes connects to its protected Host through native configuration. Its interface stays outside the sandbox. |
+| Codex CLI and Claude Code CLI | The Codex TUI connects to a protected app-server. Claude CLI starts through `self-confine`. |
+| Kilo CLI | The test plugin supports the local interactive TUI. Installed-session recovery and exit still need testing. |
+| Your own command or application | Launch the command through the CLI with a prepared configuration. To integrate an application through the SDK, match the versions and adapt the application. |
+| Managed service or SaaS | Confirm who manages policy, which interface they use and what gets recorded. Personal settings cannot tell you how tenants are isolated or which managed defaults apply. See [enterprise solutions](../enterprise/README.md). |
 
-See the [compatibility matrix](../agents/compatibility.md) for versions and delivery status, then start with [Windows installation](../getting-started/install.md#windows). An ordinary terminal, updater or existing external service does not automatically enter the same protection scope as the execution Host.
-
-The DSH/OpenCode defaults described here refer to the 0.11.85 bundled configurations reviewed on 2026-12-03. Other entries need their own effective configuration. See the [dated platform comparison](../protection/README.md#compare-protection-by-platform), [resource limits](../protection/resource-limits.md) and [evidence links](../agents/compatibility.md#evidence-and-updates).
+Protecting the Host leaves ordinary terminals, updaters and existing external services outside its sandbox. Find your version and entry in the [compatibility matrix](../agents/compatibility.md), then follow the [Windows installation guide](../getting-started/install.md#windows).
 
 <a id="what-the-plugin-defaults-do"></a>
 
 ## File, desktop and resource controls {#security}
 
-| Target | What the control does | Key condition |
-| --- | --- | --- |
-| Files and directories | Allows reads, reads/writes or denies access according to effective path rules | DSH/OpenCode plugins use a broad read/write baseline with selected sensitive paths denied; they do not deny every path outside a workspace |
-| Windows and clipboard | Job/UI restrictions constrain the corresponding desktop interactions | Clipboard reads and writes are separate restrictions; allowing one group does not change other file or system permissions |
-| Processes, registry and system objects | AppContainer identity, object ACLs and applicable system rules restrict access | Results depend on the target object and requested access; Job/UI does not intercept every low-level API |
-| Runtime, memory, process count and CPU | Configuration fields specify resource requirements | The first three published plugin values are `max`; a CPU field does not prove enforcement. Verify finite quotas for the version and execution mode |
+| Operation | What determines the result |
+| --- | --- |
+| Read, write or delete a file | Effective path rules allow reads, allow writes or deny access. DSH and OpenCode allow broad read/write access and deny selected sensitive paths. Some locations outside the workspace remain writable. Back up important files. |
+| Read the clipboard, write to it or operate a window | Job UI restricts groups of desktop operations. Allowing clipboard reads leaves the write restriction and file permissions unchanged. |
+| Access a process, registry key or system object | Windows checks the AppContainer identity, the target object's access control list (ACL) and the requested rights. Job UI governs specific interactions. |
+| Limit runtime, memory, process count or CPU | Both plugins default the first three to `max`. For finite quotas, check the workload with your version and execution mode. In particular, a CPU field by itself tells you nothing about actual throttling. |
 
-Writable files can still be overwritten or deleted; FinShield does not replace backups. AppContainer or Job/UI status alone also cannot establish screen-capture protection: the current Job/UI mask does not prevent same-desktop screen reads through `GetDC(NULL)`. See [Windows system and desktop protection](../protection/windows-security.md) for operations and exceptions, and [protection defaults](../protection/defaults.md) and [configuration](../protection/configuration.md) for default rules and resource evidence.
+For example, the current Job UI mask does not block same-desktop screen reads through `GetDC(NULL)`. For other operations, see [Windows system and desktop protection](../protection/windows-security.md). For each entry's settings, see [plugin defaults](../protection/defaults.md), [configuration](../protection/configuration.md) and [resource limits](../protection/resource-limits.md).
 
-## Configure network inspection and records separately {#data-value}
+## Can text from a file reach a model? {#data-value}
 
-DSH/OpenCode plugins default to `network.mode: host`, without a destination allowlist, HTTPS inspection or PII redaction. Read-only files can still be read; if network access permits it, their text can still be sent to a model.
+Both plugins default to `network.mode: host` with no destination allowlist, HTTPS content inspection or PII redaction. A read-only rule lets the Agent read the file. If the network permits, the text can still reach a model.
 
-With a supported inspection configuration, requests must pass through the configured proxy and content-inspection path, and their content must be parseable. HTTPS requests also require TLS inspection and certificate trust. On a PII finding, `warning` permits transmission, `block` stops it, and `approval_required` waits for approval. An external detector can return redacted text when rewriting is allowed; a separate setting controls original-text retention. See [network access and PII](../protection/network-pii.md) for setup and failure handling.
-
-Content records and system-denial logs cover different events. Windows file-denial logs cover integrated events and attributable processes; this does not promise a log for every Job/UI, registry or other denied operation. Keep operation results alongside available records during verification. No log does not establish that no attempt occurred.
+A supported inspection entry needs a request routed through its configured proxy, a parseable body and, for HTTPS, TLS inspection and certificate trust. On a finding, `warning` permits transmission, `block` stops it and `approval_required` waits for a decision on that request. An external detector can return replacement text when rewriting is allowed. A separate setting controls original-text retention. See [network access and PII](../protection/network-pii.md).
 
 <a id="check-the-result"></a>
 
-## Verify installation with actual operations {#enterprise-benefits}
+## Check files and connections after installation {#enterprise-benefits}
 
-After installation and authorization, confirm that the execution Host or CLI process is protected. Use your own fixtures to test allowed, read-only and denied directories. Test clipboard or network restrictions separately when needed. Follow [protection verification](../protection/verify.md), or the [application integration guide](../development/integration-guide.md) for your own command.
+After installation and authorization, confirm that the Host or CLI process executing the command is protected. With disposable files, try a write in an allowed directory, a read and write in a read-only directory, and access to a denied directory. If the task needs clipboard or network restrictions, test the relevant operations and destinations separately. See [protection verification](../protection/verify.md) and the [application integration guide](../development/integration-guide.md).
 
-## Records and stopping
+<a id="records-and-stopping"></a>
 
-A protected status identifies an execution boundary; it does not establish that conversations or every tool action are recorded. [Inspector](../architecture/inspector.md) describes supported request recording and its conditions. Verify the entry, enabled sources and retention settings before relying on a record. Enterprise retention and management belong to the agreed delivery scope.
+## Finding records and stopping a task
 
-Use the integration's supported stop, disable and uninstall operations. Stopping execution does not restore changed files or revoke third-party credentials. See [installation and cleanup](../getting-started/install.md).
+To find out whether text was recorded, check the entry point, enabled sources and retention settings. [Inspector](../architecture/inspector.md) handles only requests routed to it. For an enterprise deployment, confirm the agreed management and retention scope.
 
+Follow the integration's stop, disable or uninstall procedure. After stopping a task, restore changed files from a backup if necessary and revoke third-party credentials separately. See [installation and cleanup](../getting-started/install.md).
+
+> **Limits**
+>
+> Windows file-denial logs cover integrated events that can be attributed to a process. If a Job UI or registry denial has no log entry, keep the operation's return value. See the [platform records](../reference/platform-records.md) and [evidence index](../agents/compatibility.md#evidence-and-updates) for the configurations and versions tested.
 
 ## Further reading
 
-- [Windows illustrated overview](windows.html): platform components and relationships.
-- [Network inspection diagrams](windows.html#data): inspection paths; use the guides above for effective defaults and setup steps.
-- [Enterprise guide](../enterprise/README.md): establish organization, pilot and delivery requirements.
+The [Windows diagrams](windows.html) show the processes and system components. The [network diagram](windows.html#data) shows where requests enter inspection.

@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # PII 交付、审批与证据边界——2026 年 12 月 7 日
 
 [English](../../en/reference/pii-delivery-2026-12-07.md) · [证据索引](verification.md) · [网络与 PII](../protection/network-pii.md)

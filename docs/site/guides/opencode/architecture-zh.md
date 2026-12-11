@@ -1,11 +1,18 @@
+---
+pageType: capability
+---
+
+<a id="opencode-desktop-的保护流程与组件"></a>
 <span id="opencode-windows-插件架构"></span>
 <span id="opencode-windows-plugin-architecture"></span>
-# OpenCode Desktop 的保护流程与组件
 
-FinShield 保护 OpenCode Desktop 中执行 Agent 和工具的 Host。桌面 Main 保留在普通环境，安装与授权由独立的普通更新器协调。插件已安装、组件已准备和当前 Host 已受保护是不同状态；集成时应分别检查。
+# OpenCode Desktop
 
-本文面向 Windows x64 的 OpenCode Desktop 插件入口，不适用于 WSL。插件接口依据 OpenCode Desktop/SDK `2.3.0` 的契约实现；其他版本需要兼容性验收。安装命令、配置入口和状态检查见 [OpenCode 完整教程](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)。
+[English](DESIGN.md)
 
+在Windows x64的OpenCode Desktop中，Main运行桌面窗口，Host执行Agent和工具。受保护启动把Host放进AppContainer，Main和负责安装、授权的更新器留在外面。插件按OpenCode Desktop/SDK `2.3.0`接口接入，其他版本需要单独验收；WSL不适用。安装入口见[OpenCode教程](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)
+
+<a id="组件如何连接"></a>
 <span id="复用-opencode-运行时11892026-11-25"></span>
 <span id="shared-updater-extraction-contract"></span>
 <span id="components"></span>
@@ -16,20 +23,18 @@ FinShield 保护 OpenCode Desktop 中执行 Agent 和工具的 Host。桌面 Mai
 <span id="安装依赖"></span>
 <span id="组件"></span>
 <span id="共用更新器提取契约"></span>
-## 组件如何连接
 
-| 组件 | 职责 |
+## 窗口、Host和更新器怎样连接
+
+| 组件 | 处理什么 |
 | --- | --- |
-| OpenCode Main | 保留桌面窗口，通过 OpenCode 原生业务通道连接执行 Host。 |
-| OpenCode Host 与插件 | 执行 Agent 和工具，注册管理接口；保护状态来自当前 Host 的实际 token。 |
-| FinShield 设置页 | 通过 OpenCode 原生 RPC 读取状态并提交管理请求，不代理会话业务流量。 |
-| 独立更新器 | 在 AppContainer 外运行，通过经过认证的本地管道接收固定请求，使用随包交付的 FinSAFE SDK 调用安装、授权和 AppSeam。 |
-| AppSeam 与 Core | AppSeam 完成应用相关的 Host 交接和身份检查，Core 执行 AppContainer 隔离。 |
+| Main和Host | Main通过OpenCode原生服务连接执行Host。Host运行工具，插件注册管理接口。桌面设置页通过原生Promise RPC读取状态、提交请求，会话业务流量仍走原来的连接 |
+| 普通更新器 | 在AppContainer外，通过经过认证的本地管道接收固定请求，调用随包FinSAFE SDK执行安装、授权和AppSeam操作 |
+| AppSeam和Core | AppSeam负责替换Host并检查身份，Core用AppContainer实施隔离 |
 
-更新器复用 OpenCode 已安装的可执行文件，以 Bun 的 CLI 模式运行随插件暂存的脚本。它不需要另外安装全局 Node 或下载独立 Node。软件包同时交付公共 SDK、原生 DLL 和 Koffi 依赖；OpenCode 提供自身的插件与 GUI 接口。
+更新器复用已安装的OpenCode可执行文件，以Bun CLI模式运行插件暂存的脚本。插件带有公共SDK、原生DLL和Koffi，OpenCode提供插件和GUI接口，无需安装全局Node或另行下载Node。如果可执行文件编译时没有启用Bun CLI，这种启动会失败，保留实际错误以判断版本兼容性
 
-这一运行时方案的公开探测使用 OpenCode Desktop `2.3.2`、Bun `1.4.4`、SDK `0.11.50` 和 Koffi `3.1.1`，观察到外部 JavaScript、同步 FFI 和异步原生查询可运行。这不是干净用户环境安装或受保护会话验收。编译时未启用 Bun CLI 能力的可执行文件不能使用此机制；应保留其实际启动错误，不据此宣称所有版本兼容。
-
+<a id="安装准备与-host-交接"></a>
 <span id="分离启动决策修订2026-11-23"></span>
 <span id="opencode-desktop-reattachment"></span>
 <span id="startup-through-appseam"></span>
@@ -40,9 +45,10 @@ FinShield 保护 OpenCode Desktop 中执行 Agent 和工具的 Host。桌面 Mai
 <span id="简化启动与交接2026-11-23"></span>
 <span id="通过-appseam-启动"></span>
 <span id="opencode-桌面重新附加"></span>
-## 安装准备与 Host 交接
 
-OpenCode 管理插件包的安装和加载。插件注册管理接口后，原生下载、安装及授权在后台进行，不要求桌面启动等待整个准备流程。在普通 Host 中，缺少可用安装或授权尚未完成时保持普通运行；所选授权完成后，启动流程可以通过 AppSeam 交接到受保护 Host。
+## 启动时怎样交接Host
+
+OpenCode安装和加载插件。插件注册管理接口后，更新器在后台下载、安装原生版本并准备授权，桌面无需等待。在缺少可用安装或选定授权未完成时，普通Host继续运行。准备就绪后，启动流程可以通过AppSeam交接
 
 ```mermaid
 flowchart LR
@@ -53,67 +59,64 @@ flowchart LR
     E --> F[准备完成后按提示退出并手动重开]
 ```
 
-AppSeam 的 Host 交接保留同一个 Main，先启动并确认新的 AppContainer Host，再终止指定的旧 Host。OpenCode 自己负责原生服务注册和业务连接恢复；管理连接还需核对实际连接的 Host。新 Host 就绪不等于 Main 已连接成功。
+AppSeam保留同一个Main，先启动并确认新的AppContainer Host，再终止指定的旧Host。OpenCode负责原生服务注册和业务连接恢复。新Host就绪后，管理连接还要确认Main实际连到哪个Host
 
-交接失败时保留实际错误，清理本次尝试的资源，不回滚服务注册或自动重启旧 Host/Main。OpenCode 后续的原生恢复可能启动普通 Host；FinShield 必须按那个 Host 的实际 token 报告，不能继承前一个 Host 的保护状态。
+交接失败时会报告原始错误，释放本次尝试的资源，不会回滚服务注册或自动重启旧Host或Main。OpenCode随后恢复时可能启动普通Host，保护状态要重新读取那个Host的token。再次激活桌面或连接到不同Host时，也要重新核对管理绑定和token
 
-运行中准备完成后，按设置页提示保存工作、选择 **退出 OpenCode**，再手动打开。退出操作不会自动启动替代窗口。已受保护会话的准备更新也需要关闭并重新打开，不承诺在保留窗口的同时热切换原生版本。
+受保护Host只会连接当前会话已有的普通更新器。如果连接失败，沙箱内的Host不能再启动一个普通更新器。关闭设置页不会停止保护会话
 
-保护中的 Host 只连接当前会话已有的普通更新器；连接失败不能从沙箱内启动一个新的普通更新器。关闭设置页不会结束保护会话。桌面再次激活或连接到不同 Host 时，需要重新确认绑定与 token，不能因为 Main 没变就复用旧保护结论。
-
+<a id="状态页分别证明什么"></a>
 <span id="sdk-http-查询修订11632026-11-22"></span>
 <span id="page-observation-alignment-2026-11-22"></span>
 <span id="sdk-http-query-revision-1163-2026-11-22"></span>
 <span id="页面观察对齐2026-11-22"></span>
-## 状态页分别证明什么
 
-**设置 → FinShield** 同时显示当前执行环境和目标准备进度：
+## 如何读懂设置页的状态
 
-| 状态 | 解释 |
-| --- | --- |
-| 当前 Host 已进入 AppContainer | 当前执行进程的保护观察；不等于所有策略、模型或 MCP 场景已经验收。 |
-| 下载、安装或授权进行中 | 所选目标版本正在准备；当前 Host 的保护状态另行显示。 |
-| 准备就绪、等待重新打开 | 下一次启动所需组件和权限已准备；不证明当前普通 Host 已切换。 |
-| 读取或命令错误 | 保留原始原因。一个观察失败不能抹掉另一个成功观察，也不能把已就绪目标改说成授权失败。 |
+在**设置 → FinShield**中，当前Host的token说明执行进程是否在AppContainer。旁边的下载、安装和授权进度属于选定的原生版本。“准备就绪、等待重新打开”时，保存工作，选择**退出OpenCode**，再手动打开。退出不会启动替代窗口，已受保护会话准备好更新时也要重开
 
-更新器通过 SDK 查询所选原生实例的状态，当前 Host 的 token 仍是保护事实。HTTP 查询成功不能证明 Main 已连接到该 Host；查询失败也不能伪造“未保护”或“授权失败”。观察状态不会触发新安装或恢复操作。
+更新器通过SDK查询选定原生实例的状态。HTTP查询成功后，仍要核对Main连接的Host。查询失败时保留原始错误和其他已经读到的结果，不把目标改报成授权失败，也不把当前Host改报成未保护。查看状态不会触发安装或恢复
 
+<a id="配置与默认权限"></a>
 <span id="推导操作输入2026-11-24"></span>
 <span id="configuration-and-removal"></span>
 <span id="derived-operation-inputs-2026-11-24"></span>
 <span id="配置与移除"></span>
-## 配置与默认权限
 
-OpenCode 的全局配置是插件加载入口。原生软件默认位于 `%ProgramFiles%/FinSAFE/opencode-plugin-versions/<version>/`，配置位于 `%ProgramData%/FinSAFE/opencode-plugin-versions/<version>/config/`。路径从加载的插件版本和 Windows 已知目录推导；原生可执行文件、YAML 和版本根目录的手动覆盖方式已经停用，也不再读写旧的 `finsafe-windows/config.json`。
+## 配置和默认权限
 
-插件使用 `finshield.opencode` 安全域。原生配置流程把 Candidate 策略输入解析为生效配置，再由授权流程准备权限。暂存新版本会保留已编辑的 Candidate，并让旧的活动配置留在原处；新版本安装完成不表示当前 Host 已采用它。
+OpenCode通过全局配置加载插件。插件根据已加载的版本和Windows已知目录找到原生软件及配置，默认位置分别为`%ProgramFiles%/FinSAFE/opencode-plugin-versions/<version>/`和`%ProgramData%/FinSAFE/opencode-plugin-versions/<version>/config/`。手动指定原生可执行文件、YAML或版本根目录的方式已停用，也不再读写`finsafe-windows/config.json`
 
-仓库插件 `0.11.84` 的默认文件系统根规则为 `read_write`，另对指定凭据和浏览器数据目录设拒绝或只读规则。OpenCode 配置、缓存、数据和默认工作区等目录仍可写。默认策略不把文件访问限制在工作区，也没有通用 `.env` 文件名拒绝规则。网络为 `host`，不自动提供目的地址过滤、TLS 检查或 PII 脱敏。详见 [插件默认策略](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/defaults.md) 和 [网络与 PII 条件](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/network-pii.md)。
+插件使用`finshield.opencode`安全域。配置流程把Candidate解析为有效配置，授权流程再准备权限。暂存新版本时会保留编辑过的Candidate，旧的活动配置仍在原处。原生安装完成后，当前运行的Host不会自动采用新版本
 
+插件`0.11.89`的[随包策略](https://github.com/finogeeks/finsafe/blob/ac4f94181d3022ad03229fb83e97874ff8307538/integrations/opencode/windows/policy/candidate.yaml)把根规则设为`read_write`，对指定凭据和浏览器数据路径另设拒绝或只读。OpenCode配置、缓存、数据、默认工作区和部分工作区外路径仍能写入，没有通用的`.env`文件名拒绝规则。默认`host`网络不会启用目标过滤、TLS检查或PII脱敏。见[插件默认策略](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/defaults.md)和[网络与PII](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/network-pii.md)
+
+<a id="更新退出与移除"></a>
 <span id="手动重新打开修订2026-11-22"></span>
 <span id="available-package-updates"></span>
 <span id="manual-reopen-revision-2026-11-22"></span>
 <span id="可用包更新"></span>
-## 更新、退出与移除
 
-OpenCode 负责更新插件包；FinShield 页展示可用更新，由用户发起安装。只有新插件实际加载后，它的版本才成为原生准备目标。包更新成功不等于新模块已加载；如果需要先重开才能加载新插件，后续原生准备完成仍可能要求再次重开。
+## 更新或移除后，当前会话怎样变化
 
-保护会话中的新插件可以请求已有普通更新器准备新原生目标。该更新器继续使用自己启动时的运行时和 SDK，不能据此把它的版本显示为目标版本。匹配的原生安装器下载会并行尝试配置的公开存储与同版本 GitHub 资产，并校验 SHA-256。包完成、模块版本、原生准备和当前保护应分别显示。
+OpenCode负责更新插件包。FinShield页显示可用更新，由用户发起安装。只有加载新插件后，新版本才成为原生准备目标。如果需要重开才能加载新模块，后续原生准备完成时可能还要再重开一次
 
-**Extensions 开关只控制 GUI**，不能据此判断服务端插件已经停用。服务端加载由 OpenCode 原生配置的禁用条目控制。移除插件包会释放管理绑定，但不会把当前 Host 移出 AppContainer，也不卸载原生软件、删除配置或撤销授权。插件没有原生卸载操作；需要单独卸载时，使用 [安装指南中的更新与卸载入口](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/lifecycle.md#升级与卸载)。
+受保护会话中的新插件可以请已有的普通更新器准备目标版本。更新器仍使用启动时的运行时和SDK。下载匹配的原生安装器时，会并行尝试配置的公开存储与同版本GitHub资产，并校验SHA-256。分别查看包安装结果、已加载的模块版本、原生目标准备进度和当前Host的token
 
+**Extensions**开关只控制GUI。要禁用服务端插件，需要使用OpenCode原生配置的禁用条目。移除插件包会释放管理绑定，当前Host仍在AppContainer，原生软件、配置和授权也会保留。插件不提供原生卸载操作。见[升级与卸载](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/lifecycle.md#升级与卸载)
+
+<a id="证据范围与待验收项目"></a>
 <span id="此次对齐的验证"></span>
 <span id="design-references-and-local-ownership"></span>
 <span id="verification-for-this-alignment"></span>
 <span id="设计参考与本地责任归属"></span>
-## 证据范围与待验收项目
 
-插件接口依据公开 OpenCode `v2.3.0` 源码，提交为 `a6b15d33daf6ab7d35569f6d711fdb630b9f04e7`。它使用现有服务注册、Promise RPC 和 GUI 设置页，不通过桌面补丁、额外会话代理来接管业务连接。上面的运行时探测与单元、页面替身检查，均不能替代实际安装验收。
+## 哪些场景需要单独检查
 
-当前资料仍留下这些缺口：
+记录OpenCode、插件、SDK、原生FinShield和Windows版本。按[OpenCode教程](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)分别检查当前token、Main实际连接的Host、目标准备结果和预期文件权限
 
-- 同一个 Main 中的插件重载与真正启动，没有可靠的等价阶段信号；适配器的启动默认行为不能证明应用确实刚启动。
-- 跨原生版本的授权凭据复用、原生交接失败路径、完整崩溃恢复及多窗口恢复，尚未完成相应的已安装环境验收。
-- 模型请求、MCP 与网络业务场景仍需单独验收；文件读写检查不覆盖这些流程。
-
-集成检查应记录 OpenCode、插件、SDK/原生 FinShield 和 Windows 版本，分别核对当前 token、Main 与 Host 连接、准备结果及预期文件权限。按 [OpenCode 完整教程](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) 完成可观察的文件检查，再检查你的具体模型、工具和恢复场景；不要把一次启动成功外推为全部场景通过。
+> **限制**
+>
+> - 同一Main内的插件重载和真正启动还没有可靠的等价阶段信号。适配器使用启动默认值时，也可能只是插件重载
+> - 跨原生版本复用授权凭据、原生交接失败、完整崩溃和多窗口恢复，仍缺对应安装环境的验收
+> - 文件读写通过后，模型请求、MCP和业务网络仍需分别测试。接口来源和运行时探测范围见[OpenCode组件记录](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/reference/platform-records.md#opencode-runtime)

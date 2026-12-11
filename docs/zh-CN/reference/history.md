@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # 历史白皮书与实验记录
 
 [English](../../en/reference/history.md) · [正式白皮书](../resources/agent-security-governance.md) · [文档目录](../README.md)

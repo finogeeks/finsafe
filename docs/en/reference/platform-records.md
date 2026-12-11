@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Configuration and test records by platform
 
 [中文](../../zh-CN/reference/platform-records.md)
@@ -30,3 +34,17 @@ macOS personal-CLI cells use the 2026-12-03 measurement against [`v0.11.85`](htt
 Linux personal-CLI `run` cells use the same day's measurement against `finshield-0.11.85-linux-x64.tar.zst` (SHA-256 `496aa373a251e2114cccc268293e5b0c1990e9143967379f2311a41344d9f90e`; executable **finsafe 0.11.48**, plus `finsafe-helper`, `finsafe-supervisor`, `finsafe-landlock-shim`). Environment: privileged Docker Desktop 29.7.2, Ubuntu 24.04.5, kernel 7.0.12-linuxkit, linux/amd64 userspace on an Apple Silicon host. `probe` on that public x64 guest: bubblewrap 0.9.0 ready; cgroup functional; Landlock no; seccomp_functional no. Overlay helper later passed with tmpfs scratch. A separate aarch64 unix CLI **0.9.105** on the same kernel reported Landlock ABI 8; that is not the public x64 archive. The [Linux record](linux-verification-2026-12-03.md) keeps both. Details: [platform overview](../overview/linux-macos.md) and [compatibility matrix](../agents/compatibility.md).
 
 A field or implementation explains how a feature works. A release and supported entry establish how users obtain it. A test establishes what happened with named versions, settings and operations. Check all three before treating a capability as verified in your environment. Existing [evaluation records](../agents/compatibility.md#evidence-and-updates) retain their original scope and test dates.
+
+## Personal CLI measurements on December 3, 2026 {#cli-platform-checks}
+
+The [macOS report](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261) used the arm64 archive above and explicit wrapper policy. With ports 80 and 443 denied, a request to example.com:443 returned curl 7. With `network: none`, loopback returned curl 7 and DNS returned curl 6. The `finsafe --visual` file vault, website allowlist and timeout comparisons matched the observations. In the file-access comparison with the sandbox enabled, the project brief was readable and the salary file returned `Operation not permitted`.
+
+On both platforms `timeout_ms: 1500` ended `sleep 5`. On macOS, the workload allocated 80 MiB with `memory_max: 32M` and started three extra processes with `pids_max: 2`. The health interface reported no CPU enforcement. CPU quota was not measured.
+
+The [Linux report](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7373101907) used the privileged Docker linux/amd64 environment above. With `memory_max: 32M` the workload returned inner exit code 137. With `pids_max: 2` it returned `Can't fork ... Resource temporarily unavailable`. With `cpu_max: 10000 100000` (about 10%), a two-second busy loop dropped from 20.2M host iterations to 2.38M sandboxed iterations. Median `/usr/bin/true` launch times were 18 ms on the host and 292 ms in the sandbox (10 runs each). These measurements used emulation on Apple Silicon, not a native Linux server.
+
+## OpenCode Desktop plugin interface and runtime {#opencode-runtime}
+
+The plugin uses the public OpenCode Desktop/SDK `v2.3.0` contract at source commit `a6b15d33daf6ab7d35569f6d711fdb630b9f04e7`. It uses native service registration, Promise RPC and GUI settings pages without patching the desktop or adding a session proxy. The earlier `0.11.84` plugin used a `read_write` root with separate deny or read-only rules for selected credential and browser-data paths, `host` networking and no general `.env` filename-deny rule.
+
+The public runtime probe used OpenCode Desktop `2.3.2`, Bun `1.4.4`, SDK `0.11.50` and Koffi `3.1.1`. External JavaScript, synchronous FFI and asynchronous native queries ran. This probe, unit tests and page-fixture checks did not cover installation in a clean user profile or a protected session. See [OpenCode Desktop architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/DESIGN.md) for Host handoff, binding and settings status.

@@ -1,3 +1,7 @@
+---
+pageType: record
+---
+
 # Linux 个人 CLI 验证 — 2026年12月3日
 
 [English](../../en/reference/linux-verification-2026-12-03.md) · [证据索引](verification.md) · [自检指南](../protection/verify.md)
