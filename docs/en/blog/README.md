@@ -17,6 +17,14 @@ Start with the two Windows experiments to see what Agent tools completed in a sa
 
 [When a tutorial becomes an exfiltration command: DSH data exfiltration and FinShield Inspector blocking test](/en/blog/cases/dsh-tutorial-exfiltration.html). An adapted public case that compares DSH exfiltration with Inspector's outbound block.
 
+## Performance tests
+
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/en/blog/linux-sandbox-performance.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Performance test · Linux</p><h3>Putting low latency to the test: FinSAFE on Linux</h3><p>Testing low latency with command duration, CPU and memory measurements from 100 to 1,000 concurrent calls.</p><span class="blog-read">Read article</span></div>
+</a>
+</div>
+
 ## Compatibility tests
 
 <div class="blog-feature-wrap">

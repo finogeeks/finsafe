@@ -115,6 +115,9 @@ function sections(language: 'en' | 'zh-CN') {
           item('Codex mortgage fees and attachments', 'Codex 房贷核对与附件外发', 'blog/cases/codex-loan-attachment'),
           item('DSH tutorial exfiltration', 'DSH 教程外传实测', 'blog/cases/dsh-tutorial-exfiltration'),
         ]),
+        group('Performance tests', '性能实测', [
+          item('Linux sandbox latency', 'Linux沙箱延迟实测', 'blog/linux-sandbox-performance'),
+        ]),
         group('Compatibility tests', '兼容性实测', [
           item('Agent tool chains in AppContainer', 'AppContainer里的Agent工具链', 'blog/appcontainer-child-processes'),
           item('Git Bash in AppContainer', 'Git Bash与AppContainer', 'blog/msys-git-bash-compatibility'),
