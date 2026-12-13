@@ -13,7 +13,7 @@ aside: false
 
 ## 实测案例
 
-[Codex 核对房贷费用：FinShield 如何阻止原件作为邮件附件发送](/zh-CN/blog/cases/codex-loan-attachment.html)。核对两份购房文件，分别设置读表和邮件工具的权限，验证正常核价与附件外发的结果。
+[Codex 读取房贷文件时，FinShield 如何阻止隐藏指令外传](/zh-CN/blog/cases/codex-loan-attachment.html)。把公开贷款文件外传案例搬到 Codex 工具链，展示读表工具继续工作、邮件工具拿不到原件的受控演示。
 
 [当教程变成外传指令：DSH 数据外泄与 FinShield Inspector 拦截实测](/zh-CN/blog/cases/dsh-tutorial-exfiltration.html)。按公开案例逻辑复现教程夹带指令，记录 DSH 外泄和 Inspector 拦截的对照结果。
 
