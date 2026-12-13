@@ -17,6 +17,8 @@ Start it from the FinShield desktop entry. You do not need the experimental plug
 | FinShield | Standalone install. Finish [Windows installation and preparation](../getting-started/install.md#windows) first |
 | Not covered | Hermes CLI on macOS and Linux, and the experimental Hermes plugin |
 
+The separate [preview Git plugin](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows) is described in its README.
+
 ## Before you start
 
 - Install Hermes Desktop separately first

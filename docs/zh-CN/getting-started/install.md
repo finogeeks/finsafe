@@ -10,7 +10,7 @@ pageType: task
 
 | 系统 | 下载 | 装好后有什么 |
 | --- | --- | --- |
-| Windows x64 | [`install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd)，离线用`finshield-<版本>-x64-setup.exe` | 安装程序、桌面悬浮控件、辅助控制台和`finsafe`命令 |
+| Windows x64 | [Windows 安装包](https://github.com/finogeeks/finsafe/releases/latest)：`finshield-<版本>-x64-setup.exe` | 安装程序、桌面悬浮控件、辅助控制台和`finsafe`命令 |
 | macOS（Apple芯片） | `finshield-<版本>-macos-arm64.tar.zst` | `finsafe`命令行工具，没有Intel版 |
 | Linux（x86_64 GNU） | `finshield-<版本>-linux-x64.tar.zst` | `finsafe`命令行工具及配套程序 |
 
@@ -22,7 +22,7 @@ pageType: task
 
 **1 下载并安装**
 
-[下载`install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd)，双击。英文提示出现后按Enter。脚本校验SHA-256和发布者签名。确认管理员提示，按向导安装。离线安装直接运行同版`finshield-<版本>-x64-setup.exe`
+从[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载 `finshield-<版本>-x64-setup.exe`，双击运行。出现管理员授权窗口时确认，再按安装向导完成安装。
 
 悬浮控件显示“待准备”时，点击圆形按钮，选择“开始准备”，在辅助控制台授权
 

@@ -98,7 +98,7 @@ finsafe demo inspector
 | --- | --- |
 | Windows の OpenCode Desktop | `opencode plugin add @finogeeks2026/finshield-opencode`。[Desktop 付属 CLI を含むガイド](https://finshield.finogeeks.club/en/agents/opencode.html)。 |
 | Windows の DSH Desktop | **Plugins → Add plugin** で `@finogeeks2026/finshield-dsh` を追加します。[ガイド](https://finshield.finogeeks.club/en/agents/dsh.html)。 |
-| その他の Windows エージェント | [install-finshield.cmd](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) を実行し、[CLI またはデスクトップのガイド](https://finshield.finogeeks.club/en/getting-started/install.html)に従います。 |
+| その他の Windows エージェント | [最新リリース](https://github.com/finogeeks/finsafe/releases/latest)から Windows インストーラーをダウンロードし、[CLI またはデスクトップのガイド](https://finshield.finogeeks.club/en/getting-started/install.html)に従います。 |
 | macOS / Linux | [Releases](https://github.com/finogeeks/finsafe/releases/latest) から対応する CLI アーカイブをダウンロードし、[プラットフォーム別ガイド](https://finshield.finogeeks.club/en/getting-started/install.html)に従います。 |
 
 プラグインはネイティブコンポーネントとディレクトリ権限をバックグラウンドで準備します。インストールやアップグレード中は、権限付与の案内に従ってください。準備が完了して再起動を求められたら、タスクを保存し、エージェントを終了して開き直します。その後は、その接続方法から起動すると準備済みの権限ルールが適用されます。単体 CLI とデスクトップランチャーの準備は、それぞれのガイドで説明しています。

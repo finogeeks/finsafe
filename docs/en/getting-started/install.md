@@ -10,7 +10,7 @@ Install FinShield, check the version, then open [See the results](demos.md) and 
 
 | System | Download | You get |
 | --- | --- | --- |
-| Windows x64 | [`install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd). Offline: `finshield-<version>-x64-setup.exe` | Installer, desktop widget, console and the `finsafe` command |
+| Windows x64 | [Windows installer](https://github.com/finogeeks/finsafe/releases/latest): `finshield-<version>-x64-setup.exe` | Installer, desktop widget, console and the `finsafe` command |
 | macOS, Apple Silicon | `finshield-<version>-macos-arm64.tar.zst` | The `finsafe` command. No Intel build |
 | Linux, x86_64 GNU | `finshield-<version>-linux-x64.tar.zst` | The `finsafe` command and the helper programs |
 
@@ -22,7 +22,7 @@ Select your system: [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
 
 **1 Download and install**
 
-[Download `install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) and double-click it. At the English prompt, press Enter. The script checks the SHA-256 and the publisher signature. Confirm the administrator prompt and follow the wizard. For an offline install, run the matching `finshield-<version>-x64-setup.exe`
+Download `finshield-<version>-x64-setup.exe` from the [latest release](https://github.com/finogeeks/finsafe/releases/latest) and double-click it. Confirm the administrator prompt, then follow the installation wizard.
 
 When the widget shows `待准备`, click the round button and choose `开始准备`. Authorize in the console
 

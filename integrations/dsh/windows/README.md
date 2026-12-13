@@ -16,13 +16,13 @@ These four DSH cases compare ordinary runs with FinShield protection:
 
 Select a GIF for full recordings, test conditions and results. These excerpts come from Finogeeks' published DSH evaluations and compare separate test runs. They are not a complete rerun against the current package or a guarantee for every operation.
 
-## Requirements
+## Network access control
 
-- Windows x64.
-- DSH Desktop `>=0.2.1-rc.5 <0.3.0`; Node `>=24.9.0` as required by the package.
-- An internet connection to download the plugin and native components.
+FinShield can control DSH's network access, allowing or blocking connections to specified websites, model APIs and other network services. For example, you can allow connections only to the model services and code repositories needed for work, and block access to other network addresses.
 
-This plugin targets DSH Desktop on Windows.
+Configure and use this feature in the FinShield client. The plugin does not support it yet. Download the client to try it.
+
+**[Download the FinShield client ↗](https://github.com/finogeeks/finsafe/releases)**
 
 ## Install
 
@@ -37,12 +37,6 @@ This plugin targets DSH Desktop on Windows.
 4. **Confirm protection.** Open **Plugins → Installed → FinShield** and check the actual protection state. If protection is not active, check the page for preparation progress or an error.
 
 Use the desktop plugin manager; a separate CLI can target a different profile. If you have the older `@finogeeks2026/finshield` package, follow the [migration instructions](https://finshield.finogeeks.club/en/agents/dsh.html) to remove it before installing the new package. Do not enable both together.
-
-## Protection scope
-
-The protected process has file, system, device-privacy and desktop-interaction boundaries. Access follows the effective configuration; writable files can still be changed or deleted. Network mode defaults to `host`: this plugin does not provide a FinShield website blacklist, proxy/TLS content inspection or PII redaction.
-
-See [protection scope and configuration](https://finshield.finogeeks.club/en/protection/) for permissions and the effects of available settings.
 
 ## Everyday use and support
 
