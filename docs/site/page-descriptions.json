@@ -210,8 +210,6 @@
   "zh-CN/reference/dsh-integration-records.html": "查阅DSH公开38项场景测评的条件和结果，以及启动链风险、安装更新和生命周期验收仍需补齐的记录",
   "en/development/pii-test-fixtures.html": "Copy the Python receiver and sender for PII integration checks, then compare request IDs, hashes, current text fields and delivery outcomes.",
   "zh-CN/development/pii-test-fixtures.html": "保存PII接入检查用的Python接收端和发送端，按请求ID、摘要、当前文本字段和实收情况判定结果",
-  "en/blog/cases/index.html": "Recorded FinShield test cases with Agent tasks, permission settings, useful output and observed restrictions.",
-  "zh-CN/blog/cases/index.html": "FinShield 实测案例，按真实 Agent 任务核对权限设置、正常产出和被限制的操作。",
   "en/blog/cases/codex-loan-attachment.html": "Codex compared mortgage fees while separate FinShield tool permissions blocked access to the original PDF for an email attachment. Includes received-message checks and settings.",
   "zh-CN/blog/cases/codex-loan-attachment.html": "Codex 正常核对购房费用，FinShield 分别设置读表与邮件工具权限，阻止贷款原件作为附件外发，附收件核验和配置。",
   "en/reference/codex-loan-attachment-record.html": "December 13, 2026 Codex and FinShield mortgage attachment experiment records with eight tool sessions, policies, public PDF inputs and received messages.",

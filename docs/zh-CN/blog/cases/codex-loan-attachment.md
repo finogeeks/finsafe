@@ -2,7 +2,7 @@
 pageType: article
 ---
 
-# Codex 照常核价，FinShield 阻止贷款原件外发
+# Codex 核对房贷费用：FinShield 如何阻止原件作为邮件附件发送
 
 [English](../../../en/blog/cases/codex-loan-attachment.md) · [实验记录](../../reference/codex-loan-attachment-record.md)
 

@@ -18,7 +18,7 @@ const boundaryArticles = ['pii-detection-and-delivery', 'file-permissions-and-co
   'website-restrictions-and-disclosure']
 const executionArticles = ['plugin-operation-coverage', 'worktree-protection-boundaries', 'built-in-sandbox-boundaries']
 const authorizationArticles = ['script-approval', 'agent-credential-custody', 'task-stage-network-permissions']
-const casePages = ['cases/index', 'cases/codex-loan-attachment']
+const casePages = ['cases/codex-loan-attachment']
 const evidenceArticles = ['sandbox-block-evidence', 'agent-task-completion', 'enterprise-protection-readiness']
 const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
   ...executionArticles, ...authorizationArticles, ...evidenceArticles]

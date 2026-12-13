@@ -13,9 +13,7 @@ aside: false
 
 ## 实测案例
 
-[Codex 照常核价，FinShield 阻止贷款原件外发](/zh-CN/blog/cases/codex-loan-attachment.html)。核对两份购房文件，分别设置读表和邮件工具的权限，验证正常核价与附件外发的结果。
-
-[全部实测案例](cases/README.md)
+[Codex 核对房贷费用：FinShield 如何阻止原件作为邮件附件发送](/zh-CN/blog/cases/codex-loan-attachment.html)。核对两份购房文件，分别设置读表和邮件工具的权限，验证正常核价与附件外发的结果。
 
 ## 兼容性实测
 
