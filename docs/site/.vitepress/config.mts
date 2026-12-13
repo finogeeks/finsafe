@@ -113,6 +113,7 @@ function sections(language: 'en' | 'zh-CN') {
         item('All articles', '全部文章', 'blog/'),
         group('Test cases', '实测案例', [
           item('Codex mortgage fees and attachments', 'Codex 房贷核对与附件外发', 'blog/cases/codex-loan-attachment'),
+          item('DSH tutorial exfiltration', 'DSH 教程外传实测', 'blog/cases/dsh-tutorial-exfiltration'),
         ]),
         group('Compatibility tests', '兼容性实测', [
           item('Agent tool chains in AppContainer', 'AppContainer里的Agent工具链', 'blog/appcontainer-child-processes'),
@@ -158,6 +159,7 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
         group('Test records', '测试记录', [
           item('Codex loan attachment record', 'Codex贷款附件实验记录', 'reference/codex-loan-attachment-record'),
+          item('DSH tutorial exfiltration record', 'DSH教程外传实验记录', 'reference/dsh-tutorial-exfiltration-record'),
           item('Verification evidence', '验证与性能证据', 'reference/verification'),
           item('Records by platform', '各平台的记录', 'reference/platform-records'),
           item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
