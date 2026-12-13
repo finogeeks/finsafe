@@ -112,8 +112,7 @@ function sections(language: 'en' | 'zh-CN') {
       items: [
         item('All articles', '全部文章', 'blog/'),
         group('Test cases', '实测案例', [
-          item('All test cases', '全部实测案例', 'blog/cases/'),
-          item('Codex loan attachment', 'Codex 核价与贷款附件', 'blog/cases/codex-loan-attachment'),
+          item('Codex mortgage fees and attachments', 'Codex 房贷核对与附件外发', 'blog/cases/codex-loan-attachment'),
         ]),
         group('Compatibility tests', '兼容性实测', [
           item('Agent tool chains in AppContainer', 'AppContainer里的Agent工具链', 'blog/appcontainer-child-processes'),

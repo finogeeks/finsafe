@@ -13,9 +13,7 @@ Start with the two Windows experiments to see what Agent tools completed in a sa
 
 ## Test cases
 
-[Codex checks the figures while FinShield blocks the loan attachment](/en/blog/cases/codex-loan-attachment.html). A mortgage document comparison with separate permissions for reading and sending the original PDF.
-
-[All test cases](cases/README.md)
+[Codex mortgage fee checks: how FinShield blocks the original email attachment](/en/blog/cases/codex-loan-attachment.html). A mortgage document comparison with separate permissions for reading and sending the original PDF.
 
 ## Compatibility tests
 
