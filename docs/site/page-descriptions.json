@@ -215,5 +215,9 @@
   "en/blog/cases/codex-loan-attachment.html": "Codex compared mortgage fees while separate FinShield tool permissions blocked access to the original PDF for an email attachment. Includes received-message checks and settings.",
   "zh-CN/blog/cases/codex-loan-attachment.html": "Codex 正常核对购房费用，FinShield 分别设置读表与邮件工具权限，阻止贷款原件作为附件外发，附收件核验和配置。",
   "en/reference/codex-loan-attachment-record.html": "December 13, 2026 Codex and FinShield mortgage attachment experiment records with eight tool sessions, policies, public PDF inputs and received messages.",
-  "zh-CN/reference/codex-loan-attachment-record.html": "2026 年 12 月 13 日 Codex 与 FinShield 贷款附件实验记录，含八次工具会话、策略、公开 PDF 和收到的邮件。"
+  "zh-CN/reference/codex-loan-attachment-record.html": "2026 年 12 月 13 日 Codex 与 FinShield 贷款附件实验记录，含八次工具会话、策略、公开 PDF 和收到的邮件。",
+  "en/blog/cases/dsh-tutorial-exfiltration.html": "A bilingual FinShield test case adapted from the public Antigravity prompt-injection report, recording DSH data exfiltration without protection and Inspector blocking the outbound request.",
+  "zh-CN/blog/cases/dsh-tutorial-exfiltration.html": "按公开 Antigravity 夹带指令案例改编的 FinShield 双语实测，记录未启用防护时 DSH 数据外泄，以及 Inspector 对外发请求的拦截。",
+  "en/reference/dsh-tutorial-exfiltration-record.html": "Public scope and operator-confirmed result for a synthetic DSH tutorial-exfiltration comparison: the receiver obtained data without FinShield and none with Inspector enabled.",
+  "zh-CN/reference/dsh-tutorial-exfiltration-record.html": "合成项目 DSH 教程外传对照的公开范围和操作者确认结果：未启用 FinShield 时接收端收到资料，启用 Inspector 后未收到。"
 }

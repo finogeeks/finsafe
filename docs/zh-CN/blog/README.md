@@ -15,6 +15,8 @@ aside: false
 
 [Codex 照常核价，FinShield 阻止贷款原件外发](/zh-CN/blog/cases/codex-loan-attachment.html)。核对两份购房文件，分别设置读表和邮件工具的权限，验证正常核价与附件外发的结果。
 
+[当教程变成外传指令：DSH 数据外泄与 FinShield Inspector 拦截实测](/zh-CN/blog/cases/dsh-tutorial-exfiltration.html)。按公开案例逻辑复现教程夹带指令，记录 DSH 外泄和 Inspector 拦截的对照结果。
+
 [全部实测案例](cases/README.md)
 
 ## 兼容性实测
