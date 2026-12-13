@@ -9,7 +9,9 @@ const {projectStatus,createProtectionStore}=PROTECTION_MODEL;
 const {feedbackUrl}=FEEDBACK_MODEL;
 const NS='finshield.windows';
 const PACKAGE_NAME='@finogeeks2026/finshield-opencode';
+const CLIENT_DOWNLOAD='https://github.com/finogeeks/finsafe/releases';
 const zh={
+  networkTitle:'网络访问控制',networkBody:'FinShield 支持控制 OpenCode 的网络行为，包括允许或禁止它访问指定的网站、模型接口和其他网络服务。例如，只允许连接工作所需的模型服务和代码仓库，阻止访问其他网络地址。',networkAvailability:'这项功能目前需要在 FinShield 客户端中配置使用。插件暂不支持，请下载客户端体验。',networkDownload:'下载 FinShield 客户端 ↗',
   title:'FinShield',loading:'正在读取防护状态',loadingFirst:'正在连接FinShield',loadingSecond:'',loadingBody:'请稍候，防护状态以本次读取结果为准',
   installingFirst:'正在安装防护组件',installingSecond:'',installingBody:'OpenCode可照常使用，安装完成后将继续准备防护。',downloadingFirst:'正在下载更新包',downloadingSecond:'',downloadingBody:'OpenCode可照常使用，下载完成后将继续安装。',
   authorizing:'正在准备防护',installing:'正在安装防护组件',authorizingFirst:'首次设好安全边界，日常打开直接用',authorizingSecond:'',
@@ -28,6 +30,7 @@ const zh={
   marketUpdate:'更新到',marketInstalled:'已安装',marketNewer:'已安装较新版本',marketConfirm:'更新FinShield',marketFrom:'当前版本',marketSource:'下载源',marketStart:'开始更新',marketUpdating:'正在更新插件',marketDone:'插件包已更新。防护状态请查看防护页。',marketFailed:'插件更新未完成',marketClose:'关闭',marketCancel:'取消',
 };
 const en={
+  networkTitle:'Network access control',networkBody:"FinShield can control OpenCode's network access, allowing or blocking connections to specified websites, model APIs and other network services. For example, you can allow connections only to the model services and code repositories needed for work, and block access to other network addresses.",networkAvailability:'Configure and use this feature in the FinShield client. The plugin does not support it yet. Download the client to try it.',networkDownload:'Download the FinShield client ↗',
   title:'FinShield',loading:'Reading protection status',loadingFirst:'Connecting to FinShield',loadingSecond:'',loadingBody:'Please wait for the current session status',
   installingFirst:'Installing protection components',installingSecond:'',installingBody:'You can keep using OpenCode while installation continues.',downloadingFirst:'Downloading the update',downloadingSecond:'',downloadingBody:'You can keep using OpenCode while the download continues.',
   authorizing:'Preparing protection',installing:'Installing protection components',authorizingFirst:'Set boundaries once. Reuse them every day.',authorizingSecond:'',authorizingBody:'Configure isolation rules for OpenCode to limit AI access and actions on your computer. Daily launches reuse this setup.',authorizationTitle:'Why administrator consent is needed',authorizationBody:'FinShield needs administrator permission to configure Windows isolation rules so OpenCode runs within the selected access boundaries',authorizationAction:'If Windows asks for permission, check the program details, then select Yes.',notProtected:'Current session is not protected yet',
@@ -129,6 +132,11 @@ const styles=`
 @media(max-width:650px){[data-plugin-detail="@finogeeks2026/finshield-opencode"]>[data-window-drag]>button{grid-column:1/3;grid-row:1}[data-plugin-detail="@finogeeks2026/finshield-opencode"]>[data-window-drag]>div>div{grid-column:3;grid-row:1;margin-bottom:12px}[data-plugin-detail="@finogeeks2026/finshield-opencode"]>[data-window-drag]+div{grid-column:2/-1}}
 @container(max-width:580px){.finshield-page .fs-hero{grid-template-columns:minmax(0,1fr);gap:16px}.finshield-page .fs-package-update{position:static;justify-self:end}.finshield-page .fs-hero[data-package-update] .fs-protected-status{margin-top:0}.finshield-page .fs-protected-status{justify-content:flex-start;padding:14px 18px;min-height:68px}.finshield-page .fs-art,.finshield-page .fs-art img{width:40px;height:40px}.finshield-page .fs-areas{column-gap:18px}}
 @container(max-width:500px){.finshield-page .fs-areas{grid-template-columns:minmax(0,1fr)}.finshield-page .fs-area{padding:10px 0}}
+.finshield-page .fs-network{display:grid;gap:8px;margin-top:18px;padding:16px 18px;border:1px solid var(--fs-line);border-radius:8px;background:var(--fs-subtle)}
+.finshield-page .fs-network h3{margin:0;font-size:18px;font-weight:500;line-height:1.6}
+.finshield-page .fs-network p{margin:0;color:var(--fs-muted)}
+.finshield-page .fs-network a{color:var(--fs-brand);width:fit-content;text-decoration:none}
+.finshield-page .fs-network a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(pointer:coarse){.finshield-page button,.finshield-page a,.finshield-page summary{min-height:44px}}
 `;
 function useProtection(store){return React.useSyncExternalStore(store.subscribe,store.getSnapshot,store.getSnapshot);}
@@ -202,6 +210,7 @@ function ProductPage({t,store,work,updates=noPackageUpdates}){
     snapshot.requestError?h('p',{className:'fs-error',role:'alert'},snapshot.requestError):null,
     jobError?h('div',{className:'fs-error',role:'alert'},h('p',null,t('jobFailure')),h('p',null,t('jobFailureBody')),h('details',null,h('summary',null,t('technicalDetails')),h('p',null,jobError))):null,
     phase==='protected'?h('div',{className:'fs-areas'},...['privacy','interaction','system','data'].map(area=>h('section',{className:'fs-area',key:area},h('h3',null,t(area)),h('p',null,t(area+'Body'))))):null,
+    h('section',{className:'fs-network','aria-label':t('networkTitle')},h('h3',null,t('networkTitle')),h('p',null,t('networkBody')),h('p',null,t('networkAvailability')),h('a',{href:CLIENT_DOWNLOAD,target:'_blank',rel:'noopener noreferrer'},t('networkDownload'))),
     h('footer',{className:'fs-footer'},h('a',{href:t('arenaUrl'),target:'_blank',rel:'noopener noreferrer'},t('arena')+' ↗'),
        h('a',{href:t('documentationUrl'),target:'_blank',rel:'noopener noreferrer'},t('documentation')+' ↗'),
        h('a',{href:feedback,target:'_blank',rel:'noopener noreferrer'},t('feedback')+' ↗'))));

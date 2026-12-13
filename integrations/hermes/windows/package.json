@@ -1,0 +1,26 @@
+{
+  "name": "@finogeeks2026/finshield-hermes",
+  "version": "0.12.1",
+  "private": true,
+  "type": "module",
+  "description": "FinShield integration for Hermes Desktop on Windows",
+  "license": "SEE LICENSE IN LICENSE.rtf",
+  "files": [
+    "plugin.yaml",
+    "__init__.py",
+    "token_status.py",
+    "desktop/plugin.js",
+    "desktop/runtime",
+    "dashboard",
+    "bridge",
+    "updater",
+    "policy",
+    "README.md",
+    "LICENSE.rtf",
+    "release.json",
+    "vendor/finsafe-sdk.tgz"
+  ],
+  "dependencies": {
+    "@finogeeks2026/finsafe-sdk": "file:vendor/finsafe-sdk.tgz"
+  }
+}

@@ -1,0 +1,19 @@
+name: finshield-hermes
+version: 0.12.1
+description: FinShield protection and management for local Hermes Desktop on Windows. Click the gear icon to view protection settings and status.
+requires_hermes: ">=0.23.1"
+platforms: [windows]
+config_schema:
+  use_existing_installation:
+    type: bool
+    default: false
+    label: Use an existing installation
+    description: Existing installations are read-only to this plugin.
+  installation:
+    type: str
+    label: Existing FinShield installation
+    description: Used only when an existing installation is selected.
+  configuration:
+    type: str
+    label: Existing FinShield configuration directory
+    description: Used only when an existing installation is selected.
