@@ -96,7 +96,7 @@ finsafe demo inspector
 | --- | --- |
 | Windows OpenCode Desktop | `opencode plugin add @finogeeks2026/finshield-opencode`。[指南含 Desktop 自带 CLI 的路径](https://finshield.finogeeks.club/zh-CN/agents/opencode.html)。 |
 | Windows DSH Desktop | 在“**Plugins → Add plugin**”添加 `@finogeeks2026/finshield-dsh`。[指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。 |
-| 其他 Windows Agent | 运行 [install-finshield.cmd](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd)，按 [CLI 或桌面接入指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)启动。 |
+| 其他 Windows Agent | 从[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载 Windows 安装包，按 [CLI 或桌面接入指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)启动。 |
 | macOS／Linux | 从 [Releases](https://github.com/finogeeks/finsafe/releases/latest) 下载对应 CLI 压缩包，按[平台指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)接入。 |
 
 插件会在后台准备原生组件和目录权限，安装或升级时按提示完成授权。准备完成并提示重启后，保存任务，退出并重新打开 Agent。后续从该接入入口启动时，应用已准备的权限规则。独立 CLI 和桌面启动器的准备步骤见各自指南。

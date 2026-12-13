@@ -98,7 +98,7 @@ finsafe demo inspector
 | --- | --- |
 | Windows의 OpenCode Desktop | `opencode plugin add @finogeeks2026/finshield-opencode`. [Desktop에 포함된 CLI까지 설명하는 가이드](https://finshield.finogeeks.club/en/agents/opencode.html)를 참고하세요. |
 | Windows의 DSH Desktop | **Plugins → Add plugin**에서 `@finogeeks2026/finshield-dsh`를 추가하세요. [가이드](https://finshield.finogeeks.club/en/agents/dsh.html). |
-| 기타 Windows 에이전트 | [install-finshield.cmd](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd)를 실행한 다음 [CLI 또는 데스크톱 가이드](https://finshield.finogeeks.club/en/getting-started/install.html)를 따르세요. |
+| 기타 Windows 에이전트 | [최신 릴리스](https://github.com/finogeeks/finsafe/releases/latest)에서 Windows 설치 프로그램을 다운로드한 다음 [CLI 또는 데스크톱 가이드](https://finshield.finogeeks.club/en/getting-started/install.html)를 따르세요. |
 | macOS / Linux | [Releases](https://github.com/finogeeks/finsafe/releases/latest)에서 해당 CLI 압축 파일을 다운로드하고 [플랫폼 가이드](https://finshield.finogeeks.club/en/getting-started/install.html)를 따르세요. |
 
 플러그인은 네이티브 구성 요소와 디렉터리 권한을 백그라운드에서 준비합니다. 설치나 업그레이드 중에는 권한 부여 안내를 따르세요. 준비가 완료되고 다시 시작하라는 안내가 나오면 작업을 저장하고 에이전트를 종료한 뒤 다시 여세요. 이후에는 해당 연동 방식으로 실행할 때 준비된 권한 규칙이 적용됩니다. 독립형 CLI와 데스크톱 런처의 준비 절차는 각각의 가이드에서 설명합니다.

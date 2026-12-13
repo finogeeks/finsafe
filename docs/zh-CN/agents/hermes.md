@@ -17,6 +17,8 @@ pageType: task
 | FinShield | 独立安装。先做完[Windows安装和准备](../getting-started/install.md#windows) |
 | 不含 | macOS和Linux的Hermes CLI、实验性Hermes插件 |
 
+另有[通过 Git 分发的测试版插件](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows)，说明见插件 README。
+
 ## 开始前
 
 - 先单独安装Hermes Desktop

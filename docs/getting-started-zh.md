@@ -4,7 +4,7 @@
 
 [文档目录](zh-CN/README.md) · [产品首页](https://github.com/finogeeks/finsafe)
 
-选择操作系统，下载对应发行文件。Windows 推荐安装助手，也可下载离线 EXE；macOS 与 Linux 使用命令行压缩包。本文下载信息于 2026-11-24 按 [v0.11.50](https://github.com/finogeeks/finsafe/releases/tag/v0.11.50) 核对：Windows 为 v0.11.50，macOS／Linux 沿用 v0.11.48 构建，后续版本以 [最新 Release](https://github.com/finogeeks/finsafe/releases/latest) 的附件与说明为准。
+选择操作系统，下载对应发行文件。Windows 下载 EXE 安装包并运行安装向导；macOS 与 Linux 使用命令行压缩包。本文下载信息于 2026-11-24 按 [v0.11.50](https://github.com/finogeeks/finsafe/releases/tag/v0.11.50) 核对：Windows 为 v0.11.50，macOS／Linux 沿用 v0.11.48 构建，后续版本以 [最新 Release](https://github.com/finogeeks/finsafe/releases/latest) 的附件与说明为准。
 
 ## 先选择 Agent 与接入方式
 
@@ -34,7 +34,7 @@ flowchart TD
 以下介绍独立 FinShield 的安装、准备与桌面入口。Codex／Claude 用户完成安装和准备后，转到对应 CLI 指南，不需要在桌面控件中寻找这些 Agent 的启动图标。
 
 1. 先安装并登录你要使用的 Agent，例如 Codex CLI、Claude Code、WorkBuddy、DSH、Hermes Desktop 或 OpenCode Desktop。FinShield 不代替这些智能体，也不代办账号登录。
-2. [下载 `install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) 并双击运行。安装助手使用英文提示，按 Enter 开始下载最新稳定版，并校验 SHA-256 和发布者数字签名。出现管理员授权窗口时确认，再按向导完成安装。离线安装可直接运行同一版本的 `finshield-<版本>-x64-setup.exe`。
+2. 从[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载 `finshield-<版本>-x64-setup.exe`，双击运行。出现管理员授权窗口时确认，再按安装向导完成安装。
 3. 安装结束后找到桌面悬浮控件。显示“待准备”时，点击圆形按钮，再选“开始准备”；首次需要确认权限时，在辅助控制台检查范围并授权。Windows 可能请求管理员确认。
 4. 等到“智能体待命”，展开控件图标，选择 WorkBuddy、DSH、Hermes Desktop 或 OpenCode Desktop。发现的程序或安装目录无效时，在辅助控制台修正；DSH 还需确认 Node.js 目录。
 5. 点击可启动的智能体图标，等待确认运行后开始任务。之后再次点击带绿色状态点的图标，即可打开已有实例；日常无需保持网页打开。

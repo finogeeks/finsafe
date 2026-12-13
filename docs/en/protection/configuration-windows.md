@@ -13,7 +13,7 @@ The commands were checked against CLI **0.11.84** help. [Change and apply settin
 ## Before you start
 
 - This is a Windows x64 **standalone install**. It is not the configuration for the DSH or OpenCode plugin, and it does not need an Agent
-- Use the installer in [Windows installation](../getting-started/install.md#windows), or the full EXE for that version. Do not copy only `finsafe.exe`
+- Use the full EXE installer in [Windows installation](../getting-started/install.md#windows). Do not copy only `finsafe.exe`
 - The default program is `%ProgramFiles%\FinSAFE\finsafe.exe`, and the configuration directory is `%ProgramData%\FinSAFE\config`. The public [personal PII setup script](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/apply_network_policy.py) uses that directory too
 - If setup used another location, set `$finshieldExe` and `$configDir` to those paths before later commands
 - Later commands name this Effective. Do not pick an instance from PATH, or from another file with the same name

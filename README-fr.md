@@ -96,7 +96,7 @@ Choisissez l’agent que vous utilisez. OpenCode et DSH Desktop permettent l’i
 | --- | --- |
 | OpenCode Desktop sous Windows | `opencode plugin add @finogeeks2026/finshield-opencode`. [Guide, avec la CLI intégrée à Desktop](https://finshield.finogeeks.club/en/agents/opencode.html). |
 | DSH Desktop sous Windows | Dans **Plugins → Add plugin**, ajoutez `@finogeeks2026/finshield-dsh`. [Guide](https://finshield.finogeeks.club/en/agents/dsh.html). |
-| Autres agents sous Windows | Exécutez [install-finshield.cmd](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd), puis suivez le [guide CLI ou bureau](https://finshield.finogeeks.club/en/getting-started/install.html). |
+| Autres agents sous Windows | Téléchargez le programme d’installation Windows depuis la [dernière version](https://github.com/finogeeks/finsafe/releases/latest), puis suivez le [guide CLI ou bureau](https://finshield.finogeeks.club/en/getting-started/install.html). |
 | macOS / Linux | Téléchargez l’archive CLI correspondante depuis [Releases](https://github.com/finogeeks/finsafe/releases/latest) et suivez le [guide de la plateforme](https://finshield.finogeeks.club/en/getting-started/install.html). |
 
 Les plugins préparent les composants natifs et les permissions des répertoires en arrière-plan. Suivez les demandes d’autorisation pendant l’installation ou les mises à jour. Lorsque la préparation est terminée et qu’un redémarrage est demandé, enregistrez votre tâche, quittez l’agent et rouvrez-le. Les lancements suivants via cette intégration appliquent les règles de permissions préparées. La préparation de la CLI autonome et du lanceur de bureau est décrite dans leurs guides respectifs.

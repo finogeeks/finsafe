@@ -13,7 +13,7 @@ pageType: task
 ## 开始前
 
 - 这是Windows x64**独立安装**，不是DSH、OpenCode插件的配置，也不要求先装Agent
-- 用[Windows安装指南](../getting-started/install.md#windows)里的安装助手，或对应版本的完整EXE。不要只复制`finsafe.exe`
+- 用[Windows安装指南](../getting-started/install.md#windows)里的完整EXE安装包。不要只复制`finsafe.exe`
 - 默认程序是`%ProgramFiles%\FinSAFE\finsafe.exe`，配置目录是`%ProgramData%\FinSAFE\config`。公开的[个人版PII接入脚本](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/apply_network_policy.py)也用这个目录
 - 安装时选了别的位置，先把`$finshieldExe`和`$configDir`改成实际路径，再跑后面的命令
 - 后面的命令都写明这一份Effective。不要靠PATH或同名文件选实例

@@ -2,7 +2,7 @@
 
 [中文](zh-CN/getting-started/install.md) · [Documentation](en/README.md) · [Product home](https://github.com/finogeeks/finsafe) · [Agent Safety Evaluation](https://agent-safety-arena.finogeeks.club/index.html) ([中文](https://agent-safety-arena.finogeeks.club/zh-CN.html))
 
-Choose the package for your operating system. Windows offers an install assistant and an offline EXE; macOS and Linux use CLI archives. Download information was checked on 2026-11-24 against [v0.11.50](https://github.com/finogeeks/finsafe/releases/tag/v0.11.50); that release uses Windows v0.11.50 and reuses the macOS / Linux v0.11.48 builds. For later versions, follow the assets and notes in the [latest Release](https://github.com/finogeeks/finsafe/releases/latest).
+Choose the package for your operating system. Windows uses the EXE installer; macOS and Linux use CLI archives. Download information was checked on 2026-11-24 against [v0.11.50](https://github.com/finogeeks/finsafe/releases/tag/v0.11.50); that release uses Windows v0.11.50 and reuses the macOS / Linux v0.11.48 builds. For later versions, follow the assets and notes in the [latest Release](https://github.com/finogeeks/finsafe/releases/latest).
 
 ## Choose an Agent and integration route
 
@@ -32,7 +32,7 @@ flowchart TD
 These steps cover standalone FinShield installation, preparation, and desktop launch. After installation and preparation, Codex / Claude users continue with their CLI guide; they do not need to find an Agent icon in the desktop Widget.
 
 1. Install and sign in to your Agent separately, such as Codex CLI, Claude Code, WorkBuddy, DSH, Hermes Desktop, or OpenCode Desktop. FinShield does not replace the Agent or configure its account.
-2. [Download `install-finshield.cmd`](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd) and double-click it. The assistant uses English prompts. Press Enter to download the latest stable installer and verify its SHA-256 and publisher signature, confirm the administrator prompt, and follow the wizard. For offline installation, run the matching `finshield-<version>-x64-setup.exe` directly.
+2. Download `finshield-<version>-x64-setup.exe` from the [latest release](https://github.com/finogeeks/finsafe/releases/latest) and double-click it. Confirm the administrator prompt, then follow the installation wizard.
 3. Find the desktop Widget. When it shows Not prepared, click the orb and choose Start preparation. Review and authorize permissions in the supporting Console when required. Windows may request administrator consent.
 4. At Agent standby, expand the icons and select WorkBuddy, DSH, Hermes Desktop, or OpenCode Desktop. Use the Console to correct an invalid detected executable or installation directory; DSH also needs its Node.js directory.
 5. Click a launchable Agent icon, wait for confirmed running status, and start work. Click its green-dot icon later to reopen the existing instance. A browser page need not remain open for daily use.

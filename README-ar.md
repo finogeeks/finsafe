@@ -112,7 +112,7 @@ finsafe demo inspector
 | --- | --- |
 | OpenCode Desktop على Windows | <span dir="ltr">`opencode plugin add @finogeeks2026/finshield-opencode`</span>. [الدليل، بما فيه أداة سطر الأوامر المرفقة مع Desktop](https://finshield.finogeeks.club/en/agents/opencode.html). |
 | DSH Desktop على Windows | من **Plugins → Add plugin**، أضف <span dir="ltr">`@finogeeks2026/finshield-dsh`</span>. [الدليل](https://finshield.finogeeks.club/en/agents/dsh.html). |
-| وكلاء Windows الآخرون | شغّل [install-finshield.cmd](https://github.com/finogeeks/finsafe/releases/latest/download/install-finshield.cmd)، ثم اتبع [دليل سطر الأوامر أو سطح المكتب](https://finshield.finogeeks.club/en/getting-started/install.html). |
+| وكلاء Windows الآخرون | نزّل برنامج تثبيت Windows من [أحدث إصدار](https://github.com/finogeeks/finsafe/releases/latest)، ثم اتبع [دليل سطر الأوامر أو سطح المكتب](https://finshield.finogeeks.club/en/getting-started/install.html). |
 | macOS / Linux | نزّل حزمة سطر الأوامر المطابقة من [Releases](https://github.com/finogeeks/finsafe/releases/latest) واتبع [دليل المنصة](https://finshield.finogeeks.club/en/getting-started/install.html). |
 
 تُعدّ الإضافات المكونات الأصلية وأذونات الأدلة في الخلفية. اتبع مطالبات التفويض أثناء التثبيت أو الترقية. وعندما يكتمل الإعداد ويُطلب إعادة تشغيل الوكيل، احفظ مهمتك وأغلق الوكيل ثم افتحه مجددًا. تُطبّق قواعد الأذونات المُعدّة عند التشغيل اللاحق من خلال هذا التكامل. وتشرح الأدلة الخاصة إعداد CLI المستقلة ومُشغّل سطح المكتب.
