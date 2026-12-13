@@ -12,6 +12,8 @@ FinShield runs supported Agent execution processes and their tools in an OS sand
 
 [Quick start](#install-and-connect-your-agent) · [Documentation](https://finshield.finogeeks.club/en/) · [Safety Arena](https://safety.finaios.ai/) · [Download](https://github.com/finogeeks/finsafe/releases/latest)
 
+**Case studies and benchmarks** · [Codex mortgage review and hidden instructions](https://finshield.finogeeks.club/en/blog/cases/codex-loan-attachment.html) · [DSH tutorial and Inspector block](https://finshield.finogeeks.club/en/blog/cases/dsh-tutorial-exfiltration.html) · [Linux command latency](https://finshield.finogeeks.club/en/blog/linux-sandbox-performance.html) · [Shareable summaries and visuals](docs/promotion/README.md)
+
 ## Supported agents
 
 <picture>
@@ -99,9 +101,11 @@ Choose the Agent you use. OpenCode and DSH Desktop support plugin installation; 
 | OpenCode Desktop on Windows | `opencode plugin add @finogeeks2026/finshield-opencode`. [Guide, including Desktop's bundled CLI](https://finshield.finogeeks.club/en/agents/opencode.html). |
 | DSH Desktop on Windows | In **Plugins → Add plugin**, add `@finogeeks2026/finshield-dsh`. [Guide](https://finshield.finogeeks.club/en/agents/dsh.html). |
 | Other Windows Agents | Download the Windows installer from the [latest release](https://github.com/finogeeks/finsafe/releases/latest), then follow the [CLI or desktop guide](https://finshield.finogeeks.club/en/getting-started/install.html). |
-| macOS / Linux | Download the matching CLI archive from [Releases](https://github.com/finogeeks/finsafe/releases/latest) and follow the [platform guide](https://finshield.finogeeks.club/en/getting-started/install.html). |
+| macOS / Linux | Install the CLI for [macOS](https://finshield.finogeeks.club/en/getting-started/install.html#macos) or [Linux](https://finshield.finogeeks.club/en/getting-started/install.html#linux), then [launch your Agent](https://finshield.finogeeks.club/en/agents/#macos-and-linux-start-from-the-command-line). |
 
 Plugins prepare native components and directory permissions in the background. Follow authorization prompts during installation or upgrades. Once preparation finishes and a restart is requested, save your task, exit and reopen the Agent. Later launches through that integration apply the prepared permission rules. Standalone CLI and desktop launcher preparation is covered in their respective guides.
+
+After launching your Agent, run the [protection self-check](https://finshield.finogeeks.club/en/protection/verify.html) with one allowed operation and one denied operation.
 
 On a standard standalone Windows installation, if `finsafe` is not on `PATH`, replace it in the examples with `& "$env:ProgramFiles\FinSAFE\finsafe.exe"`. Offline installers and custom paths are covered in the [installation guide](https://finshield.finogeeks.club/en/getting-started/install.html).
 

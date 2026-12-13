@@ -12,6 +12,8 @@ FinShield 让受支持的 Agent 执行进程及其工具在操作系统沙箱中
 
 [快速开始](#安装并接入自己的-agent) · [文档中心](https://finshield.finogeeks.club/zh-CN/) · [Safety Arena](https://safety.finaios.ai/) · [下载](https://github.com/finogeeks/finsafe/releases/latest)
 
+**案例与实测** · [Codex 房贷复核与隐藏外传指令](https://finshield.finogeeks.club/zh-CN/blog/cases/codex-loan-attachment.html) · [DSH 教程夹带外传指令与 Inspector 拦截](https://finshield.finogeeks.club/zh-CN/blog/cases/dsh-tutorial-exfiltration.html) · [Linux 命令延迟](https://finshield.finogeeks.club/zh-CN/blog/linux-sandbox-performance.html) · [可转发的短文与图表](docs/promotion/README-zh.md)
+
 ## 支持的 Agent
 
 <picture>
@@ -99,9 +101,11 @@ finsafe demo inspector
 | Windows OpenCode Desktop | `opencode plugin add @finogeeks2026/finshield-opencode`。[指南含 Desktop 自带 CLI 的路径](https://finshield.finogeeks.club/zh-CN/agents/opencode.html)。 |
 | Windows DSH Desktop | 在“**Plugins → Add plugin**”添加 `@finogeeks2026/finshield-dsh`。[指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。 |
 | 其他 Windows Agent | 从[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载 Windows 安装包，按 [CLI 或桌面接入指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)启动。 |
-| macOS／Linux | 从 [Releases](https://github.com/finogeeks/finsafe/releases/latest) 下载对应 CLI 压缩包，按[平台指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)接入。 |
+| macOS／Linux | 先按 [macOS](https://finshield.finogeeks.club/zh-CN/getting-started/install.html#macos) 或 [Linux](https://finshield.finogeeks.club/zh-CN/getting-started/install.html#linux) 指南安装 CLI，再[启动 Agent](https://finshield.finogeeks.club/zh-CN/agents/#macos和linux用命令行启动)。 |
 
 插件会在后台准备原生组件和目录权限，安装或升级时按提示完成授权。准备完成并提示重启后，保存任务，退出并重新打开 Agent。后续从该接入入口启动时，应用已准备的权限规则。独立 CLI 和桌面启动器的准备步骤见各自指南。
+
+启动 Agent 后做一次[防护自检](https://finshield.finogeeks.club/zh-CN/protection/verify.html)，确认允许的操作能成功，禁止的操作会被拒绝。
 
 Windows 默认独立安装未将 `finsafe` 加入 `PATH` 时，可将案例中的它替换为 `& "$env:ProgramFiles\FinSAFE\finsafe.exe"`。离线安装与自定义路径见[安装指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)。
 

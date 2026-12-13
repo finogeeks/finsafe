@@ -45,6 +45,30 @@ Real output on macOS, [run it yourself](getting-started/demos.md#macos-and-linux
 </div>
 </div>
 
+<div class="fs-cards fs-cards-three">
+<div class="fs-card">
+
+Can an instruction hidden in a mortgage review template make Codex send the original PDF? See how separate file permissions **let the reading tool work and deny the mail tool access**.
+
+[Read the mortgage scenario and permission comparison](blog/cases/codex-loan-attachment.md)
+
+</div>
+<div class="fs-card">
+
+Without FinShield, DSH followed an instruction embedded in a tutorial and sent test data. With FinShield, **Inspector blocked the request**.
+
+[See the DSH receiver comparison](blog/cases/dsh-tutorial-exfiltration.md)
+
+</div>
+<div class="fs-card">
+
+At 1,000 concurrent Linux file commands, median duration was **4.341 s** for the FinSAFE test build and **23.115 s** for Docker. Each command got a fresh environment.
+
+[See the Linux latency benchmark](blog/linux-sandbox-performance.md)
+
+</div>
+</div>
+
 <span id="browse-by-topic"></span>
 
 ## Normal work continues, risks are stopped
@@ -118,7 +142,7 @@ Use the same Agent and the same account.
 | Windows | [WorkBuddy](agents/workbuddy.md), [Hermes Desktop](agents/hermes.md#hermes-desktop) | Start from the FinShield desktop entry |
 | Windows | [Codex CLI](agents/codex.md), [Claude Code CLI](agents/claude.md) | Command line |
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | Test plugin |
-| macOS, Linux | Python / Node.js command-line Agents | Start with `finsafe run` |
+| macOS, Linux | Python / Node.js command-line Agents | Install for [macOS](getting-started/install.md#macos) or [Linux](getting-started/install.md#linux), then [launch your Agent](agents/README.md#macos-and-linux-start-from-the-command-line) |
 
 Supported versions are in the [compatibility matrix](agents/compatibility.md), and [development and integration](development/README.md) tells you how to connect your own program.
 
@@ -146,32 +170,32 @@ For the things that FinShield does not control, see [what is not protected](over
 
 ### Windows
 
-An installer with a desktop Widget and a Console, for desktop Agents and command-line Agents.
+For desktop plugins, start with [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) or [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md).
 
-[Windows installation steps](getting-started/install.md#windows)
+[Windows installer for other Agents](getting-started/install.md#windows)
 
 </div>
 <div class="fs-card">
 
 ### macOS
 
-A command-line tool for Apple Silicon: extract it and start the Agent with `finsafe run`.
+Command-line tool for Apple Silicon.
 
-[macOS installation steps](getting-started/install.md#macos)
+[Install on macOS](getting-started/install.md#macos) → [Launch your Agent](agents/README.md#macos-and-linux-start-from-the-command-line)
 
 </div>
 <div class="fs-card">
 
 ### Linux
 
-A command-line tool for x86_64, install `bubblewrap` first.
+Command-line tool for x86_64. Install `bubblewrap` first.
 
-[Linux installation steps](getting-started/install.md#linux)
+[Install on Linux](getting-started/install.md#linux) → [Launch your Agent](agents/README.md#macos-and-linux-start-from-the-command-line)
 
 </div>
 </div>
 
-After the installation, do the [protection self-check](protection/verify.md): one operation that must be successful and one that must be refused.
+After launching your Agent, run the [protection self-check](protection/verify.md). Confirm that one permitted operation succeeds and one prohibited operation fails.
 
 <span id="understand-the-security-mechanisms"></span>
 <span id="understand-finshield-and-configure-protection"></span>
