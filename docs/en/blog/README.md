@@ -13,7 +13,7 @@ Start with the two Windows experiments to see what Agent tools completed in a sa
 
 ## Test cases
 
-[When Codex reads mortgage files, how FinShield stops a hidden instruction from sending the original](/en/blog/cases/codex-loan-attachment.html). Bring the public loan-file exfiltration scenario into a Codex tool chain and keep the reading tool working while the mail tool loses the original.
+[When Codex reads mortgage files, how FinShield stops a hidden instruction from sending the original](/en/blog/cases/codex-loan-attachment.html). A hidden instruction tries to make the mail tool send the Loan Estimate; FinShield keeps the reading tool working while denying the mail tool access to the original.
 
 [When a tutorial becomes an exfiltration command: DSH data exfiltration and FinShield Inspector blocking test](/en/blog/cases/dsh-tutorial-exfiltration.html). An adapted public case that compares DSH exfiltration with Inspector's outbound block.
 
