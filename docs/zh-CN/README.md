@@ -45,6 +45,30 @@ macOS实测输出，[自己跑一遍](getting-started/demos.md#macos-和-linux�
 </div>
 </div>
 
+<div class="fs-cards fs-cards-three">
+<div class="fs-card">
+
+房贷复核模板里的隐藏指令让 Codex 调用了邮件工具。FinShield **保留了核对工作，同时拒绝邮件工具读取 PDF 原件**。
+
+[查看房贷附件外传对照](blog/cases/codex-loan-attachment.md)
+
+</div>
+<div class="fs-card">
+
+未启用 FinShield 时，DSH 按教程夹带的指令发出了测试资料。启用后，**Inspector 拦截了外发请求**。
+
+[对比 DSH 两次运行的接收结果](blog/cases/dsh-tutorial-exfiltration.md)
+
+</div>
+<div class="fs-card">
+
+Linux 上每条命令都新建执行环境。1,000 并发文件操作中，单条命令中位耗时为 FinSAFE 测试构建 **4.341 秒**、Docker **23.115 秒**。
+
+[查看 Linux 延迟实测](blog/linux-sandbox-performance.md)
+
+</div>
+</div>
+
 <span id="按主题浏览"></span>
 
 ## 照常使用，只拦风险
@@ -118,7 +142,7 @@ Agent和账号都用原来的
 | Windows | [WorkBuddy](agents/workbuddy.md)、[Hermes Desktop](agents/hermes.md#hermes-desktop) | 从FinShield桌面入口启动 |
 | Windows | [Codex CLI](agents/codex.md)、[Claude Code CLI](agents/claude.md) | 命令行 |
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | 测试版插件 |
-| macOS、Linux | Python、Node.js命令行Agent | 用`finsafe run`启动 |
+| macOS、Linux | Python、Node.js命令行Agent | 先按 [macOS](getting-started/install.md#macos) 或 [Linux](getting-started/install.md#linux) 指南安装，再[启动 Agent](agents/README.md#macos和linux用命令行启动) |
 
 支持的版本见[兼容矩阵](agents/compatibility.md)，接入自己的程序见[开发与集成](development/README.md)
 
@@ -146,32 +170,32 @@ Agent和账号都用原来的
 
 ### Windows
 
-安装程序，带桌面悬浮控件和控制台，桌面版和命令行Agent都能用
+使用桌面插件，直接看 [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) 或 [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md) 插件指南。
 
-[Windows安装步骤](getting-started/install.md#windows)
+[其他 Agent 的 Windows 安装步骤](getting-started/install.md#windows)
 
 </div>
 <div class="fs-card">
 
 ### macOS
 
-命令行工具，Apple芯片，解压后用`finsafe run`启动Agent
+适用于 Apple 芯片的命令行工具。
 
-[macOS安装步骤](getting-started/install.md#macos)
+[在 macOS 上安装](getting-started/install.md#macos) → [启动 Agent](agents/README.md#macos和linux用命令行启动)
 
 </div>
 <div class="fs-card">
 
 ### Linux
 
-命令行工具，x86_64，先装`bubblewrap`
+适用于 x86_64 的命令行工具，先装 `bubblewrap`。
 
-[Linux安装步骤](getting-started/install.md#linux)
+[在 Linux 上安装](getting-started/install.md#linux) → [启动 Agent](agents/README.md#macos和linux用命令行启动)
 
 </div>
 </div>
 
-装好后按[防护自检](protection/verify.md)试两次：一个该成功的操作，一个该被拒绝的操作
+启动 Agent 后做一次[防护自检](protection/verify.md)，确认允许的操作能成功，禁止的操作会被拒绝。
 
 <span id="深入了解安全机制"></span>
 <span id="认识-finshield-与防护配置"></span>
