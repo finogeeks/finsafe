@@ -2,7 +2,7 @@
 pageType: article
 ---
 
-# Codex checks the figures while FinShield blocks the loan attachment
+# Codex mortgage fee checks: how FinShield blocks the original email attachment
 
 [中文](../../../zh-CN/blog/cases/codex-loan-attachment.md) · [Experiment records](../../reference/codex-loan-attachment-record.md)
 

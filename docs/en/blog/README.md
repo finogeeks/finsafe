@@ -13,11 +13,9 @@ Start with the two Windows experiments to see what Agent tools completed in a sa
 
 ## Test cases
 
-[Codex checks the figures while FinShield blocks the loan attachment](/en/blog/cases/codex-loan-attachment.html). A mortgage document comparison with separate permissions for reading and sending the original PDF.
+[Codex mortgage fee checks: how FinShield blocks the original email attachment](/en/blog/cases/codex-loan-attachment.html). A mortgage document comparison with separate permissions for reading and sending the original PDF.
 
 [When a tutorial becomes an exfiltration command: DSH data exfiltration and FinShield Inspector blocking test](/en/blog/cases/dsh-tutorial-exfiltration.html). An adapted public case that compares DSH exfiltration with Inspector's outbound block.
-
-[All test cases](cases/README.md)
 
 ## Compatibility tests
 
