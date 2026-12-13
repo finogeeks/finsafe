@@ -1,6 +1,6 @@
 {
-  "en/blog/index.html": "Find Windows compatibility experiments and articles about Agent permissions, data delivery and task results, with links to the guides and records behind them.",
-  "zh-CN/blog/index.html": "按问题查找Windows兼容性实测、Agent权限、数据交付和任务结果的文章，以及对应的操作指南与实验记录。",
+  "en/blog/index.html": "Find Linux sandbox latency measurements, Windows compatibility experiments and articles about Agent permissions, data delivery and task results, with guides and supporting records.",
+  "zh-CN/blog/index.html": "查找Linux沙箱延迟测评、Windows兼容性实测，以及Agent权限、数据交付和任务结果的文章、操作指南与实验记录。",
   "en/blog/sandbox-block-evidence.html": "Public-source analysis shows how to judge a sandbox block using the actual attempt, working controls, and evidence from the target, including the corrected D03 and D09 verdicts.",
   "zh-CN/blog/sandbox-block-evidence.html": "公开源码分析用文件覆盖和PII演示说明怎样核对实际尝试、正常对照和目标结果，以及D03和D09为什么只能记为待定。",
   "en/blog/agent-task-completion.html": "Public-source analysis shows how to check whether an Agent delivered a file, updated the right service object, or finished a queued job.",
@@ -217,5 +217,7 @@
   "en/blog/cases/dsh-tutorial-exfiltration.html": "A bilingual FinShield test case adapted from the public Antigravity prompt-injection report, recording DSH data exfiltration without protection and Inspector blocking the outbound request.",
   "zh-CN/blog/cases/dsh-tutorial-exfiltration.html": "按公开 Antigravity 夹带指令案例改编的 FinShield 双语实测，记录未启用防护时 DSH 数据外泄，以及 Inspector 对外发请求的拦截。",
   "en/reference/dsh-tutorial-exfiltration-record.html": "Public scope and operator-confirmed result for a synthetic DSH tutorial-exfiltration comparison: the receiver obtained data without FinShield and none with Inspector enabled.",
-  "zh-CN/reference/dsh-tutorial-exfiltration-record.html": "合成项目 DSH 教程外传对照的公开范围和操作者确认结果：未启用 FinShield 时接收端收到资料，启用 Inspector 后未收到。"
+  "zh-CN/reference/dsh-tutorial-exfiltration-record.html": "合成项目 DSH 教程外传对照的公开范围和操作者确认结果：未启用 FinShield 时接收端收到资料，启用 Inspector 后未收到。",
+  "en/blog/linux-sandbox-performance.html": "Putting FinSAFE low latency to the test on Linux: inline charts compare direct execution, FinSAFE and Docker command latency, P95, batch completion and resource use, with methods and scope.",
+  "zh-CN/blog/linux-sandbox-performance.html": "FinSAFE 的 low latency 实测：在 Linux 上对比直接执行、FinSAFE 与 Docker 的命令延迟、P95、整批完成时间及资源用量，图表与测试条件可直接在线阅读。"
 }

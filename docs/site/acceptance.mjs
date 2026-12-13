@@ -20,7 +20,7 @@ const executionArticles = ['plugin-operation-coverage', 'worktree-protection-bou
 const authorizationArticles = ['script-approval', 'agent-credential-custody', 'task-stage-network-permissions']
 const casePages = ['cases/codex-loan-attachment', 'cases/dsh-tutorial-exfiltration']
 const evidenceArticles = ['sandbox-block-evidence', 'agent-task-completion', 'enterprise-protection-readiness']
-const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
+const blogArticles = ['linux-sandbox-performance', 'appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
   ...executionArticles, ...authorizationArticles, ...evidenceArticles]
 
 function sidebarStructure(html) {
@@ -119,6 +119,17 @@ for (const locale of locales) {
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
     ['index', ...blogArticles, ...casePages].map((slug) => `${locale}/blog/${slug}.html`).sort(),
     'Keep the approved compatibility, execution, data-boundary, authorization and evidence articles and blog index in each language')
+  const performanceRoute = `${locale}/blog/linux-sandbox-performance.html`
+  const performance = await read(performanceRoute)
+  const performanceLocale = locale === 'en' ? 'zh-CN' : 'en'
+  assert.ok(blogIndex.includes(`href="/${performanceRoute}"`))
+  assert.ok((await read(`${locale}/blog/llms.txt`)).includes('/blog/linux-sandbox-performance.md'))
+  assert.ok(performance.includes(`hreflang="${performanceLocale}" href="https://finshield.finogeeks.club/${performanceLocale}/blog/linux-sandbox-performance.html"`))
+  for (const task of ['true', 'files']) {
+    const chart = `benchmarks/linux-sandbox-${task}-${locale}.svg`
+    assert.ok(performance.includes('/' + chart), 'Performance charts must be readable on the page')
+    assert.ok(await exists(chart))
+  }
   for (const slug of casePages) {
     const route = `${locale}/blog/${slug}.html`
     const page = await read(route)

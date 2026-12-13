@@ -17,6 +17,14 @@ aside: false
 
 [当教程变成外传指令：DSH 数据外泄与 FinShield Inspector 拦截实测](/zh-CN/blog/cases/dsh-tutorial-exfiltration.html)。按公开案例逻辑复现教程夹带指令，记录 DSH 外泄和 Inspector 拦截的对照结果。
 
+## 性能实测
+
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/linux-sandbox-performance.html">
+  <div class="blog-feature-copy"><p class="blog-meta">性能实测 · Linux</p><h3>Low latency，实测如何？FinSAFE 的 Linux 沙箱性能测试</h3><p>从 low latency 出发，看 100 到 1,000 并发下的命令延迟、CPU 和内存实测。</p><span class="blog-read">阅读全文</span></div>
+</a>
+</div>
+
 ## 兼容性实测
 
 <div class="blog-feature-wrap">
