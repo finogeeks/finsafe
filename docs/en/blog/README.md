@@ -11,6 +11,12 @@ aside: false
 
 Start with the two Windows experiments to see what Agent tools completed in a sandbox. The next four groups explain permissions, data handling and task outcomes. Find the guides and experiment records by question at the end
 
+## Test cases
+
+[Codex checks the figures while FinShield blocks the loan attachment](/en/blog/cases/codex-loan-attachment.html). A mortgage document comparison with separate permissions for reading and sending the original PDF.
+
+[All test cases](cases/README.md)
+
 ## Compatibility tests
 
 <div class="blog-feature-wrap">

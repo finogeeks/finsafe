@@ -18,6 +18,7 @@ const boundaryArticles = ['pii-detection-and-delivery', 'file-permissions-and-co
   'website-restrictions-and-disclosure']
 const executionArticles = ['plugin-operation-coverage', 'worktree-protection-boundaries', 'built-in-sandbox-boundaries']
 const authorizationArticles = ['script-approval', 'agent-credential-custody', 'task-stage-network-permissions']
+const casePages = ['cases/index', 'cases/codex-loan-attachment']
 const evidenceArticles = ['sandbox-block-evidence', 'agent-task-completion', 'enterprise-protection-readiness']
 const blogArticles = ['appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
   ...executionArticles, ...authorizationArticles, ...evidenceArticles]
@@ -93,7 +94,7 @@ for (const locale of locales) {
     assert.ok(content.includes(`href="/${locale}/blog/${slug}.html"`), 'Featured articles must open real blog routes')
   }
   assert.deepEqual(blogMenu.filter((item) => item.tag === 'a').map((item) => item.href).sort(),
-    [`/${locale}/blog/`, ...blogArticles.map((slug) => `/${locale}/blog/${slug}.html`)].sort(),
+    [`/${locale}/blog/`, ...[...blogArticles, ...casePages].map((slug) => `/${locale}/blog/${slug}.html`.replace(/index\.html$/, ''))].sort(),
     'The blog sidebar lists the blog index and each article')
   const blogIndex = await read(`${locale}/blog/index.html`)
   const collectionRoute = `${locale}/reference/collection.html`
@@ -116,8 +117,19 @@ for (const locale of locales) {
   assert.ok((await read(`${locale}/reference/llms.txt`)).includes('/reference/collection.md'),
     'Discover the collection in the machine-readable reference topic')
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
-    ['index', ...blogArticles].map((slug) => `${locale}/blog/${slug}.html`).sort(),
+    ['index', ...blogArticles, ...casePages].map((slug) => `${locale}/blog/${slug}.html`).sort(),
     'Keep the approved compatibility, execution, data-boundary, authorization and evidence articles and blog index in each language')
+  for (const slug of casePages) {
+    const route = `${locale}/blog/${slug}.html`
+    const page = await read(route)
+    const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
+    assert.ok(page.includes(`hreflang="${otherLocale}" href="https://finshield.finogeeks.club/${otherLocale}/blog/${slug}.html"`.replace('index.html', '')),
+      'Test cases link to their corresponding language version')
+    assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`),
+      'Test cases appear in the blog machine-readable topic')
+  }
+  assert.ok(blogIndex.includes(`href="/${locale}/blog/cases/codex-loan-attachment.html"`),
+    'The blog index links to the published mortgage test case')
   for (const slug of [...boundaryArticles, ...executionArticles, ...authorizationArticles, ...evidenceArticles]) {
     const route = `${locale}/blog/${slug}.html`
     const article = await read(route)

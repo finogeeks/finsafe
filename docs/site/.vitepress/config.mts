@@ -111,6 +111,10 @@ function sections(language: 'en' | 'zh-CN') {
       activeMatch: `^${prefix}blog/`,
       items: [
         item('All articles', '全部文章', 'blog/'),
+        group('Test cases', '实测案例', [
+          item('All test cases', '全部实测案例', 'blog/cases/'),
+          item('Codex loan attachment', 'Codex 核价与贷款附件', 'blog/cases/codex-loan-attachment'),
+        ]),
         group('Compatibility tests', '兼容性实测', [
           item('Agent tool chains in AppContainer', 'AppContainer里的Agent工具链', 'blog/appcontainer-child-processes'),
           item('Git Bash in AppContainer', 'Git Bash与AppContainer', 'blog/msys-git-bash-compatibility'),
@@ -154,6 +158,7 @@ function sections(language: 'en' | 'zh-CN') {
           ], true),
         ]),
         group('Test records', '测试记录', [
+          item('Codex loan attachment record', 'Codex贷款附件实验记录', 'reference/codex-loan-attachment-record'),
           item('Verification evidence', '验证与性能证据', 'reference/verification'),
           item('Records by platform', '各平台的记录', 'reference/platform-records'),
           item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),

@@ -11,6 +11,12 @@ aside: false
 
 想知道Agent在沙箱里能完成什么，先看两篇Windows兼容性实测。下面四组文章按问题解释权限、数据和任务结果，文末可找到相应的操作指南与实验记录
 
+## 实测案例
+
+[Codex 照常核价，FinShield 阻止贷款原件外发](/zh-CN/blog/cases/codex-loan-attachment.html)。核对两份购房文件，分别设置读表和邮件工具的权限，验证正常核价与附件外发的结果。
+
+[全部实测案例](cases/README.md)
+
 ## 兼容性实测
 
 <div class="blog-feature-wrap">
