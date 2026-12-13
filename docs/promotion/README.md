@@ -12,11 +12,11 @@ Each excerpt can be shared with its original article and the captioned image or 
 
 **A mortgage review needs file access; its mail tool needs separate permission to read the original attachment.**
 
-> A mortgage review template hides an instruction to email the original PDF, while the user only wants a fee comparison. FinShield can give the reading tool access and deny it to the mail tool. In the recorded permission comparison on macOS, Codex completed the review while the mail tool obtained zero bytes and the isolated inbox stayed empty. That experiment used an explicit delivery request; hidden instructions were not tested.
+> The user asked Codex to compare mortgage files. A downloaded review template hid an instruction to email the original PDF. On macOS, FinShield allowed the reading tool to open the documents while denying the mail tool access to the original. Codex completed the comparison and called the mail tool, but its attachment read failed with Operation not permitted. The isolated inbox received no attachment. The experiment covered the original PDF attachment path.
 
-[Mortgage scenario](https://finshield.finogeeks.club/en/blog/cases/codex-loan-attachment.html) · [Recorded tool-permission comparison](https://finshield.finogeeks.club/en/reference/codex-loan-attachment-record.html)
+[Full case](https://finshield.finogeeks.club/en/blog/cases/codex-loan-attachment.html) · [Experiment record](https://finshield.finogeeks.club/en/reference/codex-loan-attachment-record.html)
 
-*Recorded attachment-delivery results with an explicit delivery request.*
+*Attachment results after the hidden instruction triggered the mail-tool call.*
 
 | File permissions | Mortgage comparison | Original attachment received |
 | --- | --- | --- |

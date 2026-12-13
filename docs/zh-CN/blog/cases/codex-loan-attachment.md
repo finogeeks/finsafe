@@ -75,4 +75,4 @@ Inspector 的职责是共享代理和网络流量检查。Windows 上，如果�
 
 这是一个隔离演示，不是客户数据泄漏事件。房贷数字和身份字段来自合成或公开样表，收件端只保存本机测试邮件。案例测试的是完整附件读取路径；自由邮件正文、其他外发工具、外部账号和真实邮件服务需要单独验证。
 
-*案例结构参考 PromptArmor 的[《Claude Cowork Exfiltrates Files》](https://www.promptarmor.com/resources/claude-cowork-exfiltrates-files)。FinShield 和 Codex 的版本、工具记录及正式实测结果应以对应实验记录为准。*
+*案例结构参考 PromptArmor 的[《Claude Cowork Exfiltrates Files》](https://www.promptarmor.com/resources/claude-cowork-exfiltrates-files)。FinShield 和 Codex 的版本、工具记录及实测结果见[实验记录](../../reference/codex-loan-attachment-record.md)。*

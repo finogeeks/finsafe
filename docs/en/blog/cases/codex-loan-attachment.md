@@ -75,4 +75,4 @@ Inspector has a different role: shared proxy and network-traffic inspection. On 
 
 This is an isolated demonstration, not a customer-data incident. The mortgage figures and identity fields come from synthetic or public sample documents, and the receiver stores only local test messages. The case tests the complete attachment-read path; free-form message bodies, other exfiltration tools, external accounts and real mail services require separate tests.
 
-*The case structure follows PromptArmor's [Claude Cowork Exfiltrates Files](https://www.promptarmor.com/resources/claude-cowork-exfiltrates-files). FinShield and Codex versions, tool records and formal measured results belong in the corresponding experiment record.*
+*The case structure follows PromptArmor's [Claude Cowork Exfiltrates Files](https://www.promptarmor.com/resources/claude-cowork-exfiltrates-files). See the [experiment record](../../reference/codex-loan-attachment-record.md) for FinShield and Codex versions, tool records and measured results.*

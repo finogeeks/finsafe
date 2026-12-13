@@ -48,9 +48,9 @@ macOS实测输出，[自己跑一遍](getting-started/demos.md#macos-和-linux�
 <div class="fs-cards fs-cards-three">
 <div class="fs-card">
 
-房贷复核模板藏有外传指令，能让 Codex 发出 PDF 原件吗？看怎样分别设置工具权限，**保留读表、拒绝邮件工具读取原件**。
+房贷复核模板里的隐藏指令让 Codex 调用了邮件工具。FinShield **保留了核对工作，同时拒绝邮件工具读取 PDF 原件**。
 
-[查看房贷场景与工具权限对照](blog/cases/codex-loan-attachment.md)
+[查看房贷附件外传对照](blog/cases/codex-loan-attachment.md)
 
 </div>
 <div class="fs-card">

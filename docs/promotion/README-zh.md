@@ -12,11 +12,11 @@ pageType: reference
 
 **读表工具可以核对房贷资料，邮件工具仍需单独获得原件读取权限。**
 
-> 房贷复核模板藏有发送 PDF 原件的指令，用户只想核对费用。FinShield 可以分别设置工具权限：读表工具能打开原件，邮件工具读取被拒绝。macOS 公开对照中，Codex 完成了核对，邮件工具读到零字节，隔离收件箱没有附件。该实验使用显式发送请求，未测试隐藏指令。
+> 用户只让 Codex 核对房贷资料，下载的复核模板却藏有发送 PDF 原件的指令。在 macOS 上，FinShield 允许读表工具读取，拒绝邮件工具打开原件。Codex 完成核对后调用了邮件工具，但附件读取被系统拒绝，隔离收件箱没有附件。本次验证的是原件附件路径。
 
-[房贷场景](https://finshield.finogeeks.club/zh-CN/blog/cases/codex-loan-attachment.html) · [工具权限对照实测记录](https://finshield.finogeeks.club/zh-CN/reference/codex-loan-attachment-record.html)
+[完整案例](https://finshield.finogeeks.club/zh-CN/blog/cases/codex-loan-attachment.html) · [实验记录](https://finshield.finogeeks.club/zh-CN/reference/codex-loan-attachment-record.html)
 
-*显式要求发送附件时，工具文件权限对照的实测结果。*
+*隐藏指令触发邮件调用后，工具权限对照的附件接收结果。*
 
 | 文件权限 | 房贷核对 | 收到原件附件 |
 | --- | --- | --- |

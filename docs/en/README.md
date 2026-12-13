@@ -48,9 +48,9 @@ Real output on macOS, [run it yourself](getting-started/demos.md#macos-and-linux
 <div class="fs-cards fs-cards-three">
 <div class="fs-card">
 
-Can an instruction hidden in a mortgage review template make Codex send the original PDF? See how separate file permissions **let the reading tool work and deny the mail tool access**.
+A hidden instruction in a mortgage review template made Codex call the mail tool. FinShield **kept the review working and denied the mail tool access to the original PDF**.
 
-[Read the mortgage scenario and permission comparison](blog/cases/codex-loan-attachment.md)
+[See the mortgage attachment comparison](blog/cases/codex-loan-attachment.md)
 
 </div>
 <div class="fs-card">
