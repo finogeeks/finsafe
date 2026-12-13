@@ -298,8 +298,8 @@ title: FinShield documentation — choose your language
 head: ${JSON.stringify([['script', {}, openLanguageHome]])}
 hero:
   name: FinShield 智安盾
-  text: Agent照常干活，<br>有风险的操作才拦下
-  tagline: Your Agent works as usual, and only risky operations are stopped
+  text: Zero trust. Zero rewrites. Low latency.
+  tagline: Drop-in, OS-enforced sandboxing for your existing AI agents.
   actions:
     - theme: brand
       text: 中文文档

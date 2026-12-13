@@ -2,7 +2,9 @@
 
 [English](README.md) · **简体中文** · [Español](README-es.md) · [العربية](README-ar.md) · [Français](README-fr.md) · [Português (Brasil)](README-pt-BR.md) · [日本語](README-ja.md) · [한국어](README-ko.md)
 
-**为主流 AI Agent 提供操作系统级沙箱。**
+**零信任 · 零侵入 · 低延迟**
+
+为现有智能体接入操作系统级沙箱防护。
 
 Agent 完成任务，需要读取文件、执行命令，还会启动 Python、Node.js 等工具。这些程序通常沿用当前用户的权限，能够处理项目资料，也可能改动任务之外的文件。
 

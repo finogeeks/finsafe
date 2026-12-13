@@ -1,5 +1,9 @@
 # FinShield 文档中心
 
+**零信任 · 零侵入 · 低延迟**
+
+为现有智能体接入操作系统级沙箱防护。
+
 [English](en/README.md) · [产品首页](https://github.com/finogeeks/finsafe) · [最新下载](https://github.com/finogeeks/finsafe/releases/latest)
 
 FinShield 为主流 Agent 提供文件、系统与桌面的安全边界。优先选择已发布的 Agent 接入插件；也可以通过 `finsafe` 命令行接入。在支持的产品配置中，PII 插件可扩展敏感信息检测与脱敏。

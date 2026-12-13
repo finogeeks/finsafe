@@ -10,7 +10,9 @@ next: false
 <div class="fs-hero">
 <div class="fs-hero-copy">
 
-# Your Agent works as usual, and only risky operations are stopped
+# Zero trust. Zero rewrites. Low latency.
+
+Drop-in, OS-enforced sandboxing for your existing AI agents.
 
 FinShield uses the operating system’s sandbox to restrict the process that runs your tools. The policy you choose determines which files it can read, where it can write, which commands it can run and what network access it has. Start with the file comparison below, then choose your platform.
 
