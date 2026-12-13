@@ -1,5 +1,9 @@
 # FinShield Documentation
 
+**Zero trust. Zero rewrites. Low latency.**
+
+Drop-in, OS-enforced sandboxing for your existing AI agents.
+
 [中文](zh-CN/README.md) · [Product home](https://github.com/finogeeks/finsafe) · [Latest download](https://github.com/finogeeks/finsafe/releases/latest)
 
 FinShield gives mainstream Agents a security boundary for files, system functions, and the desktop. Prefer a released Agent integration plugin, or connect through the `finsafe` CLI. In supporting product configurations, PII plugins extend sensitive-information detection and redaction.

@@ -6,6 +6,10 @@ pageType: capability
 
 [中文](../../zh-CN/overview/README.md) · [Documentation](../README.md)
 
+**Zero trust. Zero rewrites. Low latency.**
+
+Drop-in, OS-enforced sandboxing for your existing AI agents.
+
 An Agent reads and writes files, runs commands and calls a model to do its work. With no limit, it can also reach things that the task does not need. FinShield uses the sandbox of the operating system to give the Agent a scope: inside it, work continues as usual, and the system refuses anything outside it
 
 ## What an Agent can do with no limit
@@ -27,6 +31,12 @@ FinShield starts the execution process of the Agent from a supported entry, in a
 - Sensitive text: the content is checked before a message goes to the model
 
 The controls are different on each system. See the [table of controls on each platform](#what-finshield-controls) below
+
+## Zero trust, zero rewrites and low latency
+
+- **Zero trust:** the operating system enforces configured permissions, without relying on the Agent to respect instructions.
+- **Zero rewrites:** connect supported Agents through plugins, launchers or the CLI without modifying their source code.
+- **Low latency:** native execution and platform security mechanisms keep sandbox enforcement lightweight. Runtime costs depend on the platform, workload and enabled inspection or recording features.
 
 ## Daily use stays the same
 

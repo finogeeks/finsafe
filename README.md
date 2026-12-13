@@ -2,7 +2,9 @@
 
 **English** · [简体中文](README-zh.md) · [Español](README-es.md) · [العربية](README-ar.md) · [Français](README-fr.md) · [Português (Brasil)](README-pt-BR.md) · [日本語](README-ja.md) · [한국어](README-ko.md)
 
-**OS-level sandboxing for mainstream AI agents.**
+**Zero trust. Zero rewrites. Low latency.**
+
+Drop-in, OS-enforced sandboxing for your existing AI agents.
 
 Agents read files, run commands and start tools such as Python and Node.js to complete tasks. These programs usually inherit your user permissions: they can work with project files, but may also change files outside the task.
 

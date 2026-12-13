@@ -205,7 +205,7 @@ function sidebar(language: 'en' | 'zh-CN') {
 
 export default defineConfig({
   title: 'FinShield Documentation',
-  description: 'FinShield protection defaults, configuration, network access, PII, Agent integrations and verification.',
+  description: 'Zero trust. Zero rewrites. Low latency. Drop-in, OS-enforced sandboxing for your existing AI agents. Integration, protection and verification guides.',
   base: siteBase,
   srcExclude: ['public/**'],
   cleanUrls: false,
@@ -255,7 +255,7 @@ export default defineConfig({
     'zh-CN': {
       label: '中文', lang: 'zh-CN', link: '/zh-CN/',
       title: 'FinShield文档中心',
-      description: 'FinShield默认防护、配置项、网络访问、PII、Agent接入与验证指南。',
+      description: '零信任 · 零侵入 · 低延迟。为现有智能体接入操作系统级沙箱防护，查看接入方式、防护配置与验证指南。',
       themeConfig: {
         siteTitle: 'FinShield文档中心',
         nav: navigation('zh-CN'),
