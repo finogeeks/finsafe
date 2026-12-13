@@ -16,11 +16,13 @@ Agent 的操作不止是删除文件：它们还可能访问私人信息、干�
 
 这些 GIF 摘自 Finogeeks 已发布的 **DSH 测评，并非 OpenCode 测试**。点击动图查看完整录像、测试条件与结果。对照画面来自不同测试运行，不能作为当前 OpenCode 插件已通过相同测评的依据。
 
-## 环境要求
+## 网络访问控制
 
-- Windows x64。
-- OpenCode Desktop V2；此集成面向 Desktop/SDK 2.3.0。
-- 可下载插件及原生组件的互联网连接。
+FinShield 支持控制 OpenCode 的网络行为，包括允许或禁止它访问指定的网站、模型接口和其他网络服务。例如，只允许连接工作所需的模型服务和代码仓库，阻止访问其他网络地址。
+
+这项功能目前需要在 FinShield 客户端中配置使用。插件暂不支持，请下载客户端体验。
+
+**[下载 FinShield 客户端 ↗](https://github.com/finogeeks/finsafe/releases)**
 
 ## 安装
 
@@ -35,12 +37,6 @@ Agent 的操作不止是删除文件：它们还可能访问私人信息、干�
 2. **打开插件页面。** 重新打开 OpenCode Desktop，进入 **Settings → FinShield**，查看组件准备进度。
 3. **完成首次准备。** FinShield 会在后台下载和准备组件，Windows 可能请求管理员授权。准备期间可以继续使用 OpenCode；等待页面提示准备完成。
 4. **重新打开并确认保护。** 收到提示后保存工作，退出 OpenCode，再手动打开。回到 **Settings → FinShield**，确认实际保护状态。如果尚未受保护，先查看页面上的准备进度或错误提示。
-
-## 防护范围
-
-此 Windows 集成保护执行后端，并保留桌面界面。文件、系统和桌面边界按实际配置生效。默认网络模式为 `host`：显示“受保护”不代表启用了 FinShield 网站黑名单、HTTPS 内容检查或 PII 脱敏。
-
-具体权限及设置的作用见[防护范围与配置说明](https://finshield.finogeeks.club/zh-CN/protection/)。
 
 ## 日常使用与支持
 

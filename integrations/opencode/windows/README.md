@@ -16,11 +16,13 @@ These GIFs illustrate FinShield protection across four risk categories:
 
 These excerpts come from Finogeeks' published **DSH evaluations, not OpenCode tests**. Select a GIF for full recordings, test conditions and results. Each comparison shows separate test runs and does not establish that the current OpenCode plugin has passed the same evaluations.
 
-## Requirements
+## Network access control
 
-- Windows x64.
-- OpenCode Desktop V2; this integration targets Desktop/SDK 2.3.0.
-- An internet connection to download the plugin and native components.
+FinShield can control OpenCode's network access, allowing or blocking connections to specified websites, model APIs and other network services. For example, you can allow connections only to the model services and code repositories needed for work, and block access to other network addresses.
+
+Configure and use this feature in the FinShield client. The plugin does not support it yet. Download the client to try it.
+
+**[Download the FinShield client ↗](https://github.com/finogeeks/finsafe/releases)**
 
 ## Install
 
@@ -35,12 +37,6 @@ These excerpts come from Finogeeks' published **DSH evaluations, not OpenCode te
 2. **Open the plugin page.** Reopen OpenCode Desktop and go to **Settings → FinShield** to check component preparation progress.
 3. **Complete first-time preparation.** FinShield downloads and prepares components in the background. Windows may ask for administrator consent. You can keep using OpenCode while preparation runs; wait for the page to indicate it is ready.
 4. **Reopen and confirm protection.** When prompted, save your work, exit OpenCode and open it manually. Return to **Settings → FinShield** and check actual protection. If protection is not active, check the page for preparation progress or an error.
-
-## Protection scope
-
-This Windows integration protects the execution backend and retains the Desktop interface. File, system and desktop boundaries follow the effective configuration. Network mode defaults to `host`: protected status does not enable a FinShield website blacklist, HTTPS content inspection or PII redaction.
-
-See [protection scope and configuration](https://finshield.finogeeks.club/en/protection/) for permissions and the effects of available settings.
 
 ## Everyday use and support
 
