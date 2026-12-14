@@ -39,7 +39,7 @@
 .vp-doc .blog-article-row { color: var(--vp-c-text-1); text-decoration: none; font-weight: 400; overflow-wrap: anywhere; }
 .vp-doc .blog-feature { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 24px; padding: 24px; margin: 24px 0; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg-soft); }
 .blog-feature-copy { min-width: 0; }
-.vp-doc .blog-feature h3 { margin: 0; font-size: 1.375rem; line-height: 1.55; letter-spacing: -.02em; }
+.vp-doc .blog-feature h3 { margin: 0; font-size: 1.375rem; line-height: 1.55; letter-spacing: -.02em; text-wrap: balance; }
 .vp-doc .blog-feature p { margin: 12px 0 0; color: var(--vp-c-text-2); }
 .vp-doc .blog-feature .blog-meta,
 .vp-doc .blog-secondary .blog-meta,

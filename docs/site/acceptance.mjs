@@ -17,11 +17,12 @@ const agents = ['workbuddy', 'dsh', 'codex', 'claude', 'opencode', 'hermes', 'ki
 const boundaryArticles = ['pii-detection-and-delivery', 'file-permissions-and-content-inspection',
   'website-restrictions-and-disclosure']
 const executionArticles = ['plugin-operation-coverage', 'worktree-protection-boundaries', 'built-in-sandbox-boundaries']
+const designArticles = ['agent-permissions-design']
 const authorizationArticles = ['script-approval', 'agent-credential-custody', 'task-stage-network-permissions']
 const casePages = ['cases/codex-loan-attachment', 'cases/dsh-tutorial-exfiltration']
 const evidenceArticles = ['sandbox-block-evidence', 'agent-task-completion', 'enterprise-protection-readiness']
 const blogArticles = ['linux-sandbox-performance', 'appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
-  ...executionArticles, ...authorizationArticles, ...evidenceArticles]
+  ...executionArticles, ...authorizationArticles, ...evidenceArticles, ...designArticles]
 
 function sidebarStructure(html) {
   const sidebar = /<aside\b[^>]*>[\s\S]*?<\/aside>/.exec(html)?.[0] ?? ''
@@ -119,6 +120,26 @@ for (const locale of locales) {
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
     ['index', ...blogArticles, ...casePages].map((slug) => `${locale}/blog/${slug}.html`).sort(),
     'Keep the approved compatibility, execution, data-boundary, authorization and evidence articles and blog index in each language')
+  for (const slug of designArticles) {
+    const route = `${locale}/blog/${slug}.html`
+    const article = await read(route)
+    const main = article.split('<main')[1].split('</main>')[0]
+    const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
+    assert.ok(blogIndex.includes(`href="/${route}"`), 'Discover the permission-design article in the blog index')
+    assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`))
+    assert.ok(article.includes(`hreflang="${otherLocale}" href="https://finshield.finogeeks.club/${otherLocale}/blog/${slug}.html"`))
+    assert.ok(main.includes(`../../${otherLocale}/blog/${slug}.html`))
+    assert.ok(main.includes('csrc.nist.gov/pubs/sp/800/207/final') && main.includes('x.com/thmslj/status/2123085537754157375'),
+      'Retain the zero-trust and three-layer sources')
+    assert.ok(main.includes('kim') && main.includes('genai.owasp.org/llm2026/llm012026-prompt-injection/'),
+      'Keep approval criticism attributed to the discussion and OWASP')
+    assert.equal((main.match(/class="documentation-diagram"/g) ?? []).length, 2, 'Retain both conceptual permission diagrams')
+    assert.ok((await read(`${locale}/overview/index.html`)).split('<main')[1].includes(`../blog/${slug}.html`),
+      'The product overview links to the permission-design article')
+    const sidebarLinks = blogMenu.filter((item) => item.tag === 'a').map((item) => item.href)
+    assert.ok(sidebarLinks.indexOf(`/${route}`) < sidebarLinks.indexOf(`/${locale}/blog/script-approval.html`),
+      'The permission-design overview precedes the script-approval article')
+  }
   const performanceRoute = `${locale}/blog/linux-sandbox-performance.html`
   const performance = await read(performanceRoute)
   const performanceLocale = locale === 'en' ? 'zh-CN' : 'en'

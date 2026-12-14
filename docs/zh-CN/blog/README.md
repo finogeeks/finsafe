@@ -9,13 +9,18 @@ aside: false
 
 [English](../../en/blog/README.md)
 
-想知道Agent在沙箱里能完成什么，先看两篇Windows兼容性实测。下面四组文章按问题解释权限、数据和任务结果，文末可找到相应的操作指南与实验记录
+按主题阅读实测案例与技术文章，查找相关指南和实验记录。
 
 ## 实测案例
 
-[Codex 读取房贷文件时，FinShield 如何阻止隐藏指令外传](/zh-CN/blog/cases/codex-loan-attachment.html)。隐藏指令试图让邮件工具发送贷款预估单；FinShield 让读表工具继续核对，同时拒绝邮件工具读取原件。
-
-[当教程变成外传指令：DSH 数据外泄与 FinShield Inspector 拦截实测](/zh-CN/blog/cases/dsh-tutorial-exfiltration.html)。按公开案例逻辑复现教程夹带指令，记录 DSH 外泄和 Inspector 拦截的对照结果。
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/codex-loan-attachment.html">
+  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · Codex</p><h3>Codex 读取房贷文件时，FinShield 如何阻止隐藏指令外传</h3><p>隐藏指令试图让邮件工具发送贷款预估单；FinShield 让读表工具继续核对，同时拒绝邮件工具读取原件。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/dsh-tutorial-exfiltration.html">
+  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · DSH / Inspector</p><h3>当教程变成外传指令：DSH 数据外泄与 FinShield Inspector 拦截实测</h3><p>按公开案例逻辑复现教程夹带指令，记录 DSH 外泄和 Inspector 拦截的对照结果。</p><span class="blog-read">阅读全文</span></div>
+</a>
+</div>
 
 ## 性能实测
 
@@ -53,6 +58,9 @@ aside: false
 ## 审批、凭据与任务阶段权限
 
 <div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-permissions-design.html">
+  <div class="blog-feature-copy"><p class="blog-meta">设计观点 · 零信任</p><h3>应该如何设计 Agent 权限</h3><p>从零信任出发，讨论输入过滤、运行时权限检查与沙箱隔离，以及人工审批的局限和 finshield 的定位。</p><span class="blog-read">阅读全文</span></div>
+</a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/script-approval.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>批准脚本时批准了什么</h3><p>从业务授权、准备授权、工具确认和内容审批看谁同意了哪项操作，再对照一次“允许一次”的记录</p><span class="blog-read">阅读全文</span></div>
 </a>

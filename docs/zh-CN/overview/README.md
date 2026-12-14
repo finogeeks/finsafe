@@ -38,6 +38,8 @@ FinShield从受支持的入口启动Agent的执行进程，把它放进操作系
 - **零侵入**：通过插件、启动入口或CLI接入受支持的Agent，无需修改其源码。
 - **低延迟**：沿用本机执行与平台原生安全机制，保持轻量的沙箱执行路径。实际开销取决于平台、任务以及启用的检查和记录功能。
 
+关于三层防护和人工审批的局限，见[应该如何设计 Agent 权限](../blog/agent-permissions-design.md)。
+
 ## 平时的用法不用改
 
 还是原来的Agent和账号。在允许的范围内，读写文件、跑命令、调模型都照旧。变的只有启动方式：改用插件、FinShield桌面入口或`finsafe`命令启动，见[接入你的Agent](../agents/README.md)和[安装FinShield](../getting-started/install.md)

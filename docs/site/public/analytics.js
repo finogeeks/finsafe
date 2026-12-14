@@ -115,7 +115,7 @@
       window['ga-disable-' + id] = true
       removeCookies()
     }
-    preferences.focus()
+    preferences.focus({ preventScroll: true })
   }
   accept.addEventListener('click', () => choose('granted'))
   reject.addEventListener('click', () => choose('denied'))
