@@ -261,6 +261,8 @@ assert.ok((await read('zh-CN/agents/opencode.html')).includes('接入OpenCode De
 const article = 'en/protection/defaults.html'
 const html = await read(article)
 const sitemap = await read('sitemap.xml')
+const caseRoute = 'zh-CN/blog/cases/codex-loan-attachment.html'
+const caseHtml = await read(caseRoute)
 const windows = 'zh-CN/overview/windows.html'
 const windowsHtml = await read(windows)
 assert.deepEqual(catalog.pages.map((page) => page.route).sort(), Object.keys(metadata).sort())
@@ -305,6 +307,10 @@ for (const [name, damaged, message] of [
   ['docs.json', JSON.stringify({ ...catalog, pages: catalog.pages.slice(1) }), 'docs.json: page coverage'],
   ['docs.json', JSON.stringify({ ...catalog, pages: catalog.pages.map((page) => page.route === article
     ? { ...page, markdownUrl: catalog.site + '/missing-markdown-target.md' } : page) }), 'docs.json: missing target'],
+  [caseRoute, caseHtml.replace('"citation":[', '"citation":["https://wrong.example/",'),
+    'citations must match the reference links in the article'],
+  [caseRoute, caseHtml.replace('"@type":"BlogPosting"', '"@type":"WebPage"'),
+    'article metadata does not match the page'],
   ...publicationDamages,
 ]) {
   const original = await readFile(join(dist, name))

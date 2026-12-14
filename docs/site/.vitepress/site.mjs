@@ -63,13 +63,20 @@ export function contentHead(page) {
         isPartOf: { '@id': siteOrigin + '/#website' } },
     ],
   }
+  if (page.kind === 'article') {
+    const article = { '@type': 'BlogPosting', '@id': url + '#article', url,
+      headline: page.title, description: page.description, inLanguage: language,
+      mainEntityOfPage: { '@id': url + '#webpage' } }
+    if (page.citations?.length) article.citation = page.citations
+    graph['@graph'][1].mainEntity = article
+  }
   if (page.publication) Object.assign(graph['@graph'][1], {
     publisher: { '@type': 'Organization', name: page.publication.publisher },
     version: page.publication.edition,
     isBasedOn: siteOrigin + page.publication.pdfPath,
   })
   return [
-    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:type', content: page.kind === 'article' ? 'article' : 'website' }],
     ['meta', { property: 'og:site_name', content: 'FinShield' }],
     ['meta', { property: 'og:title', content: page.title }],
     ['meta', { property: 'og:description', content: page.description }],

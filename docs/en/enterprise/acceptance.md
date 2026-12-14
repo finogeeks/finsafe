@@ -10,6 +10,8 @@ pageType: capability
 
 To accept a pilot task, check both the business output and the required boundary. For a report generated from read-only material, the business owner reviews the report while the security owner checks the source files and where the report was written. If the only evidence for a critical boundary is a prompt, mark the result pending and hold rollout.
 
+Before signing off, [check that this run produced the requested output](../blog/agent-task-completion.md). Then [decide which tasks and environments the evidence supports](../blog/enterprise-protection-readiness.md).
+
 ## Identify the acceptance scope
 
 Copy this worksheet for each platform, execution entry and version. Agree on expectations and thresholds before the pilot. Enter results at review time. Start a separate record after a material change to the environment or effective policy. Agree separately on the scope and resources for additional tests.

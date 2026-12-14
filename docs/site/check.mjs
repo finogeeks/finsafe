@@ -43,7 +43,8 @@ function checkPageMetadata(route, html) {
   expect('name', 'description', page.description)
   const image = siteOrigin + (page.publication?.coverPath ?? '/finshield-logo.webp')
   const imageAlt = page.publication ? page.publication.title + (page.language === 'zh-CN' ? ' · 封面' : ' · cover') : 'FinShield'
-  for (const [key, value] of Object.entries({ type: 'website', site_name: 'FinShield', title: page.title,
+  const isArticle = route.includes('/blog/') && !route.endsWith('/index.html')
+  for (const [key, value] of Object.entries({ type: isArticle ? 'article' : 'website', site_name: 'FinShield', title: page.title,
     description: page.description, url: page.url, image, 'image:alt': imageAlt })) {
     expect('property', 'og:' + key, value)
   }
@@ -71,6 +72,24 @@ function checkPageMetadata(route, html) {
     if (page.publication && (webpage.version !== page.publication.edition
         || webpage.publisher?.['@type'] !== 'Organization' || webpage.publisher.name !== page.publication.publisher
         || webpage.isBasedOn !== siteOrigin + page.publication.pdfPath)) throw new Error('publication facts do not match')
+    const article = webpage.mainEntity
+    if (isArticle) {
+      if (article?.['@type'] !== 'BlogPosting' || article.url !== page.url
+          || article.mainEntityOfPage?.['@id'] !== webpage['@id'] || article.headline !== page.title
+          || article.description !== page.description || article.inLanguage !== page.language) {
+        throw new Error('article metadata does not match the page')
+      }
+      const evidence = new Set()
+      for (const match of articleContent(html).matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+        const link = new URL(decodeAttribute(match[1]), page.url)
+        if (link.origin === siteOrigin && link.pathname.startsWith('/' + page.language + '/reference/')) {
+          evidence.add(link.origin + link.pathname)
+        }
+      }
+      if (JSON.stringify([...(article.citation ?? [])].sort()) !== JSON.stringify([...evidence].sort())) {
+        throw new Error('citations must match the reference links in the article')
+      }
+    } else if (article) throw new Error('unexpected article on a non-article page')
     const unsupported = /^(?:author|datePublished|dateModified|aggregateRating|ratingValue|review)$/
     const hasUnsupported = (value) => value && typeof value === 'object'
       && Object.entries(value).some(([key, child]) => unsupported.test(key) || hasUnsupported(child))

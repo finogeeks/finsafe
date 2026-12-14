@@ -65,6 +65,8 @@ Private engineering documentation and public user documentation have separate ow
 
 Preparation generates `metadata.json` from those sources. The site uses it for each page's description, Open Graph, summary sharing card and `WebPage`/`WebSite` JSON-LD. Client navigation updates the same metadata; standalone HTML receives escaped metadata during preparation. Do not invent authors, dates, ratings, customer references or product guarantees for structured data. The 404 page remains `noindex`, and Google's verification file remains unchanged.
 
+Blog posts use `og:type=article` and a `BlogPosting` linked to the canonical page. The build checks each post against its visible title, reviewed summary, language and links to same-language reference pages. It omits dates when the source only identifies the date of an experiment. Blog indexes remain ordinary pages.
+
 | Resource | Scope |
 | --- | --- |
 | `/llms.txt` | Language selection and machine-resource entry points |
