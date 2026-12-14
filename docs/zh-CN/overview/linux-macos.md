@@ -10,7 +10,7 @@ pageType: capability
 
 [English](../../en/overview/linux-macos.md)
 
-在Apple Silicon macOS和x86_64 GNU/Linux上，FinShield用CLI启动受保护的命令。macOS用Seatbelt控制访问，Linux的文件和资源限制还取决于主机内核与授权。选择策略前先检查本机支持哪些机制
+在macOS和x86_64 GNU/Linux上，FinShield用CLI启动受保护的命令。macOS用Seatbelt控制访问，Linux的文件和资源限制还取决于主机内核与授权。选择策略前先检查本机支持哪些机制
 
 <a id="选择-cli-与-agent-入口"></a>
 
@@ -18,7 +18,7 @@ pageType: capability
 
 | 系统 | 安装与检查 |
 | --- | --- |
-| macOS | 按[安装指南](../getting-started/install.md#macos)下载arm64发行包，保留原目录结构。核对版本，运行`probe`、`doctor`并查看命令帮助 |
+| macOS | Apple 芯片和 Intel 可用 [Homebrew](../getting-started/install.md#homebrew)；Apple 芯片也可按[归档步骤](../getting-started/install.md#macos)安装。配套运行文件须保存在一起。核对版本，运行`probe`、`doctor`并查看命令帮助 |
 | Linux | 按[安装指南](../getting-started/install.md#linux)下载完整x86_64 GNU/Linux发行包，保留同包的`finsafe-helper`、`finsafe-supervisor`和`finsafe-landlock-shim`。核对版本、`probe`、`doctor`和命令帮助，再按诊断结果准备主机 |
 
 用本机版本支持的`run`或`self-confine`启动负载。[策略样例](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox)里Codex、Hermes、OpenCode和agy CLI的参数可能早于你的Agent版本。按[兼容矩阵](../agents/compatibility.md)选择入口，用本机帮助核对参数。Windows的Candidate、Effective配置和桌面插件默认值不能直接用于这两个平台

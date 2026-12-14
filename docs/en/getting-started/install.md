@@ -11,12 +11,26 @@ Install FinShield, check the version, then open [See the results](demos.md) and 
 | System | Download | You get |
 | --- | --- | --- |
 | Windows x64 | [Windows installer](https://github.com/finogeeks/finsafe/releases/latest): `finshield-<version>-x64-setup.exe` | Installer, desktop widget, console and the `finsafe` command |
-| macOS, Apple Silicon | `finshield-<version>-macos-arm64.tar.zst` | The `finsafe` command. No Intel build |
+| macOS, Apple Silicon or Intel | [Homebrew](#homebrew) or [release archives](https://github.com/finogeeks/finsafe/releases/latest) | The `finsafe` command |
 | Linux, x86_64 GNU | `finshield-<version>-linux-x64.tar.zst` | The `finsafe` command and the helper programs |
 
-In release v0.11.87 (2026-12-04), the Windows installer is 0.11.87 and the CLI in the macOS and Linux archives is 0.11.48. Download the [latest release](https://github.com/finogeeks/finsafe/releases/latest)
+Release v0.12.2 contains Windows installer 0.12.2 and Unix CLI 0.11.90. The release tag and Unix CLI version can differ. Download the [latest release](https://github.com/finogeeks/finsafe/releases/latest).
 
-Select your system: [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
+Select your route: [Homebrew](#homebrew) · [Windows](#windows) · [macOS archive](#macos) · [Linux archive](#linux)
+
+## Homebrew
+
+With Homebrew installed on macOS (Apple Silicon or Intel) or Linux x86_64:
+
+```console
+$ brew install finogeeks/tap/finshield
+$ finsafe --version
+finsafe 0.11.90
+```
+
+The [Finogeeks tap](https://github.com/finogeeks/homebrew-tap) installs the Personal CLI and keeps its runtime files together. The command is `finsafe`. The v0.12.2 release bundle reuses Unix CLI 0.11.90; the formula tracks the CLI version. This package does not include the Windows desktop widget.
+
+Run `finsafe probe` and follow the [macOS/Linux host guide](../overview/linux-macos.md) before choosing a policy. Linux helper and cgroup setup remain separate. Remove the package with `brew uninstall finshield`.
 
 ## Windows
 
@@ -34,7 +48,7 @@ Open a new PowerShell window:
 finsafe version
 ```
 
-The printed version matches the installer. For v0.11.87, the Windows installer is 0.11.87
+The printed version matches the installer.
 
 **3 See the results**
 
@@ -44,7 +58,7 @@ Go to [See the results](demos.md#windows) and run the four basic functions
 
 **1 Download and install**
 
-Open Terminal in an empty folder. Extraction needs `zstd` on your `PATH`
+The following archive steps are for Apple Silicon. Intel users can use [Homebrew](#homebrew). Open Terminal in an empty folder. Extraction needs `zstd` on your `PATH`
 
 ```sh
 curl -fsSL --max-time 60 -o SHA256SUMS \
@@ -60,7 +74,7 @@ shasum -a 256 -c SHA256SUMS.macos
 Extract the archive after the file name shows `OK`
 
 ```text
-finshield-0.11.87-macos-arm64.tar.zst: OK
+finshield-0.12.2-macos-arm64.tar.zst: OK
 ```
 
 ```sh
@@ -72,7 +86,7 @@ cd finsafe-*/
 
 ```console
 $ ./finsafe --version
-finsafe 0.11.48
+finsafe 0.11.90
 $ ./finsafe probe
 host: macos aarch64
 $ ./finsafe doctor
@@ -118,7 +132,7 @@ cd finsafe-*/
 
 ```console
 $ ./finsafe --version
-finsafe 0.11.48
+finsafe 0.11.90
 $ ./finsafe probe
 host: linux x86_64
 $ ./finsafe doctor

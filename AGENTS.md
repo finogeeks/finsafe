@@ -95,4 +95,6 @@ Package-manager definitions under `packaging/distribution/` are maintained in th
 public repository. Use public release URLs and retain native package-lifecycle
 validation gaps until acceptance is complete. Keep publisher credentials,
 contact form drafts and internal submission tracking outside this directory.
+The Homebrew formula and its native acceptance workflow are maintained in the
+public `finogeeks/homebrew-tap` repository; link to that owner instead of copying the formula here.
 Issue templates and skills keep their established review and automation.
