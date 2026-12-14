@@ -112,7 +112,18 @@ try {
     throw
 } finally {
     # The hosted runner is destroyed after the job, including after a failed native uninstall.
+    $report.remainingInstallations = @(Get-FinShieldInstallation | Select-Object DisplayName, DisplayVersion, InstallLocation, QuietUninstallString)
     $report | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $outputRoot 'result.json') -Encoding utf8
     $chocoLog = Join-Path $env:ChocolateyInstall 'logs/chocolatey.log'
     if (Test-Path $chocoLog) { Copy-Item -LiteralPath $chocoLog -Destination (Join-Path $outputRoot 'chocolatey.log') }
+    # These folders belong to the product on this empty disposable fixture.
+    # Preserve diagnostic logs only, never configuration, certificates or keys.
+    foreach ($scope in @(@{ name = 'user'; root = $env:LOCALAPPDATA }, @{ name = 'machine'; root = $env:ProgramData })) {
+        $logRoot = Join-Path $scope.root 'FinSAFE/logs'
+        if (Test-Path $logRoot) {
+            Get-ChildItem -LiteralPath $logRoot -File -Recurse -Filter '*.log' | ForEach-Object {
+                Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $outputRoot ($scope.name + '-' + $_.Name))
+            }
+        }
+    }
 }
