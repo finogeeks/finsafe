@@ -219,5 +219,7 @@
   "en/reference/dsh-tutorial-exfiltration-record.html": "Public scope and operator-confirmed result for a synthetic DSH tutorial-exfiltration comparison: the receiver obtained data without FinShield and none with Inspector enabled.",
   "zh-CN/reference/dsh-tutorial-exfiltration-record.html": "合成项目 DSH 教程外传对照的公开范围和操作者确认结果：未启用 FinShield 时接收端收到资料，启用 Inspector 后未收到。",
   "en/blog/linux-sandbox-performance.html": "Putting FinSAFE low latency to the test on Linux: inline charts compare direct execution, FinSAFE and Docker command latency, P95, batch completion and resource use, with methods and scope.",
-  "zh-CN/blog/linux-sandbox-performance.html": "FinSAFE 的 low latency 实测：在 Linux 上对比直接执行、FinSAFE 与 Docker 的命令延迟、P95、整批完成时间及资源用量，图表与测试条件可直接在线阅读。"
+  "zh-CN/blog/linux-sandbox-performance.html": "FinSAFE 的 low latency 实测：在 Linux 上对比直接执行、FinSAFE 与 Docker 的命令延迟、P95、整批完成时间及资源用量，图表与测试条件可直接在线阅读。",
+  "en/blog/agent-permissions-design.html": "A zero-trust approach to Agent permissions, with input filtering, runtime authorization, sandbox isolation, human approval limits and finshield’s role.",
+  "zh-CN/blog/agent-permissions-design.html": "从零信任出发设计 Agent 权限，解释输入过滤、运行时权限检查与沙箱隔离三层防护，讨论人工审批的局限和 finshield 的定位。"
 }

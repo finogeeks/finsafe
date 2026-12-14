@@ -53,6 +53,9 @@ Start with the two Windows experiments to see what Agent tools completed in a sa
 ## Approval, credentials and task-stage permissions
 
 <div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/en/blog/agent-permissions-design.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Design perspective · Zero trust</p><h3>How should Agent permissions be designed?</h3><p>Start from zero trust and examine input filtering, runtime permission checks and sandbox isolation, the limits of human approval and the role of finshield.</p><span class="blog-read">Read article</span></div>
+</a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/script-approval.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>What a script approval covers</h3><p>See who approves the task, environment preparation, tool call and content. Compare those decisions with one recorded Allow once prompt</p><span class="blog-read">Read article</span></div>
 </a>

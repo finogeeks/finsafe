@@ -88,6 +88,8 @@ pageType: reference
 
 新增性能文章：[FinSAFE 的 Linux 沙箱性能实测](../blog/linux-sandbox-performance.md)根据 2026-12-08 报告 v5.1，展示 100、500、1,000 并发 CLI 调用的耗时与资源数据。使用 FinSAFE 0.11.88 测试构建和 Docker 29.1.3；具体环境、统计口径及适用范围见文章。
 
+权限设计总论[应该如何设计 Agent 权限](../blog/agent-permissions-design.md)借鉴 NIST 的零信任原则和 Thomas LJ 的三层防护框架，讨论审批弊端与 finshield 的定位。数据库权限表是策略示例，两张流程图说明概念关系。
+
 ## 公开原始来源映射 {#public-sources}
 
 外部文章提供比较方法。引用其中的结果时，应说明被测的产品、环境和工作负载。各行列出FinShield文档实际采用的方法，以及应去哪里核对产品本身的行为

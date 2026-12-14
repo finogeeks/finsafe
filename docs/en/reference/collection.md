@@ -88,6 +88,8 @@ Find the answer in the second column. In the third, P and S1–S8 identify the [
 
 Additional performance article: [FinSAFE on Linux](../blog/linux-sandbox-performance.md) presents command duration and resource measurements at 100, 500 and 1,000 concurrent CLI calls from report v5.1, dated December 8, 2026. It uses a FinSAFE 0.11.88 test build and Docker 29.1.3; the article lists the environment, statistics and scope.
 
+The article [How should Agent permissions be designed?](../blog/agent-permissions-design.md) draws on NIST zero-trust principles and Thomas LJ’s three-layer framework to discuss approval limits and the role of finshield. The database table is a policy example and the two diagrams show conceptual relationships.
+
 ## Public original-source map {#public-sources}
 
 The external sources describe ways to compare systems. When quoting their results, name the product, environment and workload they studied. The rows below identify the method used here and where to check FinShield's own behavior.

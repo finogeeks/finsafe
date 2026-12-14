@@ -38,6 +38,8 @@ The controls are different on each system. See the [table of controls on each pl
 - **Zero rewrites:** connect supported Agents through plugins, launchers or the CLI without modifying their source code.
 - **Low latency:** native execution and platform security mechanisms keep sandbox enforcement lightweight. Runtime costs depend on the platform, workload and enabled inspection or recording features.
 
+Read [How should Agent permissions be designed?](../blog/agent-permissions-design.md) for a zero-trust perspective on three layers of protection and the limits of human approval.
+
 ## Daily use stays the same
 
 You keep the same Agent and the same account. In the permitted scope, file reads and writes, commands and model calls continue as before. Only the start changes: you start the Agent from a plugin, a FinShield desktop entry or the `finsafe` command. See [Connect your Agent](../agents/README.md) and [Install FinShield](../getting-started/install.md)
