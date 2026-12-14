@@ -53,6 +53,9 @@ aside: false
 ## 审批、凭据与任务阶段权限
 
 <div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-permissions-design.html">
+  <div class="blog-feature-copy"><p class="blog-meta">设计观点 · 零信任</p><h3>应该如何设计 Agent 权限</h3><p>从零信任出发，讨论输入过滤、运行时权限检查与沙箱隔离，以及人工审批的局限和 finshield 的定位。</p><span class="blog-read">阅读全文</span></div>
+</a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/script-approval.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>批准脚本时批准了什么</h3><p>从业务授权、准备授权、工具确认和内容审批看谁同意了哪项操作，再对照一次“允许一次”的记录</p><span class="blog-read">阅读全文</span></div>
 </a>

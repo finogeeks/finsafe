@@ -128,6 +128,7 @@ function sections(language: 'en' | 'zh-CN') {
           item('Is the protection ready for use?', '企业怎样判断防护可以投入使用', 'blog/enterprise-protection-readiness'),
         ]),
         group('Approval, credentials and network', '审批、凭据与网络权限', [
+          item('How should Agent permissions be designed?', '应该如何设计 Agent 权限', 'blog/agent-permissions-design'),
           item('What a script approval covers', '批准脚本时批准了什么', 'blog/script-approval'),
           item('Where Agent credentials live', 'Agent的凭据放在哪里', 'blog/agent-credential-custody'),
           item('Network permissions by task stage', '依赖准备和任务执行的网络权限', 'blog/task-stage-network-permissions'),
