@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { siteOrigin, siteUrl, pageHead, contentHead, renderHead, publicLink } from './.vitepress/site.mjs'
+import { siteOrigin, siteUrl, pageHead, contentHead, renderHead, publicLink, analyticsHead } from './.vitepress/site.mjs'
 import { applyPageType } from './readability.mjs'
 
 const siteRoot = dirname(fileURLToPath(import.meta.url))
@@ -257,7 +257,7 @@ export async function prepareContent(docsRoot, output, options = {}) {
       }, document.html)
       if (document.html) {
         const head = renderHead([['meta', { name: 'description', content: page.description }],
-          ...pageHead(document.destination, routes), ...contentHead(page)])
+          ...pageHead(document.destination, routes), ...contentHead(page), ...analyticsHead()])
         content = content.replace(/<\/head>/i, head + '\n</head>')
       }
       const path = join(output, document.html ? 'public/' + document.destination : document.destination)

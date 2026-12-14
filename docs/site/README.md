@@ -59,6 +59,28 @@ Private engineering documentation and public user documentation have separate ow
 
 ## Domain and search setup
 
+### Visit analytics
+
+The FinShield documentation web stream uses GA4 measurement ID
+`G-VGGMFDM8YX`, owned by its separate FinShield property. The public ID is in
+`.vitepress/site.mjs`. Both VitePress pages and standalone diagrams load the
+same consent controller from `public/analytics.js`; the language redirect and
+404 page do not. Collection is limited to `finshield.finogeeks.club`.
+
+Visitors can allow or reject analytics and reopen preferences from the page
+corner. Google scripts load only after acceptance. Refusal, Do Not Track and
+Global Privacy Control prevent collection. The controller removes non-campaign
+query values and fragments from page URLs and strips query values from
+referrers. Advertising personalization and Google Signals stay disabled.
+
+In the GA4 stream's enhanced measurement settings, keep automatic browser
+history page views off: VitePress sends `site:page-view` after navigation and
+the controller emits one page view. Keep other enhanced measurements at the
+owner-requested defaults. `npm test` covers consent, production-host gating,
+URL filtering, withdrawal and client navigation. After publication, verify
+requests and GA4 Realtime for a consenting production visit. Collection does
+not backfill earlier visits or count citations without website visits.
+
 ### Page summaries and machine-readable sources
 
 `page-descriptions.json` owns one reviewed summary for every public HTML route, including the root language page and standalone diagrams. The route keys must match the generated route inventory exactly. Add summaries for each published language; advertise a translation only after it exists. Page titles come from the visible source heading or title, with imported-page title overrides in `content.json`. Avoid generic repeated summaries and keyword lists; describe the page's actual task, platform and limits.
