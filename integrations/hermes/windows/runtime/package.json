@@ -1,0 +1,22 @@
+{
+  "name": "@finogeeks2026/finshield-hermes",
+  "version": "0.12.2",
+  "private": true,
+  "type": "module",
+  "description": "FinShield integration for Hermes Desktop on Windows",
+  "license": "SEE LICENSE IN LICENSE.rtf",
+  "files": [
+    "bridge",
+    "updater",
+    "policy",
+    "LICENSE.rtf",
+    "release.json"
+  ],
+  "finshield": {
+    "sdkArchive": {
+      "url": "https://registry.npmjs.org/@finogeeks2026/finsafe-sdk/-/finsafe-sdk-0.12.2.tgz",
+      "sha256": "d46ba4003a3bce435fa58956667a418a03139e3ab17bcb7e11433edb7e7d97ab"
+    },
+    "sourceDigest": "898ffb27a5ad46423e8057e0732edcb8bfae47cef4231cc6fe6ff9bfc1bd1026"
+  }
+}
