@@ -9,7 +9,7 @@ pageType: reference
 | Channel | Definition owner | Status |
 | --- | --- | --- |
 | Homebrew | [finogeeks/homebrew-tap](https://github.com/finogeeks/homebrew-tap/blob/main/Formula/finshield.rb) | Public vendor tap for macOS and Linux CLI |
-| Chocolatey | [finshield.nuspec](chocolatey/finshield.nuspec) in this repository | Candidate; native Windows acceptance and submission are pending |
+| Chocolatey | [finshield.nuspec](chocolatey/finshield.nuspec) in this repository | Native Windows acceptance passed; community submission is pending |
 
 Homebrew users install `finogeeks/tap/finshield`; the command is `finsafe`.
 The formula version is CLI 0.11.90, reused by release v0.12.2 according to
@@ -23,10 +23,15 @@ Linux retains bubblewrap as a runtime dependency.
 
 Chocolatey downloads the official Windows x64 installer and uses its silent mode.
 Automatic uninstall belongs to Chocolatey and the installed product's registration.
+Installation, upgrade and uninstall passed on disposable Windows runners
+([results](https://github.com/finogeeks/finsafe/actions/runs/49303208071)).
+To submit, configure the repository secret `CHOCOLATEY_API_KEY` and run
+[Chocolatey package acceptance](../../.github/workflows/chocolatey-acceptance.yml)
+on `main` with `publish` enabled. It submits the tested package only after both lifecycle jobs pass.
 
 > **Limits**
 >
-> - Chocolatey installation, upgrade and automatic uninstall still need isolated Windows acceptance before submission.
+> - Chocolatey community submission requires publisher credentials and subsequent repository moderation.
 > - Homebrew installs the CLI. Kernel capabilities, policy configuration and Linux helper/cgroup setup remain host requirements.
 > - The Apple Silicon CLI retains its ad-hoc signature; the Intel CLI is unsigned. Package checks are not a full sandbox assessment or an Apple notarization claim.
 
@@ -37,7 +42,7 @@ Installation: [Install FinShield](../../docs/en/getting-started/install.md#homeb
 | 渠道 | 定义维护位置 | 状态 |
 | --- | --- | --- |
 | Homebrew | [finogeeks/homebrew-tap](https://github.com/finogeeks/homebrew-tap/blob/main/Formula/finshield.rb) | macOS、Linux CLI 的公开厂商 tap |
-| Chocolatey | 本仓库的 [finshield.nuspec](chocolatey/finshield.nuspec) | 候选包，待 Windows 原生验收和提交 |
+| Chocolatey | 本仓库的 [finshield.nuspec](chocolatey/finshield.nuspec) | Windows 原生验收已通过，待社区投稿 |
 
 Homebrew 安装名是 `finogeeks/tap/finshield`，命令名是 `finsafe`。
 formula 使用实际 CLI 版本 0.11.90，[release.json](https://github.com/finogeeks/finsafe/releases/download/v0.12.2/release.json)
@@ -50,10 +55,14 @@ macOS 安装无需额外的 Homebrew 软件包或编译；Linux 保留 bubblewra
 
 Chocolatey 下载官方 Windows x64 安装程序并调用静默安装。
 自动卸载使用 Chocolatey 和产品写入的卸载注册信息。
+安装、升级和卸载均已通过隔离 Windows 验证（[结果](https://github.com/finogeeks/finsafe/actions/runs/49303208071)）。
+投稿时，在仓库中配置 `CHOCOLATEY_API_KEY` Secret，然后在 `main` 上运行
+[Chocolatey package acceptance](../../.github/workflows/chocolatey-acceptance.yml)，启用 `publish`。
+两个安装生命周期测试均通过后，流程才会提交已测试的包。
 
 > **限制**
 >
-> - Chocolatey 安装、升级和自动卸载仍需隔离 Windows 验收，通过后才能提交。
+> - Chocolatey 社区投稿需要发布账号密钥，提交后还需社区审核。
 > - Homebrew 安装 CLI；内核能力、策略配置及 Linux helper/cgroup 设置仍由主机负责。
 > - Apple Silicon CLI 保留 ad-hoc 签名，Intel CLI 未签名。包检查不是完整沙箱评估或 Apple 公证认证。
 
