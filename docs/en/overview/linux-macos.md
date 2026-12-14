@@ -10,7 +10,7 @@ pageType: capability
 
 [中文](../../zh-CN/overview/linux-macos.md)
 
-On Apple Silicon macOS and x86_64 GNU/Linux, FinShield starts protected commands through the CLI. macOS uses Seatbelt to control access. On Linux, the kernel and host permissions determine which file and resource limits can take effect. Check your host before choosing a policy.
+On macOS and x86_64 GNU/Linux, FinShield starts protected commands through the CLI. macOS uses Seatbelt to control access. On Linux, the kernel and host permissions determine which file and resource limits can take effect. Check your host before choosing a policy.
 
 <a id="choose-a-cli-and-agent-route"></a>
 
@@ -18,7 +18,7 @@ On Apple Silicon macOS and x86_64 GNU/Linux, FinShield starts protected commands
 
 | System | Installation and checks |
 | --- | --- |
-| macOS | Download the arm64 release from the [installation guide](../getting-started/install.md#macos) and keep its directory structure. Check the version, run `probe` and `doctor`, and read the command help. |
+| macOS | Use [Homebrew](../getting-started/install.md#homebrew) for Apple Silicon or Intel, or follow the [archive instructions](../getting-started/install.md#macos) for Apple Silicon. Keep the runtime files together. Check the version, run `probe` and `doctor`, and read the command help. |
 | Linux | Download the complete x86_64 GNU/Linux package from the [installation guide](../getting-started/install.md#linux). Keep its matching `finsafe-helper`, `finsafe-supervisor` and `finsafe-landlock-shim`. Check the version, `probe`, `doctor` and command help, then prepare the host as directed by the diagnostics. |
 
 Start the workload with the `run` or `self-confine` entry supported by your version. The [policy examples](https://github.com/finogeeks/finsafe/tree/main/examples/wrapper-policies/agent-sandbox) for Codex, Hermes, OpenCode and agy CLI may predate your Agent's arguments. Choose an entry from the [compatibility matrix](../agents/compatibility.md) and check local help for its arguments. Windows Candidate and Effective configurations and desktop plugin defaults do not apply to these platforms.
