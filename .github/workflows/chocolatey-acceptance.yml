@@ -7,6 +7,11 @@ on:
       - 'packaging/distribution/tests/chocolatey-acceptance.ps1'
       - '.github/workflows/chocolatey-acceptance.yml'
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Submit the tested package to Chocolatey (main only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,3 +42,25 @@ jobs:
             target/chocolatey/*.log
             target/chocolatey/packages/*.nupkg
           if-no-files-found: error
+
+  publish:
+    name: Submit tested Chocolatey package
+    needs: lifecycle
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: chocolatey-install
+          path: tested-package
+      - name: Submit to the community repository
+        shell: pwsh
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+        run: |
+          if (-not $env:CHOCOLATEY_API_KEY) { throw 'Configure the CHOCOLATEY_API_KEY repository secret before publication.' }
+          $packages = @(Get-ChildItem tested-package -Recurse -Filter 'finshield.*.nupkg')
+          if ($packages.Count -ne 1) { throw 'Expected exactly one tested package.' }
+          & choco push $packages[0].FullName --source https://push.chocolatey.org/ --api-key $env:CHOCOLATEY_API_KEY
+          if ($LASTEXITCODE -ne 0) { throw "Chocolatey submission failed: $LASTEXITCODE" }
