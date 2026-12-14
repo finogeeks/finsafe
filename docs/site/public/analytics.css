@@ -1,0 +1,28 @@
+.site-analytics-panel {
+  position: fixed; inset: auto 1rem 3.5rem auto; z-index: 100;
+  width: min(30rem, calc(100vw - 2rem)); box-sizing: border-box;
+  padding: 1rem; border: 1px solid #a6b1bc; border-radius: .65rem;
+  background: #fff; color: #172b3a; box-shadow: 0 5px 24px #0002;
+  font: 14px/1.5 system-ui, sans-serif; text-align: start;
+  max-height: calc(100dvh - 5rem); overflow: auto;
+}
+.site-analytics-panel[hidden] { display: none; }
+.site-analytics-title { font-size: 1rem; }
+.site-analytics-description { margin: .6rem 0; }
+.site-analytics-info { color: #1454a3; text-decoration: underline; }
+.site-analytics-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .9rem; }
+.site-analytics-button, .site-analytics-preferences {
+  appearance: none; cursor: pointer; border: 1px solid #526c85; border-radius: .3rem;
+  background: #fff; color: #172b3a; font: 14px/1.4 system-ui, sans-serif;
+  padding: .55rem .75rem; min-height: 40px;
+}
+.site-analytics-button { flex: 1; }
+.site-analytics-button:disabled { opacity: .55; cursor: default; }
+.site-analytics-preferences { position: fixed; bottom: .6rem; right: 1rem; z-index: 99; font-size: 12px; }
+.site-analytics-button:focus-visible, .site-analytics-preferences:focus-visible,
+.site-analytics-info:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  .site-analytics-panel, .site-analytics-button, .site-analytics-preferences { background: #18232d; color: #f1f5f9; border-color: #94a3b8; }
+  .site-analytics-info { color: #9ac8ff; }
+}
+@media print { .site-analytics-panel, .site-analytics-preferences { display: none; } }

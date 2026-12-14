@@ -2,6 +2,19 @@
 export const siteOrigin = 'https://finshield.finogeeks.club'
 export const siteBase = '/'
 
+// Public tag identifier for the FinShield documentation web stream.
+export const analyticsMeasurementId = 'G-VGGMFDM8YX'
+
+export function analyticsHead(measurementId = analyticsMeasurementId) {
+  if (!measurementId) return []
+  if (!/^G-[A-Z0-9]+$/.test(measurementId)) throw new Error('Invalid GA4 measurement ID')
+  return [
+    ['link', { rel: 'stylesheet', href: '/analytics.css' }],
+    ['script', { src: '/analytics.js', defer: '', 'data-host': new URL(siteOrigin).hostname,
+      'data-measurement-id': measurementId }],
+  ]
+}
+
 export function publicLink(value) {
   // Retain citation labels without inviting public readers into a private repo.
   if (/^https?:\/\/github\.com\/geeksfino\/finsafe(?:[/?#]|$)/i.test(value)) return null

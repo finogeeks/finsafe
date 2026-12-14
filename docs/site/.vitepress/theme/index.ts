@@ -1,5 +1,6 @@
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import { nextTick } from 'vue'
 import MermaidDiagram from './MermaidDiagram.vue'
 import './custom.css'
 
@@ -7,6 +8,11 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app, router }) {
     app.component('MermaidDiagram', MermaidDiagram)
+    router.onAfterRouteChange = async () => {
+      if (typeof window === 'undefined') return
+      await nextTick()
+      window.dispatchEvent(new Event('site:page-view'))
+    }
     router.onBeforeRouteChange = (href) => {
       if (typeof window === 'undefined') return
       const target = new URL(href, window.location.href)

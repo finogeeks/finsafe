@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { siteBase, siteOrigin, siteUrl, canonicalPath, pageHead, contentHead, configurePublicLinks } from './site.mjs'
+import { siteBase, siteOrigin, siteUrl, canonicalPath, pageHead, contentHead, configurePublicLinks, analyticsHead } from './site.mjs'
 import routes from '../routes.json'
 import metadata from '../metadata.json'
 
@@ -223,6 +223,7 @@ export default defineConfig({
     pageData.frontmatter.head ??= []
     const route = pageData.relativePath.replace(/\.md$/, '.html')
     pageData.frontmatter.head.push(...pageHead(route, routes))
+    if (route !== 'index.html' && route !== '404.html') pageData.frontmatter.head.push(...analyticsHead())
     const page = metadata[route as keyof typeof metadata]
     if (page) {
       pageData.description = page.description
