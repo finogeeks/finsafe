@@ -1,0 +1,39 @@
+name: Chocolatey package acceptance
+
+on:
+  pull_request:
+    paths:
+      - 'packaging/distribution/chocolatey/**'
+      - 'packaging/distribution/tests/chocolatey-acceptance.ps1'
+      - '.github/workflows/chocolatey-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle:
+    name: Chocolatey ${{ matrix.scenario }}
+    runs-on: windows-2025
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [install, upgrade]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install, verify and uninstall the released product
+        shell: pwsh
+        run: ./packaging/distribution/tests/chocolatey-acceptance.ps1 -Scenario '${{ matrix.scenario }}'
+      - name: Preserve package and lifecycle evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chocolatey-${{ matrix.scenario }}
+          path: |
+            target/chocolatey/*.json
+            target/chocolatey/*.log
+            target/chocolatey/packages/*.nupkg
+          if-no-files-found: error
