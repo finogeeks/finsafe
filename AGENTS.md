@@ -35,6 +35,7 @@ in the private upstream repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
 | `docs/site/` | Website source, imported guides, metadata, and build checks |
 | Plugin and PII-kit Markdown/HTML guides | Public installation and usage documentation |
 | `skills/` | Canonical Agent task procedures and their supporting resources |
+| `packaging/distribution/` | Public package-manager definitions for released downloads; maintained here |
 | `.github/ISSUE_TEMPLATE/` | Public bug and plugin feedback forms |
 
 Read the matching skill before its task. Use the original under `skills/`
@@ -90,4 +91,8 @@ Product releases synchronize implementation files, runtime configuration, script
 binaries, version metadata and required license notices. They must preserve the
 public website, repository guides and Markdown/HTML usage documentation. Runtime
 changes belong upstream; do not publish private engineering material as user docs.
+Package-manager definitions under `packaging/distribution/` are maintained in this
+public repository. Use public release URLs and retain native package-lifecycle
+validation gaps until acceptance is complete. Keep publisher credentials,
+contact form drafts and internal submission tracking outside this directory.
 Issue templates and skills keep their established review and automation.

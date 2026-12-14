@@ -15,6 +15,7 @@ prebuilt CLI binaries, install scripts, examples, and end-user documentation. It
 | **Bug in `finsafe` behavior** | Private upstream monorepo | Open a **[GitHub Issue](https://github.com/finogeeks/finsafe/issues/new)** with the `bug` label and reproduction steps |
 | **Published product documentation** (`docs/`) | This repository (`docs/`, including `docs/site/`) | Open a **pull request here** |
 | **Issue templates and skills** | This repository | Open a **pull request here** |
+| **Package-manager definitions** (`packaging/distribution/`) | This repository | Open a **pull request here**; use public release downloads and record native package-lifecycle evidence |
 | **Install scripts** (such as `install.sh`) | Upstream + release sync | Report an issue or propose a change for maintainers to apply upstream |
 | **Runtime / Rust code** | Not in this repo | **Issues only** — we cannot merge code PRs on this mirror |
 
@@ -66,8 +67,9 @@ Documentation and website PRs are welcome and can be merged directly here.
    workflow builds PRs and deploys successful `main` builds.
 3. Maintainers review and merge documentation, homepages and usage guides here.
    Documentation-only PRs may be labeled `triage:docs-only`.
-4. Runtime code, install scripts and versioned delivery files need the owning
-   upstream change. Workflow changes require maintainer review.
+4. Runtime code, release-synchronized install scripts and versioned delivery files
+   need the owning upstream change. Package-manager definitions under
+   `packaging/distribution/` are maintained here. Workflow changes require maintainer review.
 
 ## What we do not accept on this repo
 
