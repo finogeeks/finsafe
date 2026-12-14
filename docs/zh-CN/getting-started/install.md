@@ -14,7 +14,7 @@ pageType: task
 | macOS（Apple 芯片或 Intel） | [Homebrew](#homebrew) 或[发行归档](https://github.com/finogeeks/finsafe/releases/latest) | `finsafe` 命令行工具 |
 | Linux（x86_64 GNU） | `finshield-<版本>-linux-x64.tar.zst` | `finsafe`命令行工具及配套程序 |
 
-v0.12.2 发行包包含 Windows 安装程序 0.12.2 和 Unix CLI 0.11.90。发行标签与 Unix CLI 版本可以不同。到[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载。
+到[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载。
 
 选择安装方式：[Homebrew](#homebrew) · [Windows](#windows) · [macOS 归档](#macos) · [Linux 归档](#linux)
 
@@ -25,10 +25,10 @@ macOS（Apple 芯片或 Intel）、Linux x86_64 安装 Homebrew 后，运行：
 ```console
 $ brew install finogeeks/tap/finshield
 $ finsafe --version
-finsafe 0.11.90
+finsafe <版本号>
 ```
 
-[Finogeeks tap](https://github.com/finogeeks/homebrew-tap) 安装个人版 CLI，并将配套运行文件保存在一起。命令名是 `finsafe`。v0.12.2 发行包复用了 Unix CLI 0.11.90，formula 使用实际 CLI 版本。此包不包含 Windows 桌面悬浮控件。
+[Finogeeks tap](https://github.com/finogeeks/homebrew-tap) 安装个人版 CLI，命令名是 `finsafe`。
 
 运行 `finsafe probe`，按 [macOS/Linux 主机指南](../overview/linux-macos.md)配置策略。Linux 的 helper 与 cgroup 仍需单独设置。卸载包使用 `brew uninstall finshield`。
 
@@ -74,7 +74,7 @@ shasum -a 256 -c SHA256SUMS.macos
 文件名后面显示`OK`再解压
 
 ```text
-finshield-0.12.2-macos-arm64.tar.zst: OK
+finshield-<版本号>-macos-arm64.tar.zst: OK
 ```
 
 ```sh
@@ -86,7 +86,7 @@ cd finsafe-*/
 
 ```console
 $ ./finsafe --version
-finsafe 0.11.90
+finsafe <版本号>
 $ ./finsafe probe
 host: macos aarch64
 $ ./finsafe doctor
@@ -132,7 +132,7 @@ cd finsafe-*/
 
 ```console
 $ ./finsafe --version
-finsafe 0.11.90
+finsafe <版本号>
 $ ./finsafe probe
 host: linux x86_64
 $ ./finsafe doctor
