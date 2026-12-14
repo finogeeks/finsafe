@@ -124,6 +124,10 @@ try {
             Get-ChildItem -LiteralPath $logRoot -File -Recurse -Filter '*.log' | ForEach-Object {
                 Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $outputRoot ($scope.name + '-' + $_.Name))
             }
+            $installerLog = Join-Path $logRoot 'installer.jsonl'
+            if (Test-Path $installerLog) {
+                Copy-Item -LiteralPath $installerLog -Destination (Join-Path $outputRoot ($scope.name + '-installer.log'))
+            }
         }
     }
 }
