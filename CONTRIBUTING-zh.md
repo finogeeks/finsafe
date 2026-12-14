@@ -13,7 +13,7 @@
 | **`finsafe` 行为缺陷** | 私有上游 monorepo | 开 **[GitHub Issue](https://github.com/finogeeks/finsafe/issues/new)**，加 `bug` 标签并附复现步骤 |
 | **发布的产品文档**（`docs/`） | 本仓库 `docs/`（含 `docs/site/`） | 直接开 **PR** |
 | **issue 模板、skills** | 本仓库 | 直接开 **PR** |
-| **包管理器分发定义**（`packaging/distribution/`） | 本仓库 | 直接开 **PR**；使用公开发行包，记录原生安装、升级和卸载的验证证据 |
+| **包管理器分发定义** | `packaging/distribution/` 在本仓库；Homebrew 在 [finogeeks/homebrew-tap](https://github.com/finogeeks/homebrew-tap) | 在对应公开仓库开 **PR**；使用公开发行包，记录原生安装、升级和卸载的验证证据 |
 | **安装脚本**（如 `install.sh`） | 上游 + 发布同步 | 提交 issue，或提议由维护者在上游修改 |
 | **运行时 / Rust 代码** | 不在本仓库 | **仅 issue** — 本镜像无法合并代码 PR |
 

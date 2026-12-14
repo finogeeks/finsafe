@@ -15,7 +15,7 @@ prebuilt CLI binaries, install scripts, examples, and end-user documentation. It
 | **Bug in `finsafe` behavior** | Private upstream monorepo | Open a **[GitHub Issue](https://github.com/finogeeks/finsafe/issues/new)** with the `bug` label and reproduction steps |
 | **Published product documentation** (`docs/`) | This repository (`docs/`, including `docs/site/`) | Open a **pull request here** |
 | **Issue templates and skills** | This repository | Open a **pull request here** |
-| **Package-manager definitions** (`packaging/distribution/`) | This repository | Open a **pull request here**; use public release downloads and record native package-lifecycle evidence |
+| **Package-manager definitions** | This repository for `packaging/distribution/`; [finogeeks/homebrew-tap](https://github.com/finogeeks/homebrew-tap) for Homebrew | Open a **pull request in the owning public repository**; use public release downloads and record native package-lifecycle evidence |
 | **Install scripts** (such as `install.sh`) | Upstream + release sync | Report an issue or propose a change for maintainers to apply upstream |
 | **Runtime / Rust code** | Not in this repo | **Issues only** — we cannot merge code PRs on this mirror |
 

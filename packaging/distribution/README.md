@@ -2,56 +2,52 @@
 pageType: reference
 ---
 
-# Package distribution candidates
+# Package distribution
 
 [简体中文](#简体中文)
 
-This public repository maintains these package definitions for released FinShield
-downloads. Both definitions are candidates; package-manager publication is pending.
-
-| Definition | Package version | Payload |
+| Channel | Definition owner | Status |
 | --- | --- | --- |
-| [Chocolatey finshield](chocolatey/finshield.nuspec) | 0.12.2 | Windows x64 Personal installer |
-| [Vendor Homebrew formula](homebrew/Formula/finsafe.rb) | 0.11.90 | macOS arm64/Intel and Linux x64 Personal CLI |
+| Homebrew | [finogeeks/homebrew-tap](https://github.com/finogeeks/homebrew-tap/blob/main/Formula/finshield.rb) | Public vendor tap for macOS and Linux CLI |
+| Chocolatey | [finshield.nuspec](chocolatey/finshield.nuspec) in this repository | Candidate; native Windows acceptance and submission are pending |
 
-The [v0.12.2 release metadata](https://github.com/finogeeks/finsafe/releases/download/v0.12.2/release.json)
-declares that its Unix archives reuse CLI 0.11.90. The formula uses that payload
-version and pins the release URLs and SHA-256 values.
+Homebrew users install `finogeeks/tap/finshield`; the command is `finsafe`.
+The formula version is CLI 0.11.90, reused by release v0.12.2 according to
+[release.json](https://github.com/finogeeks/finsafe/releases/download/v0.12.2/release.json).
+The tap owns the formula and its [native acceptance workflow](https://github.com/finogeeks/homebrew-tap/actions/workflows/acceptance.yml).
+Keep one formula source there instead of a second copy in this repository.
 
-Chocolatey downloads the official installer and uses its silent mode. Automatic
-uninstall belongs to Chocolatey and the installed product's registration. The
-Homebrew definition retains runtime companions and capability metadata beside
-the real CLI executable, with a command symlink in Homebrew's bin directory.
-It is intended for a vendor tap; this folder is not an active tap.
+Chocolatey downloads the official Windows x64 installer and uses its silent mode.
+Automatic uninstall belongs to Chocolatey and the installed product's registration.
 
 > **Limits**
 >
-> - Chocolatey install, upgrade and automatic uninstall need isolated Windows acceptance.
-> - Homebrew install, test, companion discovery and uninstall need native Linux and macOS acceptance, including macOS Gatekeeper.
-> - Publisher account access and review are required before package submission.
+> - Chocolatey installation, upgrade and automatic uninstall still need isolated Windows acceptance before submission.
+> - Homebrew installs the CLI. Kernel capabilities, policy configuration and Linux helper/cgroup setup remain host requirements.
+> - Homebrew package checks and macOS signature-integrity checks are not a full sandbox assessment or an Apple notarization claim.
 
-For current supported installation, use the [product installation guide](../../docs/en/getting-started/install.md).
+Installation: [Install FinShield](../../docs/en/getting-started/install.md#homebrew).
 
 ## 简体中文
 
-本公开仓库维护这些面向 FinShield 发行包的分发定义。两个定义均为候选版本，尚未发布到包管理器。
-
-| 定义 | 包版本 | 安装内容 |
+| 渠道 | 定义维护位置 | 状态 |
 | --- | --- | --- |
-| [Chocolatey finshield](chocolatey/finshield.nuspec) | 0.12.2 | Windows x64 个人版安装程序 |
-| [Homebrew 自有 tap 的 formula](homebrew/Formula/finsafe.rb) | 0.11.90 | macOS arm64/Intel 和 Linux x64 个人版 CLI |
+| Homebrew | [finogeeks/homebrew-tap](https://github.com/finogeeks/homebrew-tap/blob/main/Formula/finshield.rb) | macOS、Linux CLI 的公开厂商 tap |
+| Chocolatey | 本仓库的 [finshield.nuspec](chocolatey/finshield.nuspec) | 候选包，待 Windows 原生验收和提交 |
 
-[v0.12.2 发行元数据](https://github.com/finogeeks/finsafe/releases/download/v0.12.2/release.json)
-声明 Unix 归档复用了 CLI 0.11.90。formula 使用实际 CLI 版本，并固定发行包 URL 和 SHA-256。
+Homebrew 安装名是 `finogeeks/tap/finshield`，命令名是 `finsafe`。
+formula 使用实际 CLI 版本 0.11.90，[release.json](https://github.com/finogeeks/finsafe/releases/download/v0.12.2/release.json)
+记录 v0.12.2 发行包复用了此 Unix 版本。formula 及其
+[原生验收流程](https://github.com/finogeeks/homebrew-tap/actions/workflows/acceptance.yml)
+由 tap 仓库维护，本仓库不再保留第二份 formula。
 
-Chocolatey 下载官方安装程序并调用静默安装。自动卸载使用 Chocolatey 和产品写入的卸载注册信息。
-Homebrew 定义将辅助程序、能力元数据和实际 CLI 保存在同一目录，并在 Homebrew 的 bin 目录建立命令链接。
-它用于后续的自有 tap，本目录目前不是可直接使用的 tap。
+Chocolatey 下载官方 Windows x64 安装程序并调用静默安装。
+自动卸载使用 Chocolatey 和产品写入的卸载注册信息。
 
 > **限制**
 >
-> - Chocolatey 安装、升级和自动卸载需要在隔离 Windows 环境验收。
-> - Homebrew 安装、测试、辅助程序发现和卸载需要 Linux、macOS 原生验收，macOS 还需检查 Gatekeeper。
-> - 提交包管理器前需要发布者账号及审核。
+> - Chocolatey 安装、升级和自动卸载仍需隔离 Windows 验收，通过后才能提交。
+> - Homebrew 安装 CLI；内核能力、策略配置及 Linux helper/cgroup 设置仍由主机负责。
+> - Homebrew 包检查和 macOS 签名完整性检查不是完整沙箱评估或 Apple 公证认证。
 
-当前安装方式见[产品安装指南](../../docs/zh-CN/getting-started/install.md)。
+安装方式：[安装 FinShield](../../docs/zh-CN/getting-started/install.md#homebrew)。
