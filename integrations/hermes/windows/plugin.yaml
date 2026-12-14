@@ -1,5 +1,5 @@
 name: finshield-hermes
-version: 0.12.2
+version: 0.12.3
 description: FinShield protection and management for local Hermes Desktop on Windows. Click the gear icon to view protection settings and status.
 requires_hermes: ">=0.23.1"
 platforms: [windows]
