@@ -9,13 +9,18 @@ aside: false
 
 [中文](../../zh-CN/blog/README.md)
 
-Start with the two Windows experiments to see what Agent tools completed in a sandbox. The next four groups explain permissions, data handling and task outcomes. Find the guides and experiment records by question at the end
+Browse test cases and technical articles by topic, with related guides and experiment records.
 
 ## Test cases
 
-[When Codex reads mortgage files, how FinShield stops a hidden instruction from sending the original](/en/blog/cases/codex-loan-attachment.html). A hidden instruction tries to make the mail tool send the Loan Estimate; FinShield keeps the reading tool working while denying the mail tool access to the original.
-
-[When a tutorial becomes an exfiltration command: DSH data exfiltration and FinShield Inspector blocking test](/en/blog/cases/dsh-tutorial-exfiltration.html). An adapted public case that compares DSH exfiltration with Inspector's outbound block.
+<div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/en/blog/cases/codex-loan-attachment.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Test case · Codex</p><h3>When Codex reads mortgage files, how FinShield stops a hidden instruction from sending the original</h3><p>A hidden instruction tries to make the mail tool send the Loan Estimate; FinShield keeps the reading tool working while denying the mail tool access to the original.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/cases/dsh-tutorial-exfiltration.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Test case · DSH / Inspector</p><h3>When a tutorial becomes an exfiltration command: DSH data exfiltration and FinShield Inspector blocking test</h3><p>An adapted public case that compares DSH exfiltration with Inspector's outbound block.</p><span class="blog-read">Read article</span></div>
+</a>
+</div>
 
 ## Performance tests
 
