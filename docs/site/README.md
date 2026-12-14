@@ -67,8 +67,9 @@ The FinShield documentation web stream uses GA4 measurement ID
 same consent controller from `public/analytics.js`; the language redirect and
 404 page do not. Collection is limited to `finshield.finogeeks.club`.
 
-Visitors can allow or reject analytics and reopen preferences from the page
-corner. Google scripts load only after acceptance. Refusal, Do Not Track and
+Visitors can allow or reject analytics and reopen preferences at the end of
+the page. The preferences button stays in document flow so it does not cover
+articles. Google scripts load only after acceptance. Refusal, Do Not Track and
 Global Privacy Control prevent collection. The controller removes non-campaign
 query values and fragments from page URLs and strips query values from
 referrers. Advertising personalization and Google Signals stay disabled.

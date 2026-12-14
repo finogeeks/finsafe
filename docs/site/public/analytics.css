@@ -18,11 +18,12 @@
 }
 .site-analytics-button { flex: 1; }
 .site-analytics-button:disabled { opacity: .55; cursor: default; }
-.site-analytics-preferences { position: fixed; bottom: .6rem; right: 1rem; z-index: 99; font-size: 12px; }
+.site-analytics-preferences { display: block; margin: 1.5rem auto 1rem; font-size: 12px; }
 .site-analytics-button:focus-visible, .site-analytics-preferences:focus-visible,
 .site-analytics-info:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
 @media (prefers-color-scheme: dark) {
   .site-analytics-panel, .site-analytics-button, .site-analytics-preferences { background: #18232d; color: #f1f5f9; border-color: #94a3b8; }
   .site-analytics-info { color: #9ac8ff; }
 }
+.site-analytics-preferences { background: transparent; color: var(--vp-c-text-2, inherit); border-color: transparent; }
 @media print { .site-analytics-panel, .site-analytics-preferences { display: none; } }
