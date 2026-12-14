@@ -14,7 +14,7 @@ Install FinShield, check the version, then open [See the results](demos.md) and 
 | macOS, Apple Silicon or Intel | [Homebrew](#homebrew) or [release archives](https://github.com/finogeeks/finsafe/releases/latest) | The `finsafe` command |
 | Linux, x86_64 GNU | `finshield-<version>-linux-x64.tar.zst` | The `finsafe` command and the helper programs |
 
-Release v0.12.2 contains Windows installer 0.12.2 and Unix CLI 0.11.90. The release tag and Unix CLI version can differ. Download the [latest release](https://github.com/finogeeks/finsafe/releases/latest).
+Download the [latest release](https://github.com/finogeeks/finsafe/releases/latest).
 
 Select your route: [Homebrew](#homebrew) · [Windows](#windows) · [macOS archive](#macos) · [Linux archive](#linux)
 
@@ -25,10 +25,10 @@ With Homebrew installed on macOS (Apple Silicon or Intel) or Linux x86_64:
 ```console
 $ brew install finogeeks/tap/finshield
 $ finsafe --version
-finsafe 0.11.90
+finsafe <version>
 ```
 
-The [Finogeeks tap](https://github.com/finogeeks/homebrew-tap) installs the Personal CLI and keeps its runtime files together. The command is `finsafe`. The v0.12.2 release bundle reuses Unix CLI 0.11.90; the formula tracks the CLI version. This package does not include the Windows desktop widget.
+The [Finogeeks tap](https://github.com/finogeeks/homebrew-tap) installs the Personal CLI. The command is `finsafe`.
 
 Run `finsafe probe` and follow the [macOS/Linux host guide](../overview/linux-macos.md) before choosing a policy. Linux helper and cgroup setup remain separate. Remove the package with `brew uninstall finshield`.
 
@@ -74,7 +74,7 @@ shasum -a 256 -c SHA256SUMS.macos
 Extract the archive after the file name shows `OK`
 
 ```text
-finshield-0.12.2-macos-arm64.tar.zst: OK
+finshield-<version>-macos-arm64.tar.zst: OK
 ```
 
 ```sh
@@ -86,7 +86,7 @@ cd finsafe-*/
 
 ```console
 $ ./finsafe --version
-finsafe 0.11.90
+finsafe <version>
 $ ./finsafe probe
 host: macos aarch64
 $ ./finsafe doctor
@@ -132,7 +132,7 @@ cd finsafe-*/
 
 ```console
 $ ./finsafe --version
-finsafe 0.11.90
+finsafe <version>
 $ ./finsafe probe
 host: linux x86_64
 $ ./finsafe doctor
