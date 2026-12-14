@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>finshield</id>
-    <version>0.12.2</version>
+    <version>0.12.3</version>
     <title>FinShield - AI Agent Sandbox</title>
     <authors>Finogeeks</authors>
     <projectUrl>https://finshield.finogeeks.club/en/</projectUrl>
@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <summary>Windows AppContainer sandbox for local AI agent execution.</summary>
     <description>FinShield provides Windows AppContainer isolation for supported local AI agent execution. This package downloads the official Windows x64 Personal edition installer and verifies its SHA-256. Setup requires administrator access. Personal edition is free under its product terms; the native engine is proprietary. Network controls require the Personal edition and are configured there. Support depends on the integration, version and configuration. See the product documentation before enabling protection.</description>
-    <releaseNotes>https://github.com/finogeeks/finsafe/releases/tag/v0.12.2</releaseNotes>
+    <releaseNotes>https://github.com/finogeeks/finsafe/releases/tag/v0.12.3</releaseNotes>
     <bugTrackerUrl>https://github.com/finogeeks/finsafe/issues</bugTrackerUrl>
     <docsUrl>https://finshield.finogeeks.club/en/</docsUrl>
     <tags>finshield finsafe sandbox security ai agent appcontainer windows</tags>

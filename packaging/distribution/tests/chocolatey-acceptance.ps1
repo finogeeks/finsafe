@@ -72,15 +72,15 @@ try {
     if ($Scenario -eq 'upgrade') {
         # Test-only predecessor built from the same packaging and a pinned public installer.
         # The predecessor is never included in the publishable artifact directory.
-        $previous = '0.12.1'
+        $previous = '0.12.2'
         $fixture = Join-Path $outputRoot 'upgrade-fixture'
         $fixtureTools = Join-Path $fixture 'tools'
         New-Item -ItemType Directory -Path $fixtureTools -Force | Out-Null
         $oldManifest = (Get-Content (Join-Path $packageRoot 'finshield.nuspec') -Raw).Replace($version, $previous)
         Set-Content (Join-Path $fixture 'finshield.nuspec') $oldManifest -Encoding utf8
         $oldInstall = (Get-Content (Join-Path $packageRoot 'tools/chocolateyinstall.ps1') -Raw).Replace($version, $previous)
-        $oldInstall = $oldInstall.Replace('221768ae756576606a4e7fba1356375cc78700bc9710c60325f3fad97a9e344b',
-            'bc872a3faf6b7c72aa0dd4311b4758997be9a73916806bfa42cb4e20e9546ee4')
+        $oldInstall = $oldInstall.Replace('64cee2c51cc355fd553a58101f2bd95ada926e2f2fe1055a71898f4dfa3bb801',
+            '221768ae756576606a4e7fba1356375cc78700bc9710c60325f3fad97a9e344b')
         Set-Content (Join-Path $fixtureTools 'chocolateyinstall.ps1') $oldInstall -Encoding utf8
         Invoke-Choco 'pack-predecessor' @('pack', (Join-Path $fixture 'finshield.nuspec'), "--outputdirectory=$fixture")
         Invoke-Choco 'install-predecessor' (@('install', 'finshield', "--version=$previous", "--source=$fixture") + $options)
