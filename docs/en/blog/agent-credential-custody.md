@@ -18,7 +18,7 @@ When the integration permits it, give a named custodian responsibility for reusa
 
 Start with what the client receives. A credential store can protect a secret on disk. Once an authorized client retrieves the original value, the secret enters its memory. An external proxy can keep the secret and send requests on the client’s behalf. That design depends on the proxy operator and its rules.
 
-The table compares design choices. Check which ones your integration supports. Record the issuer, custodian, permitted service actions, expiry, person responsible for revocation and any remaining copies. [Authorization record](../enterprise/governance.md#authorization-record)
+Check which credential designs your integration supports. Record the issuer, custodian, permitted service actions, expiry, person responsible for revocation and any remaining copies. [Authorization record](../enterprise/governance.md#authorization-record)
 
 | Choice | Who controls the credential or access | What else needs attention |
 | --- | --- | --- |

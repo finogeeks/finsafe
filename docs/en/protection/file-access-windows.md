@@ -41,7 +41,7 @@ Where Candidate authoring is supported, the entries are in `policy.filesystem`, 
   inheritance: descendants
 ```
 
-This shows the shape of the entries. It does not authorize new paths. Keep the Candidate's other entries, identifiers, network rules and compatibility settings
+This example shows the entry structure. It does not authorize new paths. Keep the Candidate's other entries, identifiers, network rules and compatibility settings
 
 Follow this install's [configuration workflow](configuration.md#choose-the-activation-workflow) to generate Effective, then finish prepare and authorization. Editing the YAML grants nothing
 

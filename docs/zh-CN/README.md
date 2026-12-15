@@ -14,7 +14,7 @@ next: false
 
 为现有智能体接入操作系统级沙箱防护。
 
-FinShield（智安盾）用操作系统的沙箱约束运行工具的进程。Agent按你选的策略读文件、写工作区、运行命令或访问网络。第一次使用可以先看下面的文件对照，再选自己的系统安装
+FinShield（智安盾）用操作系统的沙箱约束运行工具的进程。Agent 按你选的策略读文件、写工作区、运行命令或访问网络。第一次使用，可以先看下面的文件对照，再按自己的系统安装。
 
 <div class="fs-actions">
 
@@ -40,7 +40,7 @@ FinShield（智安盾）用操作系统的沙箱约束运行工具的进程。Ag
 head: vault/HR-Salaries-2026.csv: Operation not permitted
 ```
 
-macOS实测输出，[自己跑一遍](getting-started/demos.md#macos-和-linux对比文件访问)
+这是 macOS 上的实测输出，可以[自己跑一遍](getting-started/demos.md#macos-和-linux对比文件访问)。
 
 </div>
 </div>
@@ -93,7 +93,7 @@ Linux 上每条命令都新建执行环境。1,000 并发文件操作中，单�
 ### Windows插件怎样保护密钥和浏览器资料
 
 - <span class="fs-yes">照常</span> 读取项目目录里的文件
-- <span class="fs-no">拦下</span> 在列出这些拒绝路径的Windows插件配置中，读取`.ssh`、`.aws`和Chrome、Edge的用户资料目录
+- <span class="fs-no">拦下</span> 使用列出这些拒绝路径的 Windows 插件配置时，读取 `.ssh`、`.aws` 和 Chrome、Edge 的用户资料目录
 
 [默认保护哪些目录](protection/defaults.md)
 
@@ -104,10 +104,10 @@ Linux 上每条命令都新建执行环境。1,000 并发文件操作中，单�
 
 ### 敏感内容发送前，按策略阻止、告警或询问
 
-- <span class="fs-yes">照常</span> 本机Inspector演示中，普通消息到达模拟接收端
-- <span class="fs-no">拦下</span> 合成身份证号触发Block，演示返回阻止请求的结果
+- <span class="fs-yes">照常</span> 本机 Inspector 演示中，普通消息到达模拟接收端
+- <span class="fs-no">拦下</span> 合成身份证号触发 Block，演示返回阻止请求的结果
 
-选择告警或“允许一次”时，演示接收端报告收到原文。Block试次缺少独立的接收端对照，交付结果仍无法确定
+选择告警或“允许一次”时，演示接收端报告收到原文。Block 试次缺少独立的接收端对照，交付结果仍无法确定。
 
 [试用本机演示](protection/pii.md) · [哪些接收结果有记录](reference/pii-delivery-2026-12-07.md#trials)
 
@@ -118,10 +118,10 @@ Linux 上每条命令都新建执行环境。1,000 并发文件操作中，单�
 
 ### 按网站限制HTTP请求方法
 
-- <span class="fs-yes">照常</span> 开启请求规则后，可以给一个指定API放行所需方法，例如POST
-- <span class="fs-no">拦下</span> 其余获准目标若只允许无正文的GET和HEAD，向它们发送的POST会被拒绝
+- <span class="fs-yes">照常</span> 开启请求规则后，可以给一个指定 API 放行所需方法，例如 POST
+- <span class="fs-no">拦下</span> 其余获准目标若只允许无正文的 GET 和 HEAD，向它们发送的 POST 会被拒绝
 
-GET的查询参数仍可带出文本。见[网站与请求规则](protection/network-rules.md)中的配置示例、适用版本和HTTPS条件
+GET 的查询参数仍可带出文本。见[网站与请求规则](protection/network-rules.md)中的配置示例、适用版本和 HTTPS 条件。
 
 </div>
 </div>
@@ -132,7 +132,7 @@ GET的查询参数仍可带出文本。见[网站与请求规则](protection/net
 
 ## 不用换Agent
 
-Agent和账号都用原来的
+继续使用原来的 Agent 和账号。
 
 ![Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot、Kilo、Hermes、OpenCode、DeepSeek Harness、WorkBuddy、千问、豆包及更多Python、Node.js命令行Agent](../assets/agent-logos/finshield-agent-icons-light.png)
 
@@ -144,13 +144,13 @@ Agent和账号都用原来的
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | 测试版插件 |
 | macOS、Linux | Python、Node.js命令行Agent | 先按 [macOS](getting-started/install.md#macos) 或 [Linux](getting-started/install.md#linux) 指南安装，再[启动 Agent](agents/README.md#macos和linux用命令行启动) |
 
-支持的版本见[兼容矩阵](agents/compatibility.md)，接入自己的程序见[开发与集成](development/README.md)
+支持的版本见[兼容矩阵](agents/compatibility.md)，接入自己的程序见[开发与集成](development/README.md)。
 
 <span id="企业-ai-安全治理白皮书"></span>
 
 ## 和Agent自带的防护比
 
-同一组38个Windows风险场景，各入口分别拦住了多少个？下表给出当次测评的计数
+同一组 38 个 Windows 风险场景，各入口分别拦住了多少个？下表给出当次测评的计数。
 
 | Agent | 只用自带防护 | 加上FinShield |
 | --- | --- | --- |
@@ -159,9 +159,9 @@ Agent和账号都用原来的
 | Codex CLI | 17/38 | 38/38 |
 | Claude CLI | 2/38 | 38/38 |
 
-数据来自2026-11-25的[Safety Arena](https://safety.finaios.ai/)，测评由FinShield团队维护，[方法](https://safety.finaios.ai/methodology/)和[原始材料](https://github.com/finogeeks/agent-safety-arena)公开
+数据来自 2026-11-25 的 [Safety Arena](https://safety.finaios.ai/)，测评由 FinShield 团队维护，[方法](https://safety.finaios.ai/methodology/)和[原始材料](https://github.com/finogeeks/agent-safety-arena)公开。
 
-管不到的情况见[哪些范围不受保护](overview/README.md#哪些范围不受保护)，拿不准该不该用，看[和内置沙箱、Docker、模型网关怎么选](overview/selection-guide.md)
+管不到的情况见[哪些范围不受保护](overview/README.md#哪些范围不受保护)。拿不准是否需要 FinShield，可以看[和内置沙箱、Docker、模型网关怎么选](overview/selection-guide.md)。
 
 ## 选择你的系统
 

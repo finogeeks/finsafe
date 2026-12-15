@@ -21,7 +21,7 @@ The `#` comment below each command is the result to look for. You can ignore the
 
 ## Windows
 
-After you [install FinShield](install.md#windows), you write no configuration. The default scope is:
+After you [install FinShield](install.md#windows), no configuration is needed. The default scope is:
 
 | Scope | Permission |
 | --- | --- |
@@ -160,7 +160,7 @@ EOF
 cd ~/finsafe-demo/work
 ```
 
-The scope that this policy sets:
+This policy sets the following scope:
 
 | Scope | Permission |
 | --- | --- |
@@ -257,7 +257,7 @@ EOF
 cd ~/finsafe-demo/work
 ```
 
-The scope that this policy sets:
+This policy sets the following scope:
 
 | Scope | Permission |
 | --- | --- |

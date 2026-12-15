@@ -80,7 +80,7 @@ finsafe --policy "$fileCheckRoot/policy.yaml" run -- /bin/cat "$fileCheckRoot/pr
 
 看每一项操作和内部程序的结果，不要只看wrapper退出码。解析失败或启动失败，不是文件拒绝
 
-内部程序的stdout要继承到终端，或继承到已声明工作目录里的文件。如果重定向到未声明的宿主路径，`cat`会打印`stdout: Operation not permitted`，工作文件却已经写成功。这是采集方式造成的，不是对指定夹具的拒绝
+内部程序的stdout要继承到终端，或继承到已声明工作目录里的文件。如果重定向到未声明的宿主路径，`cat`会打印`stdout: Operation not permitted`，工作文件却已经写成功。这是采集方式造成的，不是对指定测试文件的访问被拒绝。
 
 **4 在普通宿主shell里对照副本**
 

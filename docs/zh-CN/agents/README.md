@@ -6,7 +6,7 @@ pageType: capability
 
 [English](../../en/agents/README.md)
 
-Agent照常装、照常用，只是换成从FinShield启动。有三种接法
+Agent照常安装和使用，启动时改走FinShield。
 
 ## 三种接法
 
@@ -16,7 +16,7 @@ Agent照常装、照常用，只是换成从FinShield启动。有三种接法
 | 桌面入口 | 从[悬浮控件或辅助控制台](../getting-started/install.md#windows)启动Agent | WorkBuddy、Hermes Desktop。DSH和OpenCode Desktop也可以 |
 | 命令行 | 用`finsafe`命令启动Agent | Windows上的Codex CLI、Claude Code CLI。macOS和Linux上的命令行Agent |
 
-DSH的插件要装在Desktop配置里，装到`web`配置是另一回事
+DSH的插件要装在Desktop配置里，`web`配置是另一个安装目标。
 
 从桌面入口启动WorkBuddy、DSH、Hermes Desktop或OpenCode Desktop：
 

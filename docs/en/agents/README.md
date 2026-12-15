@@ -6,7 +6,7 @@ pageType: capability
 
 [中文](../../zh-CN/agents/README.md)
 
-Install and use your Agent as usual. Only the start changes: you start it through FinShield. There are three ways to connect
+Install and use your Agent as usual, but start it through FinShield.
 
 ## Three ways to connect
 
@@ -16,7 +16,7 @@ Install and use your Agent as usual. Only the start changes: you start it throug
 | Desktop entry | Start the Agent from the [widget or console](../getting-started/install.md#windows) | WorkBuddy, Hermes Desktop. DSH and OpenCode Desktop too |
 | Command line | Start the Agent with the `finsafe` command | Codex CLI and Claude Code CLI on Windows. CLI Agents on macOS and Linux |
 
-For DSH, install the plugin in the Desktop profile. The `web` profile is a different target
+For DSH, install the plugin in the Desktop profile. The `web` profile is a different installation target.
 
 To start WorkBuddy, DSH, Hermes Desktop or OpenCode Desktop from the desktop entry:
 

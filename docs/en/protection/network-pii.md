@@ -8,7 +8,7 @@ pageType: capability
 
 Whether the Agent can send data to another website depends on the network mode and the request rules you turned on
 
-An ordinary message goes out. A message with a resident ID number does not go out when the action is block. Other websites are read-only, and uploads are stopped. See [Website and request rules](network-rules.md) and [Sensitive text (PII)](pii.md). File permissions only decide which files can be read. Text you type into a request needs the content check
+With those controls enabled, ordinary messages go out. A message with a resident ID number is stopped when the action is block. Other websites are read-only; uploads are stopped. See [Website and request rules](network-rules.md) and [Sensitive text (PII)](pii.md). File permissions only decide which files can be read. Text you type into a request needs the content check
 
 ## Choose the platform and entry {#choose-the-platform-and-entry}
 

@@ -8,7 +8,7 @@ pageType: reference
 
 <span id="文档与文章合集清单"></span>
 
-这份清单把[原始任务](https://github.com/finogeeks/finsafe/issues/122)中的50个问题对应到各自的答案。[按问题找页面](#tasks)可以查到操作指南、机制说明或文章。要引用产品结果，请核对同一行的E编号，查看相应的[实测条件与更正](#evidence-limits)
+这份清单把[原始任务](https://github.com/finogeeks/finsafe/issues/122)中的50个问题对应到各自的答案。[按问题找页面](#tasks)可以查到操作指南、机制说明或文章。要引用产品结果，请核对同一行的E编号，查看相应的[实测条件与更正](#evidence-limits)。
 
 ## 从原始问题找到负责的页面 {#delivery}
 
@@ -27,11 +27,11 @@ pageType: reference
 | [27、34、36](https://github.com/finogeeks/finsafe/issues/132) | [交付记录](https://github.com/finogeeks/finsafe/pull/143)：阻止、完成、企业决策三篇文章 |
 | [44–50](https://github.com/finogeeks/finsafe/issues/133) | 本清单、公开来源映射、索引链接、发现输入与[静态审阅记录](#review) |
 
-十二篇专题文章解释读者遇到的问题。操作步骤由指南维护，机制由架构页维护，观察结果归带日期的报告。另有两篇独立的兼容性文章：[AppContainer子进程](../blog/appcontainer-child-processes.md)和[Git Bash](../blog/msys-git-bash-compatibility.md)，分别对应[进程身份实验](appcontainer-child-process-experiments.md)和[Shell兼容性实验](msys-git-bash-experiments.md)
+十二篇专题文章解释读者遇到的问题。操作步骤由指南维护，机制由架构页维护，观察结果归带日期的报告。另有两篇独立的兼容性文章：[AppContainer子进程](../blog/appcontainer-child-processes.md)和[Git Bash](../blog/msys-git-bash-compatibility.md)，分别对应[进程身份实验](appcontainer-child-process-experiments.md)和[Shell兼容性实验](msys-git-bash-experiments.md)。
 
 ## 按50个问题查答案 {#tasks}
 
-先在第二列找页面，再查第三列。P与S1–S8指向[原始来源](#public-sources)，说明方法或接口的出处；E1–E6指向[产品记录](#evidence-limits)，说明哪个版本实际执行了什么。最后一列列出答案需要修改的条件。中文和英文页面逐项对应
+先在第二列找页面，再查第三列。P与S1–S8指向[原始来源](#public-sources)，说明方法或接口的出处；E1–E6指向[产品记录](#evidence-limits)，说明哪个版本实际执行了什么。最后一列列出答案需要修改的条件。中文和英文页面逐项对应。
 
 | 任务、读者问题 | 规范答案 | 来源、证据 | 何时更新 |
 | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ pageType: reference
 
 ## 公开原始来源映射 {#public-sources}
 
-外部文章提供比较方法。引用其中的结果时，应说明被测的产品、环境和工作负载。各行列出FinShield文档实际采用的方法，以及应去哪里核对产品本身的行为
+外部文章提供比较方法。引用其中的结果时，应说明被测的产品、环境和工作负载。各行列出FinShield文档实际采用的方法，以及应去哪里核对产品本身的行为。
 
 | 代码、原始来源 | 可复用方法与限制 |
 | --- | --- |
@@ -119,14 +119,14 @@ pageType: reference
 | E5 — [12月7日PII、审批台账](pii-delivery-2026-12-07.md#trials) | 仅已安装Windows 0.11.87本机HTTP演示。D03、D09保留 `block`、`rejected`，交付 `indeterminate`、符合性 `unresolved`。D08在“允许一次”后报告原文接收；提示应用名为 `智安演示`、目标为 `127.0.0.1:55405`。没有独立旁路、阻止后正常对照、真实Agent模型请求体、HTTPS、完整到期、关闭、撤销、准确率语料或产品留存验收 |
 | E6 — [12月7日工具、生效、指标审阅](execution-boundaries-2026-12-07.md)、[缺失试验索引](verification.md#待补验证) | 公开0.11.87契约审阅未新增试验。共享worktree隔离、通用原生工具与MCP覆盖、连接撤销、延迟、固定正常任务完成率与操作人成本仍缺少对应试验。定义的1 MiB启动、文件测量是独立负载，不是通用开销。托管、SaaS需要自己的交付契约与证据 |
 
-[声明与记录](verification.md#claim-record-map)列出每项结论的试验入口和更正。Windows的[跟踪项因重复关闭](https://github.com/finogeeks/finsafe/issues/111#issuecomment-7371960758)，另一项[按维护者要求关闭](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698)。两项记录都保留原测试版本。新版本的结果需要另附带日期的记录
+[声明与记录](verification.md#claim-record-map)列出每项结论的试验入口和更正。Windows的[跟踪项因重复关闭](https://github.com/finogeeks/finsafe/issues/111#issuecomment-7371960758)，另一项[按维护者要求关闭](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7376275698)。两项记录都保留原测试版本。新版本的结果需要另附带日期的记录。
 
 ## 2026年12月7日合集快照 {#review}
 
-2026年12月7日（Asia/Shanghai）核对的公开版本为[25ecd0a](https://github.com/finogeeks/finsafe/tree/25ecd0a)。当时，前11组内容已交付，[第12组](https://github.com/finogeeks/finsafe/issues/133)补齐清单和索引。基础指南、平台试验及安装专项保留原归属，原始分工见[合集任务](https://github.com/finogeeks/finsafe/issues/122)
+2026年12月7日（Asia/Shanghai）核对的公开版本为[25ecd0a](https://github.com/finogeeks/finsafe/tree/25ecd0a)。当时，前11组内容已交付，[第12组](https://github.com/finogeeks/finsafe/issues/133)补齐清单和索引。基础指南、平台试验及安装专项保留原归属，原始分工见[合集任务](https://github.com/finogeeks/finsafe/issues/122)。
 
-当时的站点有7个导航栏目、1张首页精选实验卡片、14对双语文章。审阅核对了42对规范页面的标题、参与者、示例、版本、数字、结论和限制，并逐项辨别译文占位符、标点和重复说明。14对文章的产品与Agent版本一致，D03/D09的更正、D08的应用名及历史失败和二进制来源均有保留。英文Git Bash卡片补明WorkBuddy使用CodeBuddy内核；实验范围只到被测入口
+当时的站点有7个导航栏目、1张首页精选实验卡片、14对双语文章。审阅核对了42对规范页面的标题、参与者、示例、版本、数字、结论和限制，并逐项辨别译文占位符、标点和重复说明。14对文章的产品与Agent版本一致，D03/D09的更正、D08的应用名及历史失败和二进制来源均有保留。英文Git Bash卡片补明WorkBuddy使用CodeBuddy内核；实验范围只到被测入口。
 
-Node.js 24.22.1下的`npm ci`通过，报告5项已有依赖问题（2低、2中、1高），依赖未改动。`npm run check`通过14项内容准备与分类测试，构建168个HTML页面，核对本地链接、资源、锚点、canonical与双向语言链接、JSON-LD、sitemap、robots、机器目录和损坏产物拒绝检查。静态HTML检查覆盖首页、博客、参考页、清单、侧栏、语言链接、发现导出、全部50行及文章归属。`git diff --check`通过，生成产物未提交
+Node.js 24.22.1下的`npm ci`通过，报告5项已有依赖问题（2低、2中、1高），依赖未改动。`npm run check`通过14项内容准备与分类测试，构建168个HTML页面，核对本地链接、资源、锚点、canonical与双向语言链接、JSON-LD、sitemap、robots、机器目录和损坏产物拒绝检查。静态HTML检查覆盖首页、博客、参考页、清单、侧栏、语言链接、发现导出、全部50行及文章归属。`git diff --check`通过，生成产物未提交。
 
-这些数字属于当次静态检查。交互、响应式布局、客户端语言切换、发布、线上地址、搜索收录与AI引用都未测试；当次也未运行产品、Agent、沙箱、原生提示、性能或界面试验，未变更产品配置
+这些数字属于当次静态检查。交互、响应式布局、客户端语言切换、发布、线上地址、搜索收录与AI引用都未测试；当次也未运行产品、Agent、沙箱、原生提示、性能或界面试验，未变更产品配置。

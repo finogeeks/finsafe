@@ -8,7 +8,7 @@ pageType: task
 
 [中文](integration-zh.md)
 
-On Windows x64, use a local receiver to check what FinShield actually sends. First send clean, user and tool cases directly. Then send them through the protected session's explicit HTTP proxy and compare the bodies by test ID. No model account is required. These CLI steps follow the [v0.11.84 release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.84). Check the published interface for other versions.
+On Windows x64, use a local receiver to check what FinShield actually sends. First send clean text, a user message and a tool result directly. Then send them through the protected session's explicit HTTP proxy and compare the bodies by test ID. No model account is required. These CLI steps follow the [v0.11.84 release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.84). Check the published interface for other versions.
 
 <a id="after-the-debug-walkthrough"></a>
 

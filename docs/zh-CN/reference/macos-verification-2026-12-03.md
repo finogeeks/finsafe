@@ -6,7 +6,7 @@ pageType: record
 
 [English](../../en/reference/macos-verification-2026-12-03.md) · [证据索引](verification.md) · [自检指南](../protection/verify.md)
 
-在这台 Mac 上，已登录的 Codex CLI 通过 FinShield `run` 和显式 host-network wrapper 策略，完成了允许的读取、模型调用和工作区写入。同一 Agent 在该策略下读取了只读夹具，覆盖/删除失败，读取未声明的拒绝文件和自定义位置合成凭据失败，向工作区外写入失败，并向自有回环接收端发送了 POST。广告入口 `finsafe codex`（privacy-guard）未完成模型请求：Codex 拒绝拦截用 TLS 证书。同一主机上测量了固定 1 MiB 启动/文件负载。
+在这台 Mac 上，已登录的 Codex CLI 通过 FinShield `run` 和显式 host-network wrapper 策略，完成了允许的读取、模型调用和工作区写入。同一 Agent 在该策略下读取了只读夹具，覆盖/删除失败，读取未声明的拒绝文件和自定义位置合成凭据失败，向工作区外写入失败，并向自有回环接收端发送了 POST。所列的入口 `finsafe codex`（privacy-guard）未完成模型请求：Codex 拒绝拦截用 TLS 证书。同一主机上测量了固定 1 MiB 启动/文件负载。
 
 本记录复用 [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261) 已报告的个人 CLI 组件观察。那些 CLI 结果不是完整 Agent 任务。Hermes 仍未登录（`Invalid refresh token` / Nous Portal）。Claude Code 未登录。未索取或公布 token。
 
@@ -25,7 +25,7 @@ pageType: record
 
 未改用户配置、全局权限和凭据。仅使用 `--dangerously-bypass-approvals-and-sandbox`，让 Codex 在 FinShield 边界内执行工具，而不是再用它自己的沙箱。这是 Codex 文档中的“外部已沙箱”模式，不是 FinShield 设置。
 
-## 广告入口 `finsafe codex`（privacy-guard）
+## 帮助中列出的入口 `finsafe codex`（privacy-guard） {#广告入口-finsafe-codexprivacy-guard}
 
 `finsafe help` 将 `hermes|codex|pi|finclaw` 说明为启动对应 Agent 并打开 privacy guard，无需策略文件。一次 `finsafe codex exec` 编译了 `template:mac-seatbelt`，启用 `host_via_proxy`、`privacy_guard`、`tls_terminate`，`on_uninspectable` 为 deny。内部代理计划记录 `network.allowlist: "*"`。
 
@@ -37,7 +37,7 @@ invalid peer certificate: UnknownIssuer
 
 目标为 `wss://chatgpt.com/backend-api/codex/responses`。证书失败后出现 `Reconnecting... waiting for network (Connection failed: error sending request)`。工作区未写出标记文件。本地 privacy 代理日志仅有 `pii_detector_readiness=tier1_only reason=detector_assets_not_installed`。
 
-这是广告 privacy-guard 入口上的失败完整 Agent 任务，不能证明文件工具被拦住。未向用户信任库安装 CA；那会改变全局信任。
+这是所列 privacy-guard 入口上的完整 Agent 任务失败，不能证明文件工具被拦住。未向用户信任库安装 CA；那会改变全局信任。
 
 ## 通过 `run` 完成的 Agent 文件与 host-network 检查
 

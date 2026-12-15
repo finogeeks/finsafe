@@ -126,7 +126,7 @@ For ordinary use, open the Widget or console of this standalone install. When th
 
 To apply from the CLI, use an administrator terminal of the **same account**. The command changes permissions and is not a read-only query, so check `prepare plan` first. `0.11.84` help says `prepare apply` repairs conflicting generic AppContainer ACLs by default. Removing a generic Deny affects other AppContainers, not only one FinShield process
 
-To return the whole machine afterward, use a Windows test environment that can restore the whole machine. A separate YAML copy is not isolation. Restoring the two YAML files, or undoing one security domain, does not roll the whole machine back
+Use a Windows test environment with whole-machine recovery if you need to restore the machine afterward. A separate YAML copy is not isolation. Restoring the two YAML files, or undoing one security domain, does not roll the whole machine back
 
 ```powershell
 & $finshieldExe prepare apply --yaml-path $effectiveYaml --json

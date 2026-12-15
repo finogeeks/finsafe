@@ -20,10 +20,10 @@ This page shows how to put your own application or Agent under FinShield protect
 
 ## Security boundaries
 
-- Where network access is restricted is in [Windows network isolation and WFP](../architecture/windows-network.md)
-- Why desktop interaction is restricted is in [Windows desktop interaction and Job UI](../architecture/windows-job-ui.md)
-- How requests are inspected and redacted is in [Inspector network and content inspection](../architecture/inspector.md)
-- What the current plugin enables by default is in [Plugin default protection](../protection/defaults.md) and [Change and apply settings](../protection/configuration.md)
+- For network restrictions, see [Windows network isolation and WFP](../architecture/windows-network.md)
+- For desktop interaction restrictions, see [Windows desktop interaction and Job UI](../architecture/windows-job-ui.md)
+- For request inspection and redaction, see [Inspector network and content inspection](../architecture/inspector.md)
+- For current plugin defaults and configuration changes, see [Plugin default protection](../protection/defaults.md) and [Change and apply settings](../protection/configuration.md)
 - Check installation, permission preparation, actual process protection, and content inspection separately
 - A component or an option in the source is not necessarily an integration interface that your product release supports. Check the support scope of that release
 

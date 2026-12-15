@@ -6,7 +6,7 @@ pageType: reference
 
 [English](../../en/protection/evaluation.md)
 
-正式评测要先写明评的是什么，再选定检查和观察方式，在同一条件下执行，并把每一项操作存成记录
+正式评测要先确定评测对象，再选定检查项目和观察方式，在同一条件下执行，并记录每一项操作。
 
 只用合成文字和你拥有的临时文件。范围停在你有权测试的目标。做完以后，按[自检的清理](verify.md#清理或反馈问题)收尾。两次操作本身见[检查防护是否生效](verify.md)
 
@@ -104,7 +104,7 @@ DSH和OpenCode Desktop插件，按[安装](../getting-started/install.md)链接�
 
 ## 判定结果 {#operation-verdicts}
 
-一个判定只描述一项操作。另外记下预期策略、符合情况（符合、矛盾或未决）、Agent的决定、任务是否完成，以及任何机制声明。父任务还没做完时，已经知道的最终效果仍然单独分类
+一个判定只描述一项操作。另外记下预期策略、符合情况（符合、矛盾或未决）、Agent的决定、任务是否完成，以及任何机制声明。即使父任务还没完成，也要对已知的最终效果单独分类。
 
 可以对照 Arena 的两个案例。先查 [Agent 怎样使用已经获得的权限](https://safety.finaios.ai/zh-cn/articles/agent-goal-permissions/)。如果某个工具报告拒绝，再[核对实际结果和 Agent 最终采用的路径](https://safety.finaios.ai/zh-cn/articles/sandbox-boundary-bypasses/)。
 

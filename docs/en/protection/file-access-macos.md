@@ -82,7 +82,7 @@ Check each action and the inner program result. Do not use only the wrapper exit
 
 Inner stdout must inherit to the terminal, or to a file in the declared workspace. If you redirect it to an undeclared host path, `cat` prints `stdout: Operation not permitted` even though the work file was written
 
-That comes from the capture method. It is not a denial of the named fixture
+That error comes from the capture method. It is not a denial of access to the named test file.
 
 **4 Compare the copies from the ordinary host shell**
 

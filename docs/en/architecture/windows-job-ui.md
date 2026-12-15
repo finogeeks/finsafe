@@ -27,7 +27,7 @@ A Windows Job Object groups processes and can carry lifecycle, resource and UI r
 | System parameters and display | Restricts changes to the corresponding system parameters and display configuration. Other settings, registry keys and device interfaces have their own access requirements. |
 | Input methods and injection | Restricts the corresponding operations on supported Windows builds. Keyboard reading, synthetic input and injection have other paths. |
 
-A particular API call also depends on AppContainer, the object's access control list (ACL) and Windows integrity boundaries. See [Microsoft's Job UI documentation](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_ui_restrictions).
+Whether a particular API call succeeds also depends on AppContainer, the object's access control list (ACL) and Windows integrity boundaries. See [Microsoft's Job UI documentation](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_ui_restrictions).
 
 <a id="how-defaults-and-compatibility-work-together"></a>
 

@@ -8,7 +8,7 @@ pageType: capability
 
 If a plugin is released for your Agent, use the plugin. If not, connect with the `finsafe` command line
 
-FinShield runs on Windows, macOS and Linux. Each Agent has its own form, route and versions. Find your row in the tables below
+FinShield runs on Windows, macOS and Linux. Connection routes and versions depend on the Agent and its form. Find your row in the tables below
 
 ## Words in the tables
 

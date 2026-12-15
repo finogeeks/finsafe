@@ -4,11 +4,11 @@ pageType: record
 
 # Agent时代 企业信息安全治理白皮书（HTML 全文）
 
-本文为2026年11月版《Agent时代 企业信息安全治理白皮书》的连续网页全文。原始 [PDF 正式版本](/whitepapers/agent-security-governance-2026-11.pdf)为权威版本；本出版物记录其所列日期、版本及研究范围，当前产品的安装、配置和支持状态请查阅现行产品文档。返回[专题介绍](agent-security-governance.md)。
+本文为 2026 年 11 月版《Agent时代 企业信息安全治理白皮书》的连续网页全文。原始 [PDF 正式版本](/whitepapers/agent-security-governance-2026-11.pdf)为权威版本。本出版物保留书中所列日期、版本及研究范围；当前产品的安装、配置和支持状态请查阅现行产品文档。返回[专题介绍](agent-security-governance.md)。
 
 [English](../../en/resources/agent-security-governance-full.md)
 
-阅读说明：以下沿用原文六章和31个正文页小标题，合并版面换行；每节标注PDF物理页与正文页码。图示从原PDF裁切，并附原图文字转录；表格转换为网页表格。重复页眉、页脚和装饰图形不重复排入正文，版权及声明完整保留。
+阅读说明：以下沿用原文六章和 31 个正文页的小标题，合并版面换行。每节标注 PDF 物理页与正文页码。图示从原 PDF 裁切，并附原图文字转录；表格转换为网页表格。重复页眉、页脚和装饰图形不重复排入正文，版权及声明完整保留。
 
 <!-- source: Agent时代_企业信息安全治理白皮书.pdf; edition: 2026-11; physical-pages: 37; body-pages: 31 -->
 

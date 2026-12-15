@@ -144,7 +144,7 @@ Use the same Agent and the same account.
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | Test plugin |
 | macOS, Linux | Python / Node.js command-line Agents | Install for [macOS](getting-started/install.md#macos) or [Linux](getting-started/install.md#linux), then [launch your Agent](agents/README.md#macos-and-linux-start-from-the-command-line) |
 
-Supported versions are in the [compatibility matrix](agents/compatibility.md), and [development and integration](development/README.md) tells you how to connect your own program.
+Check supported versions in the [compatibility matrix](agents/compatibility.md). To connect your own program, see [development and integration](development/README.md).
 
 <span id="enterprise-ai-security-governance-whitepaper"></span>
 
@@ -161,7 +161,7 @@ How many of the same 38 Windows risk scenarios did each entry stop? The counts b
 
 The data is from the [Safety Arena](https://safety.finaios.ai/) of 2026-11-25, which the FinShield team maintains; the [method](https://safety.finaios.ai/methodology/) and the [source material](https://github.com/finogeeks/agent-safety-arena) are public.
 
-For the things that FinShield does not control, see [what is not protected](overview/README.md#what-is-not-protected); if you are not sure that you need it, read [FinShield, a built-in sandbox, Docker or a model gateway](overview/selection-guide.md).
+See [what is not protected](overview/README.md#what-is-not-protected) for the limits of FinShield's controls. If you are not sure whether you need it, compare [FinShield, a built-in sandbox, Docker or a model gateway](overview/selection-guide.md).
 
 ## Select your system
 
