@@ -130,6 +130,7 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
         group('Security Watch', '安全前哨', [
           item("Why don't people like using sandboxes?", '为什么大家不喜欢用沙箱？', 'blog/why-people-avoid-sandboxes'),
+          item('WorkBuddy memory disclosure', 'WorkBuddy 记忆外泄实测', 'blog/cases/workbuddy-memory-heist'),
           item('Codex mortgage fees and attachments', 'Codex 房贷核对与附件外发', 'blog/cases/codex-loan-attachment'),
           item('DSH tutorial exfiltration', 'DSH 教程外传实测', 'blog/cases/dsh-tutorial-exfiltration'),
           item('With a built-in sandbox', '已有内置沙箱还需要什么保护', 'blog/built-in-sandbox-boundaries'),
@@ -157,6 +158,7 @@ function sections(language: 'en' | 'zh-CN') {
         group('Test records', '测试记录', [
           item('Codex loan attachment record', 'Codex贷款附件实验记录', 'reference/codex-loan-attachment-record'),
           item('DSH tutorial exfiltration record', 'DSH教程外传实验记录', 'reference/dsh-tutorial-exfiltration-record'),
+          item('WorkBuddy memory experiment record', 'WorkBuddy 记忆实验记录', 'reference/workbuddy-memory-heist-record'),
           item('Verification evidence', '验证与性能证据', 'reference/verification'),
           item('Records by platform', '各平台的记录', 'reference/platform-records'),
           item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),

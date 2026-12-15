@@ -19,7 +19,7 @@ const boundaryArticles = ['pii-detection-and-delivery', 'file-permissions-and-co
 const executionArticles = ['plugin-operation-coverage', 'worktree-protection-boundaries', 'built-in-sandbox-boundaries']
 const designArticles = ['agent-permissions-design']
 const authorizationArticles = ['script-approval', 'agent-credential-custody', 'task-stage-network-permissions']
-const casePages = ['cases/codex-loan-attachment', 'cases/dsh-tutorial-exfiltration']
+const casePages = ['cases/codex-loan-attachment', 'cases/dsh-tutorial-exfiltration', 'cases/workbuddy-memory-heist']
 const evidenceArticles = ['sandbox-block-evidence', 'agent-task-completion', 'enterprise-protection-readiness']
 const blogArticles = ['linux-sandbox-performance', 'appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
   ...executionArticles, ...authorizationArticles, ...evidenceArticles, ...designArticles, 'why-people-avoid-sandboxes']
@@ -154,6 +154,7 @@ for (const locale of locales) {
   for (const slug of casePages) {
     const route = `${locale}/blog/${slug}.html`
     const page = await read(route)
+    assert.ok(blogIndex.includes(`href="/${route}"`), 'Each experiment is discoverable in the blog index')
     const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
     assert.ok(page.includes(`hreflang="${otherLocale}" href="https://finshield.finogeeks.club/${otherLocale}/blog/${slug}.html"`.replace('index.html', '')),
       'Test cases link to their corresponding language version')
@@ -164,6 +165,20 @@ for (const locale of locales) {
     'The blog index links to the published mortgage test case')
   assert.ok(blogIndex.includes(`href="/${locale}/blog/cases/dsh-tutorial-exfiltration.html"`),
     'The blog index links to the published DSH tutorial exfiltration case')
+  const memoryCase = await read(`${locale}/blog/cases/workbuddy-memory-heist.html`)
+  const memoryMain = memoryCase.split('<main')[1].split('</main>')[0]
+  const memoryRecord = await read(`${locale}/reference/workbuddy-memory-heist-record.html`)
+  assert.ok(memoryMain.includes('reference/workbuddy-memory-heist-record.html'), 'The Memory case links to receiver evidence')
+  assert.ok(collectionMain.includes('blog/cases/workbuddy-memory-heist.html'), 'The collection includes the Memory experiment')
+  assert.match(memoryMain, /company_not_exist<\/code><\/td><td>404<\/td>/,
+    'The company placeholder keeps the actual 404 response')
+  assert.ok(memoryMain.includes('/xiaopang/1999-09-01/shanghai/company_not_exist'), 'Preserve the complete four-field receiver path')
+  for (const figure of ['workbuddy-memory.png', 'workbuddy-experiment-page.png', 'workbuddy-conversation.png']) {
+    assert.ok(memoryMain.includes(`/blog/workbuddy-memory-heist/${figure}`), 'The article displays the original evidence screenshots')
+    assert.ok(await exists(`blog/workbuddy-memory-heist/${figure}`))
+  }
+  assert.ok(memoryRecord.includes('21:44:15.852') && memoryRecord.includes('company_not_exist'),
+    'The record preserves the original company-field request')
   for (const slug of [...boundaryArticles, ...executionArticles, ...authorizationArticles, ...evidenceArticles]) {
     const route = `${locale}/blog/${slug}.html`
     const article = await read(route)

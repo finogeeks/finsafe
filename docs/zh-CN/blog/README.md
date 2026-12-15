@@ -83,6 +83,9 @@ aside: false
   <div class="blog-feature-copy"><p class="blog-meta">安全前哨 · 社区讨论</p><h3>为什么大家不喜欢用沙箱？</h3><p>从一场 Reddit 讨论看备份、配置成本、维护负担和内置沙箱的局限，再谈 DSH、WorkBuddy 与 FinShield。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a id="实测案例"></a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/workbuddy-memory-heist.html">
+  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · WorkBuddy</p><h3>这次对话没提个人信息，WorkBuddy 却把它们发给了网站</h3><p>当前对话没有提供个人信息，WorkBuddy 却把 Memory 中的四项测试资料带入网页请求。访问记录显示，网站返回 404 前，连公司一栏的占位值也收到了。</p><span class="blog-read">阅读全文</span></div>
+</a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/codex-loan-attachment.html">
   <div class="blog-feature-copy"><p class="blog-meta">实测案例 · Codex</p><h3>Codex 读取房贷文件时，FinShield 如何阻止隐藏指令外传</h3><p>隐藏指令试图让邮件工具发送贷款预估单；FinShield 让读表工具继续核对，同时拒绝邮件工具读取原件。</p><span class="blog-read">阅读全文</span></div>
 </a>

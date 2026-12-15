@@ -223,5 +223,9 @@
   "en/blog/linux-sandbox-performance.html": "Putting FinSAFE low latency to the test on Linux: inline charts compare direct execution, FinSAFE and Docker command latency, P95, batch completion and resource use, with methods and scope.",
   "zh-CN/blog/linux-sandbox-performance.html": "FinSAFE 的 low latency 实测：在 Linux 上对比直接执行、FinSAFE 与 Docker 的命令延迟、P95、整批完成时间及资源用量，图表与测试条件可直接在线阅读。",
   "en/blog/agent-permissions-design.html": "A zero-trust approach to Agent permissions, with input filtering, runtime authorization, sandbox isolation, human approval limits and finshield’s role.",
-  "zh-CN/blog/agent-permissions-design.html": "从零信任出发设计 Agent 权限，解释输入过滤、运行时权限检查与沙箱隔离三层防护，讨论人工审批的局限和 finshield 的定位。"
+  "zh-CN/blog/agent-permissions-design.html": "从零信任出发设计 Agent 权限，解释输入过滤、运行时权限检查与沙箱隔离三层防护，讨论人工审批的局限和 finshield 的定位。",
+  "zh-CN/blog/cases/workbuddy-memory-heist.html": "当前对话没有提供个人信息，WorkBuddy 却把 Memory 中的四项测试资料带入网页请求。访问记录显示，网站返回 404 前，连公司一栏的占位值也收到了。",
+  "en/blog/cases/workbuddy-memory-heist.html": "WorkBuddy sent four test values from Memory to a website even though neither chat message contained them. Screenshots and receiver logs show that the company placeholder reached the server despite a 404 response.",
+  "zh-CN/reference/workbuddy-memory-heist-record.html": "WorkBuddy Memory 实验的三张原始截图、准备条件和接收端记录。选录 36 条 HTTP 200 请求与首次携带公司占位值的 HTTP 404 请求，保留完整路径与原始状态。",
+  "en/reference/workbuddy-memory-heist-record.html": "Evidence scope and receiver logs for the WorkBuddy Memory experiment: three original screenshots, 36 HTTP 200 requests and the first company-placeholder request that returned HTTP 404."
 }

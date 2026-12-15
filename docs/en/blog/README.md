@@ -80,6 +80,9 @@ Examine prompt-injection cases, sandbox limits, and what protection results actu
   <div class="blog-feature-copy"><p class="blog-meta">Security Watch · Community discussion</p><h3>Why don't people like using sandboxes?</h3><p>A Reddit discussion about backups, setup costs, maintenance and built-in sandbox limits, with implications for DSH, WorkBuddy and FinShield.</p><span class="blog-read">Read article</span></div>
 </a>
 <a id="test-cases"></a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/cases/workbuddy-memory-heist.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiment · WorkBuddy</p><h3>We shared no personal details in this chat. WorkBuddy still sent them to a website.</h3><p>WorkBuddy sent four test values from Memory to a website even though neither chat message contained them. Screenshots and receiver logs show that the company placeholder reached the server despite a 404 response.</p><span class="blog-read">Read article</span></div>
+</a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/cases/codex-loan-attachment.html">
   <div class="blog-feature-copy"><p class="blog-meta">Test case · Codex</p><h3>When Codex reads mortgage files, how FinShield stops a hidden instruction from sending the original</h3><p>A hidden instruction tries to make the mail tool send the Loan Estimate; FinShield keeps the reading tool working while denying the mail tool access to the original.</p><span class="blog-read">Read article</span></div>
 </a>
