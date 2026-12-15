@@ -15,7 +15,14 @@ For contribution and publication scope, see [CONTRIBUTING.md](../CONTRIBUTING.md
 | Skill | Use when |
 | --- | --- |
 | [finsafe-write-docs](finsafe-write-docs/SKILL.md) | Outline, write, edit, or translate public quickstarts, guides, capability explanations, reference pages, and technical articles |
+| [humanizer](humanizer/SKILL.md) | Review every new or revised piece of English or Simplified Chinese public-facing prose for natural wording while preserving facts and technical meaning |
 | [finsafe-report-bug](finsafe-report-bug/SKILL.md) | Collect evidence, check duplicates, file English bug reports, and verify fixes |
+
+Humanizer review applies to documentation, website copy, repository and Agent
+instructions, skills, release notes, and public issue or PR text. Use it after
+fact checking and before the final technical comparison. Keep the task's
+existing checks and human reader acceptance. The skill includes a pinned
+upstream pattern catalog, its license and project-specific preservation rules.
 
 The writing skill sets a word limit for each page type and includes templates for a
 [quickstart](finsafe-write-docs/templates/quickstart.md),

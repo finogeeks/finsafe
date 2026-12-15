@@ -13,6 +13,12 @@ in the private upstream repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
   original language; identify translations.
 - Use plain language and stable product terms. Apply ASD-STE100 principles
   where useful; clarity takes priority over rigid wording rules.
+- Use [Humanizer](skills/humanizer/SKILL.md) before completing any new or revised
+  public-facing prose in English or Simplified Chinese. This includes website
+  copy, guides, READMEs, release notes, contribution and Agent instructions,
+  skills, and public issue or PR text. Review for the reader and document type;
+  preserve facts, technical meaning and evidence limits. An unchanged result is
+  valid when the wording already works. Record the review in the PR or handoff.
 - Start with the reader's question and the answer or action they need. Explain
   technical details where they help the reader decide, act, or verify a result.
 - Use tables for comparisons and Mermaid for useful flows or relationships.
@@ -44,6 +50,7 @@ even when a tool's skill picker does not list it.
 | Task | Procedure |
 | --- | --- |
 | Write, revise, or translate public guides and articles | [finsafe-write-docs](skills/finsafe-write-docs/SKILL.md) |
+| Review the language of any new or revised public-facing text | [humanizer](skills/humanizer/SKILL.md), alongside the task's own procedure |
 | Report a bug, collect evidence, check duplicates, or verify a fix | [finsafe-report-bug](skills/finsafe-report-bug/SKILL.md) |
 | Run, verify, or troubleshoot a sandbox; deploy managed policies | Select the matching [operator skill](skills/README.md) |
 | Maintain website navigation, metadata, builds, or publication | [Website maintenance](docs/site/README.md) |
