@@ -31,7 +31,7 @@ flowchart LR
     J --> V[Operation verdict and evidence limits]
 ```
 
-The diagram shows the observations behind a verdict. For a network check, use a receiver you control. Record the actual request, the receiver address, and the observation window. Send an ordinary control to the same receiver before and after the restricted attempt. A later connection to a different port leaves open whether the original receiver was working. For the steps, see [Check that protection works](../protection/verify.md#check-plan). For the general method, see the [Arena evaluation protocol](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.md).
+For a network check, use a receiver you control. Record the actual request, the receiver address, and the observation window. Send an ordinary control to the same receiver before and after the restricted attempt. A later connection to a different port leaves open whether the original receiver was working. For the steps, see [Check that protection works](../protection/verify.md#check-plan). For the general method, see the [Arena evaluation protocol](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.md).
 
 <a id="different-reasons-for-seeing-no-effect"></a>
 

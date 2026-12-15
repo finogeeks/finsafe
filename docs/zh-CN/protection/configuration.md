@@ -6,7 +6,7 @@ pageType: capability
 
 [English](../../en/protection/configuration.md)
 
-保存设置，只是把你想要的设置存了下来。Agent要用上它，还得按你的入口做完生效，再重新启动执行工具的进程。最后用一次真实操作确认
+保存设置，只是把你想要的设置存了下来。要让Agent用上新设置，先完成对应入口的生效步骤，再重新启动执行工具的进程。最后用一次真实操作确认
 
 DSH插件、OpenCode插件、Windows PII示例、macOS和Linux的CLI各有各的配置，不能互相替代
 

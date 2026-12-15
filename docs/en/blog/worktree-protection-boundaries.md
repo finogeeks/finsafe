@@ -16,7 +16,7 @@ An Agent in a linked Git worktree can edit its own files and stage its own chang
 
 ## What belongs to one worktree, and what is shared?
 
-Git's [worktree manual](https://git-scm.com/docs/git-worktree) describes how one repository can contain multiple checkouts. Each has its own `HEAD` and index, where Git stages changes. In a linked worktree, `.git` is a file pointing to that worktree's administrative directory. The administrative directory refers back to the common repository directory. Both checkouts lead back to the same common Git directory, as the diagram shows.
+Git's [worktree manual](https://git-scm.com/docs/git-worktree) describes how one repository can contain multiple checkouts. Each has its own `HEAD` and index, where Git stages changes. In a linked worktree, `.git` is a file pointing to that worktree's administrative directory. The administrative directory refers back to the common repository directory. Both checkouts lead back to the same common Git directory.
 
 ```mermaid
 flowchart LR

@@ -4,7 +4,7 @@
 
 FinShield 是专有软件，适用 `LICENSE.rtf` 中的产品协议。原生安装器提供运行时及其自身的第三方声明，其中包括 Detours 许可证。此插件不重新分发 DSH 或 React。DSH 提供运行时模块和 React，仍适用各自的上游许可证。
 
-DSH 集成接口来自 DeepSeek Harness，适用 MIT 许可证，版权归 DeepSeek（2026）所有。[English](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/THIRD-PARTY-NOTICES.md)在英文页面保留。
+DSH 集成接口来自 DeepSeek Harness，适用 MIT 许可证，版权归 DeepSeek（2026）所有。完整声明保留在[English](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/THIRD-PARTY-NOTICES.md)页面。
 
 ## AppSeam pnpm 元数据读取器
 

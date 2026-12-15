@@ -8,7 +8,7 @@ pageType: task
 
 Edit the wrapper YAML for the next `finsafe --policy` launch, start the program again, and compare the `digest=` printed at launch
 
-`finsafe prepare` is for Windows only. There is no prepare, generate, or reload command here. Saving a file does not change a process that is already running. Which processes use the new setting is in [Change and apply settings](configuration.md#activation-scope)
+`finsafe prepare` is for Windows only. There is no prepare, generate, or reload command here. Saving a file does not change a process that is already running. To check which processes use the new setting, see [Change and apply settings](configuration.md#activation-scope).
 
 ## Before you start
 

@@ -16,7 +16,7 @@ It made me think of DSH (DeepSeek Harness) and desktop assistants such as WorkBu
 
 One commenter argued that serious accidental deletion was rare and existing command checks were enough. Another said the assistant stopped to ask before dangerous deletions. Others pushed back: classifiers can miss a command, and instructions in project memory provide no enforcement guarantee. [Replies](https://www.reddit.com/r/ClaudeCode/comments/1xp5c6f/comment/19s7pxtmjprib/)
 
-After months of useful work without a serious incident, a request to stop and configure a sandbox invites an obvious question: is it necessary? The risk has yet to materialize, while permission prompts, failed connections and blocked tools need attention today. When work piles up, it is easy to choose whatever gets the Agent running.
+After months of useful work without a serious incident, a request to stop and configure a sandbox raises a question: is it necessary? The risk has yet to materialize, while permission prompts, failed connections and blocked tools need attention today. When work piles up, it is easy to choose whatever gets the Agent running.
 
 ## 2. There are backups; restore it later
 

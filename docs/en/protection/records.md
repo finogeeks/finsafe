@@ -6,7 +6,7 @@ pageType: capability
 
 [中文](../../zh-CN/protection/records.md)
 
-A record contains only events that sources which are already on have reported, and it is not a complete history of every Agent operation. An empty list only means that this query returned no events
+A record contains only events reported by sources that are already enabled. It is not a complete history of every Agent operation. An empty list only means that this query returned no events
 
 When you investigate, first keep the program's original result and read the original error, the version and the matching operation together. A refusal by the model, a denial of access by the operating system, a denial that policy classification produced, and a failed log read are four different cases
 

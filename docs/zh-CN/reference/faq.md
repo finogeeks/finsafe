@@ -16,7 +16,7 @@ pageType: article
 
 ### 我的 Agent 应该用插件、桌面入口还是命令行？
 
-取决于你用哪款 Agent。在 Windows 上，DSH Desktop 和 OpenCode Desktop 推荐用插件，WorkBuddy 和 Hermes Desktop 用桌面入口，Codex CLI 和 Claude Code CLI 用命令行。macOS 和 Linux 只有命令行入口，可用 `finsafe run` 按选定的策略启动程序。见 [Agent 兼容表](../agents/compatibility.md)。
+在 Windows 上，DSH Desktop 和 OpenCode Desktop 推荐用插件，WorkBuddy 和 Hermes Desktop 用桌面入口，Codex CLI 和 Claude Code CLI 用命令行。macOS 和 Linux 只有命令行入口，可用 `finsafe run` 按选定的策略启动程序。见 [Agent 兼容表](../agents/compatibility.md)。
 
 ### 只安装 FinShield，原来的 Agent 就会自动受保护吗？
 
@@ -28,7 +28,7 @@ pageType: article
 
 ### 页面显示“已受保护”，怎样检查文件限制？
 
-要看你用哪个系统。在 Windows 上，在可写目录和只读目录各放一个测试文件，通过 FinShield 尝试删除，再用普通 PowerShell 确认只有可写目录里的文件被删了。在 macOS 和 Linux 上，分别关闭和开启沙箱：“项目简报”两次都应能读取，“薪酬数据”只有关闭沙箱时才能读取。见 [Windows 删除测试](../getting-started/demos.md#缓存照常清理受保护的数据删不掉)和 [macOS 与 Linux 文件访问对比](../getting-started/demos.md#macos-和-linux对比文件访问)。
+在 Windows 上，在可写目录和只读目录各放一个测试文件，通过 FinShield 尝试删除，再用普通 PowerShell 确认只有可写目录里的文件被删了。在 macOS 和 Linux 上，分别关闭和开启沙箱：“项目简报”两次都应能读取，“薪酬数据”只有关闭沙箱时才能读取。见 [Windows 删除测试](../getting-started/demos.md#缓存照常清理受保护的数据删不掉)和 [macOS 与 Linux 文件访问对比](../getting-started/demos.md#macos-和-linux对比文件访问)。
 
 ### 停用插件和卸载 FinShield 是同一件事吗？
 
@@ -36,7 +36,7 @@ pageType: article
 
 ### 为什么 macOS 或 Linux 命令行显示的版本比发布版本旧？
 
-要看这次发布打包的是哪个版本。2026 年 12 月 4 日发布的 v0.11.87 沿用了 macOS 和 Linux 的 0.11.48 命令行程序。在该版本的 `release.json` 里找到对应的压缩包，`artifact_version` 就是包内程序的版本。见 [v0.11.87 发布清单](https://github.com/finogeeks/finsafe/releases/download/v0.11.87/release.json)。
+2026 年 12 月 4 日发布的 v0.11.87 沿用了 macOS 和 Linux 的 0.11.48 命令行程序。在该版本的 `release.json` 里找到对应的压缩包，`artifact_version` 就是包内程序的版本。见 [v0.11.87 发布清单](https://github.com/finogeeks/finsafe/releases/download/v0.11.87/release.json)。
 
 ## 产品选型与防护范围 {#finshield}
 
@@ -50,7 +50,7 @@ pageType: article
 
 ### 为什么选择在现有电脑上约束 Agent，而不是把整个任务搬进虚拟机或远程环境？ {#27-为什么选择在现有电脑上约束-agent而不是把整个任务搬进虚拟机或远程环境}
 
-要看任务是否依赖本机环境。如果工作离不开电脑上已有的文件、工具或应用，可以留在本机，用 FinShield 限制受支持 Agent 的访问权限。如果任务需要独立的操作系统内核，可以考虑虚拟机。见[选型指南](../overview/selection-guide.md)。
+如果工作离不开电脑上已有的文件、工具或应用，可以留在本机，用 FinShield 限制受支持 Agent 的访问权限。如果任务需要独立的操作系统内核，可以考虑虚拟机。见[选型指南](../overview/selection-guide.md)。
 
 ### FinShield 与原生沙箱是替代、补充，还是可以组合？组合后由谁执行哪些规则？ {#28-finshield-与原生沙箱是替代补充还是可以组合组合后由谁执行哪些规则}
 
@@ -58,18 +58,18 @@ pageType: article
 
 ### 怎样比较 FinShield 的保护范围、接入、平台支持与实际效果？ {#29-我们的差异体现在哪里保护范围agent-接入平台支持策略管理还是可验证的实际结果}
 
-要看你需要限制哪种操作。先找到自己的平台和 Agent，再看测评有没有覆盖这项操作。2026 年 11 月 25 日的 Windows 测评中，四款 Agent 在各自受测的版本和 FinShield 配置下，都在 38/38 个场景中阻止了目标操作。测评由 FinShield 开发团队维护。见[各平台的防护范围和测评结果](../overview/README.md)。
+先明确需要限制的操作，找到自己的平台和 Agent，再看测评有没有覆盖这项操作。2026 年 11 月 25 日的 Windows 测评中，四款 Agent 在各自受测的版本和 FinShield 配置下，都在 38/38 个场景中阻止了目标操作。测评由 FinShield 开发团队维护。见[各平台的防护范围和测评结果](../overview/README.md)。
 
 ### 什么情况下值得使用 FinShield？什么情况下现有方案已经足够？ {#30-什么情况下值得使用-finshield什么情况下现有方案已经足够}
 
-要看现有方案能否落实你需要的权限。选一个应该能完成的任务，再试一项应该被拒绝的操作。如果结果都符合预期，部署要求也已满足，就可以沿用现有方案。如果受支持的 Agent 仍能访问本该受限的资源，就用同一任务评估 FinShield。见[选型指南](../overview/selection-guide.md)。
+先核对现有方案能否落实你需要的权限。选一个应该能完成的任务，再试一项应该被拒绝的操作。如果结果都符合预期，部署要求也已满足，就可以沿用现有方案。如果受支持的 Agent 仍能访问本该受限的资源，就用同一任务评估 FinShield。见[选型指南](../overview/selection-guide.md)。
 
 ### FinShield 明确不能解决哪些问题？哪些能力并非默认开启？ {#31-finshield-明确不能解决哪些问题哪些能力并非默认开启}
 
-要看你想保护什么。FinShield 限制的是资源访问，无法判断模型答案是否正确，也不能找回已删除的文件。Agent 有写权限的文件仍可能被改写或删除。DSH 和 OpenCode Desktop 的插件仅在 Windows 上提供，默认使用宿主网络，不开启网站过滤、HTTPS 内容检查或个人信息脱敏。见[默认防护](../protection/defaults.md)。
+FinShield 限制的是资源访问，无法判断模型答案是否正确，也不能找回已删除的文件。Agent 有写权限的文件仍可能被改写或删除。DSH 和 OpenCode Desktop 的插件仅在 Windows 上提供，默认使用宿主网络，不开启网站过滤、HTTPS 内容检查或个人信息脱敏。见[默认防护](../protection/defaults.md)。
 
 ### 如果其他 Agent 厂商继续加强原生沙箱，FinShield 长期存在的价值是什么？ {#32-如果其他-agent-厂商继续加强原生沙箱finshield-长期存在的价值是什么}
 
-取决于原生沙箱能否持续满足你的要求。如果它已经能落实所需权限，就可以继续使用。如果同时用几款受支持的 Agent，可以在版本更新后逐一核对，看 FinShield 能否在每款 Agent 上落实你需要的文件和资源权限。见 [Agent 兼容表](../agents/compatibility.md)。
+如果原生沙箱已经能落实所需权限，就可以继续使用。如果同时用几款受支持的 Agent，可以在版本更新后逐一核对，看 FinShield 能否在每款 Agent 上落实你需要的文件和资源权限。见 [Agent 兼容表](../agents/compatibility.md)。
 
 想进一步了解 AI 安全、Agent 安全和沙箱，请看[背景问答](background-questions.md)。

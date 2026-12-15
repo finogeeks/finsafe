@@ -27,7 +27,7 @@ Linux 个人 CLI `run` 在 Mac 上的 privileged Docker Desktop 中测量，不�
 
 cgroup 委派前记录了初始默认值。在委派 slice 上启用 `+cpu +memory +pids` 是文档中的前提，不是绕过强制。未改 Mac 上的用户配置。
 
-客户机未安装 Linux 版 Codex、Hermes、Claude、OpenCode 或 agy。Mac 上的 Codex 0.152.0 是 Mach-O，不能在此运行。广告入口 `finsafe codex` 在客户机 fail-closed：`landlock policy was only partially enforced`。
+客户机未安装 Linux 版 Codex、Hermes、Claude、OpenCode 或 agy。Mac 上的 Codex 0.152.0 是 Mach-O，不能在此运行。所列的入口 `finsafe codex` 在客户机 fail-closed：`landlock policy was only partially enforced`。
 
 ## 文件、网络与进程检查
 

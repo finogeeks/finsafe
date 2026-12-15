@@ -80,7 +80,7 @@ Without the plugin, [install and prepare standalone FinShield](https://github.co
 2. Ask the Agent to create `finshield-demo.txt`, write “test complete”, read it and show the tool result
 3. Open the file in a file manager or editor, check the content, then delete the test file
 
-A successful file means this workspace operation works. Read the protection state in Settings too. For read-only and deny rules, use your own files and the [protection self-check](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/verify.md). Do not test with real keys
+A successful file operation shows that this workspace operation works. Read the protection state in Settings too. For read-only and deny rules, use your own files and the [protection self-check](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/verify.md). Do not test with real keys
 
 <span id="protecting-private-files-on-windows"></span>
 <span id="which-ssh-keys-and-browser-folders-are-protected-by-default"></span>
@@ -98,7 +98,7 @@ A successful file means this workspace operation works. Read the protection stat
 
 On the FinShield page, choose **Check for updates**. For an update, choose **Install update** and finish preparation. To reopen: save, exit OpenCode, open it again, and check protection
 
-If you disable or remove the plugin, the Host that runs stays isolated, and native FinShield is not uninstalled. The native program, configuration and authorization remain. To remove the native program, see the [removal steps](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/lifecycle.md#update-and-uninstall)
+If you disable or remove the plugin, the running Host stays isolated, and native FinShield is not uninstalled. The native program, configuration and authorization remain. To remove the native program, see the [removal steps](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/lifecycle.md#update-and-uninstall)
 
 ## Common problems {#troubleshooting}
 

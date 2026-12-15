@@ -50,7 +50,7 @@ flowchart LR
 
 ### Native Windows local CLI
 
-Native Windows commands run outside this built-in shell sandbox. WSL2 commands use the Linux route above. The separate [sandbox-runtime 0.0.83 source](https://github.com/anthropics/sandbox-runtime/tree/0bbebed0aa9a8e628dc4df8bc30293550a1988eb) describes a Windows implementation using a local account, a restricted token, and WFP. That component's source does not establish that the local Claude Code entry delivers those controls.
+Native Windows commands run outside this built-in shell sandbox. WSL2 commands use the Linux route above. The separate [sandbox-runtime 0.0.83 source](https://github.com/anthropics/sandbox-runtime/tree/0bbebed0aa9a8e628dc4df8bc30293550a1988eb) describes a Windows implementation using a local account, a restricted token, and WFP. That component's source does not show that the local Claude Code entry delivers those controls.
 
 ```mermaid
 flowchart LR

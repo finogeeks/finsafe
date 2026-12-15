@@ -8,7 +8,7 @@ pageType: capability
 
 [中文](../../zh-CN/architecture/inspector.md)
 
-When an Agent sends text from a file to a model, Inspector can check requests routed through its proxy. Policy can warn, block, wait for approval or forward edited text. The DSH and OpenCode Windows plugins default to `host` networking. To inspect the body, configure the proxy, content policy and HTTPS trust for the entry that sends the request.
+When an Agent sends text from a file to a model, Inspector can check requests routed through its proxy. Depending on policy, Inspector can warn, block, wait for approval or forward edited text. The DSH and OpenCode Windows plugins default to `host` networking. To inspect the body, configure the proxy, content policy and HTTPS trust for the entry that sends the request.
 
 <a id="try-the-content-path-locally"></a>
 

@@ -8,7 +8,7 @@ pageType: capability
 
 [English](../../en/architecture/inspector.md)
 
-Agent把文件里的文本发给模型时，Inspector能检查经过代理的请求，按策略告警、阻止、等待审批或改写后转发。Windows上的DSH和OpenCode插件默认使用`host`网络。要检查正文，需要为实际执行请求的入口配置代理、内容策略和HTTPS证书信任
+Agent 把文件里的文本发给模型时，Inspector 能检查经过代理的请求，并按策略告警、阻止、等待审批或改写后转发。Windows 上的 DSH 和 OpenCode 插件默认使用`host`网络。要检查正文，需要为实际发送请求的入口配置代理、内容策略和 HTTPS 证书信任。
 
 <a id="先体验本机内容检查"></a>
 

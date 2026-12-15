@@ -19,9 +19,9 @@ outline: [2, 2]
       <a href="#在线浏览-pdf">浏览 PDF</a>
       <a href="/whitepapers/agent-security-governance-2026-11.pdf" download="Agent时代_企业信息安全治理白皮书_202611.pdf">下载 PDF（2.8 MB）</a>
     </div>
-    <p class="whitepaper-reading-note">网页版支持手机阅读，可按章查找或分享小节链接</p>
-    <p>Agent能够读取文件、使用服务账户并调用业务工具时，企业该在哪里限制权限？白皮书从真实事件入手，讨论数据流向、执行身份、业务后果及审计，再用FinShield智安盾的架构与测试场景说明这些问题如何落到一次任务上</p>
-    <p>企业IT与安全负责人、架构师，以及建设或评估AI应用的团队，可从第四章的试点规划读起，再查第五、六章的产品与实测例子</p>
+    <p class="whitepaper-reading-note">网页版支持手机阅读，可按章查找或分享小节链接。</p>
+    <p>Agent 能够读取文件、使用服务账户并调用业务工具时，企业该在哪里限制权限？白皮书从真实事件入手，讨论数据流向、执行身份、业务后果及审计，再用 FinShield 智安盾的架构与测试场景说明这些问题如何出现在一次任务中。</p>
+    <p>企业 IT 与安全负责人、架构师，以及建设或评估 AI 应用的团队，可以先读第四章的试点规划，再查第五、六章的产品说明与实测例子。</p>
 
   </div>
 </div>
@@ -37,7 +37,7 @@ outline: [2, 2]
 | 文件 | PDF，2.8 MB（2,901,634字节） |
 | 资料范围 | 资料检索截至2026年11月26日；产品资料以书中所列版本为依据 |
 
-[HTML全文](agent-security-governance-full.md)与原版PDF为同一版，便于检索、引用，呈现有差异时以PDF为准。要安装当前版本或接入自己的产品，请使用[安装指南](../getting-started/install.md)和[开发与集成](../development/README.md)
+[HTML全文](agent-security-governance-full.md)与原版 PDF 为同一版，便于检索和引用；呈现有差异时以 PDF 为准。要安装当前版本或接入自己的产品，请使用[安装指南](../getting-started/install.md)和[开发与集成](../development/README.md)。
 
 ## 目录与阅读入口
 
@@ -55,13 +55,13 @@ outline: [2, 2]
 
 <a href="/whitepapers/agent-security-governance-2026-11.pdf" target="_blank" rel="noopener">在新窗口打开原版 PDF</a> · <a href="/whitepapers/agent-security-governance-2026-11.pdf" download="Agent时代_企业信息安全治理白皮书_202611.pdf">下载 PDF</a> · [阅读 HTML 全文](agent-security-governance-full.md)
 
-手机或浏览器未显示预览时，请直接打开或下载上方PDF
+手机或浏览器未显示预览时，请直接打开或下载上方 PDF。
 
 <iframe class="whitepaper-preview" src="/whitepapers/agent-security-governance-2026-11.pdf#view=FitH" title="在线阅读：Agent时代 企业信息安全治理白皮书" loading="lazy"></iframe>
 
 ## 延伸阅读与企业交流
 
-查找原技术白皮书的机制说明、场景清单和统计方法，可读[历史测评资料](../reference/whitepaper.md)。需要把书中的思路用于本企业时，可用[试点计划](../enterprise/README.md#pilot-plan)列出任务与验收条件，或[联系凡泰极客](mailto:contact@finogeeks.com)讨论具体场景
+查找原技术白皮书的机制说明、场景清单和统计方法，可读[历史测评资料](../reference/whitepaper.md)。要把书中的思路用于自己的企业，可用[试点计划](../enterprise/README.md#pilot-plan)列出任务与验收条件，或[联系凡泰极客](mailto:contact@finogeeks.com)讨论具体场景。
 
 > **限制**
 >

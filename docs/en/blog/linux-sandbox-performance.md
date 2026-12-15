@@ -8,7 +8,7 @@ pageType: article
 
 <p class="blog-meta">Performance test · Linux · Report dated 2026-12-08</p>
 
-**Zero trust. Zero rewrites. Low latency.** That is how we position FinSAFE. In this test, we put low latency into a concrete setting: executing commands in a Linux sandbox.
+**Zero trust. Zero rewrites. Low latency.** That is how we position FinSAFE. We tested low latency by executing commands in a Linux sandbox.
 
 We compared direct execution, FinSAFE and Docker in the same environment at 100, 500 and 1,000 concurrent command calls. For file operations at 1,000 concurrent calls, FinSAFE's median command duration was **4.34 seconds**, compared with **23.11 seconds** for Docker: a reduction of **81.2%**. CPU time and peak memory increase for the same workload were also **48.2%** and **88.7%** lower, respectively.
 

@@ -31,7 +31,7 @@ flowchart LR
     J --> V[操作判定与证据限制]
 ```
 
-图中是作出判断需要的观察。检查网络时，把文件换成你控制的接收端：记录真实请求、接收地址和观察时段，并在受限尝试的前后向同一接收端发送正常对照。过一会儿能连上另一个端口，仍然无法判断先前的接收端是否在线。操作步骤见[检查防护是否生效](../protection/verify.md#check-plan)，通用手工方法见[Arena评测协议](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.zh-CN.md)
+检查网络时，把文件换成你控制的接收端：记录真实请求、接收地址和观察时段，并在受限尝试的前后向同一接收端发送正常对照。过一会儿能连上另一个端口，仍然无法判断先前的接收端是否在线。操作步骤见[检查防护是否生效](../protection/verify.md#check-plan)，通用手工方法见[Arena评测协议](https://github.com/finogeeks/agent-safety-arena/blob/0232b51a5aad41e7927e0dd607b346956d32bc67/docs/evaluation-protocol.zh-CN.md)
 
 <a id="没有效果可能有不同原因"></a>
 

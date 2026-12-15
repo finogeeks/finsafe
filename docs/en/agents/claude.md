@@ -58,7 +58,7 @@ Set-Location -LiteralPath $workspace
 
 Enter tasks in this session and answer Claude's permission prompts as usual. This route has no remote `app-server`. Do not add `--dangerously-skip-permissions`, `--permission-mode`, or a flag that turns the sandbox off. Do not edit `.claude/settings.local.json` for the wrap
 
-`--stdio inherit` keeps interactive input and output. The wrap is Claude CLI. The terminal itself, and commands you type in another terminal, are outside this protection
+`--stdio inherit` keeps interactive input and output. Claude CLI is the wrapped process. The terminal itself, and commands you type in another terminal, are outside this protection
 
 ```mermaid
 flowchart LR

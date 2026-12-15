@@ -41,7 +41,7 @@ pageType: task
   inheritance: descendants
 ```
 
-这只说明条目的形状，不会授权新路径。留下原Candidate的别的条目、标识、网络规则和兼容设置。按这个安装的[配置生效流程](configuration.md#选择生效流程)生成Effective，做完准备和授权
+这只说明条目的结构，不会授权新路径。留下原Candidate的别的条目、标识、网络规则和兼容设置。按这个安装的[配置生效流程](configuration.md#选择生效流程)生成Effective，做完准备和授权
 
 只改YAML不会给权限。插件基线`filesystem_coverage.root: read_write`允许工作目录以外的位置。再加一条可写规则，不会把这条基线收窄
 

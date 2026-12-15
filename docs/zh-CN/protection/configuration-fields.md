@@ -6,7 +6,7 @@ pageType: reference
 
 [English](../../en/protection/configuration-fields.md)
 
-这里查阅Windows Candidate里文件、网络、PII和资源字段的含义，各入口的配置位置，进程何时用上新设置，以及每次确认批准的内容
+在这里查阅Windows Candidate里文件、网络、PII和资源字段的含义。生效对照表还列出各入口的配置位置、进程何时用上新设置，以及每次确认批准的内容。
 
 这些字段怎样变成正在使用的设置，见[修改设置并生效](configuration.md)。单位、默认值和触限结果以[运行时限与资源限制](resource-limits.md)为准
 

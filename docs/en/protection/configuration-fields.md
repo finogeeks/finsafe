@@ -6,7 +6,7 @@ pageType: reference
 
 [中文](../../zh-CN/protection/configuration-fields.md)
 
-Look up the file, network, PII, and resource fields in a Windows Candidate, where each entry keeps its configuration, when a process uses the new setting, and what each confirmation approves
+Look up the file, network, PII, and resource fields in a Windows Candidate. The activation tables also show where each entry keeps its configuration, when a process uses a new setting, and what each confirmation approves.
 
 How these fields become the setting in use: [Change and apply settings](configuration.md). Units, defaults, and limit results: [time and resource limits](resource-limits.md)
 
@@ -80,7 +80,7 @@ The installed Windows 0.11.84 build measured Job memory as a whole, process coun
 
 Checked DSH and OpenCode Candidate snapshots set `timeout_ms`, `memory_max`, and `pids_max` to `max`, and they keep `cpu_max: '100000 100000'`. That is an integration baseline, not one default for every version. Source: [plugin defaults](defaults.md). Meaning: [defaults and unlimited values](resource-limits.md#defaults-and-unlimited-values). The plugin page has no slider. The absence of a slider does not remove the configuration fields. Change these values through the supported configuration fields
 
-Windows uses `policy.resources.<field>`. The macOS and Linux personal CLI wrapper uses top-level `resources.<field>`. Do not swap the two files as wholes. Steps: the platform procedures linked from [where you set them](resource-limits.md#where-you-set-them)
+Windows uses `policy.resources.<field>`. The macOS and Linux personal CLI wrapper uses top-level `resources.<field>`. Do not substitute one complete file for the other. Steps: the platform procedures linked from [where you set them](resource-limits.md#where-you-set-them)
 
 ## How saved configuration becomes effective {#how-saved-configuration-becomes-effective}
 

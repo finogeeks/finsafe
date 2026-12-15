@@ -18,7 +18,7 @@ pageType: article
 
 选保管方式前，先问客户端最后拿到什么。凭据库能保护磁盘上的秘密，但获准客户端取回原值后，秘密就进入它的内存。由外部代理代发请求，秘密可以留在代理里，此时要信任代理的运营方和放行规则
 
-下表比较设计选择。具体集成能用哪种，要看交付说明。在[治理记录](../enterprise/governance.md#authorization-record)中写下签发方、保管人、允许的服务操作、到期时间、撤销负责人和可能留下的副本
+具体集成能用哪种凭据保管方式，要看交付说明。在[治理记录](../enterprise/governance.md#authorization-record)中写下签发方、保管人、允许的服务操作、到期时间、撤销负责人和可能留下的副本
 
 | 做法 | 谁掌握凭据或权限 | 还要管什么 |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ pageType: article
 | 签发短期、有限范围的访问权限 | 签发方管信任关系、接受令牌的服务、权限和期限，操作者管谁能领取 | 到期前仍可能被滥用。远端已完成的操作、已经复制的输出可能保留 |
 | 让可信代理代发 | 代理保管凭据并按任务身份和操作放行，服务方管接收账号权限 | 获准请求仍可能造成损害或带出任务能读的数据。还要检查其他出口、重定向、响应和代理日志 |
 
-Git的`store`保存明文，`cache`暂存在内存。还有使用Windows Credential Manager、macOS Keychain和Linux Secret Service的helper。它们由Git及对应平台提供，保护方式各不相同。GitHub Actions则能在配置信任关系后，用工作负载身份换取云服务签发的短期访问。这两类例子都要看各自的产品。[Git凭据helper](https://git-scm.com/doc/credential-helpers) · [GitHub Actions的OIDC](https://docs.github.com/en/actions/concepts/security/openid-connect)
+Git的`store`保存明文，`cache`暂存在内存。还有使用Windows Credential Manager、macOS Keychain和Linux Secret Service的helper。它们由Git及对应平台提供，保护方式各不相同。GitHub Actions则能在配置信任关系后，用工作负载身份换取云服务签发的短期访问。这些能力由各自的产品提供。[Git凭据helper](https://git-scm.com/doc/credential-helpers) · [GitHub Actions的OIDC](https://docs.github.com/en/actions/concepts/security/openid-connect)
 
 <a id="看不到秘密不等于服务权限已经受控"></a>
 

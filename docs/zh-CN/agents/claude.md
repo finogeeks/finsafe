@@ -6,7 +6,7 @@ pageType: task
 
 [English](../../en/agents/claude.md)
 
-不用装插件。FinShield用`self-confine`在普通终端里启动Claude Code CLI，你还在这个终端里照常用
+不用装插件。FinShield用`self-confine`在普通终端里启动Claude Code CLI，之后继续在这个终端里使用。
 
 | 项 | 范围 |
 | --- | --- |

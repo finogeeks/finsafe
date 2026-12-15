@@ -8,11 +8,11 @@ pageType: article
 
 ## 1. Start with zero trust
 
-Design Agent permissions on the assumption that the model can make mistakes. It can misunderstand a task or be misled by external content. The permission system needs to keep working in either case.
+A model can misunderstand a task or be misled by external content. Design the Agent's permission system to keep working in either case.
 
 When a user delegates a task to an Agent, the authorization covers that task. Asking it to analyze a business does not authorize it to change the business. Asking for recommendations does not authorize it to make commitments on the organization's behalf. As models become more capable, these distinctions need to be explicit.
 
-Zero trust offers a useful starting point. NIST states that assets and accounts should receive no implicit trust based solely on their location or ownership. Access to resources requires authentication and authorization. Applied to Agents, this means that being started by a user or deployed inside an organization grants no automatic right of access. [NIST, *Zero Trust Architecture*](https://csrc.nist.gov/pubs/sp/800/207/final)
+Zero trust offers a useful starting point. NIST states that assets and accounts should receive no implicit trust based solely on their location or ownership. Access to resources requires authentication and authorization. An Agent therefore gains no automatic right of access just because a user starts it or an organization deploys it internally. [NIST, *Zero Trust Architecture*](https://csrc.nist.gov/pubs/sp/800/207/final)
 
 In a short post on Agent security, Thomas LJ argues that prompt-injection filtering cannot serve as a security boundary on its own. He proposes input filtering, runtime permission checks, and sandbox isolation as three layers of protection. I think this is a useful distinction. Input filtering can miss an attack, so the model's subsequent actions still need constraints. [Thomas LJ's post](https://x.com/thmslj/status/2123085537754157375)
 
@@ -30,11 +30,11 @@ An Agent needs external information to work. Documents, web pages, and messages 
 
 A document can help an Agent understand a business. Its author gains no right to authorize actions on the user's behalf. Input filtering helps identify such risks and reduce the chance that external content misleads the Agent.
 
-Filtering can miss malicious content, so finding no problem is insufficient grounds to allow an action. Even if the model accepts a harmful instruction, its proposed action still needs to pass the next check.
+Filtering can miss malicious content, so finding no problem is not enough to allow an action. Even if the model accepts a harmful instruction, its proposed action still needs to pass the next check.
 
 ## 3. Layer two, runtime permission checks
 
-At execution time, the system needs to decide whether to allow, ask, or deny, based on the authorization already in place. The model can explain its reasoning, but a persuasive explanation supplies no permission.
+At execution time, the system needs to decide whether to allow, ask, or deny, based on the authorization already in place. The model can explain its reasoning, but a persuasive explanation does not grant permission.
 
 Thomas LJ's database example is direct. Reading, writing, and exporting data have different consequences. A broad grant of database access cannot express those differences.
 
@@ -46,7 +46,7 @@ Thomas LJ's database example is direct. Reading, writing, and exporting data hav
 
 Here, "ask" means pausing before execution and obtaining approval from someone accountable for the decision. In the comments on the post, kim points out that who approves matters as much as what gets approved. He recommends naming an accountable approver for each action type and auditing a sample of approvals. Otherwise, asking can become a rubber stamp. [Comments on the original post](https://x.com/thmslj/status/2123085537754157375)
 
-Approval has a cost. Frequent prompts can train users to click through mechanically. Without the business context or a clear view of the consequences, they also struggle to make informed decisions. OWASP likewise notes that approval fatigue at volume degrades reviewer judgment. [OWASP on prompt-injection risks](https://genai.owasp.org/llm2026/llm012026-prompt-injection/)
+Approval has a cost. Frequent prompts can train users to click through mechanically. Without the business context or a clear view of the consequences, they also struggle to make informed decisions. OWASP also notes that approval fatigue weakens reviewer judgment when requests are frequent. [OWASP on prompt-injection risks](https://genai.owasp.org/llm2026/llm012026-prompt-injection/)
 
 Actions already covered by explicit authorization should proceed under the rules. Actions that expand access, change established boundaries, or have substantial consequences need approval requirements suited to the business risk. Users need to see the proposed action, the objects it affects, and the scope and duration of their approval. Repeatedly asking the same question cannot fill a gap in permission design.
 
@@ -75,9 +75,9 @@ An Agent can plan independently and carry out several steps in succession, but e
 
 ## 5. Make the layers work together, and verify them
 
-A common mistake is to treat the presence of one layer as proof of overall security. Input filtering can miss malicious content. A sandbox can contain business actions that remain inappropriate. The design should state what each layer is responsible for and whether other constraints keep working when one layer misses a problem.
+A common mistake is to treat the presence of one layer as proof of overall security. Input filtering can miss malicious content. An action can be allowed inside a sandbox and still be inappropriate for the business. The design should state what each layer is responsible for and whether other constraints keep working when one layer misses a problem.
 
-Acceptance should look beyond whether the Agent completed a task or refused one dangerous request. A completed task can involve unauthorized actions. A refusal can simply reflect a correct model judgment on that occasion. Check separately that legitimate work succeeds, unauthorized actions are denied, and restrictions remain effective when the way the work is carried out changes.
+Acceptance should look beyond whether the Agent completed a task or refused one dangerous request. A completed task can involve unauthorized actions. A refusal can simply reflect a correct model judgment on that occasion. Check separately that legitimate work succeeds, unauthorized actions are denied, and restrictions remain effective when the execution method changes.
 
 When something goes wrong, the organization should be able to establish what the user approved, what the system allowed, and what actually happened. Without that relationship, even extensive records can make it hard to assign responsibility or improve the rules.
 

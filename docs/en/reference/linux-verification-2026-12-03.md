@@ -6,7 +6,7 @@ pageType: record
 
 [中文](../../zh-CN/reference/linux-verification-2026-12-03.md) · [Evidence index](verification.md) · [Self-check guide](../protection/verify.md)
 
-Linux personal-CLI `run` was measured in privileged Docker Desktop on a Mac, not on a native Linux server with Landlock. Bind-mount file writes outside the workspace were denied. Reads of an undeclared directory and of a custom synthetic credential file **succeeded**. `self-confine` fail-closed because Landlock was only partially enforced. No authenticated Linux Agent CLI was present. A defined 1 MiB startup/file workload was measured on this guest. These numbers include linux/amd64 emulation on Apple Silicon and must not be quoted as native x86_64 overhead.
+Linux personal-CLI `run` was measured in privileged Docker Desktop on a Mac, not on a native Linux server with Landlock. Bind-mount file writes outside the workspace were denied. Reads of an undeclared directory and of a custom synthetic credential file **succeeded**. `self-confine` failed closed because Landlock was only partially enforced. No authenticated Linux Agent CLI was present. A defined 1 MiB startup/file workload was measured on this guest. These numbers include linux/amd64 emulation on Apple Silicon and must not be quoted as native x86_64 overhead.
 
 A Lima Ubuntu 24.04 aarch64 VM (`finsafe-ll`) was started to obtain a real kernel; its cloud image download did not finish in this session. Docker Desktop linuxkit therefore remains the executed Linux environment. It does not replace a Landlock-capable host for path-mode claims.
 
@@ -27,7 +27,7 @@ Tests ran on December 3, 2026. The outer host was macOS 26.6.1 arm64. The guest 
 
 Initial defaults were recorded before cgroup delegation. Enabling `+cpu +memory +pids` on the delegated slice is a documented prerequisite, not an enforcement bypass. User configuration on the Mac was not changed.
 
-No Linux Codex, Hermes, Claude, OpenCode or agy binary was installed in the guest. The Mac Codex 0.152.0 binary is Mach-O and cannot run there. Advertised `finsafe codex` in the guest fail-closed: `landlock policy was only partially enforced`.
+No Linux Codex, Hermes, Claude, OpenCode or agy binary was installed in the guest. The Mac Codex 0.152.0 binary is Mach-O and cannot run there. Advertised `finsafe codex` in the guest failed closed: `landlock policy was only partially enforced`.
 
 ## File, network and process checks
 
@@ -120,7 +120,7 @@ A later trial on the **public 0.11.48 linux-x64** guest, archive and executable 
 | Isolated invalid YAML | Wrapper exit 2, `YAML syntax error: did not find expected ',' or ']'`. No child file. Relaunching the last valid policy recovered |
 | `self-confine` | Each launch fail-closed: wrapper exit 3, `landlock policy was only partially enforced`. No broker command ran |
 
-Canonical reader steps: [configuration activation](../protection/configuration.md#personal-cli-on-macos-and-linux). On this public x64 guest, Landlock/seccomp stayed unavailable and `self-confine` fail-closed. Native aarch64 **0.9.105** Landlock ABI 8 is recorded separately and is not this package.
+Canonical reader steps: [configuration activation](../protection/configuration.md#personal-cli-on-macos-and-linux). On this public x64 guest, Landlock/seccomp stayed unavailable and `self-confine` failed closed. Native aarch64 **0.9.105** Landlock ABI 8 is recorded separately and is not this package.
 
 ## December 4, 2026: published file-access and owned-receiver `run` procedures {#december-4-run-procedures}
 

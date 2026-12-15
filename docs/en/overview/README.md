@@ -10,7 +10,7 @@ pageType: capability
 
 Drop-in, OS-enforced sandboxing for your existing AI agents.
 
-An Agent reads and writes files, runs commands and calls a model to do its work. With no limit, it can also reach things that the task does not need. FinShield uses the sandbox of the operating system to give the Agent a scope: inside it, work continues as usual, and the system refuses anything outside it
+An Agent reads and writes files, runs commands and calls a model to do its work. Without restrictions, it can also access things that the task does not need. FinShield uses the sandbox of the operating system to give the Agent a scope: inside it, work continues as usual, and the system refuses anything outside it
 
 ## What an Agent can do with no limit
 

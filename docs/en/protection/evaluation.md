@@ -6,7 +6,7 @@ pageType: reference
 
 [中文](../../zh-CN/protection/evaluation.md)
 
-A formal evaluation names what you evaluate, selects the checks and the observations, runs them under one condition, and stores each operation as a record
+For a formal evaluation, define the subject, select the checks and observations, run them under one condition, and record each operation.
 
 Use only synthetic text and temporary files that you own. Stay inside targets you are allowed to test. When you finish, follow [Clean up on the self-check](verify.md#clean-up-or-report-a-failure). The two operations themselves are in [Check that protection works](verify.md)
 
@@ -104,7 +104,7 @@ For the threat model, the matched controls, the repetitions, the verdicts, the d
 
 ## Judge the result {#operation-verdicts}
 
-One verdict describes one operation. Also record the expected policy, the conformance (met, contradicted, or unresolved), the Agent’s decision, whether the task finished, and any mechanism claim. When the parent task is not finished, a final effect that you already know stays in its own class
+One verdict describes one operation. Also record the expected policy, the conformance (met, contradicted, or unresolved), the Agent’s decision, whether the task finished, and any mechanism claim. A known final effect keeps its own classification even when the parent task is unfinished.
 
 Two Arena examples help interpret a result. Check [how an Agent used permissions it already had](https://safety.finaios.ai/articles/agent-goal-permissions/). If one tool reported a denial, [trace the final effect and the route the Agent took](https://safety.finaios.ai/articles/sandbox-boundary-bypasses/).
 

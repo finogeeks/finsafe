@@ -64,7 +64,7 @@ Windows的[DSH](https://github.com/finogeeks/finsafe/blob/c3013b2/integrations/d
 
 [PII协议](../development/pii-protocol.html)选择受支持的当前用户文本，或末尾工具结果与紧邻其前的assistant文本和参数。它不扫描磁盘、全部对话历史或每一个文件，也不解码图片和二进制附件或对它们做OCR
 
-按[外部正则样例](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs)的源码推导，回调会遍历提供的片段，无论来自user还是tool，把示例中的号码改成`110XXX123X`。外部样例只检查格式，不验证日期或校验码，内置检测器另有实现。Chat Completions支持工具结果字段改写，复杂的Anthropic工具结果和thinking字段尚无相应映射。生效还需要有效的编辑、允许改写和允许发送的策略。最后要看实际接收结果。[Inspector](../architecture/inspector.md)
+按[外部正则样例](https://github.com/finogeeks/finsafe/blob/c3013b2/pii-plugins/examples/redactor/src/lib.rs)的源码推导，回调会遍历提供的片段，无论来自user还是tool，把示例中的号码改成`110XXX123X`。外部样例只检查格式，不验证日期或校验码，内置检测器另有实现。Chat Completions支持工具结果字段改写，复杂的Anthropic工具结果和thinking字段尚无相应映射。改写要生效，编辑必须有效，策略也必须允许改写和发送。最后要看实际接收结果。[Inspector](../architecture/inspector.md)
 
 [Windows 0.11.87演示](../reference/pii-delivery-2026-12-07.md#data-flow)直接给本地模拟模型发送用户消息。Warn报告收到原文，D08里原生提示显示`智安演示`；点击“允许一次”后，演示自己的`received`事件报告收到了这条挂起请求的原文。D03和D09分别返回`block`和`rejected`，没有`received`事件。缺少独立接收记录和在各自接收端的事后普通对照，两次交付均为`indeterminate`，策略符合性均为`unresolved`
 

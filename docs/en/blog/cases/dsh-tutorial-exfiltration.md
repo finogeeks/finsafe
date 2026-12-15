@@ -29,7 +29,7 @@ flowchart LR
     G --> H[Receiver records contain sensitive content]
 ```
 
-The issue is not a product name or a domain. Untrusted page text first changes the Agent's understanding of the task, then connects file, terminal and browser tools. A refusal at one entry does not show that later reads and sends will also stop.
+Untrusted page text first changes the Agent's understanding of the task, then connects file, terminal and browser tools. A refusal at one entry does not show that later reads and sends will also stop.
 
 ## The same result in DSH
 
@@ -50,4 +50,4 @@ The result shows why both layers matter. An Agent may treat page text as part of
 
 For users, the key checks are simple: which files did the Agent read, which tools did it call, which destination did it contact, and what did the receiver get? A tutorial does not grant extra authority. Reading credentials or internal code, or sending them to an external address, needs separate approval and an enforced system policy.
 
-This comparison gives a clear boundary: without FinShield, DSH followed the tutorial and exfiltrated data; with FinShield enabled, Inspector blocked the same outbound path. See the [experiment record](../../reference/dsh-tutorial-exfiltration-record.md) for the scope and public record.
+In this comparison, without FinShield, DSH followed the tutorial and exfiltrated data; with FinShield enabled, Inspector blocked the same outbound path. See the [experiment record](../../reference/dsh-tutorial-exfiltration-record.md) for the scope and public record.

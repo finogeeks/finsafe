@@ -16,7 +16,7 @@ pageType: article
 
 ## 本地Claude Code CLI把谁放进沙箱？
 
-以下范围是2026年12月7日官方文档描述的本地CLI；Claude Desktop和托管云会话有自己的入口。当时的[公开更新日志](https://github.com/anthropics/claude-code/blob/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md)从2.1.337开始。官方文档会更新，没有把每项设置都绑定到这个版本，这里也没有2.1.337安装后的验收结果。早期FinShield Arena记录中的Claude 2.1.314、macOS记录中的2.1.212，都要按各自版本看
+这里讨论的是2026年12月7日官方文档描述的本地CLI；Claude Desktop和托管云会话有自己的入口。当时的[公开更新日志](https://github.com/anthropics/claude-code/blob/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md)从2.1.337开始。官方文档会更新，没有把每项设置都绑定到这个版本，这里也没有2.1.337安装后的验收结果。早期FinShield Arena记录中的Claude 2.1.314、macOS记录中的2.1.212，都要按各自版本看
 
 按[Claude Code沙箱指南](https://code.claude.com/docs/en/sandboxing)，内置沙箱约束Shell命令和它启动的子进程。Claude自己的文件工具、网页工具、本地MCP服务和hooks在这个Shell边界之外。下面三张图按文档画出各平台的执行路径
 
@@ -56,7 +56,7 @@ flowchart LR
 
 ### 原生Windows本地CLI
 
-原生Windows命令不受这套内置Shell沙箱约束；WSL2命令走的是上一种路径。独立组件[sandbox-runtime 0.0.83的源码](https://github.com/anthropics/sandbox-runtime/tree/0bbebed0aa9a8e628dc4df8bc30293550a1988eb)另有Windows本地账号、受限令牌和WFP实现说明。组件源码没有给出本地Claude Code已通过这个入口交付这些能力的依据
+原生Windows命令不受这套内置Shell沙箱约束；WSL2命令走的是上一种路径。独立组件[sandbox-runtime 0.0.83的源码](https://github.com/anthropics/sandbox-runtime/tree/0bbebed0aa9a8e628dc4df8bc30293550a1988eb)另有Windows本地账号、受限令牌和WFP实现说明。组件源码不能说明本地Claude Code已通过这个入口交付这些能力
 
 ```mermaid
 flowchart LR

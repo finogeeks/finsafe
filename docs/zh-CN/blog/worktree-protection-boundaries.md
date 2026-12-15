@@ -16,7 +16,7 @@ pageType: article
 
 ## 哪些是自己的，哪些是共用的？
 
-按Git的[worktree手册](https://git-scm.com/docs/git-worktree)，一个仓库可以有多个检出目录。每个目录有自己的`HEAD`和index（暂存区）。linked worktree里的`.git`是一个文件，指向这份worktree的管理目录；管理目录再指向公共仓库目录。图中两个目录最后都连到同一个公共Git目录
+按Git的[worktree手册](https://git-scm.com/docs/git-worktree)，一个仓库可以有多个检出目录。每个目录有自己的`HEAD`和index（暂存区）。linked worktree里的`.git`是一个文件，指向这份worktree的管理目录；管理目录再指向公共仓库目录。两个检出目录最终都指向同一个公共Git目录
 
 ```mermaid
 flowchart LR

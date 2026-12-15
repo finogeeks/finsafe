@@ -6,7 +6,7 @@ pageType: capability
 
 [中文](../../zh-CN/protection/pii.md)
 
-PII is personally identifiable information. This page says which text the check reads, what a hit does, and how to confirm the original text was not sent
+PII is personally identifiable information. Learn which text the check reads, what happens after a hit, and how to confirm the original text was not sent
 
 An ordinary message goes out as usual. A message with a resident ID number is stopped this time when the action is block. Try it on this computer first, then turn the content check on for your own Agent
 

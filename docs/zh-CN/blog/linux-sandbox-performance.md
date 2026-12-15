@@ -8,7 +8,7 @@ pageType: article
 
 <p class="blog-meta">性能实测 · Linux · 2026-12-08 报告</p>
 
-**Zero trust. Zero rewrites. Low latency.** 这是 FinSAFE 的产品定位。这次，我们把其中的 low latency 放到 Linux 命令执行场景中，用一次性能测试看看它的实际表现。
+**Zero trust. Zero rewrites. Low latency.** 这是 FinSAFE 的产品定位。这次，我们测试了 Linux 沙箱执行命令时的延迟。
 
 我们在同一套环境里，对比了直接执行、FinSAFE 和 Docker 三种方式，覆盖 100、500 和 1,000 并发命令调用。千并发文件操作中，FinSAFE 的命令中位耗时为 **4.34 秒**，Docker 为 **23.11 秒**，减少 **81.2%**；同一任务的 CPU 用量和内存峰值增量也分别减少了 **48.2%** 和 **88.7%**。
 

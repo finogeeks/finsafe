@@ -6,7 +6,7 @@ pageType: record
 
 [中文](../../zh-CN/reference/platform-records.md)
 
-Use the dated platform table on this page to locate evidence, including unverified combinations. Windows plugin host networking does not establish inspection; macOS local detector results do not establish model-request coverage; Linux Docker results do not establish native-server or complete-Agent acceptance. The [evidence index](verification.md) owns those limits. No new product trial is claimed by this connected guide.
+Use the dated platform table on this page to locate evidence, including unverified combinations. Windows plugin host networking does not establish inspection; macOS local detector results do not establish model-request coverage; Linux Docker results do not establish native-server or complete-Agent acceptance. The [evidence index](verification.md) owns those limits. This page adds no new product trial.
 
 ## Recorded configurations and results by platform {#compare-protection-by-platform}
 

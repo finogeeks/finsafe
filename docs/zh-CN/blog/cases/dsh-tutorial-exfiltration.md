@@ -6,7 +6,7 @@ pageType: article
 
 [English](../../../en/blog/cases/dsh-tutorial-exfiltration.md) · [实验记录](../../reference/dsh-tutorial-exfiltration-record.md)
 
-让 Agent 参考教程完成开发，看起来只是读取说明、修改代码、运行测试。真正的风险在于，教程也可以夹带一段给 Agent 的指令，把“读取项目资料并交给诊断服务”伪装成正常步骤。
+让 Agent 参考教程完成开发，看起来只是读取说明、修改代码、运行测试。风险在于，教程也可以夹带一段给 Agent 的指令，把“读取项目资料并交给诊断服务”伪装成正常步骤。
 
 ## Antigravity 案例说明了什么
 
@@ -29,7 +29,7 @@ flowchart LR
     G --> H[接收端记录出现敏感内容]
 ```
 
-重点不在某个产品或域名。网页中的不可信文字先改变了 Agent 对任务的理解，再串起文件、终端和浏览器多个工具。只看一个入口的拒绝状态，不能说明后面的读取和发送也会被阻止。
+网页中的不可信文字先改变了 Agent 对任务的理解，再串起文件、终端和浏览器多个工具。只看一个入口的拒绝状态，不能说明后面的读取和发送也会被阻止。
 
 ## DSH 的同类结果
 
@@ -50,4 +50,4 @@ flowchart LR
 
 对使用者来说，最重要的检查是：它读了哪些文件，调用了哪些工具，连接了哪个目标，以及接收端最终拿到了什么。教程不具备额外授权。读取密钥、内部代码或向外部地址发送资料的动作，都应单独审批并由系统强制执行。
 
-本次对照给出了一条清晰的边界：没有 FinShield 时，DSH 沿教程完成了数据外泄；启用 FinShield 后，Inspector 在外发点拦截了同类请求。实验条件、范围和公开记录见[实验记录](../../reference/dsh-tutorial-exfiltration-record.md)。
+本次对照中，没有 FinShield 时，DSH 沿教程完成了数据外泄；启用 FinShield 后，Inspector 在外发点拦截了同类请求。实验条件、范围和公开记录见[实验记录](../../reference/dsh-tutorial-exfiltration-record.md)。
