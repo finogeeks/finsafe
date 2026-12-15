@@ -131,24 +131,18 @@ the reader should see next. Show the expected output under each command that
 prints something. Do not make the reader reconstruct a missing step from
 screenshots, raw commands, or vague phrases such as “configure as needed.”
 
-## Remove the artificial tone
+## Review language with Humanizer
 
-Cut language that sounds substantial but supplies no information: vague praise,
-ceremonial introductions, slogans, and claims such as “comprehensive,” “robust,”
-or “seamless” without a concrete basis. Replace the phrase with the actual
-behavior, or delete it if the paragraph already explains that behavior.
+Use [humanizer](../humanizer/SKILL.md) on every new or revised public page,
+including both English and Simplified Chinese. Apply it after checking facts,
+then compare the result with the evidence and the language counterpart. Its
+project rules preserve technical meaning, protection limits, exact quotations,
+code, links and approved structure, including TL;DR or takeaways.
 
-Avoid stock frames such as “不是 X，而是 Y,” “不仅……更……,” “真正的 X,”
-“值得注意的是,” and “综上所述” when they merely decorate a sentence. Use a
-contrast when the reader needs that distinction.
-
-Do not force every point into three parts, give every paragraph a slogan-like
-ending, or turn every sentence into its own heading. Let sentence length follow
-the thought. Split overloaded sentences, but retain the causal links.
-
-Use a direct, respectful tone. Do not invent an opponent, dramatize an ordinary
-limitation, or repeatedly tell the reader what is “obvious” or “essential.”
-Rewrite phrases that you would have to explain again in plainer language.
+Reviewing a page does not require changing effective wording. Keep the tone
+appropriate to the page type and record the reviewed scope and result in the PR.
+Humanizer owns the reusable language patterns; the documentation-specific
+examples below supplement it.
 
 These patterns are specific to this documentation. Remove them from guides:
 
@@ -219,16 +213,18 @@ step needed.
 
 A page is done when all of these are true:
 
-1. `npm ci` and `npm run check` pass in `docs/site/`, including the limits for
+1. Humanizer review and the subsequent comparison of technical meaning are
+   complete, with the scope and result recorded in the PR.
+2. `npm ci` and `npm run check` pass in `docs/site/`, including the limits for
    the page type.
-2. A person has passed the reader test, and the pull request records it.
+3. A person has passed the reader test, and the pull request records it.
    - **Quickstart or task guide:** a person who has not done this task follows
      the page on their own machine with no help. Record the person's role, the
      time taken, and each place where they stopped or asked a question. Correct
      those places. Repeat the test if the person could not finish.
    - **Other types:** a person reads the page once and states the answer to
      the reader's question. Record whether the answer was correct.
-3. The English and Simplified Chinese pages are updated together.
+4. The English and Simplified Chinese pages are updated together.
 
 The writer cannot do the reader test for their own page. An agent keeps the
 pull request as a draft and asks the requester for a reader.

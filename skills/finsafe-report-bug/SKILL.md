@@ -62,6 +62,13 @@ issue and preserve the form headings: `finsafe version`, `Platform`, `Component`
 Record unknown values explicitly. The last section is optional and distinguishes
 evidence, suspected cause, and unverified parts.
 
+Review the public title, body and comments with
+[humanizer](../humanizer/SKILL.md) before completing the draft or posting an
+authorized update. If using this skill separately, read Humanizer from this
+repository first. Preserve form headings, original error text, reproduction
+steps, evidence limits and the distinction between observations and hypotheses.
+Record the language review in the handoff; keep it out of the issue's evidence.
+
 For a legacy report, read its body and comments, including later corrections.
 Check the latest applicable release and linked fixes. Migrate only a failure
 confirmed on that release. An old OPEN state is insufficient. Preserve its
