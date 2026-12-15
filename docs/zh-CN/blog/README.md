@@ -9,55 +9,17 @@ aside: false
 
 [English](../../en/blog/README.md)
 
-按主题阅读实测案例与技术文章，查找相关指南和实验记录。
+技术博客分为「技术解读」「开发实践」「安全前哨」三个栏目。
 
-## 实测案例
 
-<div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/codex-loan-attachment.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · Codex</p><h3>Codex 读取房贷文件时，FinShield 如何阻止隐藏指令外传</h3><p>隐藏指令试图让邮件工具发送贷款预估单；FinShield 让读表工具继续核对，同时拒绝邮件工具读取原件。</p><span class="blog-read">阅读全文</span></div>
-</a>
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/dsh-tutorial-exfiltration.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · DSH / Inspector</p><h3>当教程变成外传指令：DSH 数据外泄与 FinShield Inspector 拦截实测</h3><p>按公开案例逻辑复现教程夹带指令，记录 DSH 外泄和 Inspector 拦截的对照结果。</p><span class="blog-read">阅读全文</span></div>
-</a>
-</div>
+[技术解读](#technical-insights) · [开发实践](#development-practice) · [安全前哨](#security-watch)
 
-## 性能实测
+## 技术解读 {#technical-insights}
+
+理解 Agent 权限、插件覆盖范围，以及文件和网络防护的工作原理。
 
 <div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/linux-sandbox-performance.html">
-  <div class="blog-feature-copy"><p class="blog-meta">性能实测 · Linux</p><h3>Low latency，实测如何？FinSAFE 的 Linux 沙箱性能测试</h3><p>从 low latency 出发，看 100 到 1,000 并发下的命令延迟、CPU 和内存实测。</p><span class="blog-read">阅读全文</span></div>
-</a>
-</div>
-
-## 兼容性实测
-
-<div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · 执行隔离</p><h3>AppContainer里的Agent工具链</h3><p>四组Windows进程运行同一批Python、Node.js和Agent代码。看子进程在哪一步停下，哪些程序能取回结果并正常退出</p><span class="blog-read">阅读全文</span></div>
-</a>
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/msys-git-bash-compatibility.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>Git Bash与AppContainer</h3><p>CodeBuddy CLI里的模型调用Bash工具，Hermes测试直接调用Shell组件。两个入口运行的是同一份脚本。看原版MSYS在哪一步停止，以及兼容DLL组的复测结果</p><span class="blog-read">阅读全文</span></div>
-</a>
-</div>
-
-## 证据、任务完成与企业决策
-
-<div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/sandbox-block-evidence.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样判断沙箱真的阻止了操作</h3><p>看工具是否发起操作，对照目标端的变化，再读D03和D09两次演示更正后的结论</p><span class="blog-read">阅读全文</span></div>
-</a>
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-task-completion.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样核实“任务已完成”</h3><p>文件改好了、服务收到了请求、队列里的任务结束了，各自要去哪里看结果？</p><span class="blog-read">阅读全文</span></div>
-</a>
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/enterprise-protection-readiness.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>企业怎样判断防护可以投入使用</h3><p>试点时怎样同时检查风险操作和正常产出？扩大使用前，看有效策略、例外和恢复责任由谁负责</p><span class="blog-read">阅读全文</span></div>
-</a>
-</div>
-
-## 审批、凭据与任务阶段权限
-
-<div class="blog-feature-wrap">
+<a id="审批、凭据与任务阶段权限"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-permissions-design.html">
   <div class="blog-feature-copy"><p class="blog-meta">设计观点 · 零信任</p><h3>应该如何设计 Agent 权限</h3><p>从零信任出发，讨论输入过滤、运行时权限检查与沙箱隔离，以及人工审批的局限和 finshield 的定位。</p><span class="blog-read">阅读全文</span></div>
 </a>
@@ -67,38 +29,71 @@ aside: false
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-credential-custody.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent的凭据放在哪里</h3><p>比较文件、环境变量、凭据存储、短期访问和代理注入，分清谁能看到密钥、谁能用账号访问服务</p><span class="blog-read">阅读全文</span></div>
 </a>
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/task-stage-network-permissions.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>依赖准备和任务执行的网络权限</h3><p>安装依赖和执行任务时需要连哪些服务？切换设置后，还要检查旧Host、子进程、连接和远端任务</p><span class="blog-read">阅读全文</span></div>
-</a>
-</div>
-
 <a id="插件worktree-与内置沙箱边界"></a>
-
-## 插件、worktree与内置沙箱边界
-
-<div class="blog-feature-wrap">
+<a id="插件、worktree与内置沙箱边界"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/plugin-operation-coverage.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>装了插件后哪些操作受保护</h3><p>沿DSH和OpenCode的执行Host找到运行文件工具、Shell、MCP和浏览器的进程，再追踪请求从哪里发出</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/worktree-protection-boundaries.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>独立worktree能保护主仓库吗</h3><p>Git把检出目录分开，也会共享引用、对象、配置和钩子。现有记录里没有FinShield跨worktree隔离的实测结果</p><span class="blog-read">阅读全文</span></div>
 </a>
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/built-in-sandbox-boundaries.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>已有内置沙箱还需要什么保护</h3><p>用Claude Code本地Shell的默认设置，检查任务涉及的平台、凭据和沙箱外的服务</p><span class="blog-read">阅读全文</span></div>
-</a>
-</div>
-
-## PII、文件与出站数据
-
-<div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/pii-detection-and-delivery.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>PII命中就等于没发出去吗</h3><p>追踪Windows演示里的一段合成文本，看检测、告警、审批和改写之后，接收端实际得到了什么</p><span class="blog-read">阅读全文</span></div>
-</a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/file-permissions-and-content-inspection.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>文件权限与内容检查怎么配合</h3><p>从用户输入、文件读取和工具结果一路跟到模型请求，找到各平台的控制点和已有记录</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/website-restrictions-and-disclosure.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>限制网站访问能防泄露吗</h3><p>允许访问网站以后，谁来检查请求内容、限制接收账号的权限？结合host网络默认值和HTTPS记录看这个问题</p><span class="blog-read">阅读全文</span></div>
+</a>
+</div>
+
+## 开发实践 {#development-practice}
+
+从兼容性与性能实测，到任务阶段配置、交付核查和企业试点。
+
+<div class="blog-feature-wrap">
+<a id="性能实测"></a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/linux-sandbox-performance.html">
+  <div class="blog-feature-copy"><p class="blog-meta">性能实测 · Linux</p><h3>Low latency，实测如何？FinSAFE 的 Linux 沙箱性能测试</h3><p>从 low latency 出发，看 100 到 1,000 并发下的命令延迟、CPU 和内存实测。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a id="兼容性实测"></a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
+  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · 执行隔离</p><h3>AppContainer里的Agent工具链</h3><p>四组Windows进程运行同一批Python、Node.js和Agent代码。看子进程在哪一步停下，哪些程序能取回结果并正常退出</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/msys-git-bash-compatibility.html">
+  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>Git Bash与AppContainer</h3><p>CodeBuddy CLI里的模型调用Bash工具，Hermes测试直接调用Shell组件。两个入口运行的是同一份脚本。看原版MSYS在哪一步停止，以及兼容DLL组的复测结果</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/task-stage-network-permissions.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>依赖准备和任务执行的网络权限</h3><p>安装依赖和执行任务时需要连哪些服务？切换设置后，还要检查旧Host、子进程、连接和远端任务</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-task-completion.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样核实“任务已完成”</h3><p>文件改好了、服务收到了请求、队列里的任务结束了，各自要去哪里看结果？</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/enterprise-protection-readiness.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>企业怎样判断防护可以投入使用</h3><p>试点时怎样同时检查风险操作和正常产出？扩大使用前，看有效策略、例外和恢复责任由谁负责</p><span class="blog-read">阅读全文</span></div>
+</a>
+</div>
+
+## 安全前哨 {#security-watch}
+
+追踪提示注入案例，审视沙箱边界，核对防护结果。
+
+<div class="blog-feature-wrap">
+<a id="实测案例"></a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/codex-loan-attachment.html">
+  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · Codex</p><h3>Codex 读取房贷文件时，FinShield 如何阻止隐藏指令外传</h3><p>隐藏指令试图让邮件工具发送贷款预估单；FinShield 让读表工具继续核对，同时拒绝邮件工具读取原件。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/dsh-tutorial-exfiltration.html">
+  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · DSH / Inspector</p><h3>当教程变成外传指令：DSH 数据外泄与 FinShield Inspector 拦截实测</h3><p>按公开案例逻辑复现教程夹带指令，记录 DSH 外泄和 Inspector 拦截的对照结果。</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/built-in-sandbox-boundaries.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>已有内置沙箱还需要什么保护</h3><p>用Claude Code本地Shell的默认设置，检查任务涉及的平台、凭据和沙箱外的服务</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a id="证据、任务完成与企业决策"></a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/sandbox-block-evidence.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样判断沙箱真的阻止了操作</h3><p>看工具是否发起操作，对照目标端的变化，再读D03和D09两次演示更正后的结论</p><span class="blog-read">阅读全文</span></div>
+</a>
+<a id="pii、文件与出站数据"></a>
+<a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/pii-detection-and-delivery.html">
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>PII命中就等于没发出去吗</h3><p>追踪Windows演示里的一段合成文本，看检测、告警、审批和改写之后，接收端实际得到了什么</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
