@@ -111,37 +111,29 @@ function sections(language: 'en' | 'zh-CN') {
       activeMatch: `^${prefix}blog/`,
       items: [
         item('All articles', '全部文章', 'blog/'),
-        group('Test cases', '实测案例', [
-          item('Codex mortgage fees and attachments', 'Codex 房贷核对与附件外发', 'blog/cases/codex-loan-attachment'),
-          item('DSH tutorial exfiltration', 'DSH 教程外传实测', 'blog/cases/dsh-tutorial-exfiltration'),
-        ]),
-        group('Performance tests', '性能实测', [
-          item('Linux sandbox latency', 'Linux沙箱延迟实测', 'blog/linux-sandbox-performance'),
-        ]),
-        group('Compatibility tests', '兼容性实测', [
-          item('Agent tool chains in AppContainer', 'AppContainer里的Agent工具链', 'blog/appcontainer-child-processes'),
-          item('Git Bash in AppContainer', 'Git Bash与AppContainer', 'blog/msys-git-bash-compatibility'),
-        ]),
-        group('Evidence and acceptance', '证据与验收', [
-          item('Did the sandbox block the operation?', '怎样判断沙箱真的阻止了操作', 'blog/sandbox-block-evidence'),
-          item('Is the task really complete?', '怎样核实“任务已完成”', 'blog/agent-task-completion'),
-          item('Is the protection ready for use?', '企业怎样判断防护可以投入使用', 'blog/enterprise-protection-readiness'),
-        ]),
-        group('Approval, credentials and network', '审批、凭据与网络权限', [
+        group('Technical insights', '技术解读', [
           item('How should Agent permissions be designed?', '应该如何设计 Agent 权限', 'blog/agent-permissions-design'),
           item('What a script approval covers', '批准脚本时批准了什么', 'blog/script-approval'),
           item('Where Agent credentials live', 'Agent的凭据放在哪里', 'blog/agent-credential-custody'),
-          item('Network permissions by task stage', '依赖准备和任务执行的网络权限', 'blog/task-stage-network-permissions'),
-        ]),
-        group('Plugins, worktrees and built-in sandboxes', '插件、worktree与内置沙箱', [
           item('What a plugin protects', '装了插件后哪些操作受保护', 'blog/plugin-operation-coverage'),
           item('Worktrees and the main repository', '独立worktree能保护主仓库吗', 'blog/worktree-protection-boundaries'),
-          item('With a built-in sandbox', '已有内置沙箱还需要什么保护', 'blog/built-in-sandbox-boundaries'),
-        ]),
-        group('PII, files and outbound data', 'PII、文件与出站数据', [
-          item('PII detection and delivery', 'PII命中就等于没发出去吗', 'blog/pii-detection-and-delivery'),
           item('File permissions and content inspection', '文件权限与内容检查怎么配合', 'blog/file-permissions-and-content-inspection'),
           item('Website restrictions and disclosure', '限制网站访问能防泄露吗', 'blog/website-restrictions-and-disclosure'),
+        ]),
+        group('Development practice', '开发实践', [
+          item('Linux sandbox latency', 'Linux沙箱延迟实测', 'blog/linux-sandbox-performance'),
+          item('Agent tool chains in AppContainer', 'AppContainer里的Agent工具链', 'blog/appcontainer-child-processes'),
+          item('Git Bash in AppContainer', 'Git Bash与AppContainer', 'blog/msys-git-bash-compatibility'),
+          item('Network permissions by task stage', '依赖准备和任务执行的网络权限', 'blog/task-stage-network-permissions'),
+          item('Is the task really complete?', '怎样核实“任务已完成”', 'blog/agent-task-completion'),
+          item('Is the protection ready for use?', '企业怎样判断防护可以投入使用', 'blog/enterprise-protection-readiness'),
+        ]),
+        group('Security Watch', '安全前哨', [
+          item('Codex mortgage fees and attachments', 'Codex 房贷核对与附件外发', 'blog/cases/codex-loan-attachment'),
+          item('DSH tutorial exfiltration', 'DSH 教程外传实测', 'blog/cases/dsh-tutorial-exfiltration'),
+          item('With a built-in sandbox', '已有内置沙箱还需要什么保护', 'blog/built-in-sandbox-boundaries'),
+          item('Did the sandbox block the operation?', '怎样判断沙箱真的阻止了操作', 'blog/sandbox-block-evidence'),
+          item('PII detection and delivery', 'PII命中就等于没发出去吗', 'blog/pii-detection-and-delivery'),
         ]),
       ] },
     { ...item('Technical reference', '技术参考', 'architecture/'),

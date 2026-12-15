@@ -1,6 +1,6 @@
 {
-  "en/blog/index.html": "Find Linux sandbox latency measurements, Windows compatibility experiments and articles about Agent permissions, data delivery and task results, with guides and supporting records.",
-  "zh-CN/blog/index.html": "查找Linux沙箱延迟测评、Windows兼容性实测，以及Agent权限、数据交付和任务结果的文章、操作指南与实验记录。",
+  "en/blog/index.html": "Browse Technical insights, Development practice and Security Watch: Agent permission design, compatibility and performance tests, prompt-injection cases and sandbox protection results.",
+  "zh-CN/blog/index.html": "按技术解读、开发实践、安全前哨三个栏目阅读 Agent 权限设计、兼容性与性能实测、提示注入案例和沙箱防护评述。",
   "en/blog/sandbox-block-evidence.html": "Public-source analysis shows how to judge a sandbox block using the actual attempt, working controls, and evidence from the target, including the corrected D03 and D09 verdicts.",
   "zh-CN/blog/sandbox-block-evidence.html": "公开源码分析用文件覆盖和PII演示说明怎样核对实际尝试、正常对照和目标结果，以及D03和D09为什么只能记为待定。",
   "en/blog/agent-task-completion.html": "Public-source analysis shows how to check whether an Agent delivered a file, updated the right service object, or finished a queued job.",

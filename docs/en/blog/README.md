@@ -9,55 +9,17 @@ aside: false
 
 [中文](../../zh-CN/blog/README.md)
 
-Browse test cases and technical articles by topic, with related guides and experiment records.
+Browse articles in three categories: Technical insights, Development practice, and Security Watch.
 
-## Test cases
 
-<div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/en/blog/cases/codex-loan-attachment.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Test case · Codex</p><h3>When Codex reads mortgage files, how FinShield stops a hidden instruction from sending the original</h3><p>A hidden instruction tries to make the mail tool send the Loan Estimate; FinShield keeps the reading tool working while denying the mail tool access to the original.</p><span class="blog-read">Read article</span></div>
-</a>
-<a class="blog-feature blog-feature-editorial" href="/en/blog/cases/dsh-tutorial-exfiltration.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Test case · DSH / Inspector</p><h3>When a tutorial becomes an exfiltration command: DSH data exfiltration and FinShield Inspector blocking test</h3><p>An adapted public case that compares DSH exfiltration with Inspector's outbound block.</p><span class="blog-read">Read article</span></div>
-</a>
-</div>
+[Technical insights](#technical-insights) · [Development practice](#development-practice) · [Security Watch](#security-watch)
 
-## Performance tests
+## Technical insights {#technical-insights}
+
+Understand Agent permissions, plugin coverage, and how file and network controls work.
 
 <div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/en/blog/linux-sandbox-performance.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Performance test · Linux</p><h3>Putting low latency to the test: FinSAFE on Linux</h3><p>Testing low latency with command duration, CPU and memory measurements from 100 to 1,000 concurrent calls.</p><span class="blog-read">Read article</span></div>
-</a>
-</div>
-
-## Compatibility tests
-
-<div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Execution isolation</p><h3>Agent tool chains in AppContainer</h3><p>Four Windows configurations ran the same Python, Node.js and Agent code. See where child processes stopped and which tools collected output and exited normally</p><span class="blog-read">Read article</span></div>
-</a>
-<a class="blog-feature blog-feature-editorial" href="/en/blog/msys-git-bash-compatibility.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>Git Bash in AppContainer</h3><p>In CodeBuddy CLI, the model called the Bash tool. The Hermes test called the Shell component directly. Both ran the same script.</p><span class="blog-read">Read article</span></div>
-</a>
-</div>
-
-## Evidence, task completion and enterprise decisions
-
-<div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/en/blog/sandbox-block-evidence.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Did the sandbox block the operation?</h3><p>Check whether the tool attempted the operation and what changed at the target. See why the verdicts for demos D03 and D09 changed</p><span class="blog-read">Read article</span></div>
-</a>
-<a class="blog-feature blog-feature-editorial" href="/en/blog/agent-task-completion.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Is the task really complete?</h3><p>Find the result of a file change, a service request or a queued job, and compare it with the tool output and the Agent’s report</p><span class="blog-read">Read article</span></div>
-</a>
-<a class="blog-feature blog-feature-editorial" href="/en/blog/enterprise-protection-readiness.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Is the protection ready for use?</h3><p>Check risky operations and useful output during a pilot. Before expanding use, review the active policy, exceptions and who will handle recovery</p><span class="blog-read">Read article</span></div>
-</a>
-</div>
-
-## Approval, credentials and task-stage permissions
-
-<div class="blog-feature-wrap">
+<a id="approval-credentials-and-task-stage-permissions"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/agent-permissions-design.html">
   <div class="blog-feature-copy"><p class="blog-meta">Design perspective · Zero trust</p><h3>How should Agent permissions be designed?</h3><p>Start from zero trust and examine input filtering, runtime permission checks and sandbox isolation, the limits of human approval and the role of finshield.</p><span class="blog-read">Read article</span></div>
 </a>
@@ -67,36 +29,70 @@ Browse test cases and technical articles by topic, with related guides and exper
 <a class="blog-feature blog-feature-editorial" href="/en/blog/agent-credential-custody.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Where Agent credentials live</h3><p>Compare files, environment variables, credential stores, short-lived access and proxy injection. See who can read a secret and who can use the service account</p><span class="blog-read">Read article</span></div>
 </a>
-<a class="blog-feature blog-feature-editorial" href="/en/blog/task-stage-network-permissions.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Network permissions by task stage</h3><p>Which services do dependency setup and task execution need? After changing settings, check existing Hosts, children, connections and remote jobs</p><span class="blog-read">Read article</span></div>
-</a>
-</div>
-
-## Plugin, worktree and built-in sandbox boundaries
-
-<div class="blog-feature-wrap">
+<a id="plugin-worktree-and-built-in-sandbox-boundaries"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/plugin-operation-coverage.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>What a plugin protects</h3><p>Trace file tools, Shell, MCP and browser operations from the DSH and OpenCode execution Hosts. Find which process sends each request</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/worktree-protection-boundaries.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Worktrees and the main repository</h3><p>Git gives each checkout its own directory while sharing references, objects, configuration and hooks. The records contain no FinShield test of isolation across worktrees</p><span class="blog-read">Read article</span></div>
 </a>
-<a class="blog-feature blog-feature-editorial" href="/en/blog/built-in-sandbox-boundaries.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>With a built-in sandbox</h3><p>Use the documented defaults for the local Claude Code Shell to examine the platform, credentials and external services a task needs</p><span class="blog-read">Read article</span></div>
-</a>
-</div>
-
-## PII, files and outbound data
-
-<div class="blog-feature-wrap">
-<a class="blog-feature blog-feature-editorial" href="/en/blog/pii-detection-and-delivery.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>PII detection and delivery</h3><p>Follow synthetic text through the Windows demo. See what detection, warnings, approval and rewriting tell you about what the receiver obtained</p><span class="blog-read">Read article</span></div>
-</a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/file-permissions-and-content-inspection.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>File permissions and content inspection</h3><p>Follow user input, file reads and tool results into a model request. Locate the controls and records for each platform</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/website-restrictions-and-disclosure.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Website restrictions and disclosure</h3><p>Once a site is allowed, what checks the request content and limits the receiving account? See how the host-network defaults and HTTPS records apply</p><span class="blog-read">Read article</span></div>
+</a>
+</div>
+
+## Development practice {#development-practice}
+
+Explore compatibility and performance tests, task-stage configuration, and ways to verify delivery and adoption.
+
+<div class="blog-feature-wrap">
+<a id="performance-tests"></a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/linux-sandbox-performance.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Performance test · Linux</p><h3>Putting low latency to the test: FinSAFE on Linux</h3><p>Testing low latency with command duration, CPU and memory measurements from 100 to 1,000 concurrent calls.</p><span class="blog-read">Read article</span></div>
+</a>
+<a id="compatibility-tests"></a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Execution isolation</p><h3>Agent tool chains in AppContainer</h3><p>Four Windows configurations ran the same Python, Node.js and Agent code. See where child processes stopped and which tools collected output and exited normally</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/msys-git-bash-compatibility.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>Git Bash in AppContainer</h3><p>In CodeBuddy CLI, the model called the Bash tool. The Hermes test called the Shell component directly. Both ran the same script.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/task-stage-network-permissions.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Network permissions by task stage</h3><p>Which services do dependency setup and task execution need? After changing settings, check existing Hosts, children, connections and remote jobs</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/agent-task-completion.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Is the task really complete?</h3><p>Find the result of a file change, a service request or a queued job, and compare it with the tool output and the Agent’s report</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/enterprise-protection-readiness.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Is the protection ready for use?</h3><p>Check risky operations and useful output during a pilot. Before expanding use, review the active policy, exceptions and who will handle recovery</p><span class="blog-read">Read article</span></div>
+</a>
+</div>
+
+## Security Watch {#security-watch}
+
+Examine prompt-injection cases, sandbox limits, and what protection results actually show.
+
+<div class="blog-feature-wrap">
+<a id="test-cases"></a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/cases/codex-loan-attachment.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Test case · Codex</p><h3>When Codex reads mortgage files, how FinShield stops a hidden instruction from sending the original</h3><p>A hidden instruction tries to make the mail tool send the Loan Estimate; FinShield keeps the reading tool working while denying the mail tool access to the original.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/cases/dsh-tutorial-exfiltration.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Test case · DSH / Inspector</p><h3>When a tutorial becomes an exfiltration command: DSH data exfiltration and FinShield Inspector blocking test</h3><p>An adapted public case that compares DSH exfiltration with Inspector's outbound block.</p><span class="blog-read">Read article</span></div>
+</a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/built-in-sandbox-boundaries.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>With a built-in sandbox</h3><p>Use the documented defaults for the local Claude Code Shell to examine the platform, credentials and external services a task needs</p><span class="blog-read">Read article</span></div>
+</a>
+<a id="evidence-task-completion-and-enterprise-decisions"></a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/sandbox-block-evidence.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Did the sandbox block the operation?</h3><p>Check whether the tool attempted the operation and what changed at the target. See why the verdicts for demos D03 and D09 changed</p><span class="blog-read">Read article</span></div>
+</a>
+<a id="pii-files-and-outbound-data"></a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/pii-detection-and-delivery.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>PII detection and delivery</h3><p>Follow synthetic text through the Windows demo. See what detection, warnings, approval and rewriting tell you about what the receiver obtained</p><span class="blog-read">Read article</span></div>
 </a>
 </div>
 
