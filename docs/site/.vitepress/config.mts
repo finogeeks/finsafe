@@ -129,6 +129,7 @@ function sections(language: 'en' | 'zh-CN') {
           item('Is the protection ready for use?', '企业怎样判断防护可以投入使用', 'blog/enterprise-protection-readiness'),
         ]),
         group('Security Watch', '安全前哨', [
+          item("Why don't people like using sandboxes?", '为什么大家不喜欢用沙箱？', 'blog/why-people-avoid-sandboxes'),
           item('Codex mortgage fees and attachments', 'Codex 房贷核对与附件外发', 'blog/cases/codex-loan-attachment'),
           item('DSH tutorial exfiltration', 'DSH 教程外传实测', 'blog/cases/dsh-tutorial-exfiltration'),
           item('With a built-in sandbox', '已有内置沙箱还需要什么保护', 'blog/built-in-sandbox-boundaries'),

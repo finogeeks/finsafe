@@ -22,7 +22,7 @@ const authorizationArticles = ['script-approval', 'agent-credential-custody', 't
 const casePages = ['cases/codex-loan-attachment', 'cases/dsh-tutorial-exfiltration']
 const evidenceArticles = ['sandbox-block-evidence', 'agent-task-completion', 'enterprise-protection-readiness']
 const blogArticles = ['linux-sandbox-performance', 'appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
-  ...executionArticles, ...authorizationArticles, ...evidenceArticles, ...designArticles]
+  ...executionArticles, ...authorizationArticles, ...evidenceArticles, ...designArticles, 'why-people-avoid-sandboxes']
 
 function sidebarStructure(html) {
   const sidebar = /<aside\b[^>]*>[\s\S]*?<\/aside>/.exec(html)?.[0] ?? ''

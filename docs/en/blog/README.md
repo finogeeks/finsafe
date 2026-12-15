@@ -76,6 +76,9 @@ Explore compatibility and performance tests, task-stage configuration, and ways 
 Examine prompt-injection cases, sandbox limits, and what protection results actually show.
 
 <div class="blog-feature-wrap">
+<a class="blog-feature blog-feature-editorial" href="/en/blog/why-people-avoid-sandboxes.html">
+  <div class="blog-feature-copy"><p class="blog-meta">Security Watch · Community discussion</p><h3>Why don't people like using sandboxes?</h3><p>A Reddit discussion about backups, setup costs, maintenance and built-in sandbox limits, with implications for DSH, WorkBuddy and FinShield.</p><span class="blog-read">Read article</span></div>
+</a>
 <a id="test-cases"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/cases/codex-loan-attachment.html">
   <div class="blog-feature-copy"><p class="blog-meta">Test case · Codex</p><h3>When Codex reads mortgage files, how FinShield stops a hidden instruction from sending the original</h3><p>A hidden instruction tries to make the mail tool send the Loan Estimate; FinShield keeps the reading tool working while denying the mail tool access to the original.</p><span class="blog-read">Read article</span></div>

@@ -90,6 +90,8 @@ Additional performance article: [FinSAFE on Linux](../blog/linux-sandbox-perform
 
 The article [How should Agent permissions be designed?](../blog/agent-permissions-design.md) draws on NIST zero-trust principles and Thomas LJ’s three-layer framework to discuss approval limits and the role of finshield. The database table is a policy example and the two diagrams show conceptual relationships.
 
+The Security Watch article [Why don't people like using sandboxes?](../blog/why-people-avoid-sandboxes.md) follows a Reddit discussion about setup, maintenance, backups and built-in sandbox limits, then considers DSH, WorkBuddy and FinShield. It links to the original replies and Safety Arena's DSH score page.
+
 ## Public original-source map {#public-sources}
 
 The external sources describe ways to compare systems. When quoting their results, name the product, environment and workload they studied. The rows below identify the method used here and where to check FinShield's own behavior.
