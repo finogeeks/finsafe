@@ -20,6 +20,7 @@ aside: false
 
 <div class="blog-feature-wrap">
 <a id="审批、凭据与任务阶段权限"></a>
+<a id="审批凭据与任务阶段权限"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-permissions-design.html">
   <div class="blog-feature-copy"><p class="blog-meta">设计观点 · 零信任</p><h3>应该如何设计 Agent 权限</h3><p>从零信任出发，讨论输入过滤、运行时权限检查与沙箱隔离，以及人工审批的局限和 finshield 的定位。</p><span class="blog-read">阅读全文</span></div>
 </a>
@@ -31,6 +32,7 @@ aside: false
 </a>
 <a id="插件worktree-与内置沙箱边界"></a>
 <a id="插件、worktree与内置沙箱边界"></a>
+<a id="插件worktree与内置沙箱边界"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/plugin-operation-coverage.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>装了插件后哪些操作受保护</h3><p>沿DSH和OpenCode的执行Host找到运行文件工具、Shell、MCP和浏览器的进程，再追踪请求从哪里发出</p><span class="blog-read">阅读全文</span></div>
 </a>
@@ -88,10 +90,12 @@ aside: false
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>已有内置沙箱还需要什么保护</h3><p>用Claude Code本地Shell的默认设置，检查任务涉及的平台、凭据和沙箱外的服务</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a id="证据、任务完成与企业决策"></a>
+<a id="证据任务完成与企业决策"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/sandbox-block-evidence.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样判断沙箱真的阻止了操作</h3><p>看工具是否发起操作，对照目标端的变化，再读D03和D09两次演示更正后的结论</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a id="pii、文件与出站数据"></a>
+<a id="pii文件与出站数据"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/pii-detection-and-delivery.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>PII命中就等于没发出去吗</h3><p>追踪Windows演示里的一段合成文本，看检测、告警、审批和改写之后，接收端实际得到了什么</p><span class="blog-read">阅读全文</span></div>
 </a>
