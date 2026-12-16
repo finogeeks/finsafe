@@ -18,7 +18,8 @@ Windows的超时结果来自已安装的0.11.84。公开v0.11.85的macOS和Linux
 | Windows Codex CLI | 按[Codex指南](../agents/codex.md)启动受保护的`app-server`，再连接普通TUI | 先退出TUI会话，再在原来的终端里停止服务器，并确认它已经退出。客户端断开以后，服务器可能还在跑，新连接可能复用它 |
 | Windows DSH Desktop插件 | 用DSH正常的插件和受保护启动流程。保存工作以后正常退出Desktop | 在DSH里禁用或移除插件，再退出并重新打开，以后的启动才会改变。禁用插件不会让已经在跑的Host离开AppContainer。见[DSH运行说明](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/OPERATIONS-zh.md#停用与卸载) |
 | Windows OpenCode Desktop插件 | 按**Settings → FinShield**页面、准备流程和提示，手动退出再重新打开 | 接入保护的是执行Host，Desktop Main仍是普通进程。移除插件会留下原生运行时、配置和授权。按[OpenCode指南](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)操作，不要套用DSH的清理约定 |
-| Windows上别的桌面或测试插件 | 按所选的[Agent入口](../agents/compatibility.md)保存、退出、重新打开 | 不要把DSH和OpenCode的退出或移除行为套到别的启动器上。Kilo测试入口的会话恢复和退出验收还没有完成 |
+| Windows Kilo CLI 插件 | 按 [Kilo 指南](../agents/kilo.md)操作，保存工作后正常退出 | 移除插件后，现有进程仍受隔离。原生组件另行卸载 |
+| Windows 上其他桌面入口 | 按所选的 [Agent 指南](../agents/compatibility.md)操作 | 各启动器有自己的退出和移除流程 |
 | macOS个人CLI | 启动时选择wrapper YAML。`program_mode: short-lived`用`run`，`interactive`用`self-confine`。正常退出所选的程序 | 0.11.48的SIGTERM测试留下了子进程。中断和超时要分开判断，见[下一节](#退出超时与中断的结果不同)。`--visual`对比服务器在它自己的终端里用**Ctrl+C**停止，见[演示指南](../getting-started/demos.md#macos-和-linux对比文件访问) |
 | Linux个人CLI | 选择wrapper YAML，保留配套的辅助程序。完成[主机准备](../getting-started/install.md#linux)以后使用支持的模式 | 在测过的公共x64 linuxkit环境里，`run`能运行。`self-confine`因为Landlock只部分生效，在命令启动前就停了。SIGTERM的结果随网络模式不同 |
 | macOS、Linux的桌面或插件入口 | 在[兼容矩阵](../agents/compatibility.md)里单独确认实际交付的入口 | 上面的个人CLI记录，不说明桌面或插件怎样停止、怎样保留会话、怎样卸载 |

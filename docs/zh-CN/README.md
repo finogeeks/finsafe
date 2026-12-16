@@ -18,11 +18,11 @@ FinShield（智安盾）用操作系统的沙箱约束运行工具的进程。Ag
 
 <div class="fs-actions">
 
-[开始安装](getting-started/install.md) [先看效果](getting-started/demos.md)
+[下载个人版](getting-started/download.md) [先看效果](getting-started/demos.md)
 
 </div>
 
-[English](../en/README.md) · [GitHub](https://github.com/finogeeks/finsafe) · [下载最新版](https://github.com/finogeeks/finsafe/releases/latest)
+[English](../en/README.md) · [GitHub](https://github.com/finogeeks/finsafe) · [下载个人版](getting-started/download.md)
 
 </div>
 <div class="fs-hero-proof">
@@ -141,7 +141,7 @@ GET 的查询参数仍可带出文本。见[网站与请求规则](protection/ne
 | Windows | [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)、[OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) | 插件 |
 | Windows | [WorkBuddy](agents/workbuddy.md)、[Hermes Desktop](agents/hermes.md#hermes-desktop) | 从FinShield桌面入口启动 |
 | Windows | [Codex CLI](agents/codex.md)、[Claude Code CLI](agents/claude.md) | 命令行 |
-| Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | 测试版插件 |
+| Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | 插件 |
 | macOS、Linux | Python、Node.js命令行Agent | 先按 [macOS](getting-started/install.md#macos) 或 [Linux](getting-started/install.md#linux) 指南安装，再[启动 Agent](agents/README.md#macos和linux用命令行启动) |
 
 支持的版本见[兼容矩阵](agents/compatibility.md)，接入自己的程序见[开发与集成](development/README.md)。

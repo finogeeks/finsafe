@@ -72,7 +72,7 @@ flowchart LR
 | 浏览器工具 | 区分受保护的新浏览器子进程和通过连接控制的已有浏览器 | 已有浏览器仍在原来的边界里。资料、下载和已登录操作都要看浏览器的权限 |
 | 模型请求、工具HTTP请求或界面请求 | 找打开连接的组件，追踪到目标的路径 | 要确认是否经过Inspector，分别检查UI和独立服务发出的请求 |
 
-其他接入的操作方式见[接入你的Agent](../agents/README.md)。[工具覆盖记录](../reference/execution-boundaries-2026-12-07.md#tool-coverage)列出已有观察和缺口。[Kilo测试插件](../agents/kilo.html)、Hermes Desktop启动器和CLI包装入口都有自己的版本条件，见[兼容范围](../agents/compatibility.md)。Windows桌面记录只覆盖对应的Windows入口
+其他接入的操作方式见[接入你的Agent](../agents/README.md)。[工具覆盖记录](../reference/execution-boundaries-2026-12-07.md#tool-coverage)列出已有观察和缺口。[Kilo插件](../agents/kilo.html)、Hermes Desktop启动器和CLI包装入口都有自己的版本条件，见[兼容范围](../agents/compatibility.md)。Windows桌面记录只覆盖对应的Windows入口
 
 <a id="文件边界与请求边界可能不同"></a>
 

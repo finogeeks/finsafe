@@ -103,6 +103,22 @@
 .fs-yes, .fs-no { position: absolute; top: 3px; left: 0; min-width: 3.5em; padding: 0 8px; border-radius: 5px; font-size: .75rem; font-weight: 700; line-height: 22px; text-align: center; white-space: nowrap; }
 .fs-yes { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
 .fs-no { background: var(--vp-c-danger-soft); color: var(--vp-c-danger-1); }
+.vp-doc p.fs-eyebrow {
+  margin: 0 0 18px;
+  color: var(--vp-c-brand-1);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.fs-download-hero { max-width: 780px; padding: 32px 0 16px; }
+.vp-doc .fs-download-hero h1 { margin: 0 0 24px; font-size: 2.75rem; line-height: 1.25; text-wrap: balance; }
+.fs-platforms .fs-card { background: var(--vp-c-bg-soft); }
+.fs-platforms .fs-card > .fs-actions { margin-top: auto; }
+.vp-doc .fs-platforms .fs-actions a { padding: 0 16px; font-size: .875rem; }
+.vp-doc .fs-platforms .fs-card > p:last-child { margin: 0; padding: 0; }
+@media (max-width: 639px) {
+  .vp-doc .fs-download-hero h1 { font-size: 2rem; }
+}
 .vp-doc .fs-card > p { margin: 8px 0; color: var(--vp-c-text-2); font-size: .875rem; line-height: 1.7; }
 .vp-doc .fs-card > p:last-child { margin: auto 0 0; padding-top: 8px; font-weight: 600; }
 @media (max-width: 959px) {

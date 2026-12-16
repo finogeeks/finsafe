@@ -6,6 +6,8 @@ pageType: task
 
 [中文](../../zh-CN/getting-started/install.md)
 
+For Kilo CLI, start with the [Kilo plugin guide](../agents/kilo.md); no standalone client is required first. For other personal-edition packages, use the [download page](download.md).
+
 Install FinShield, check the version, then open [See the results](demos.md) and run the four basic functions
 
 | System | Download | You get |

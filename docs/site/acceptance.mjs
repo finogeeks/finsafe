@@ -37,7 +37,7 @@ const sections = [
   { labels: { en: 'Why FinShield', 'zh-CN': '为什么用FinShield' }, entry: 'overview/index',
     owns: (page) => /^(?:index|overview\/(?:index|selection-guide)|(?:enterprise|resources)\/.+)$/.test(page) },
   { labels: { en: 'Guides', 'zh-CN': '使用指南' }, entry: 'getting-started/install',
-    owns: (page) => /^(?:getting-started\/(?:install|demos|troubleshoot)|(?:agents|protection|development)\/.+|reference\/(?:faq|cli-configuration))$/.test(page) },
+    owns: (page) => /^(?:getting-started\/(?:download|install|demos|troubleshoot)|(?:agents|protection|development)\/.+|reference\/(?:faq|cli-configuration))$/.test(page) },
   { labels: { en: 'Technical blog', 'zh-CN': '技术博客' }, entry: 'blog/index',
     owns: (page) => /^blog\/.+$/.test(page) },
   { labels: { en: 'Technical reference', 'zh-CN': '技术参考' }, entry: 'architecture/index',
@@ -45,6 +45,8 @@ const sections = [
 ]
 // The language home page is the only page without a sidebar entry.
 const pagesWithoutEntry = (page) => page === 'index'
+// The shared download page uses the home layout but retains sidebar discovery.
+const pagesWithoutSidebar = (page) => ['index', 'getting-started/download'].includes(page)
 
 assert.equal((await read('CNAME')).trim(), 'finshield.finogeeks.club')
 assert.equal(await read('googlea9662cdfe1496029.html'), 'google-site-verification: googlea9662cdfe1496029.html')
@@ -75,8 +77,8 @@ for (const locale of locales) {
     const reader = /<button\b[^>]*aria-haspopup="dialog"[^>]*>([\s\S]*?)<\/button>/.exec(html)?.[1]
     assert.equal(reader?.replace(/<[^>]+>/g, '').trim(), locale === 'zh-CN' ? '让 AI 帮我读' : 'Read with AI',
       `Each documentation page offers a localized AI reading prompt: ${route}`)
-    // The language home page is a landing page: it has the top navigation and no sidebar.
-    assert.deepEqual(sidebarStructure(html), page === 'index' ? [] : menu,
+    // Landing pages have the top navigation and no sidebar.
+    assert.deepEqual(sidebarStructure(html), pagesWithoutSidebar(page) ? [] : menu,
       `Each page shows the same sidebar: ${route}`)
     const active = /<a\b(?=[^>]*\bclass="[^"]*VPNavBarMenuLink[^"]*\bactive\b)[^>]*>([\s\S]*?)<\/a>/.exec(html)?.[1] ?? ''
     assert.equal(active.replace(/<[^>]+>/g, '').trim(), owners[0].labels[locale],
@@ -93,6 +95,24 @@ for (const locale of locales) {
   assert.ok(primaryAction?.includes(`href="/${locale}/resources/agent-security-governance-full.html"`),
     'The primary whitepaper action must open the readable HTML full text')
   const content = home.split('<main')[1].split('</main>')[0]
+  const kiloGuideHtml = await read(`${locale}/agents/kilo.html`)
+  const kiloGuide = await read(`${locale}/agents/kilo.md`)
+  const downloadPage = await read(`${locale}/getting-started/download.html`)
+  for (const [page, targets] of [
+    [content, ['agents/kilo.html', 'getting-started/download.html']],
+    [kiloGuideHtml, ['getting-started/download.html']],
+    [downloadPage, ['agents/']],
+  ]) {
+    for (const target of targets) assert.ok(page.includes(target), `Keep the Kilo and download entry: ${locale}/${target}`)
+  }
+  assert.match(kiloGuide, /kilo\.cmd plugin @finogeeks2026\/finshield-kilo --global --force/,
+    'The install command follows the stable npm package without pinning a version')
+  assert.doesNotMatch(kiloGuide, /finshield-kilo@\d/)
+  assert.ok(!(await exists(`${locale}/overview/kilo.html`)), 'Kilo uses its existing Agent guide instead of a separate product landing page')
+  assert.ok(!catalog.pages.some((page) => page.route === `${locale}/overview/kilo.html`))
+  const platformDownloads = [...downloadPage.matchAll(/href="([^"]+)"/g)]
+    .map((match) => match[1]).filter((href) => href.includes('/releases/latest'))
+  assert.equal(platformDownloads.length, 3, 'All three platform download actions follow the latest stable release')
   assert.ok(content.includes(`href="/${locale}/blog/"`), 'The home page must link to the blog index')
   for (const slug of ['appcontainer-child-processes']) {
     assert.ok(content.includes(`href="/${locale}/blog/${slug}.html"`), 'Featured articles must open real blog routes')

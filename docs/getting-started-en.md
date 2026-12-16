@@ -13,7 +13,7 @@ Start with the [compatibility matrix](en/agents/compatibility.md) to confirm the
 | Plugin (preferred) | Use the [released DSH Desktop Windows plugin](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md); follow its guide to install native components and confirm protection status. OpenCode Desktop uses the [released FinShield plugin](#opencode-desktop) |
 | CLI | [Codex CLI (Windows)](en/agents/codex.md) and [Claude Code CLI (Windows)](en/agents/claude.md) are both supported and require no plugin |
 | Desktop launcher | WorkBuddy, DSH, Hermes Desktop and OpenCode Desktop use the FinShield Console / Widget; see Windows below |
-| Test plugin | [Kilo CLI local interactive TUI](#kilo-cli), with the documented test version and matching native components |
+| Plugin | [Kilo CLI local interactive TUI](#kilo-cli), with native components prepared by the plugin |
 | Other Agents / platforms | Choose the [documented examples and scope](en/agents/compatibility.md); do not apply Windows commands directly |
 
 For PII detection / redaction extensions, use the [developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md). It serves a different purpose from Agent integration plugins.
@@ -89,17 +89,13 @@ For Hermes CLI on macOS / Linux, use the current release's CLI help and document
 
 ### Kilo CLI
 
-The Windows x64 integration covers Kilo CLI **7.8.27**, local interactive TUI. The documented test package is **`0.11.1-debug.6`**, with native FinShield **0.11.1**. It is a test delivery, separate from a stable marketplace release. It does not cover `kilo run`, remote attach, daemon workspaces, mini mode, Kilo Desktop, the VS Code extension, Linux, or macOS.
-
-Save your work and close Kilo before installing the test version:
+The Windows x64 local interactive TUI uses the released npm plugin. This command follows the latest stable package:
 
 ```powershell
-kilo.cmd plugin @finogeeks2026/finshield-kilo@0.11.1-debug.6 --global --force
+kilo.cmd plugin @finogeeks2026/finshield-kilo --global --force
 ```
 
-Reopen Kilo in your project. The plugin prepares its dedicated native installation and policy, requests Windows authorization when needed, and offers a protected restart. Choose **Later** to keep the current ordinary session. Open **FinShield** in Kilo's command palette to check preparation and actual current-process protection. When preparation is already ready, activation can restart Kilo automatically.
-
-After an update, close and reopen Kilo to load the new plugin; disabling and enabling the plugin alone can retain an older callback. Use the same installation scope when updating. Disabling the plugin does not remove confinement from an existing process, and plugin removal is separate from native FinShield uninstall. Current-session restoration and exit acceptance remain incomplete; verify your workflow before relying on them.
+Save work and exit Kilo before installation, then reopen normally in your project. Follow the [Kilo guide](en/agents/kilo.md) for preparation, authorization, protected restart and current-process status. The plugin prepares its native components; no standalone client is required first. Visit the [FinShield website](en/README.md) or [download Personal Edition](en/getting-started/download.md) for other Agents.
 
 ## macOS
 

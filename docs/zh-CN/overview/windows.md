@@ -22,7 +22,7 @@ pageType: capability
 | DSH、OpenCode Desktop | Windows x64插件保护执行任务的Host。桌面窗口由普通Main进程运行 |
 | WorkBuddy、Hermes Desktop | 从FinShield桌面入口启动。Hermes通过原生配置连接受保护Host，界面留在沙箱外 |
 | Codex CLI、Claude Code CLI | Codex TUI连接受保护的app-server。Claude CLI通过`self-confine`启动 |
-| Kilo CLI | 测试版插件支持本地交互TUI。会话恢复和退出仍缺安装验收 |
+| Kilo CLI | 插件接入本地交互 TUI，准备原生组件并切换到受保护终端；见 [Kilo 指南](../agents/kilo.md) |
 | 自己的命令或应用 | 用准备好配置的CLI启动命令。通过SDK接入应用时，先匹配版本，再适配应用 |
 | 托管或SaaS | 向交付方确认谁管理策略、在哪个界面操作、记录哪些数据。个人设置不能用来判断租户隔离和托管默认值，见[企业方案](../enterprise/README.md) |
 

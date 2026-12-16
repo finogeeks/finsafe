@@ -15,7 +15,7 @@
 | 插件（优先） | DSH Desktop Windows 使用[已发布插件](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)；按其指南安装原生组件并确认保护状态。OpenCode Desktop 使用[已发布的 FinShield 插件](#opencode-desktop) |
 | 命令行 | [Codex CLI（Windows）](zh-CN/agents/codex.md)和[Claude Code CLI（Windows）](zh-CN/agents/claude.md)均已支持，无需安装插件 |
 | 桌面入口 | WorkBuddy、DSH、Hermes Desktop、OpenCode Desktop 可从 FinShield 辅助控制台／悬浮控件启动，见下文 Windows 步骤 |
-| 测试插件 | [Kilo CLI 本地交互 TUI](#kilo-cli)，使用文档指定的测试版本及配套原生组件 |
+| 插件 | [Kilo CLI 本地交互 TUI](#kilo-cli)，由插件准备配套原生组件 |
 | 其他 Agent／平台 | 按[兼容矩阵中的示例与范围](zh-CN/agents/compatibility.md)选择；不要直接套用 Windows 命令 |
 
 PII 检测／脱敏扩展见[开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md)，它与 Agent 接入插件用途不同。
@@ -91,17 +91,13 @@ macOS／Linux 的 Hermes CLI 请使用当前发行版的命令行帮助和策略
 
 ### Kilo CLI
 
-Windows x64 接入范围为 Kilo CLI **7.8.27** 的本地交互 TUI。当前文档对应测试插件 **`0.11.1-debug.6`**，配套原生 FinShield **0.11.1**；测试交付与正式市场发布分别说明。`kilo run`、远程 attach、daemon 工作区、mini 模式、Kilo Desktop、VS Code 扩展、Linux 和 macOS 不在该验证范围。
-
-保存工作、退出 Kilo 后，安装指定测试版本：
+Windows x64 的 Kilo CLI 本地交互 TUI 可安装正式 npm 插件，命令跟随最新正式版：
 
 ```powershell
-kilo.cmd plugin @finogeeks2026/finshield-kilo@0.11.1-debug.6 --global --force
+kilo.cmd plugin @finogeeks2026/finshield-kilo --global --force
 ```
 
-在项目目录重新打开 Kilo。插件准备专用的原生安装与策略，按需请求 Windows 授权，准备好后提供受保护的重启入口。选择 **Later** 会保留当前普通会话。通过 Kilo 命令面板中的 **FinShield** 查看准备进度和当前进程的真实保护状态；已准备好的情况下，插件激活可能自动重启 Kilo。
-
-更新后须关闭并重新打开 Kilo；仅停用再启用插件可能仍使用旧回调。更新应沿用原安装范围。停用插件不会解除已有进程的隔离，移除插件与卸载原生 FinShield 也需分别处理。当前会话恢复与退出验收尚未完成，依赖这些功能前请验证自己的工作流程。
+保存工作、退出 Kilo 后安装，再在项目目录照常打开。按 [Kilo 接入指南](zh-CN/agents/kilo.md)完成准备、授权和受保护重启，并检查当前进程状态。插件会准备原生组件，无需预装独立客户端。了解产品可到 [FinShield 官网](zh-CN/README.md)，使用其他 Agent 可到[个人版下载页](zh-CN/getting-started/download.md)。
 
 ## macOS
 

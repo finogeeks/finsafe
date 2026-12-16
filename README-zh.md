@@ -10,7 +10,7 @@ Agent 完成任务，需要读取文件、执行命令，还会启动 Python、N
 
 FinShield 让受支持的 Agent 执行进程及其工具在操作系统沙箱中运行，按配置限制文件访问、系统操作，以及 Windows 桌面与设备访问。信息检查器（Inspector）可留存受支持的模型交互，并在请求发送前检查敏感文本，按策略告警、询问或阻止。
 
-[快速开始](#安装并接入自己的-agent) · [文档中心](https://finshield.finogeeks.club/zh-CN/) · [Safety Arena](https://safety.finaios.ai/) · [下载](https://github.com/finogeeks/finsafe/releases/latest)
+[快速开始](#安装并接入自己的-agent) · [文档中心](https://finshield.finogeeks.club/zh-CN/) · [Safety Arena](https://safety.finaios.ai/) · [下载个人版](https://finshield.finogeeks.club/zh-CN/getting-started/download.html)
 
 **案例与实测** · [Codex 房贷复核与隐藏外传指令](https://finshield.finogeeks.club/zh-CN/blog/cases/codex-loan-attachment.html) · [DSH 教程夹带外传指令与 Inspector 拦截](https://finshield.finogeeks.club/zh-CN/blog/cases/dsh-tutorial-exfiltration.html) · [Linux 命令延迟](https://finshield.finogeeks.club/zh-CN/blog/linux-sandbox-performance.html) · [可转发的短文与图表](docs/promotion/README-zh.md)
 
@@ -23,7 +23,7 @@ FinShield 让受支持的 Agent 执行进程及其工具在操作系统沙箱中
 
 FinShield 可接入 Python／Node.js 编写的 Agent CLI，包括 Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot 等。桌面应用通过启动器或插件接入，图中标出了对应方式。请按实际使用的 Agent 形态选择指南。
 
-[WorkBuddy](https://finshield.finogeeks.club/zh-CN/agents/workbuddy.html) · [DSH](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) · [Codex](https://finshield.finogeeks.club/zh-CN/agents/codex.html) · [Claude Code](https://finshield.finogeeks.club/zh-CN/agents/claude.html) · [OpenCode](https://finshield.finogeeks.club/zh-CN/agents/opencode.html) · [Hermes](https://finshield.finogeeks.club/zh-CN/agents/hermes.html) · [Kilo 测试插件](https://finshield.finogeeks.club/zh-CN/agents/kilo.html) · [全部接入方式](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)
+[WorkBuddy](https://finshield.finogeeks.club/zh-CN/agents/workbuddy.html) · [DSH](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) · [Codex](https://finshield.finogeeks.club/zh-CN/agents/codex.html) · [Claude Code](https://finshield.finogeeks.club/zh-CN/agents/claude.html) · [OpenCode](https://finshield.finogeeks.club/zh-CN/agents/opencode.html) · [Hermes](https://finshield.finogeeks.club/zh-CN/agents/hermes.html) · [Kilo 插件](https://finshield.finogeeks.club/zh-CN/agents/kilo.html) · [全部接入方式](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)
 
 <a id="亲手试一下"></a>
 

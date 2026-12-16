@@ -13,7 +13,7 @@ FinShield gives mainstream Agents a security boundary for files, system function
 New to FinShield? Read [common questions](en/reference/faq.md): 32 questions about AI safety, Agent safety, sandbox boundaries and why FinShield exists.
 
 1. [Check compatibility](en/agents/compatibility.md): Agent form, platform, plugin status, and verification scope.
-2. [Choose an integration route and install](en/getting-started/install.md): follow the DSH / OpenCode Windows plugin guides, use the FinShield launcher for Hermes Desktop or the test plugin for Kilo CLI, and follow the individual CLI guides for Codex and Claude.
+2. [Choose an integration route and install](en/getting-started/install.md): follow the DSH / OpenCode Windows plugin guides, use the FinShield launcher for Hermes Desktop or the released plugin for Kilo CLI, and follow the individual CLI guides for Codex and Claude.
 3. [Verify protection](en/protection/verify.md#verify-permission-scope) with both allowed and denied operations.
 
 ## Agent integration guides
@@ -24,7 +24,7 @@ New to FinShield? Read [common questions](en/reference/faq.md): 32 questions abo
 | Claude Code CLI (Windows) | [CLI integration](en/agents/claude.md) | **CLI integration supported** |
 | OpenCode Desktop (Windows) | [Plugin installation and use](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) | **Released**: `@finogeeks2026/finshield-opencode`; also available through the FinShield desktop launcher |
 | Hermes Desktop (Windows) | [Desktop installation and launch](en/agents/hermes.md#hermes-desktop) | FinShield desktop launcher |
-| Kilo CLI (Windows) | [Test plugin integration](en/agents/kilo.md#kilo-cli) | `@finogeeks2026/finshield-kilo` (test release, local interactive TUI) |
+| Kilo CLI (Windows) | [Plugin integration](en/agents/kilo.md#kilo-cli) | `@finogeeks2026/finshield-kilo` (released, local interactive TUI) |
 | DSH Desktop (Windows) | [Plugin installation and use](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md) | Released: `@finogeeks2026/finshield-dsh` |
 | WorkBuddy desktop (Windows) | [Desktop installation and launch](en/agents/workbuddy.md) | Desktop launcher |
 | Other Agents / Linux / macOS | [Compatibility and generic CLI examples](en/agents/compatibility.md) | Check the specific Agent |

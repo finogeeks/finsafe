@@ -12,7 +12,7 @@ Agent照常安装和使用，启动时改走FinShield。
 
 | 接法 | 你要做的 | 哪些Agent |
 | --- | --- | --- |
-| 插件 | 在Agent里安装FinShield插件 | DSH Desktop、OpenCode Desktop。Kilo CLI是测试插件 |
+| 插件 | 在Agent里安装FinShield插件 | DSH Desktop、OpenCode Desktop、Kilo CLI |
 | 桌面入口 | 从[悬浮控件或辅助控制台](../getting-started/install.md#windows)启动Agent | WorkBuddy、Hermes Desktop。DSH和OpenCode Desktop也可以 |
 | 命令行 | 用`finsafe`命令启动Agent | Windows上的Codex CLI、Claude Code CLI。macOS和Linux上的命令行Agent |
 
@@ -38,7 +38,7 @@ DSH的插件要装在Desktop配置里，`web`配置是另一个安装目标。
 | Hermes Desktop | Windows | 桌面入口 | [接入指南](hermes.md#hermes-desktop) |
 | Codex CLI | Windows | 命令行 | [接入指南](codex.md) |
 | Claude Code CLI | Windows | 命令行 | [接入指南](claude.md) |
-| Kilo CLI | Windows | 测试插件 | [接入指南](kilo.md#kilo-cli) |
+| Kilo CLI | Windows | 插件 | [接入指南](kilo.md#kilo-cli) |
 | Codex CLI | macOS | 命令行 | [安装](../getting-started/install.md#macos)、[启动步骤](#macos和linux用命令行启动) |
 | Hermes CLI | macOS | 命令行，或`finsafe hermes` | [启动步骤](#macos和linux用命令行启动)、[macOS记录](../reference/macos-verification-2026-12-03.md) |
 | Claude Code CLI | macOS | 命令行 | [启动步骤](#macos和linux用命令行启动)、[macOS记录](../reference/macos-verification-2026-12-03.md) |
