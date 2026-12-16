@@ -2,7 +2,7 @@
 
 [中文](README-zh.md)
 
-This public repository owns the website, user guides, plugin usage documentation, homepages, contribution guides and `AGENTS.md`. Edit and review them here. No private checkout, private-source synchronization or product release is required.
+This public repository owns the website, independent user guides, other plugin usage documentation, homepages, contribution guides and `AGENTS.md`. Edit and review them here; website work requires no private checkout or product release. The DSH package READMEs follow the [release ownership rule](../../AGENTS.md#dsh-package-readme-ownership).
 
 ## Sources and checks
 
@@ -57,7 +57,9 @@ For #133, inspect built HTML, navigation structures, reciprocal locale links, su
 
 ## Ownership during product releases
 
-Private engineering documentation and public user documentation have separate owners. Product releases update implementation files, runtime configuration, scripts, binaries, version metadata and required license notices. They preserve public Markdown and HTML guides, including plugin and PII-kit READMEs. Review public usage documentation when released behavior changes; do not restore it from a private snapshot. Do not import private Core, Windows or desktop architecture to repair a link.
+Private engineering documentation and public user documentation have separate owners. Product releases update implementation files, runtime configuration, scripts, binaries, version metadata and required license notices. They preserve public Markdown and HTML guides, including other plugin and PII-kit READMEs. Review those public guides when released behavior changes; do not restore them from a private snapshot. Do not import private Core, Windows or desktop architecture to repair a link.
+
+The DSH package READMEs are the scoped exception: after the one-time public seed in PR #227, maintain `integrations/dsh/README.md` and `README-zh.md` with the DSH implementation upstream. Releases synchronize the matching content to public Git and npm. The old Windows README paths contain generated links to the root READMEs. The independent website guides under `docs/site/guides/dsh/` and `docs/en/` / `docs/zh-CN/` remain maintained here.
 
 ## Domain and search setup
 

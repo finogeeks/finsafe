@@ -39,7 +39,8 @@ in the private upstream repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
 | --- | --- |
 | `docs/en/`, `docs/zh-CN/` | Canonical bilingual user documentation |
 | `docs/site/` | Website source, imported guides, metadata, and build checks |
-| Plugin and PII-kit Markdown/HTML guides | Public installation and usage documentation |
+| `integrations/dsh/README.md`, `README-zh.md` | DSH package documentation; see [release ownership](#dsh-package-readme-ownership) |
+| Other plugin and PII-kit Markdown/HTML guides | Public installation and usage documentation |
 | `skills/` | Canonical Agent task procedures and their supporting resources |
 | `packaging/distribution/` | Public package-manager definitions for released downloads; maintained here |
 | `.github/ISSUE_TEMPLATE/` | Public bug and plugin feedback forms |
@@ -86,17 +87,23 @@ Use the [bug form](https://github.com/finogeeks/finsafe/blob/main/.github/ISSUE_
 
 ## Repository changes
 
+Before starting a task, fetch `origin` and sync the working branch with the
+latest `origin/main`, then read the current rules and begin work. Preserve
+existing work when syncing.
+
 Read files before editing and inspect command results before claiming success.
 Preserve unrelated working-tree changes. Validate changed YAML, local links,
 skill metadata, and whitespace. Website source
 and user guides are maintained here under `docs/site/`, `docs/en/` and `docs/zh-CN/`.
-Plugin and PII-kit Markdown/HTML usage guides are also maintained here. Run
+Other plugin and PII-kit Markdown/HTML usage guides are also maintained here.
+For the DSH package READMEs, follow the ownership rule below. Run
 `npm ci` and `npm run check` from `docs/site/` for website changes; see its
 [maintenance guide](docs/site/README.md). Do not edit generated `.generated/` output.
 
 Product releases synchronize implementation files, runtime configuration, scripts,
 binaries, version metadata and required license notices. They must preserve the
-public website, repository guides and Markdown/HTML usage documentation. Runtime
+public website, repository guides and Markdown/HTML usage documentation, with
+the DSH package README synchronization exception below. Runtime
 changes belong upstream; do not publish private engineering material as user docs.
 Package-manager definitions under `packaging/distribution/` are maintained in this
 public repository. Use public release URLs and retain native package-lifecycle
@@ -105,3 +112,17 @@ contact form drafts and internal submission tracking outside this directory.
 The Homebrew formula and its native acceptance workflow are maintained in the
 public `finogeeks/homebrew-tap` repository; link to that owner instead of copying the formula here.
 Issue templates and skills keep their established review and automation.
+
+### DSH package README ownership
+
+[PR #227](https://github.com/finogeeks/finsafe/pull/227) provides the one-time
+public seed for `integrations/dsh/README.md` and `README-zh.md`. After that seed,
+maintain these two files with the DSH implementation in the private upstream
+repository. The release renderer synchronizes the same version's README content
+to the public Git package and npm archive. Do not maintain independent public
+editions.
+
+The legacy `integrations/dsh/windows/README*.md` files are generated compatibility
+entries that point to the root READMEs, not separate introductions. The public
+website and independent user guides, including `docs/site/guides/dsh/`, remain
+owned here. Other plugin READMEs keep their existing ownership.
