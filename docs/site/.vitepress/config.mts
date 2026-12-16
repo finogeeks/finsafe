@@ -223,6 +223,11 @@ export default defineConfig({
       pageData.description = page.description
       pageData.frontmatter.description = page.description
       pageData.frontmatter.head.push(...contentHead(page))
+      if (page.markdownUrl) {
+        const { title, url, markdownUrl, language, kind } = page
+        pageData.frontmatter.reader = { title, url, markdownUrl, language, kind,
+          indexUrl: siteUrl(`${language}/llms.txt`) }
+      }
     }
     if (/^(en|zh-CN)\/.+\.md$/.test(pageData.relativePath)) {
       pageData.frontmatter.head.push(['link', { rel: 'alternate', type: 'text/markdown', href: '/' + pageData.relativePath }])

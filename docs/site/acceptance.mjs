@@ -72,6 +72,9 @@ for (const locale of locales) {
     const owners = sections.filter((section) => section.owns(page))
     assert.equal(owners.length, 1, `Each page is in exactly one section: ${route}`)
     const html = await read(route)
+    const reader = /<button\b[^>]*aria-haspopup="dialog"[^>]*>([\s\S]*?)<\/button>/.exec(html)?.[1]
+    assert.equal(reader?.replace(/<[^>]+>/g, '').trim(), locale === 'zh-CN' ? '让 AI 帮我读' : 'Read with AI',
+      `Each documentation page offers a localized AI reading prompt: ${route}`)
     // The language home page is a landing page: it has the top navigation and no sidebar.
     assert.deepEqual(sidebarStructure(html), page === 'index' ? [] : menu,
       `Each page shows the same sidebar: ${route}`)
@@ -270,6 +273,10 @@ for (const locale of locales) {
     const data = await Promise.all(modules.map((name) => read('assets/' + name)))
     assert.ok(data.some((text) => text.includes('text/markdown') && text.includes(`/${route}.md`)
       && text.includes('canonical') && text.includes('hreflang')), 'Metadata must follow client navigation')
+    const { title, url, markdownUrl } = metadata[route + '.html']
+    assert.ok(data.some((text) => text.includes('"reader":') && text.includes(title) && text.includes(url)
+      && text.includes(markdownUrl) && text.includes(new URL(`/${locale}/llms.txt`, url).href)),
+    `Reading prompts need the current title and public sources after client navigation: ${route}`)
     assert.ok(data.some((text) => text.includes('og:description') && text.includes('twitter:description')
       && text.includes('application/ld+json') && text.includes('WebPage') && text.includes('description')),
     'Page descriptions, social metadata and JSON-LD must be in client page data')
