@@ -6,6 +6,8 @@ pageType: reference
 
 # DSH运行说明
 
+适用于已发布的 Windows 插件包。正在准备的 Windows 和 macOS 统一包见[发布预览](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)。
+
 [English](OPERATIONS.md)
 
 Windows x64上的DSH `>=0.2.1-rc.5 <0.3.0`用Host执行Agent任务，Main运行桌面窗口。安装、授权、升级由普通用户权限的更新器处理。**插件 → 已安装 → FinShield**分别显示目标准备进度和当前Host的保护状态。安装入口及文件检查见[DSH桌面版](README-zh.md#在dsh桌面版安装)，进程关系见[DSH Desktop架构](DESIGN.md)
@@ -131,7 +133,7 @@ DSH索引通过Git提交和包子目录定位版本。两个版本使用同一�
 
 原生安装器使用发布流程指定的公开镜像（COS或CDN）。插件读取所选版本的元数据，安装前校验SHA-256。如果通道不可用，会转到GitHub下载同版本安装器，再次校验；元数据或校验值错误会停止安装。插件包来源另行管理
 
-稳定版安装器发布成功后，流程把已构建客户端、策略、许可证、第三方声明及双语说明同步到[公开仓库](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh/windows)，再生成[自定义DSH索引](https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/index.json)。将该URL添加为自定义插件索引。每版固定公开Git提交和子目录，记录原始FinSAFE源码提交。发布索引与市场上架验收是不同的步骤
+已发布的 Windows 产物位于[公开仓库](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh/windows)。产品发布同步已构建的运行文件、配置、版本元数据及必要的许可声明。公开 Markdown 和 HTML 指南在本仓库维护，同步时保留。[自定义 DSH 索引](https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/index.json)为每版固定公开 Git 提交和包子目录，记录原始 FinSAFE 源码提交。将该 URL 添加为自定义插件索引。发布索引与市场上架验收是不同的步骤。
 
 `LICENSE.rtf`和[第三方声明](THIRD-PARTY-NOTICES.md)随插件交付。原生安装器带运行时声明，AppSeam带pnpm元数据读取器和对应声明，无需解压依赖
 

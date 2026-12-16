@@ -7,6 +7,8 @@ pageType: task
 
 # DSH桌面版
 
+适用于已发布的 Windows 插件包。Windows 和 macOS 统一版见[发布预览](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)；下文步骤适用于当前已发布的 Windows 插件。
+
 [English](README.md)
 
 <span id="finshield保护你的隐私系统和数据"></span>
@@ -17,7 +19,7 @@ FinShield把运行DSH工具的后台进程（Host）放进Windows沙箱，桌面
 
 ## 开始前
 
-- 这个插件只支持Windows x64上的DSH Desktop `>=0.2.1-rc.5 <0.3.0`。插件要求Node `>=24.9.0`，运行时使用DSH自带的Node
+- 已发布的Windows插件包支持Windows x64上的DSH Desktop `>=0.2.1-rc.5 <0.3.0`。插件要求Node `>=24.9.0`，运行时使用DSH自带的Node
 - 确认能下载插件和原生组件，并能按Windows提示完成安装和授权。离线安装见[DSH运行说明](OPERATIONS-zh.md)
 - 先保存正在做的任务。安装、更新和停用之后，可能要退出再打开DSH
 

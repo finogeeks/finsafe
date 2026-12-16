@@ -1,4 +1,10 @@
+---
+pageType: task
+---
+
 # 适用于 DSH Desktop 的 FinShield
+
+适用于已发布的 Windows 插件包。Windows 和 macOS 统一版见[发布预览](../README-zh.md)；本页保留当前 Windows 安装步骤。
 
 **[使用文档](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) · [安全测评](https://safety.finaios.ai/agents/dsh/zh-CN) · [English](README.md)**
 

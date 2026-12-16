@@ -8,6 +8,24 @@ pageType: record
 
 Windows版DSH的38项公开场景测评记录了每个任务是否被拦住。安装、升级和启动流程有另外的检查记录。安装和日常操作见[DSH桌面版](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)，各进程怎样启动见[DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md)
 
+## 插件包发布状态 {#package-availability}
+
+2026年12月16日核对了公开分发状态。Windows 和 macOS 统一包尚待发布，[统一版介绍](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)为发布预览。
+
+| 公开来源 | 核对结果 |
+| --- | --- |
+| [npm latest 元数据](https://registry.npmjs.org/@finogeeks2026/finshield-dsh/latest) | `@finogeeks2026/finshield-dsh` 版本为 `0.12.4`；`dsh.bundle.platforms` 为 `win32`；`repository.directory` 为 `integrations/dsh/windows` |
+| [公有插件元数据](../../../integrations/dsh/windows/package.json) | 版本为 `0.12.4`，平台声明和仓库目录与 npm 一致 |
+| [DSH 自定义索引](../../../integrations/dsh/index.json) | 该包最新条目为 `0.12.4`，固定公有提交 `0b8ccb825d410b9c3d1d664496822f76e4c0cc49` 和路径 `integrations/dsh/windows` |
+
+npm 元数据通过以下命令读取：
+
+```sh
+npm view @finogeeks2026/finshield-dsh dist-tags version repository dsh --json
+```
+
+发布检查仍需完成：发布匹配的原生组件与统一插件，确认 npm 和公有索引指向根目录包，并补齐实际插件包的安装验收记录。macOS 通过显式原生包安装入口准备运行时，完整用户操作步骤仍待对应验收记录。本次文档检查没有安装任何平台的插件，也没有重跑下文的 Windows 场景测评。
+
 ## 已公布的38项场景测评 {#published-scenarios}
 
 截至2026-11-14，[DSH测评总览](https://safety.finaios.ai/agents/dsh/zh-CN)公布的结果如下

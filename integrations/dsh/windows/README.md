@@ -1,4 +1,10 @@
+---
+pageType: task
+---
+
 # FinShield for DSH Desktop
+
+Published Windows package. See the [unified Windows and macOS overview](../README.md) for the release preview; this page retains the current Windows installation steps.
 
 **[Documentation](https://finshield.finogeeks.club/en/agents/dsh.html) · [Safety evaluations](https://safety.finaios.ai/agents/dsh/) · [简体中文](README-zh.md)**
 

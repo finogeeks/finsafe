@@ -6,6 +6,8 @@ pageType: reference
 
 # DSH operations
 
+Published Windows package. For the unified Windows and macOS package being prepared, see the [release preview](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh).
+
 [中文](OPERATIONS-zh.md)
 
 On Windows x64 with DSH `>=0.2.1-rc.5 <0.3.0`, the Host runs Agent tasks and Main runs the desktop window. An ordinary-user updater handles installation, authorization and upgrades. **Plugins → Installed → FinShield** shows preparation of the selected native version alongside the current Host's protection status. See [DSH Desktop](README.md#install-in-dsh-desktop) for installation and file checks, and [DSH architecture](DESIGN.md) for the process relationships.
@@ -141,7 +143,7 @@ python scripts/dev/verify.py --lane dsh-windows-plugin --lane dsh-windows-update
 
 The native installer uses the release workflow's configured public mirror (COS or CDN). The plugin reads the selected version's metadata and verifies SHA-256 before setup. If the channel is unavailable, it downloads the same version from GitHub and verifies the checksum. Invalid metadata or checksums stop installation. The plugin package uses a separately managed source.
 
-After stable installer publication, the workflow syncs the built client, policy, license, notices and bilingual instructions to the [public repository](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh/windows), then generates the [custom DSH index](https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/index.json). Add that URL as a custom plugin index. Each version pins a public Git commit and subdirectory and records its originating FinSAFE source commit. Index publication and market-listing acceptance are separate steps.
+The published Windows artifacts are in the [public repository](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh/windows). Product releases synchronize built runtime files, configuration, version metadata and required license notices. Public Markdown and HTML guides are maintained in this repository and preserved during synchronization. The [custom DSH index](https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/index.json) pins a public Git commit and package subdirectory for each version and records its originating FinSAFE source commit. Add that URL as a custom plugin index. Index publication and market-listing acceptance are separate steps.
 
 The plugin includes `LICENSE.rtf` and [third-party notices](THIRD-PARTY-NOTICES.md). Native setup supplies runtime notices. AppSeam bundles the pnpm metadata reader and its notices. Dependencies need no extraction.
 

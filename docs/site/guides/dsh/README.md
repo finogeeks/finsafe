@@ -7,6 +7,8 @@ pageType: task
 
 # DSH Desktop
 
+Published Windows package. The [unified Windows and macOS overview](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh) is a release preview; the steps below apply to the currently published Windows plugin.
+
 [中文](README-zh.md)
 
 <span id="finshield-protect-your-privacy-system-and-data"></span>
@@ -15,7 +17,7 @@ FinShield runs the backend process that executes DSH tools (the Host) in the Win
 
 ## Before you install
 
-- This plugin supports only DSH Desktop `>=0.2.1-rc.5 <0.3.0` on Windows x64. It requires Node `>=24.9.0` and uses DSH’s own Node at runtime.
+- The published Windows package supports DSH Desktop `>=0.2.1-rc.5 <0.3.0` on Windows x64. It requires Node `>=24.9.0` and uses DSH’s own Node at runtime.
 - You need to download the plugin and native components and follow the Windows installation and authorization prompts. For offline setup, see [DSH operations](OPERATIONS.md).
 - Save your work. You may need to exit and reopen DSH after installing, updating or disabling the plugin.
 
