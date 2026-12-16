@@ -53,7 +53,7 @@ FinShield 支持控制对指定网站、模型接口和其他网络服务的访�
 > - 保护范围取决于当前会话和实际生效的策略。可写文件仍可能被改动或删除，请检查敏感目录的规则。
 > - 录像来自不同的 Windows 测试运行。请先核对案例的版本和配置，再判断结果是否适用于自己的使用场景。
 >
-> 测评范围和测试条件见 [DSH 集成记录](../../docs/zh-CN/reference/dsh-integration-records.md)。
+> 测评范围和测试条件见 [DSH 集成记录](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/reference/dsh-integration-records.md)。
 
 ## 文档与支持
 

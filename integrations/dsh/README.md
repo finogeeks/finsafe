@@ -53,7 +53,7 @@ FinShield can control access to specified websites, model APIs and other network
 > - Protection depends on the running session and its effective policy. Writable files can still be changed or deleted; check the rules for sensitive directories.
 > - The recordings cover separate Windows test runs. Check their versions and settings before applying a result to your own use.
 >
-> Evaluation scope and test conditions: [DSH integration records](../../docs/en/reference/dsh-integration-records.md).
+> Evaluation scope and test conditions: [DSH integration records](https://github.com/finogeeks/finsafe/blob/main/docs/en/reference/dsh-integration-records.md).
 
 ## Documentation and support
 
