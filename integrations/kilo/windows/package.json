@@ -1,0 +1,78 @@
+{
+  "name": "@finogeeks2026/finshield-kilo",
+  "version": "0.12.4",
+  "description": "FinShield lifecycle and AppContainer protection for the Windows Kilo CLI",
+  "type": "module",
+  "bin": {
+    "finshield-kilo": "./src/launcher.mjs"
+  },
+  "license": "SEE LICENSE IN LICENSE.rtf",
+  "homepage": "https://finaios.ai/zh-hans/products/finshield/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/finogeeks/finsafe.git",
+    "directory": "integrations/kilo/windows"
+  },
+  "exports": {
+    "./tui": "./src/tui.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/tui.mjs",
+    "src/lifecycle-settings.mjs",
+    "src/management.mjs",
+    "src/activation.js",
+    "src/known-folders.mjs",
+    "src/native.mjs",
+    "src/options.mjs",
+    "src/arguments.mjs",
+    "src/terminal.mjs",
+    "src/foreground.mjs",
+    "src/launcher.mjs",
+    "src/handoff.mjs",
+    "src/connector.js",
+    "src/preparation.js",
+    "updater",
+    "install",
+    "bin/finshield_kilo_native.dll",
+    "policy/candidate.yaml",
+    "README.md",
+    "README-zh.md",
+    "LICENSE.rtf",
+    "THIRD-PARTY-NOTICES.md",
+    "release.json"
+  ],
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "opencode": ">=7.8.40 <7.9.0"
+  },
+  "dependencies": {
+    "@finogeeks2026/finsafe-sdk": "0.12.4"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build:policy": "finsafe config resolve --manifest ../../../windows/config/kilo-plugin/manifest.yaml --output policy/candidate.yaml",
+    "build:runtime": "python build-runtime.py",
+    "build:native": "python build-native.py",
+    "prepack": "python build-runtime.py --check && node check-package.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "bugs": {
+    "url": "https://github.com/finogeeks/finsafe/issues"
+  },
+  "finshield": {
+    "nativeVersion": "0.12.4"
+  },
+  "bundleDependencies": [
+    "@finogeeks2026/finsafe-sdk"
+  ]
+}
