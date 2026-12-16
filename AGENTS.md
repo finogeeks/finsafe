@@ -39,7 +39,7 @@ in the private upstream repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
 | --- | --- |
 | `docs/en/`, `docs/zh-CN/` | Canonical bilingual user documentation |
 | `docs/site/` | Website source, imported guides, metadata, and build checks |
-| `integrations/dsh/README.md`, `README-zh.md` | DSH package documentation; see [release ownership](#dsh-package-readme-ownership) |
+| DSH, OpenCode, Kilo and Hermes package READMEs | [Maintained with the plugins upstream](#plugin-package-readme-ownership) |
 | Other plugin and PII-kit Markdown/HTML guides | Public installation and usage documentation |
 | `skills/` | Canonical Agent task procedures and their supporting resources |
 | `packaging/distribution/` | Public package-manager definitions for released downloads; maintained here |
@@ -95,16 +95,15 @@ Read files before editing and inspect command results before claiming success.
 Preserve unrelated working-tree changes. Validate changed YAML, local links,
 skill metadata, and whitespace. Website source
 and user guides are maintained here under `docs/site/`, `docs/en/` and `docs/zh-CN/`.
-Other plugin and PII-kit Markdown/HTML usage guides are also maintained here.
-For the DSH package READMEs, follow the ownership rule below. Run
+For plugin READMEs, see [package ownership](#plugin-package-readme-ownership). Run
 `npm ci` and `npm run check` from `docs/site/` for website changes; see its
 [maintenance guide](docs/site/README.md). Do not edit generated `.generated/` output.
 
 Product releases synchronize implementation files, runtime configuration, scripts,
 binaries, version metadata and required license notices. They must preserve the
-public website, repository guides and Markdown/HTML usage documentation, with
-the DSH package README synchronization exception below. Runtime
-changes belong upstream; do not publish private engineering material as user docs.
+public website, repository guides and Markdown/HTML usage documentation except
+for the package READMEs listed below. Runtime changes belong upstream. Do not
+publish private engineering material as user docs.
 Package-manager definitions under `packaging/distribution/` are maintained in this
 public repository. Use public release URLs and retain native package-lifecycle
 validation gaps until acceptance is complete. Keep publisher credentials,
@@ -113,16 +112,25 @@ The Homebrew formula and its native acceptance workflow are maintained in the
 public `finogeeks/homebrew-tap` repository; link to that owner instead of copying the formula here.
 Issue templates and skills keep their established review and automation.
 
-### DSH package README ownership
+### Plugin package README ownership
 
-[PR #227](https://github.com/finogeeks/finsafe/pull/227) provides the one-time
-public seed for `integrations/dsh/README.md` and `README-zh.md`. After that seed,
-maintain these two files with the DSH implementation in the private upstream
-repository. The release renderer synchronizes the same version's README content
-to the public Git package and npm archive. Do not maintain independent public
-editions.
+Edit these READMEs with the plugin code in the private upstream repository.
+Each plugin release replaces the public copies here. DSH, OpenCode and Kilo
+also ship the same files in their npm packages. Hermes uses the Git catalog.
 
-The legacy `integrations/dsh/windows/README*.md` files are generated compatibility
-entries that point to the root READMEs, not separate introductions. The public
-website and independent user guides, including `docs/site/guides/dsh/`, remain
-owned here. Other plugin READMEs keep their existing ownership.
+| Plugin | Package directory | Files |
+| --- | --- | --- |
+| DSH | `integrations/dsh/` | `README.md`, `README-zh.md` |
+| OpenCode | `integrations/opencode/windows/` | `README.md`, `README-zh.md` |
+| Kilo | `integrations/kilo/windows/` | `README.md`, `README-zh.md` |
+| Hermes | `integrations/hermes/windows/` | Bilingual `README.md` |
+
+Maintain all other plugin and PII-kit guides here, including the website
+guides under `docs/site/guides/dsh/` and plugin `detail/` pages.
+
+#### DSH package README ownership
+
+[PR #227](https://github.com/finogeeks/finsafe/pull/227) supplied the original
+DSH package READMEs. For existing marketplace listings, the release copies
+both files byte for byte from `integrations/dsh/` to `integrations/dsh/windows/`.
+Do not edit either copy here.
