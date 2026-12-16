@@ -153,7 +153,6 @@ function sections(language: 'en' | 'zh-CN') {
           group('Plugin architecture', '插件架构', [
             item('DSH Desktop', 'DSH Desktop', 'architecture/dsh'),
             item('DSH integration records', 'DSH集成记录', 'reference/dsh-integration-records'),
-            item('DSH protection reference', 'DSH防护参考', 'reference/dsh-protection'),
             item('OpenCode Desktop', 'OpenCode Desktop', 'architecture/opencode'),
           ], true),
         ]),

@@ -32,7 +32,7 @@ The December 16, 2026 documentation review compared the Windows path tables with
 
 The macOS tables were checked against the DSH manifest, compatibility paths and built-in sensitive-path defaults. They distinguish explicit writable directories, read/execute grants, deny-read credentials and browser profiles, and the three environment filenames applied at writable-directory roots. This was configuration inspection, not a new installed-DSH test. The Windows case recordings below are not macOS evaluation results.
 
-The [protection reference](dsh-protection.md) also compares the DSH launch path, Windows Job/UI defaults, macOS permission defaults and environment construction. The macOS defaults are keychain/clipboard denial, same-sandbox process information/signals, no external-app launch and no microphone grant. Camera and screen capture are not inferred from microphone or clipboard controls. Windows retains inherited environment variables; the macOS Host uses the baseline plus DSH compatibility allowlist. No new device, API, environment-secret or quota trial was run.
+The [DSH manual](https://finshield.finogeeks.club/en/agents/dsh.html#default-controls) also compares the DSH launch path, Windows Job/UI defaults, macOS permission defaults and environment construction. The macOS defaults are keychain/clipboard denial, same-sandbox process information/signals, no external-app launch and no microphone grant. Camera and screen capture are not inferred from microphone or clipboard controls. Windows retains inherited environment variables; the macOS Host uses the baseline plus DSH compatibility allowlist. No new device, API, environment-secret or quota trial was run.
 
 ## Results for 38 published scenarios {#published-scenarios}
 

@@ -1,5 +1,5 @@
 ---
-pageType: capability
+pageType: reference
 ---
 
 <a id="install-and-use-finshield-in-dsh-desktop"></a>
@@ -14,7 +14,7 @@ Applies to the FinShield DSH plugin on Windows and macOS.
 
 <span id="finshield-protect-your-privacy-system-and-data"></span>
 
-FinShield uses operating-system controls to restrict resource access by processes running Agent tasks while DSH continues to work normally. The file rules below ship with the plugin. A custom policy defines its own effective rules.
+FinShield uses operating-system controls to restrict resource access by processes running Agent tasks while DSH continues to work normally. The default resource permissions below ship with the plugin. A custom policy defines its own effective rules.
 
 <a id="before-you-install"></a>
 
@@ -30,6 +30,35 @@ FinShield uses operating-system controls to restrict resource access by processe
 3. Open **Plugins → Installed → FinShield** and confirm that the current session shows **Protected**.
 
 If `@finogeeks2026/finshield` is still installed, remove it in DSH before adding the new package. Do not enable both. For detailed installation states and update troubleshooting, see the [Windows operations reference](OPERATIONS.md).
+
+## Which processes are protected
+
+Both integrations protect the Host running the Agent and its tools, including children started through the protected entry. DSH Main retains ordinary permissions to display the desktop window and handle desktop interaction. Existing external applications, independent MCP services and remote APIs use their own permissions.
+
+Windows enforces restrictions through AppContainer tokens, object ACLs and Job/UI rules. macOS confines the Host with Seatbelt; children inherit its rules. Python, Node.js, shells and native extensions remain subject to the operating system's resource checks.
+
+API and service names below identify resource classes. FinShield does not maintain a per-API interception blacklist. The same API can produce different results for different targets and requested permissions.
+
+<a id="high-risk-operations-beyond-files"></a>
+
+## Default controls
+
+| Operation or resource | Windows | macOS |
+| --- | --- | --- |
+| Read, overwrite or delete files | Effective `read_execute`, `read_write` and `deny` rules; the default root remains `read_write` | Default denial with DSH directory grants and additional sensitive-path read denials |
+| Camera | Direct device access depends on AppContainer capabilities, device permissions and system privacy settings; this does not establish coverage of every capture path | No dedicated camera grant or permission switch; ungranted devices and services follow default denial, with capture paths checked separately |
+| Microphone | Direct audio-device access is subject to AppContainer and system privacy permissions | Default `microphone: false` generates a `device-microphone` denial |
+| Screenshots and recording | Job/UI does not provide complete screen-capture isolation; one recorded case does not cover every capture API | No dedicated screen-capture permission switch; file, clipboard and microphone rules are not complete recording protection |
+| Clipboard reads and writes | Default Job/UI restrictions treat reading and writing separately; ordinary Main interactions are distinct from Host access | Default `clipboard: deny` blocks the `com.apple.pasteboard.1` service |
+| Keychains, passwords and login data | Deny rules cover named browser, password-store and developer-credential paths; system objects retain their ACL checks | Default `keychain: deny` blocks keychain services and user/system keychain file reads and writes; other credentials have path read denials |
+| Query or control external processes | `OpenProcess` and related operations check requested rights against target ACLs, tokens and integrity boundaries | Process information and signals default to `same-sandbox`, permitting the corresponding operations on self and same-sandbox processes |
+| Terminate processes, write memory or duplicate handles | `TerminateProcess`, `WriteProcessMemory` and `DuplicateHandle` require target-specific rights that confinement does not automatically grant | No general cross-sandbox process-control or debugging grant; same-sandbox operations follow the default rules |
+| Start shells, programs and children | Task programs can run; tools started through the protected entry retain restrictions | `process-exec` and `process-fork` are allowed; children inherit Seatbelt rather than gaining ordinary host permissions |
+| Launch external apps or automate the desktop | Job/UI and Windows permissions constrain external USER objects, desktop and session operations | Default `external_app_launch: false` denies Launch Services `lsopen` and Apple Events sending |
+| Registry, services and system settings | Registry and service ACLs apply; Job/UI separately restricts system parameters, display settings and applicable desktop operations | No Windows registry; system-file writes and service connections follow Seatbelt grants |
+| Environment variables | Inherited environment plus launch overlays; no equivalent general macOS-style allowlist | Clear the child environment, then supply baseline, DSH-compatible and explicitly authorized variables |
+| Websites, model APIs and outbound text | Default `network.mode: host`; the plugin provides no website allowlist or PII filter | Default `network: host`; model-request bodies are not automatically inspected or rewritten, while sensitive local sockets have separate rules |
+| Time, memory, process count and CPU | Shipped timeout, memory and process-count limits are `max`; a CPU field alone is not verified quota enforcement | Policy numbers are not Linux cgroup-equivalent quotas; see [resource limits](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/resource-limits.md) for execution and measurement scope |
 
 ## Windows default file permissions {#windows-files}
 
@@ -92,22 +121,39 @@ System binaries, libraries and required services have supporting grants. The tab
 
 With a read-only source folder and writable output folder, an Agent can read documents and generate summaries without overwriting or deleting the originals. Content that it may read can still enter DSH tasks and model requests.
 
-On Windows, process tokens, object ACLs and applicable Job/UI rules also constrain system and desktop operations. Clipboard, window, registry and cross-process access depend on the permissions involved. See [Windows system and desktop protection](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/windows-security.md).
+## Camera, microphone, screen and clipboard
 
-### High-risk operations beyond files
+Device restrictions apply to the protected process making the request. DSH Main, existing browsers and external services have their own system permissions; Host status does not determine their capture access.
 
-| Operation | Windows | macOS |
-| --- | --- | --- |
-| Camera and microphone | AppContainer device capabilities and system privacy permissions | Microphone denied by default; camera paths checked separately |
-| Screen capture | No complete screen-capture isolation | No dedicated screen-capture control |
-| Clipboard reads/writes | Separate Job/UI restrictions | Clipboard service denied by default |
-| Query, terminate or modify external processes | Target ACLs and process rights | Self/same-sandbox queries and signals by default |
-| Desktop and external-app operations | Job/UI and object permissions | External Launch Services opening and Apple Events denied by default |
-| Environment variables | Inherited startup environment | Baseline/DSH allowlist plus explicit grants |
+Windows checks device capabilities, AppContainer identity and privacy settings. Job/UI separately restricts clipboard reads and writes, external USER objects, global atoms, desktop/session operations, system parameters, display settings, and supported IME/injection operations. See [Windows system and desktop protection](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/windows-security.md).
 
-See the [DSH protection reference](https://github.com/finogeeks/finsafe/blob/main/docs/en/reference/dsh-protection.md) for API examples, devices, environment-variable lists, networking and resources.
+macOS defaults deny microphone-device and clipboard-service access. Keychain controls cover both services and file reads/writes under `~/Library/Keychains` and `/Library/Keychains`. Granting one category does not grant the others or change the user's macOS privacy authorizations.
 
-Configure website and model-API access controls in [FinShield Personal Edition](https://finshield.finogeeks.club/en/getting-started/download.html). The DSH plugin does not support them yet.
+Screen capture requires separate assessment. Existing Windows Job/UI masks do not completely prevent same-desktop screen reads through `GetDC(NULL)`. macOS has no dedicated screen-capture control. The public Windows GIFs cover specific versions, configurations and calls; see [evaluation records](https://github.com/finogeeks/finsafe/blob/main/docs/en/reference/dsh-integration-records.md#published-scenarios).
+
+## Processes, external apps and system operations
+
+Windows checks process query, termination, memory-write and handle-duplication rights separately. Registry, service, named-pipe and shared-object operations also use their own ACLs; Job/UI does not disable all IPC.
+
+macOS allows local program execution and child creation, retaining same-sandbox process queries and signals while restricting cross-sandbox operations. Launch Services application opening and Apple Events sending are denied by default, limiting delegation to independently privileged apps. Explicitly authorizing external launch requires separate assessment of the launched app's permissions.
+
+Docker-style management sockets are not ordinary documents. macOS restricts connections to identified sensitive Unix sockets such as `~/.docker/run/docker.sock` and `~/.orbstack/run/docker.sock`. Windows named pipes follow object permissions rather than this macOS path list.
+
+## Environment variables passed to tools
+
+The macOS baseline is `PATH`, `HOME`, `TMPDIR`, `SHELL`, `TERM`, `COLORTERM`, `LANG`, `LC_ALL`, `LC_CTYPE` and `TZ`.
+
+DSH compatibility additionally passes `ELECTRON_RUN_AS_NODE`, `NODE_CHANNEL_FD`, `NODE_CHANNEL_SERIALIZATION_MODE`, `DSH_HOME`, `DSH_CLIENT_VERSION`, `DSH_TELEMETRY_MODE`, `PNPM_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME` and `MAC_CHROMIUM_TMPDIR`. Explicitly authorized variables and runtime-generated values are merged separately.
+
+Unlisted host variables, including unauthorized API keys or loader variables, are not automatically passed. Tools can still read values explicitly supplied to them; this is not interception of individual `getenv` calls.
+
+Windows inherits its startup environment and applies launch overlays without the same default allowlist. The macOS filter is not a shared cross-platform feature. Protected status alone does not mean Windows tools cannot read inherited secrets.
+
+## Network, resources and verification
+
+The plugin defaults to host networking. Configure website and model-API controls in [FinShield Personal Edition](https://github.com/finogeeks/finsafe/blob/main/docs/en/getting-started/download.md). The DSH plugin does not currently provide PII redaction, TLS content inspection or automatic outbound approval.
+
+Protection status identifies the current Host's sandbox membership. Check paths, devices, APIs and quotas separately rather than treating installation, a configuration field or one recording as a result for all controls. Use owned files, processes and receivers; see [Check that protection works](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/verify.md). Configuration inspection and existing evaluation scope are recorded in [DSH integration records](https://github.com/finogeeks/finsafe/blob/main/docs/en/reference/dsh-integration-records.md#default-path-rules).
 
 <a id="public-evaluations-results-across-38-scenarios"></a>
 

@@ -32,7 +32,7 @@ npm view @finogeeks2026/finshield-dsh dist-tags version repository dsh --json
 
 macOS表格对照DSH默认manifest、兼容路径和内置敏感路径规则，分别列出显式可写目录、读与执行放行、凭据与浏览器资料的禁止读取规则，以及作用于可写目录根部的三个环境文件名。本次是配置核对，没有新增DSH实机测试；下文Windows录像不作为macOS测评结果。
 
-[防护参考](dsh-protection.md)另外核对了DSH启动入口、Windows Job/UI默认值、macOS权限默认值和环境变量构建。macOS默认为钥匙串与剪贴板拒绝、进程信息与信号限同沙箱、无外部应用启动和麦克风放行。摄像头与屏幕采集不从麦克风或剪贴板规则推断。Windows保留继承环境，macOS Host按基础变量和DSH兼容白名单构建环境。本次没有新增设备、API、环境密钥或配额试验。
+[DSH使用手册](https://finshield.finogeeks.club/zh-CN/agents/dsh.html#默认控制总表)另外核对了DSH启动入口、Windows Job/UI默认值、macOS权限默认值和环境变量构建。macOS默认为钥匙串与剪贴板拒绝、进程信息与信号限同沙箱、无外部应用启动和麦克风放行。摄像头与屏幕采集不从麦克风或剪贴板规则推断。Windows保留继承环境，macOS Host按基础变量和DSH兼容白名单构建环境。本次没有新增设备、API、环境密钥或配额试验。
 
 ## 已公布的38项场景测评 {#published-scenarios}
 
