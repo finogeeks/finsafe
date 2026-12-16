@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { VPButton } from 'vitepress/theme'
 
 const { source } = defineProps<{
@@ -17,9 +17,12 @@ const zh = source.language === 'zh-CN'
 const label = zh ? '让 AI 帮我读' : 'Read with AI'
 const dialog = ref<HTMLDialogElement>()
 const preview = ref<HTMLTextAreaElement>()
+const ready = ref(false)
 const open = ref(false)
 const question = ref('')
 const status = ref('')
+
+onMounted(() => { ready.value = true })
 
 const prompt = computed(() => {
   const task = question.value.trim() || (zh
@@ -71,7 +74,7 @@ async function copy() {
 </script>
 
 <template>
-  <button class="reader-trigger" type="button" aria-haspopup="dialog" @click="show">
+  <button class="reader-trigger" type="button" aria-haspopup="dialog" :disabled="!ready" @click="show">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14" />
     </svg>
@@ -111,7 +114,8 @@ async function copy() {
   font-size: 14px;
   font-weight: 600;
 }
-.reader-trigger:hover { border-color: currentColor; }
+.reader-trigger:disabled { cursor: wait; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); }
+.reader-trigger:enabled:hover { border-color: currentColor; }
 dialog {
   width: min(38rem, 94vw);
   max-height: 92dvh;

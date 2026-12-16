@@ -72,8 +72,9 @@ for (const locale of locales) {
     const owners = sections.filter((section) => section.owns(page))
     assert.equal(owners.length, 1, `Each page is in exactly one section: ${route}`)
     const html = await read(route)
-    const reader = /<button\b[^>]*aria-haspopup="dialog"[^>]*>([\s\S]*?)<\/button>/.exec(html)?.[1]
-    assert.equal(reader?.replace(/<[^>]+>/g, '').trim(), locale === 'zh-CN' ? '让 AI 帮我读' : 'Read with AI',
+    const reader = /<button\b[^>]*aria-haspopup="dialog"[^>]*>[\s\S]*?<\/button>/.exec(html)?.[0] ?? ''
+    assert.match(reader, /^<button\b[^>]*\sdisabled(?=[\s=>])/, `Disable the reader until Vue mounts: ${route}`)
+    assert.equal(reader.replace(/<[^>]+>/g, '').trim(), locale === 'zh-CN' ? '让 AI 帮我读' : 'Read with AI',
       `Each documentation page offers a localized AI reading prompt: ${route}`)
     // The language home page is a landing page: it has the top navigation and no sidebar.
     assert.deepEqual(sidebarStructure(html), page === 'index' ? [] : menu,
