@@ -91,6 +91,9 @@ Before starting a task, fetch `origin` and sync the working branch with the
 latest `origin/main`, then read the current rules and begin work. Preserve
 existing work when syncing.
 
+Create pull requests ready for review by default, including submissions to
+third-party repositories. Use Draft only when the user explicitly requests it.
+
 Read files before editing and inspect command results before claiming success.
 Preserve unrelated working-tree changes. Validate changed YAML, local links,
 skill metadata, and whitespace. Website source
