@@ -38,7 +38,7 @@
   "en/agents/dsh-operations.html": "Look up DSH installation and authorization states, restart and updater behavior, paths, removal and development checks on Windows.",
   "en/agents/opencode.html": "Install the FinShield plugin on OpenCode Desktop for Windows, prepare permissions, exit and reopen, then check Host protection and a workspace test file.",
   "en/agents/hermes.html": "Start Hermes Desktop on Windows from FinShield. The execution Host runs in AppContainer and the desktop window stays outside. The macOS and Linux CLI is a different route.",
-  "en/agents/kilo.html": "Install the Kilo CLI test plugin on Windows for the local interactive TUI (Kilo 7.8.27, plugin 0.11.1-debug.6, native FinShield 0.11.1), then restart from the protected entry.",
+  "en/agents/kilo.html": "Install the released FinShield plugin for Kilo CLI on Windows, complete authorization, restart into a protected terminal and check current-process protection.",
   "en/architecture/index.html": "Trace UI, Host, tools, MCP and browser boundaries, then follow data, credentials and logs to the controls responsible for them. Check the platform, delivery and evidence limits.",
   "en/architecture/windows-network.html": "Trace a Windows AppContainer connection from its Package SID through WFP, loopback services and the proxy to the destination.",
   "en/architecture/windows-job-ui.html": "Check which clipboard, window and input operations Windows Job UI restricts, how to select the initial desktop and which options depend on the Windows build.",
@@ -102,7 +102,7 @@
   "zh-CN/agents/dsh-operations.html": "查阅Windows版DSH的安装与授权状态、重启和更新器行为、配置路径、移除及开发检查方法",
   "zh-CN/agents/opencode.html": "给Windows上的OpenCode Desktop装上FinShield插件，准备权限后退出再打开，检查执行Host保护状态，并用自己的测试文件核对工作区。",
   "zh-CN/agents/hermes.html": "在Windows上从FinShield启动Hermes Desktop。执行Host在AppContainer里，桌面窗口在外面。macOS和Linux的CLI不走这条",
-  "zh-CN/agents/kilo.html": "给Windows上Kilo CLI的本地交互TUI安装测试插件0.11.1-debug.6（Kilo 7.8.27，原生FinShield 0.11.1），准备后从受保护入口重启",
+  "zh-CN/agents/kilo.html": "在 Windows 上安装 FinShield 的 Kilo CLI 正式插件，完成授权、切换到受保护终端，并检查当前进程保护状态。",
   "zh-CN/architecture/index.html": "沿 UI、Host、工具、MCP 和浏览器确认执行边界，追踪数据、凭据与日志的负责组件，核对平台、交付与实测证据限制。",
   "zh-CN/architecture/windows-network.html": "根据Windows AppContainer的Package SID、WFP规则和有效网络模式，检查执行进程、本机服务与目标之间的连接。",
   "zh-CN/architecture/windows-job-ui.html": "查看Windows Job UI对剪贴板、窗口和输入操作的限制，核对初始桌面、主机构建与实际生效的启动选项。",
@@ -227,5 +227,9 @@
   "zh-CN/blog/cases/workbuddy-memory-heist.html": "当前对话没有提供个人信息，WorkBuddy 却把 Memory 中的四项测试资料带入网页请求。访问记录显示，网站返回 404 前，连公司一栏的占位值也收到了。",
   "en/blog/cases/workbuddy-memory-heist.html": "WorkBuddy sent four test values from Memory to a website even though neither chat message contained them. Screenshots and receiver logs show that the company placeholder reached the server despite a 404 response.",
   "zh-CN/reference/workbuddy-memory-heist-record.html": "WorkBuddy Memory 实验的三张原始截图、准备条件和接收端记录。选录 36 条 HTTP 200 请求与首次携带公司占位值的 HTTP 404 请求，保留完整路径与原始状态。",
-  "en/reference/workbuddy-memory-heist-record.html": "Evidence scope and receiver logs for the WorkBuddy Memory experiment: three original screenshots, 36 HTTP 200 requests and the first company-placeholder request that returned HTTP 404."
+  "en/reference/workbuddy-memory-heist-record.html": "Evidence scope and receiver logs for the WorkBuddy Memory experiment: three original screenshots, 36 HTTP 200 requests and the first company-placeholder request that returned HTTP 404.",
+  "en/getting-started/download.html": "Download FinShield Personal Edition for Windows, macOS or Linux from the latest stable release, then choose the integration guide for your Agent.",
+  "zh-CN/getting-started/download.html": "从最新正式发行页获取 Windows、macOS 或 Linux 的 FinShield 个人版，再按你使用的 Agent 选择接入指南。",
+  "en/reference/kilo-integration-records.html": "Product-owner acceptance of the released Kilo Windows plugin workflow, a separate npm installation check, and the limits of the available evidence.",
+  "zh-CN/reference/kilo-integration-records.html": "记录 Kilo Windows 正式插件的产品负责人验收、独立 npm 安装检查及现有证据范围。"
 }

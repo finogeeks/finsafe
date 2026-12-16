@@ -10,7 +10,7 @@ Agents read files, run commands and start tools such as Python and Node.js to co
 
 FinShield runs supported Agent execution processes and their tools in an OS sandbox, applying configured limits to file access, system operations and Windows desktop/device access. Inspector can retain supported model interactions and check sensitive text before a request is sent, with policy actions to warn, ask or block.
 
-[Quick start](#install-and-connect-your-agent) · [Documentation](https://finshield.finogeeks.club/en/) · [Safety Arena](https://safety.finaios.ai/) · [Download](https://github.com/finogeeks/finsafe/releases/latest)
+[Quick start](#install-and-connect-your-agent) · [Documentation](https://finshield.finogeeks.club/en/) · [Safety Arena](https://safety.finaios.ai/) · [Download Personal Edition](https://finshield.finogeeks.club/en/getting-started/download.html)
 
 **Case studies and benchmarks** · [Codex mortgage review and hidden instructions](https://finshield.finogeeks.club/en/blog/cases/codex-loan-attachment.html) · [DSH tutorial and Inspector block](https://finshield.finogeeks.club/en/blog/cases/dsh-tutorial-exfiltration.html) · [Linux command latency](https://finshield.finogeeks.club/en/blog/linux-sandbox-performance.html) · [Shareable summaries and visuals](docs/promotion/README.md)
 
@@ -23,7 +23,7 @@ FinShield runs supported Agent execution processes and their tools in an OS sand
 
 FinShield integrates with Python / Node.js agent CLIs, including Codex, Claude Code, Pi, Gemini, Kimi Code and GitHub Copilot. Desktop applications use launcher or plugin integrations, as labeled in the image. Choose the guide for the Agent form you use.
 
-[Codex](https://finshield.finogeeks.club/en/agents/codex.html) · [Claude Code](https://finshield.finogeeks.club/en/agents/claude.html) · [OpenCode](https://finshield.finogeeks.club/en/agents/opencode.html) · [DSH](https://finshield.finogeeks.club/en/agents/dsh.html) · [WorkBuddy](https://finshield.finogeeks.club/en/agents/workbuddy.html) · [Hermes](https://finshield.finogeeks.club/en/agents/hermes.html) · [Kilo test plugin](https://finshield.finogeeks.club/en/agents/kilo.html) · [All routes](https://finshield.finogeeks.club/en/agents/compatibility.html)
+[Codex](https://finshield.finogeeks.club/en/agents/codex.html) · [Claude Code](https://finshield.finogeeks.club/en/agents/claude.html) · [OpenCode](https://finshield.finogeeks.club/en/agents/opencode.html) · [DSH](https://finshield.finogeeks.club/en/agents/dsh.html) · [WorkBuddy](https://finshield.finogeeks.club/en/agents/workbuddy.html) · [Hermes](https://finshield.finogeeks.club/en/agents/hermes.html) · [Kilo plugin](https://finshield.finogeeks.club/en/agents/kilo.html) · [All routes](https://finshield.finogeeks.club/en/agents/compatibility.html)
 
 <a id="try-it-yourself"></a>
 

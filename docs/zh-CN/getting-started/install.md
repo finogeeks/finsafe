@@ -6,6 +6,8 @@ pageType: task
 
 [English](../../en/getting-started/install.md)
 
+只接入 Kilo CLI？先看 [Kilo 插件指南](../agents/kilo.md)，无需预装独立客户端。下载其他个人版安装包，请到[下载页](download.md)。
+
 装好FinShield，核对版本，再打开[先看效果](demos.md)，把四个基本功能跑一遍
 
 | 系统 | 下载 | 装好后有什么 |

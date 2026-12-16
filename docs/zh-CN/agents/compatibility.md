@@ -30,7 +30,7 @@ FinShield能在Windows、macOS和Linux上用。每个Agent的形态、接法和�
 | DSH Desktop | **已发布**。插件`@finogeeks2026/finshield-dsh`，也可以从FinShield桌面入口启动 | DSH `>=0.2.1-rc.5 <0.3.0`，Node `>=24.9.0` | [指南](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md#在dsh桌面版安装) |
 | OpenCode Desktop | **已发布**。插件`@finogeeks2026/finshield-opencode`，也可以从辅助控制台或悬浮控件启动。受保护的是执行Host，桌面Main是普通进程 | Desktop/SDK 2.3.0。2.3.2另有一份已安装版本的退出记录 | [指南](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md#opencode-desktop) |
 | Hermes Desktop | 从辅助控制台或悬浮控件的桌面入口启动。能找到已注册的MSIX安装和源码安装。受保护的是执行Host，桌面窗口在保护外面。Hermes实验插件是另一回事 | — | [指南](hermes.md#hermes-desktop) |
-| Kilo CLI | **测试版**。插件`@finogeeks2026/finshield-kilo@0.11.1-debug.6`。只接本地交互TUI，没有单独的桌面入口 | Kilo 7.8.27，FinShield 0.11.1。受保护进程的绑定有记录，会话恢复和退出的验收还没做完。无界面、远程、桌面版和IDE形态不在范围内 | [指南](kilo.md#kilo-cli) |
+| Kilo CLI | **已发布**。插件 `@finogeeks2026/finshield-kilo`，接入本地交互 TUI | 插件准备原生组件并切换到受保护终端。会话恢复和退出已由产品负责人验收；Kilo 与 Node.js 要求以 [npm 包清单](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo?activeTab=code)为准，见[接入记录](../reference/kilo-integration-records.md) | [指南](kilo.md#kilo-cli) |
 | Codex CLI | **命令行可接**，没有公开插件。`self-confine`包住`app-server`，TUI连到这个服务 | Codex `0.166.0`，Windows FinShield `0.10.9` | [指南](codex.md) |
 | Claude Code CLI | **命令行可接**，没有公开插件。`self-confine`包住Claude CLI | Claude `2.1.314`。FinShield配置和Codex那条相同 | [指南](claude.md) |
 | WorkBuddy | FinShield桌面入口。没有公开的独立插件 | 版本和配置见[测评](https://safety.finaios.ai/)和[Windows安装](../getting-started/install.md#windows) | [指南](workbuddy.md) |
@@ -66,7 +66,7 @@ Codex CLI的结果不包括Codex桌面版和IDE扩展。Claude Code CLI的结果
 
 ## 两类插件
 
-- **Agent接入插件**：把FinShield接到Agent上，管安装、启动、授权和保护状态。DSH、OpenCode Desktop和Kilo CLI测试插件是这一类
+- **Agent接入插件**：把FinShield接到Agent上，管安装、启动、授权和保护状态。DSH、OpenCode Desktop和Kilo CLI插件是这一类
 - **PII检测和脱敏插件**：扩展敏感信息的识别和文本改写规则。已有[Windows开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md)，里面有SDK、协议、示例和本地调试工具。它不是Codex或Claude的接入插件
 
 开发包用`pii-plugins/release.json`标明配套的产品版本。本地调试通过，不等于某个Agent的真实请求已经被检查。正式接入还要对上产品版本、网络配置和能检查到的请求路径。商用要先拿到书面许可，见[开发包许可](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE)

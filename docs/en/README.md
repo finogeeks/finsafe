@@ -18,11 +18,11 @@ FinShield uses the operating system’s sandbox to restrict the process that run
 
 <div class="fs-actions">
 
-[Install](getting-started/install.md) [See the result first](getting-started/demos.md)
+[Download Personal Edition](getting-started/download.md) [See the result first](getting-started/demos.md)
 
 </div>
 
-[中文](../zh-CN/README.md) · [GitHub](https://github.com/finogeeks/finsafe) · [Latest download](https://github.com/finogeeks/finsafe/releases/latest)
+[中文](../zh-CN/README.md) · [GitHub](https://github.com/finogeeks/finsafe) · [Download Personal Edition](getting-started/download.md)
 
 </div>
 <div class="fs-hero-proof">
@@ -141,7 +141,7 @@ Use the same Agent and the same account.
 | Windows | [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md), [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) | Plugin |
 | Windows | [WorkBuddy](agents/workbuddy.md), [Hermes Desktop](agents/hermes.md#hermes-desktop) | Start from the FinShield desktop entry |
 | Windows | [Codex CLI](agents/codex.md), [Claude Code CLI](agents/claude.md) | Command line |
-| Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | Test plugin |
+| Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | Plugin |
 | macOS, Linux | Python / Node.js command-line Agents | Install for [macOS](getting-started/install.md#macos) or [Linux](getting-started/install.md#linux), then [launch your Agent](agents/README.md#macos-and-linux-start-from-the-command-line) |
 
 Check supported versions in the [compatibility matrix](agents/compatibility.md). To connect your own program, see [development and integration](development/README.md).

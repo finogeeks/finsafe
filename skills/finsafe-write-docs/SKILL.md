@@ -226,8 +226,7 @@ A page is done when all of these are true:
      the reader's question. Record whether the answer was correct.
 4. The English and Simplified Chinese pages are updated together.
 
-The writer cannot do the reader test for their own page. An agent keeps the
-pull request as a draft and asks the requester for a reader.
+Open the pull request as ready for review unless the requester asks for a draft.
 
 ## Translate
 

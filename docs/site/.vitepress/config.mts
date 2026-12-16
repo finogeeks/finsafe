@@ -32,9 +32,10 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
       ] },
     { ...item('Guides', '使用指南', 'getting-started/install'),
-      activeMatch: `^${prefix}(?:getting-started/(?:install|demos|troubleshoot)$|agents/|protection/|development/|reference/(?:faq|cli-configuration)$)`,
+      activeMatch: `^${prefix}(?:getting-started/(?:download|install|demos|troubleshoot)$|agents/|protection/|development/|reference/(?:faq|cli-configuration)$)`,
       items: [
         group('Get started', '开始使用', [
+          item('Download Personal Edition', '下载个人版', 'getting-started/download'),
           item('Install & verify', '安装与验证', 'getting-started/install'),
           item('See the results', '先看效果', 'getting-started/demos'),
           item('Troubleshoot first use', '首次使用排错', 'getting-started/troubleshoot'),
@@ -156,6 +157,7 @@ function sections(language: 'en' | 'zh-CN') {
           ], true),
         ]),
         group('Test records', '测试记录', [
+          item('Kilo integration acceptance', 'Kilo接入验收', 'reference/kilo-integration-records'),
           item('Codex loan attachment record', 'Codex贷款附件实验记录', 'reference/codex-loan-attachment-record'),
           item('DSH tutorial exfiltration record', 'DSH教程外传实验记录', 'reference/dsh-tutorial-exfiltration-record'),
           item('WorkBuddy memory experiment record', 'WorkBuddy 记忆实验记录', 'reference/workbuddy-memory-heist-record'),
@@ -193,7 +195,7 @@ function sections(language: 'en' | 'zh-CN') {
 function navigation(language: 'en' | 'zh-CN') {
   return [
     ...sections(language).map(({ text, link, activeMatch }) => ({ text, link, activeMatch })),
-    { text: language === 'zh-CN' ? '下载' : 'Download', link: `${repo}/releases` },
+    { text: language === 'zh-CN' ? '下载' : 'Download', link: `/${language}/getting-started/download` },
   ]
 }
 

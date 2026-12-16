@@ -22,7 +22,7 @@ On Windows, FinShield places the process that runs commands and tools in AppCont
 | DSH and OpenCode Desktop | The Windows x64 plugins protect the execution Host. An ordinary Main process runs the desktop window. |
 | WorkBuddy and Hermes Desktop | Start from the FinShield desktop entry. Hermes connects to its protected Host through native configuration. Its interface stays outside the sandbox. |
 | Codex CLI and Claude Code CLI | The Codex TUI connects to a protected app-server. Claude CLI starts through `self-confine`. |
-| Kilo CLI | The test plugin supports the local interactive TUI. Installed-session recovery and exit still need testing. |
+| Kilo CLI | The plugin connects the local interactive TUI, prepares native components and switches to a protected terminal. See the [Kilo guide](../agents/kilo.md). |
 | Your own command or application | Launch the command through the CLI with a prepared configuration. To integrate an application through the SDK, match the versions and adapt the application. |
 | Managed service or SaaS | Confirm who manages policy, which interface they use and what gets recorded. Personal settings cannot tell you how tenants are isolated or which managed defaults apply. See [enterprise solutions](../enterprise/README.md). |
 

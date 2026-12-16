@@ -30,7 +30,7 @@ All rows are Windows x64
 | DSH Desktop | **Released**. Plugin `@finogeeks2026/finshield-dsh`, or the FinShield desktop entry | DSH `>=0.2.1-rc.5 <0.3.0`, Node `>=24.9.0` | [Guide](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md#install-in-dsh-desktop) |
 | OpenCode Desktop | **Released**. Plugin `@finogeeks2026/finshield-opencode`, or the console or the widget. The execution Host is protected. Desktop Main is an ordinary process | Desktop/SDK 2.3.0. 2.3.2 has a separate exit record for an installed version | [Guide](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md#opencode-desktop) |
 | Hermes Desktop | The desktop entry of the console or the widget. It finds registered MSIX and source installs. The execution Host is protected, the desktop window is outside. The experimental Hermes plugin is separate | — | [Guide](hermes.md#hermes-desktop) |
-| Kilo CLI | **Beta**. Plugin `@finogeeks2026/finshield-kilo@0.11.1-debug.6`. Local interactive TUI only, no desktop entry | Kilo 7.8.27, FinShield 0.11.1. Protected-process binding is recorded. Acceptance of session restore and exit is not complete. Headless, remote, Desktop and IDE forms are out of scope | [Guide](kilo.md#kilo-cli) |
+| Kilo CLI | **Released**. Plugin `@finogeeks2026/finshield-kilo` for the local interactive TUI | Prepares native components and switches to a protected terminal. Session restoration and exit have product-owner acceptance. See the [npm manifest](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo?activeTab=code) for Kilo and Node.js requirements and the [integration record](../reference/kilo-integration-records.md) | [Guide](kilo.md#kilo-cli) |
 | Codex CLI | **CLI supported**, no public plugin. `self-confine` wraps `app-server`, and the TUI connects to it | Codex `0.166.0`, Windows FinShield `0.10.9` | [Guide](codex.md) |
 | Claude Code CLI | **CLI supported**, no public plugin. `self-confine` wraps the Claude CLI | Claude `2.1.314`. Same FinShield configuration as the Codex row | [Guide](claude.md) |
 | WorkBuddy | The FinShield desktop entry. No public standalone plugin | Versions and configuration: [evaluations](https://safety.finaios.ai/) and [Windows installation](../getting-started/install.md#windows) | [Guide](workbuddy.md) |
@@ -66,7 +66,7 @@ For other Agents and Agents that you build, adapt and verify the generic command
 
 ## Two kinds of plugins
 
-- **Agent integration plugins** connect FinShield to an Agent. They handle installation, launch, authorization and protection status. The DSH, OpenCode Desktop and Kilo CLI test plugins are of this kind
+- **Agent integration plugins** connect FinShield to an Agent. They handle installation, launch, authorization and protection status. The DSH, OpenCode Desktop and Kilo CLI plugins are of this kind
 - **PII detection and redaction plugins** extend the rules that find and rewrite sensitive text. The [Windows developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md) has the SDK, the protocol, examples and a local debug tool. It is not an integration plugin for Codex or Claude
 
 `pii-plugins/release.json` gives the matching product version. A local debug run that passes does not mean that a real Agent request is inspected. An integration must also match the product version, the network configuration and an inspectable request path. Commercial use needs written permission first: [kit license](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE)

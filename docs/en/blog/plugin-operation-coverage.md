@@ -68,7 +68,7 @@ FinShield protects the connected execution Host. Desktop Main remains an ordinar
 | Browser tool | Distinguish a new, covered browser child from an existing browser controlled over a connection. | An existing browser stays in its original boundary. Check the permissions for its profile, downloads, and signed-in actions. |
 | Model, tool HTTP, or UI request | Identify the component opening the connection and trace the route to its destination. | To establish Inspector coverage, check requests from the UI and independent services separately. |
 
-For other integrations, see [Connect your Agent](../agents/README.md). The [tool coverage record](../reference/execution-boundaries-2026-12-07.md#tool-coverage) identifies both observations and gaps. The [Kilo test plugin](../agents/kilo.html), Hermes Desktop launcher, and CLI wrappers each have their own version requirements. See [Compatibility](../agents/compatibility.md). Windows desktop records apply to the Windows entries they name.
+For other integrations, see [Connect your Agent](../agents/README.md). The [tool coverage record](../reference/execution-boundaries-2026-12-07.md#tool-coverage) identifies both observations and gaps. The [Kilo plugin](../agents/kilo.html), Hermes Desktop launcher, and CLI wrappers each have their own version requirements. See [Compatibility](../agents/compatibility.md). Windows desktop records apply to the Windows entries they name.
 
 <a id="a-file-boundary-and-a-request-boundary-can-differ"></a>
 

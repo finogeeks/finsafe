@@ -6,47 +6,65 @@ pageType: task
 
 # Connect Kilo CLI (Windows)
 
+Applies to Windows x64 and Kilo CLI's local interactive TUI.
+
 [中文](../../zh-CN/agents/kilo.md)
 
-Test plugin. After you install it, the plugin prepares its own native program and policy, then offers a protected restart
+FinShield uses Windows AppContainer to restrict a protected Kilo session's access to files and system functions according to the selected configuration. Keep your Agent, account and project, and continue launching `kilo` as usual.
 
-| Item | Scope |
-| --- | --- |
-| System | Windows x64 |
-| Agent | Kilo CLI `7.8.27`, local interactive TUI |
-| FinShield | Test plugin `@finogeeks2026/finshield-kilo@0.11.1-debug.6`, with native program `0.11.1` |
-| Not covered | `kilo run`, remote attach, daemon workspaces, mini mode, Kilo Desktop, the VS Code extension, Linux, macOS |
+Install the plugin, complete Windows authorization, then confirm current-process protection. The plugin prepares its native components; you do not need the standalone FinShield client first.
+
+[FinShield website](../README.md) · [Download Personal Edition](../getting-started/download.md) · [npm plugin package](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo)
 
 ## Before you start
 
-- Save your work and exit Kilo
+- Have Kilo CLI installed and available as `kilo` in PowerShell. The npm package declares its [Kilo and Node.js compatibility requirements](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo?activeTab=code).
+- Allow downloads of the plugin and its native components. Windows may request administrator consent during setup.
+- Save your work and exit Kilo.
 
-## Steps
+## Install
 
-**1 Install this test version**
+Run in PowerShell:
 
 ```powershell
-kilo.cmd plugin @finogeeks2026/finshield-kilo@0.11.1-debug.6 --global --force
+kilo.cmd plugin @finogeeks2026/finshield-kilo --global --force
 ```
 
-**2 Reopen Kilo in the project folder**
+Kilo installs the latest stable npm package and reports `Detected tui target`, `Plugin config updated`, and `Installed @finogeeks2026/finshield-kilo`. `--global` makes it available across projects. For a project-only installation, run the command in that project without `--global`.
 
-The plugin prepares its own native install and policy, and requests Windows authorization when it needs to. When preparation is finished, it offers a protected restart
+## Open Kilo and complete preparation
 
-Choose **Later** to keep the current ordinary session. If preparation is already finished, activating the plugin can restart Kilo
+Open Kilo in your project as usual:
 
-## Check once
+```powershell
+kilo .
+```
 
-Open **FinShield** in Kilo's command palette. Check the preparation progress and whether the current process is protected. Then do the [three checks](README.md#check-a-task-and-recover-from-a-failure) with your own temporary files
+The plugin downloads and verifies the required native components, prepares its dedicated configuration and starts authorization when needed. Complete the Windows administrator prompt if it appears. Open **FinShield** in Kilo's command palette to see progress or an error.
 
-## Update and removal
+The ordinary session remains usable while preparation runs and is shown as **Not protected**. Closing the progress panel does not cancel preparation.
 
-After an update, close Kilo and open it again. If you only disable the plugin and enable it again, it can keep an old callback. Update with the same installation scope
+When offered a protected restart, finish or stop active tools, save your work and accept the restart. **Later** keeps the ordinary session. A prepared startup can switch automatically to the protected instance.
 
-Disabling the plugin leaves a process that is already running confined. Removing the plugin and uninstalling native FinShield are separate
+The protected replacement opens in a separate terminal. It carries over the saved conversation and project directory. Save unsent text separately and finish active model requests before switching.
+
+## Confirm protection
+
+In the replacement session, open **FinShield** in Kilo's command palette. Check the **current process** protection status. If it still says **Not protected**, read the progress or error before starting sensitive work.
+
+Then use your own temporary files for the [three task checks](README.md#check-a-task-and-recover-from-a-failure): a permitted operation, a denied operation and a normal task.
+
+## Update, disable and remove
+
+In **FinShield**, choose **Check for plugin updates** and follow the prompt. Keep the original project or global installation scope. Save your work, close Kilo and reopen with your usual `kilo` command to load the update. Check protection again. The install command above also updates a global installation without pinning a version.
+
+Disabling or removing the plugin stops its interface and status observation. An already protected process stays confined until it exits. Remove the plugin from its original Kilo configuration scope. Uninstalling its native FinShield components is a separate action; disable or remove the plugin before permanent native removal.
 
 > **Limits**
 >
-> - This is test plugin `0.11.1-debug.6`, not a stable marketplace release
-> - Acceptance of session restore and exit is not complete. Before you rely on them, try them in your own workflow
-> - `kilo run`, remote attach, daemon workspaces, mini mode, Kilo Desktop, the VS Code extension, Linux and macOS are outside this page
+> - This integration covers the local interactive TUI. For `kilo run`, remote attach, daemon workspaces, mini mode, Kilo Desktop, IDE integrations, Linux or macOS, choose another supported [integration route](compatibility.md).
+> - Saved conversations are restored; unsent text and running model requests are not. Finish active work before a protected restart.
+>
+> Acceptance and installation details: [Kilo integration record](../reference/kilo-integration-records.md).
+
+[Report a problem](https://github.com/finogeeks/finsafe/issues/new/choose) · [Download Personal Edition](../getting-started/download.md)
