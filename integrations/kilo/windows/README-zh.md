@@ -8,6 +8,8 @@ pageType: task
 
 FinShield 为 Windows x64 上 Kilo CLI 的本地交互 TUI 接入 Windows AppContainer，按所选配置约束受保护进程对文件和系统功能的访问。沿用自己的 Agent、账号和项目，由插件准备原生组件，引导切换到受保护终端。
 
+使用时遵守随包提供的[产品条款](LICENSE.rtf)，另见[第三方声明](THIRD-PARTY-NOTICES.md)。
+
 ## 安装最新正式版插件
 
 保存工作并退出 Kilo，在 PowerShell 中运行：
@@ -24,6 +26,10 @@ kilo.cmd plugin @finogeeks2026/finshield-kilo --global --force
 
 照常运行 `kilo`。在 **FinShield** 面板中查看准备进度、实际保护状态和插件更新。更新后保存工作，关闭 Kilo，再照常打开。受保护重启会沿用已保存的对话，不恢复未发送文字和正在进行的模型请求。
 
-插件不覆盖 Kilo Desktop、IDE 集成、无界面和远程工作流程。请查看[兼容范围](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)及包声明的[当前引擎要求](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo?activeTab=code)。
+> **限制**
+>
+> - 插件覆盖 Windows x64 的本地交互 TUI。Kilo Desktop、IDE 集成、无界面、远程或非 Windows 工作流程，请查看[兼容范围](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)。安装前检查包声明的[当前引擎要求](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo?activeTab=code)。
+>
+> 流程验收与安装详情：[Kilo 接入记录](https://finshield.finogeeks.club/zh-CN/reference/kilo-integration-records.html)。
 
-[反馈问题](https://github.com/finogeeks/finsafe/issues/new/choose) · [验收记录](https://finshield.finogeeks.club/zh-CN/reference/kilo-integration-records.html)
+[反馈问题](https://github.com/finogeeks/finsafe/issues/new/choose)
