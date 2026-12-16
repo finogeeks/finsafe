@@ -3,6 +3,7 @@ pageType: reference
 ---
 
 <a id="finshield-dsh-windows插件运行与开发参考"></a>
+<a id="dsh运行说明"></a>
 
 # DSH运行说明（Windows）
 

@@ -3,6 +3,7 @@ pageType: reference
 ---
 
 <a id="finshield-for-dsh-desktop-operation-and-development"></a>
+<a id="dsh-operations"></a>
 
 # DSH operations for Windows
 
