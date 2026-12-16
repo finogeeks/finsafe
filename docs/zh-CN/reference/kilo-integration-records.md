@@ -32,6 +32,6 @@ Done
 
 命令退出码为 `0`。Kilo 命令帮助同时列出了用于全局安装的 `--global` 和用于替换现有插件版本的 `--force`。
 
-自动化终端启动进入了 Kilo 界面，但在检查受保护会话前退出，没有新增授权、恢复、保护状态或清理结果。这些流程依据上面的产品负责人验收。修订指南仍待首次使用者独立完成阅读测试。
+自动化终端启动进入了 Kilo 界面，但在检查受保护会话前退出，没有新增授权、恢复、保护状态或清理结果。这些流程依据上面的产品负责人验收。文档负责人随后确认修订文档已经可以，未另行提供读者角色、用时或问题记录。
 
 来源：[npm 包](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo)、[公开发行记录](https://github.com/finogeeks/finsafe/releases/tag/v0.12.4)、[Kilo 插件文档](https://kilo.ai/docs/automate/extending/plugins)。

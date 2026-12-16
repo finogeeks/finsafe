@@ -32,6 +32,6 @@ Done
 
 The command exited with code `0`. Kilo's command help also lists `--global` for global installation and `--force` for replacing an existing plugin version.
 
-An automated terminal startup reached the Kilo interface and then exited before a protected session could be inspected. It supplied no additional authorization, restoration, protection or cleanup result. Those workflows rely on the product-owner acceptance above. An independent first-time reader test of the revised guide remains pending.
+An automated terminal startup reached the Kilo interface and then exited before a protected session could be inspected. It supplied no additional authorization, restoration, protection or cleanup result. Those workflows rely on the product-owner acceptance above. The documentation owner subsequently confirmed that the revised documentation was ready. No separate reader-role, timing or question log was supplied.
 
 Sources: [npm package](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo), [public release](https://github.com/finogeeks/finsafe/releases/tag/v0.12.4), [Kilo plugin documentation](https://kilo.ai/docs/automate/extending/plugins).
