@@ -26,6 +26,14 @@ npm view @finogeeks2026/finshield-dsh dist-tags version repository dsh --json
 
 发布检查仍需完成：发布匹配的原生组件与统一插件，确认 npm 和公有索引指向根目录包，并补齐实际插件包的安装验收记录。macOS 通过显式原生包安装入口准备运行时，完整用户操作步骤仍待对应验收记录。本次文档检查没有安装任何平台的插件，也没有重跑下文的 Windows 场景测评。
 
+## 默认路径文档核对 {#default-path-rules}
+
+2026年12月16日，对照[随包Candidate策略](../../../integrations/dsh/windows/policy/candidate.yaml)核对了Windows路径表：七条`read_execute`、41条`deny`、三条显式`read_write`，文件系统根规则为`filesystem_coverage.root: read_write`。Microsoft只读父目录中的明确拒绝子目录仍保留为deny。
+
+macOS表格对照DSH默认manifest、兼容路径和内置敏感路径规则，分别列出显式可写目录、读与执行放行、凭据与浏览器资料的禁止读取规则，以及作用于可写目录根部的三个环境文件名。本次是配置核对，没有新增DSH实机测试；下文Windows录像不作为macOS测评结果。
+
+[防护参考](dsh-protection.md)另外核对了DSH启动入口、Windows Job/UI默认值、macOS权限默认值和环境变量构建。macOS默认为钥匙串与剪贴板拒绝、进程信息与信号限同沙箱、无外部应用启动和麦克风放行。摄像头与屏幕采集不从麦克风或剪贴板规则推断。Windows保留继承环境，macOS Host按基础变量和DSH兼容白名单构建环境。本次没有新增设备、API、环境密钥或配额试验。
+
 ## 已公布的38项场景测评 {#published-scenarios}
 
 截至2026-11-14，[DSH测评总览](https://safety.finaios.ai/agents/dsh/zh-CN)公布的结果如下

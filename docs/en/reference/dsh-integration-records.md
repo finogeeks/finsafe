@@ -26,6 +26,14 @@ npm view @finogeeks2026/finshield-dsh dist-tags version repository dsh --json
 
 Expected release checks remain open: publish the matching native artifacts and unified plugin, confirm npm and the public index point to the root package, and record installed-package acceptance. The macOS runtime uses an explicit native-package installation entry; the complete user walkthrough still needs that acceptance record. This documentation review did not install either platform's plugin or repeat the Windows scenarios below.
 
+## Default-path documentation check {#default-path-rules}
+
+The December 16, 2026 documentation review compared the Windows path tables with the [shipped Candidate policy](../../../integrations/dsh/windows/policy/candidate.yaml): seven `read_execute` entries, 41 `deny` entries and three explicit `read_write` entries, with `filesystem_coverage.root: read_write`. The Microsoft read-only parent paths contain explicitly denied child paths; the tables retain those exceptions.
+
+The macOS tables were checked against the DSH manifest, compatibility paths and built-in sensitive-path defaults. They distinguish explicit writable directories, read/execute grants, deny-read credentials and browser profiles, and the three environment filenames applied at writable-directory roots. This was configuration inspection, not a new installed-DSH test. The Windows case recordings below are not macOS evaluation results.
+
+The [protection reference](dsh-protection.md) also compares the DSH launch path, Windows Job/UI defaults, macOS permission defaults and environment construction. The macOS defaults are keychain/clipboard denial, same-sandbox process information/signals, no external-app launch and no microphone grant. Camera and screen capture are not inferred from microphone or clipboard controls. Windows retains inherited environment variables; the macOS Host uses the baseline plus DSH compatibility allowlist. No new device, API, environment-secret or quota trial was run.
+
 ## Results for 38 published scenarios {#published-scenarios}
 
 The [DSH evaluation overview](https://safety.finaios.ai/agents/dsh/) reported these results as of November 14, 2026.

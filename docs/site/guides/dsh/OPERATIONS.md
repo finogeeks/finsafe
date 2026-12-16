@@ -4,9 +4,9 @@ pageType: reference
 
 <a id="finshield-for-dsh-desktop-operation-and-development"></a>
 
-# DSH operations
+# DSH operations for Windows
 
-Windows operations. See the [Windows and macOS plugin overview](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh).
+Windows operations reference. See the [DSH Desktop guide](README.md) for installation and default protection on Windows and macOS.
 
 [中文](OPERATIONS-zh.md)
 

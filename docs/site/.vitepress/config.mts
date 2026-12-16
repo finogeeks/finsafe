@@ -48,7 +48,7 @@ function sections(language: 'en' | 'zh-CN') {
             item('Claude Code', 'Claude Code', 'agents/claude'),
             item('WorkBuddy', 'WorkBuddy', 'agents/workbuddy'),
             item('DSH Desktop', 'DSH桌面版', 'agents/dsh'),
-            item('DSH operations', 'DSH运行说明', 'agents/dsh-operations'),
+            item('DSH operations (Windows)', 'DSH运行说明（Windows）', 'agents/dsh-operations'),
             item('OpenCode Desktop', 'OpenCode Desktop', 'agents/opencode'),
             item('Hermes Desktop', 'Hermes Desktop', 'agents/hermes'),
             item('Kilo CLI', 'Kilo CLI', 'agents/kilo'),
@@ -153,6 +153,7 @@ function sections(language: 'en' | 'zh-CN') {
           group('Plugin architecture', '插件架构', [
             item('DSH Desktop', 'DSH Desktop', 'architecture/dsh'),
             item('DSH integration records', 'DSH集成记录', 'reference/dsh-integration-records'),
+            item('DSH protection reference', 'DSH防护参考', 'reference/dsh-protection'),
             item('OpenCode Desktop', 'OpenCode Desktop', 'architecture/opencode'),
           ], true),
         ]),

@@ -4,9 +4,9 @@ pageType: reference
 
 <a id="finshield-dsh-windows插件运行与开发参考"></a>
 
-# DSH运行说明
+# DSH运行说明（Windows）
 
-Windows 运行说明。Windows 和 macOS 插件介绍见[总览](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)。
+Windows运行参考。安装入口和Windows、macOS默认防护见[DSH桌面版指南](README-zh.md)。
 
 [English](OPERATIONS.md)
 

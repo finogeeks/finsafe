@@ -3,12 +3,13 @@
     {
       "source": "docs/site/guides/dsh/README.md",
       "destination": "en/agents/dsh.md",
-      "title": "DSH Desktop",
+      "title": "DSH Desktop protection",
       "linkSource": "integrations/dsh/windows/README.md"
     },
     {
       "source": "docs/site/guides/dsh/OPERATIONS.md",
       "destination": "en/agents/dsh-operations.md",
+      "title": "DSH operations for Windows",
       "pageType": "reference",
       "linkSource": "integrations/dsh/windows/OPERATIONS.md"
     },
@@ -33,12 +34,13 @@
     {
       "source": "docs/site/guides/dsh/README-zh.md",
       "destination": "zh-CN/agents/dsh.md",
-      "title": "DSH桌面版",
+      "title": "DSH桌面版防护",
       "linkSource": "integrations/dsh/windows/README-zh.md"
     },
     {
       "source": "docs/site/guides/dsh/OPERATIONS-zh.md",
       "destination": "zh-CN/agents/dsh-operations.md",
+      "title": "DSH运行说明（Windows）",
       "pageType": "reference",
       "linkSource": "integrations/dsh/windows/OPERATIONS-zh.md"
     },
