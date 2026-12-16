@@ -1,11 +1,21 @@
-import type { Theme } from 'vitepress'
+import { useData, type Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import MermaidDiagram from './MermaidDiagram.vue'
+import ReadWithAI from './ReadWithAI.vue'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
+  Layout() {
+    const { frontmatter } = useData()
+    return h(DefaultTheme.Layout, null, {
+      'doc-before': () => {
+        const source = frontmatter.value.reader
+        return source && h(ReadWithAI, { key: source.url, source })
+      },
+    })
+  },
   enhanceApp({ app, router }) {
     app.component('MermaidDiagram', MermaidDiagram)
     router.onAfterRouteChange = async () => {
