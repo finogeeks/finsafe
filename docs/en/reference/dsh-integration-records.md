@@ -10,7 +10,7 @@ The 38 published Windows DSH scenarios record whether each target effect was pre
 
 ## Package availability {#package-availability}
 
-Public distribution was checked on December 16, 2026. The unified Windows and macOS package is awaiting publication. Its [overview](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh) is a release preview.
+Public distribution was checked on December 16, 2026. The unified Windows and macOS package is awaiting publication. See the [Windows and macOS plugin overview](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh).
 
 | Public source | Observed value |
 | --- | --- |

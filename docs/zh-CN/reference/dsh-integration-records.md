@@ -10,7 +10,7 @@ Windows版DSH的38项公开场景测评记录了每个任务是否被拦住。�
 
 ## 插件包发布状态 {#package-availability}
 
-2026年12月16日核对了公开分发状态。Windows 和 macOS 统一包尚待发布，[统一版介绍](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)为发布预览。
+2026年12月16日核对了公开分发状态。Windows 和 macOS 统一包尚待发布，插件介绍见 [Windows 和 macOS 总览](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)。
 
 | 公开来源 | 核对结果 |
 | --- | --- |

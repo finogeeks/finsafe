@@ -6,7 +6,7 @@ pageType: reference
 
 # DSH operations
 
-Published Windows package. For the unified Windows and macOS package being prepared, see the [release preview](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh).
+Windows operations. See the [Windows and macOS plugin overview](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh).
 
 [中文](OPERATIONS-zh.md)
 

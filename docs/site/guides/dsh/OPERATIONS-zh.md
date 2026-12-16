@@ -6,7 +6,7 @@ pageType: reference
 
 # DSH运行说明
 
-适用于已发布的 Windows 插件包。正在准备的 Windows 和 macOS 统一包见[发布预览](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)。
+Windows 运行说明。Windows 和 macOS 插件介绍见[总览](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)。
 
 [English](OPERATIONS.md)
 
