@@ -22,7 +22,7 @@ A new chat may connect to the process that was already running. A directory that
 | Uninstall the native runtime | Use this installation's own uninstaller. See [Update and uninstall](#update-and-uninstall) | DSH native removal revokes the selected user and security-domain ID. It leaves the Effective configuration, files of other users, and DSH accounts and sessions. Every party that shares this ID is affected. Another integration is not necessarily under this contract |
 | Revoke a third-party token, or sign out | Change access at the credential issuer or at the Agent account | Stopping FinShield or deleting a local session does not revoke a copied token or cancel a remote task that was already accepted. Use the issuer's supported entry and check the actual result |
 
-On macOS and Linux, end protected tasks before you replace or delete extracted programs and helper files. After you delete the program directory, check separately whether configuration, certificates, model data, records and credentials were removed
+For an archive-installed CLI on macOS or Linux, end protected tasks before you replace or delete extracted programs and helper files. After you delete the program directory, check separately whether configuration, certificates, model data, records and credentials were removed
 
 This page has no universal FinShield managed or SaaS cancel command, and no universal revoke command. Some services provide **cancel pending**. Without that service's own contract and records, do not treat it as able to end a running task
 
@@ -48,13 +48,15 @@ Keep a separate backup of important files. When a task exits, do not reset the r
 
 ## Update and uninstall {#update-and-uninstall}
 
+For DSH plugin updates, disablement and removal on Windows or macOS, see the [plugin guide](https://finshield.finogeeks.club/en/agents/dsh.html#documentation-and-support).
+
 Before you stop a task or remove a component, read [How each entry starts and exits](lifecycle-stop.md#choose-the-execution-entry). Separate four things: process exit, retained files, plugin disablement and authorization revocation
 
-Windows `v0.10.1` can check for updates from the Widget or the Console. Automatic checks are at least 24 hours apart. You can start a manual check at any time. When you install a new EXE, follow the wizard for applications that are running, then check the authorization scope and the startup state. Uninstall from Windows Settings → Apps → Installed apps. The entry name is FinShield. Older versions use the name FinSafe
+When you install a new Windows EXE, follow the wizard for applications that are running, then check the authorization scope and the startup state. Uninstall from Windows Settings → Apps → Installed apps. The entry name is FinShield. Older versions use the name FinSafe
 
-This version sends basic usage statistics with the update-check request, and it no longer provides a statistics switch. Installers download from GitHub or from a CDN. See the [v0.10.1 release notes](https://github.com/finogeeks/finsafe/releases/tag/v0.10.1)
+Release-specific update checks and usage-statistics behavior are documented in the [release history](../reference/changelog.md). Installers download from GitHub or from a CDN.
 
-On macOS and Linux, end protected tasks before you replace the old directory with the full set of files from the same version. Removing the command-line program is a different operation from cleaning configuration, models, certificates and records. When you clean that data, follow the instructions for this version. Do not directly delete files that are still in use
+For an archive-installed CLI on macOS or Linux, end protected tasks before you replace the old directory with the full set of files from the same version. Removing the command-line program is a different operation from cleaning configuration, models, certificates and records. When you clean that data, follow the instructions for this version. Do not directly delete files that are still in use
 
 ## Where the other subjects are
 

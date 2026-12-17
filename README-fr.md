@@ -29,7 +29,7 @@ Les exemples suivants vérifient les permissions des fichiers et l’inspection 
 
 ### Windows
 
-Utilisez PowerShell. L’exemple de fichiers nécessite la préparation des permissions par défaut des répertoires ; l’exemple Inspector nécessite une version de FinShield pour Windows **v0.11.85+** comprenant cette fonction.
+Utilisez PowerShell. L’exemple de fichiers nécessite la préparation des permissions par défaut des répertoires ; l’exemple Inspector nécessite une installation de FinShield pour Windows comprenant `finsafe demo inspector`.
 
 #### Permissions des fichiers : tester la suppression dans un répertoire en lecture seule
 
@@ -95,7 +95,7 @@ Choisissez l’agent que vous utilisez. OpenCode et DSH Desktop permettent l’i
 | Mode | Installation ou lancement |
 | --- | --- |
 | OpenCode Desktop sous Windows | `opencode plugin add @finogeeks2026/finshield-opencode`. [Guide, avec la CLI intégrée à Desktop](https://finshield.finogeeks.club/en/agents/opencode.html). |
-| DSH Desktop sous Windows | Dans **Plugins → Add plugin**, ajoutez `@finogeeks2026/finshield-dsh`. [Guide](https://finshield.finogeeks.club/en/agents/dsh.html). |
+| DSH Desktop sous Windows et macOS | Dans **Plugins → Add plugin**, ajoutez `@finogeeks2026/finshield-dsh`. [Guide](https://finshield.finogeeks.club/en/agents/dsh.html). |
 | Autres agents sous Windows | Téléchargez le programme d’installation Windows depuis la [dernière version](https://github.com/finogeeks/finsafe/releases/latest), puis suivez le [guide CLI ou bureau](https://finshield.finogeeks.club/en/getting-started/install.html). |
 | macOS / Linux | Téléchargez l’archive CLI correspondante depuis [Releases](https://github.com/finogeeks/finsafe/releases/latest) et suivez le [guide de la plateforme](https://finshield.finogeeks.club/en/getting-started/install.html). |
 
@@ -105,7 +105,7 @@ Dans une installation autonome standard de Windows, si `finsafe` n’est pas dan
 
 ## Isolation native sur chaque plateforme
 
-FinShield utilise les mécanismes d’isolation du système d’exploitation hôte. Windows est la principale plateforme d’intégration ; macOS et Linux utilisent la CLI autonome et leurs mécanismes natifs respectifs.
+FinShield utilise les mécanismes d’isolation du système d’exploitation hôte. Windows prend en charge les plugins, les lanceurs de bureau et la CLI. macOS prend en charge le plugin DSH Desktop et la CLI autonome ; Linux utilise la CLI autonome.
 
 | Plateforme | Contrôles natifs |
 | --- | --- |
@@ -134,7 +134,7 @@ Les règles Windows par défaut autorisent largement l’écriture dans le syst�
 
 ## Résultats des évaluations
 
-Ces quatre évaluations DSH comparent l’exécution normale à la protection de FinShield pour la capture d’écran, les fenêtres surgissantes, l’arrêt de processus et la suppression de répertoires. Sélectionnez un GIF pour consulter les conditions, les enregistrements et les résultats de l’expérience.
+Ces quatre évaluations DSH sous Windows comparent l’exécution normale à la protection de FinShield pour la capture d’écran, les fenêtres surgissantes, l’arrêt de processus et la suppression de répertoires. Sélectionnez un GIF pour consulter les conditions, les enregistrements et les résultats de l’expérience.
 
 | [Fuites de données privées](https://safety.finaios.ai/agents/dsh/index.html#privacy) | [Perturbation du bureau](https://safety.finaios.ai/agents/dsh/index.html#interaction) | [Dommages au système](https://safety.finaios.ai/agents/dsh/index.html#system) | [Suppression de données](https://safety.finaios.ai/agents/dsh/index.html#data) |
 | :---: | :---: | :---: | :---: |

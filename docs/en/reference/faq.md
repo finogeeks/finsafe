@@ -12,19 +12,19 @@ Find answers about installing FinShield, checking its protection and deciding wh
 
 ### Which operating systems does FinShield support?
 
-It depends on your CPU. Windows x64 has an installer, a desktop application and Agent plugins. Apple Silicon Macs and x86_64 GNU/Linux systems use command-line archives. There is no Intel Mac package in v0.11.87. See the [installation guide](../getting-started/install.md).
+Windows x64 has an installer, a desktop application and Agent plugins. macOS supports the DSH Desktop plugin and CLI tools for Apple Silicon or Intel. Linux x86_64 GNU uses the CLI. See the [installation guide](../getting-started/install.md).
 
 ### Should my Agent use a plugin, desktop launcher or command line?
 
-On Windows, use the plugin for DSH Desktop or OpenCode Desktop, the desktop launcher for WorkBuddy or Hermes Desktop, and the command line for Codex CLI or Claude Code CLI. On macOS and Linux, the command line is the only route. Use `finsafe run` with your selected policy. See the [Agent compatibility matrix](../agents/compatibility.md).
+On Windows, use the plugin for DSH Desktop or OpenCode Desktop, the desktop launcher for WorkBuddy or Hermes Desktop, and the command line for Codex CLI or Claude Code CLI. On macOS, DSH Desktop supports the same plugin package as Windows. Other macOS Agents and Linux use `finsafe run` with your selected policy. See the [Agent compatibility matrix](../agents/compatibility.md).
 
 ### Does installing FinShield automatically protect my existing Agent?
 
-No. Only execution started through FinShield gets its protection. On Windows, follow the plugin’s instructions to restart the Agent, use the FinShield desktop launcher, or start the Agent through its protected CLI entry. On macOS and Linux, launch it with `finsafe run` and your policy. See the [installation guide](../getting-started/install.md).
+No. Only execution started through FinShield gets its protection. On Windows, follow the plugin’s instructions to restart the Agent, use the FinShield desktop launcher, or start the Agent through its protected CLI entry. For DSH on macOS, follow the [plugin guide](https://finshield.finogeeks.club/en/agents/dsh.html). For other macOS Agents and Linux, launch with `finsafe run` and your policy. See the [installation guide](../getting-started/install.md).
 
 ### Do I need an Agent or an account to try it?
 
-No. On Windows, try the file test in PowerShell or run `finsafe demo inspector` (available from v0.11.85). On macOS or Linux, run `./finsafe --visual` from the extracted directory to open the file comparison. See the [no-account demos](../getting-started/demos.md).
+No. On Windows, try the file test in PowerShell or run `finsafe demo inspector` if your installation includes it. On macOS or Linux, run `./finsafe --visual` from the extracted directory to open the file comparison. See the [no-account demos](../getting-started/demos.md).
 
 ### The page says protected. How do I check file restrictions?
 
@@ -32,11 +32,11 @@ On Windows, try deleting test files in writable and read-only directories throug
 
 ### Is disabling a plugin the same as uninstalling FinShield?
 
-No. Agent plugins are available on Windows only. Disabling one leaves the native FinShield installation in place and a running protected Host stays confined. Use Windows Settings to uninstall FinShield. On macOS and Linux, finish protected tasks, then remove the extracted program directory. See [updates and removal](../protection/lifecycle.md#update-and-uninstall).
+No. The DSH plugin is available on Windows and macOS. Disabling it does not release restrictions on a running protected Host; reopen DSH as the [plugin guide](https://finshield.finogeeks.club/en/agents/dsh.html#documentation-and-support) directs. Native installation and retained data are separate. For standalone packages, see [updates and removal](../protection/lifecycle.md#update-and-uninstall).
 
 ### Why does the macOS or Linux archive report an older version than the release?
 
-Release v0.11.87 (2026-12-04) reused CLI 0.11.48 for both macOS and Linux. In the v0.11.87 `release.json`, find your archive by name and read `artifact_version` for the version inside. See the [v0.11.87 manifest](https://github.com/finogeeks/finsafe/releases/download/v0.11.87/release.json).
+A release can reuse a CLI artifact. In that release's `release.json`, find your archive by name and read `artifact_version` for the version inside. Compare it with `finsafe --version`. Dated examples are in the [platform records](platform-records.md).
 
 ## Choosing FinShield and understanding protection {#finshield}
 
@@ -46,7 +46,7 @@ It depends on which operations your sandbox stops. In the 2026-11-25 Windows eva
 
 ### Operating systems already have AppContainer and Seatbelt. What product value does FinShield add? {#26-operating-systems-already-have-appcontainer-and-seatbelt-what-product-value-does-finshield-add}
 
-It depends on your platform. FinShield uses the operating system’s isolation mechanisms to start a supported Agent with the resource permissions you choose. On Windows you can use a plugin, desktop launcher or CLI. On macOS and Linux you select a policy at the command line. See the [platform overview](../overview/README.md).
+It depends on your platform. FinShield uses the operating system’s isolation mechanisms to start a supported Agent with the resource permissions you choose. On Windows you can use a plugin, desktop launcher or CLI. macOS also has a DSH Desktop plugin. For other macOS Agents and Linux, select a policy at the command line. See the [platform overview](../overview/README.md).
 
 ### Why constrain an Agent on the existing computer instead of moving the task into a VM or remote environment? {#27-why-constrain-an-agent-on-the-existing-computer-instead-of-moving-the-task-into-a-vm-or-remote-environment}
 
@@ -66,7 +66,7 @@ Check whether your current setup enforces the permissions you need. Try a task t
 
 ### What does FinShield not solve, and which capabilities are not enabled by default? {#31-what-does-finshield-not-solve-and-which-capabilities-are-not-enabled-by-default}
 
-FinShield limits resource access. It cannot check that a model’s answer is correct or restore a deleted file. Files the Agent can write can still be changed or deleted. The DSH and OpenCode Desktop plugins (Windows only) use host networking by default, without website filtering, HTTPS inspection or PII redaction. See the [default protections](../protection/defaults.md).
+FinShield limits resource access. It cannot check that a model’s answer is correct or restore a deleted file. Files the Agent can write can still be changed or deleted. The DSH plugin on Windows and macOS, and the OpenCode Desktop plugin on Windows, use host networking by default, without website filtering, HTTPS inspection or PII redaction. See the [default protections](../protection/defaults.md).
 
 ### If Agent vendors keep improving native sandboxes, what is FinShield's long-term value? {#32-if-agent-vendors-keep-improving-native-sandboxes-what-is-finshields-long-term-value}
 

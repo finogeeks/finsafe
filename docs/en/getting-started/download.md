@@ -55,7 +55,7 @@ Use Homebrew on either architecture. The latest release also provides the Apple 
 
 </div>
 
-[Homebrew and macOS installation](install.md#homebrew)
+[Homebrew and macOS installation](install.md#homebrew) · [DSH Desktop plugin](https://finshield.finogeeks.club/en/agents/dsh.html)
 
 </div>
 <div class="fs-card" id="linux">

@@ -6,25 +6,27 @@ pageType: record
 
 [中文](../../zh-CN/reference/dsh-integration-records.md)
 
-The 38 published Windows DSH scenarios record whether each target effect was prevented. Installation, updates and startup have separate checks. For everyday use, see the [DSH Desktop guide](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md). For process startup, see [DSH Desktop architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md).
+The 38 published Windows DSH scenarios record whether each target effect was prevented. Installation, updates and startup have separate checks. For everyday use, see the [DSH Desktop guide](https://finshield.finogeeks.club/en/agents/dsh.html). For process startup, see [DSH Desktop architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md).
 
 ## Package availability {#package-availability}
 
-Public distribution was checked on December 16, 2026. The unified Windows and macOS package is awaiting publication. See the [Windows and macOS plugin overview](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh).
+Public distribution was checked again on December 17, 2026. The unified Windows and macOS package is published. See the [Windows and macOS plugin overview](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh).
 
 | Public source | Observed value |
 | --- | --- |
-| [npm latest metadata](https://registry.npmjs.org/@finogeeks2026/finshield-dsh/latest) | `@finogeeks2026/finshield-dsh` version `0.12.4`; `dsh.bundle.platforms` contains `win32`; `repository.directory` is `integrations/dsh/windows`. |
-| [Public package metadata](../../../integrations/dsh/windows/package.json) | Version `0.12.4`, the same platform declaration and repository directory. |
-| [Custom DSH index](../../../integrations/dsh/index.json) | The latest entry for this package is `0.12.4`, pinned to public commit `0b8ccb825d410b9c3d1d664496822f76e4c0cc49` and path `integrations/dsh/windows`. |
+| [npm latest metadata](https://registry.npmjs.org/@finogeeks2026/finshield-dsh/latest) | `@finogeeks2026/finshield-dsh` version `0.12.6`; `dsh.bundle.platforms` contains `win32` and `darwin`; `repository.directory` is `integrations/dsh`. |
+| [Public package metadata](../../../integrations/dsh/package.json) | Version `0.12.6`, the same platform declaration and repository directory. |
+| [Custom DSH index](../../../integrations/dsh/index.json) | The latest entry is `0.12.6`, pinned to public commit `3dbcb184f82d0d124bdeb0db55899f090886ab5e` and source path `integrations/dsh`. The package-level repository directory still names the legacy Windows path. |
 
 The npm metadata was read with:
 
 ```sh
-npm view @finogeeks2026/finshield-dsh dist-tags version repository dsh --json
+npm view @finogeeks2026/finshield-dsh dist-tags version repository dsh engines --json
 ```
 
-Expected release checks remain open: publish the matching native artifacts and unified plugin, confirm npm and the public index point to the root package, and record installed-package acceptance. The macOS runtime uses an explicit native-package installation entry; the complete user walkthrough still needs that acceptance record. This documentation review did not install either platform's plugin or repeat the Windows scenarios below.
+The [v0.12.6 release](https://github.com/finogeeks/finsafe/releases/tag/v0.12.6) includes native macOS archives for Apple Silicon and Intel. npm and the latest custom-index source entry now point to the unified root package. Installed-package acceptance and the complete macOS user walkthrough still need records. This check read distribution metadata; it did not install either platform's plugin or repeat the Windows scenarios below.
+
+The December 16 check found npm latest at `0.12.4`, declaring only `win32` and `integrations/dsh/windows`. The index then pinned that version to public commit `0b8ccb825d410b9c3d1d664496822f76e4c0cc49`. That earlier observation is superseded by the distribution check above.
 
 ## Default-path documentation check {#default-path-rules}
 

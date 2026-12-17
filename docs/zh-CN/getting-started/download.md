@@ -55,7 +55,7 @@ FinShield 个人版按产品条款免费使用。选择你的系统，下载按�
 
 </div>
 
-[Homebrew 与 macOS 安装指南](install.md#homebrew)
+[Homebrew 与 macOS 安装指南](install.md#homebrew) · [DSH Desktop 插件](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)
 
 </div>
 <div class="fs-card" id="linux">

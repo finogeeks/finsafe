@@ -73,15 +73,15 @@ FinShield can work with the Agent's own approval and sandbox. See [how the layer
 
 ## What each platform gives you
 
-The FinShield version on Windows x64 is 0.11.87. The command-line version on macOS (Apple Silicon) and Linux (x86_64) is 0.11.48
+Use the [latest stable release](https://github.com/finogeeks/finsafe/releases/latest) and choose an integration for your platform and Agent.
 
 | Platform | Package | How you start an Agent | Isolation mechanism | Start here |
 | --- | --- | --- | --- | --- |
 | Windows x64 | Installer with desktop Widget and Console | Plugins for DSH Desktop and OpenCode Desktop. A desktop launch entry for WorkBuddy and Hermes Desktop. CLI guides for Codex CLI and Claude Code CLI | AppContainer with Job and UI restrictions | [Windows guide](windows.md) |
-| macOS (Apple Silicon) | CLI archive | `finsafe run` with a policy. Hermes can use the `finsafe hermes` shortcut | Seatbelt | [Linux/macOS guide](linux-macos.md) |
+| macOS (Apple Silicon, Intel) | DSH plugin; CLI through Homebrew or archives | [DSH Desktop plugin](https://finshield.finogeeks.club/en/agents/dsh.html); `finsafe run` with a policy for other Agents | Seatbelt | [Linux/macOS guide](linux-macos.md) |
 | Linux (x86_64 GNU) | CLI archive with helper programs | `finsafe run` with a policy | bubblewrap, namespaces, Landlock, seccomp and cgroup, as available on the host | [Linux/macOS guide](linux-macos.md) |
 
-The macOS and Linux packages listed here have no installer, desktop Widget or Agent integration plugin. There is no Intel macOS package. See the [Agent compatibility matrix](../agents/compatibility.md) for application versions and launch requirements
+The standalone macOS and Linux CLI packages do not include the Windows desktop Widget. macOS also has a DSH plugin. See the [Agent compatibility matrix](../agents/compatibility.md) for integration requirements.
 
 ### Controls on each platform {#what-finshield-controls}
 

@@ -73,15 +73,15 @@ FinShield能和Agent自己的审批、沙箱一起用，见[各层怎么配合](
 
 ## 各平台给你什么
 
-Windows x64上的FinShield版本是0.11.87。macOS（Apple Silicon）和Linux（x86_64）上的命令行版本是0.11.48
+使用[最新稳定版](https://github.com/finogeeks/finsafe/releases/latest)，按平台和Agent选择接入方式。
 
 | 平台 | 安装包 | 如何启动Agent | 隔离机制 | 从这里开始 |
 | --- | --- | --- | --- | --- |
 | Windows x64 | 安装程序，含桌面Widget和Console | DSH Desktop、OpenCode Desktop用插件。WorkBuddy、Hermes Desktop用桌面启动入口。Codex CLI、Claude Code CLI按指南用命令行启动 | AppContainer及Job、UI限制 | [Windows指南](windows.md) |
-| macOS（Apple Silicon） | CLI归档包 | 指定策略后用`finsafe run`启动。Hermes能用`finsafe hermes`快捷入口 | Seatbelt | [Linux、macOS指南](linux-macos.md) |
+| macOS（Apple 芯片、Intel） | DSH插件；CLI可用Homebrew或归档包安装 | [DSH Desktop插件](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)；其他Agent指定策略后用`finsafe run`启动 | Seatbelt | [Linux、macOS指南](linux-macos.md) |
 | Linux（x86_64 GNU） | CLI及配套辅助程序归档包 | 指定策略后用`finsafe run`启动 | bubblewrap、命名空间、Landlock、seccomp和cgroup，取决于主机支持 | [Linux、macOS指南](linux-macos.md) |
 
-这里列出的macOS包和Linux包没有安装程序、桌面Widget或Agent接入插件，也没有Intel macOS包。应用版本和启动要求见[Agent兼容矩阵](../agents/compatibility.md)
+macOS和Linux的独立CLI包不包含Windows桌面Widget。macOS另有DSH插件；接入要求见[Agent兼容矩阵](../agents/compatibility.md)。
 
 ### 各平台管到哪一步 {#finshield-控制哪些操作}
 

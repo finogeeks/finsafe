@@ -6,25 +6,27 @@ pageType: record
 
 [English](../../en/reference/dsh-integration-records.md)
 
-Windows版DSH的38项公开场景测评记录了每个任务是否被拦住。安装、升级和启动流程有另外的检查记录。安装和日常操作见[DSH桌面版](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)，各进程怎样启动见[DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md)
+Windows版DSH的38项公开场景测评记录了每个任务是否被拦住。安装、升级和启动流程有另外的检查记录。安装和日常操作见[DSH桌面版](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)，各进程怎样启动见[DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md)
 
 ## 插件包发布状态 {#package-availability}
 
-2026年12月16日核对了公开分发状态。Windows 和 macOS 统一包尚待发布，插件介绍见 [Windows 和 macOS 总览](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)。
+2026年12月17日再次核对公开分发状态。Windows 和 macOS 统一包已发布，插件介绍见 [Windows 和 macOS 总览](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh)。
 
 | 公开来源 | 核对结果 |
 | --- | --- |
-| [npm latest 元数据](https://registry.npmjs.org/@finogeeks2026/finshield-dsh/latest) | `@finogeeks2026/finshield-dsh` 版本为 `0.12.4`；`dsh.bundle.platforms` 为 `win32`；`repository.directory` 为 `integrations/dsh/windows` |
-| [公有插件元数据](../../../integrations/dsh/windows/package.json) | 版本为 `0.12.4`，平台声明和仓库目录与 npm 一致 |
-| [DSH 自定义索引](../../../integrations/dsh/index.json) | 该包最新条目为 `0.12.4`，固定公有提交 `0b8ccb825d410b9c3d1d664496822f76e4c0cc49` 和路径 `integrations/dsh/windows` |
+| [npm latest 元数据](https://registry.npmjs.org/@finogeeks2026/finshield-dsh/latest) | `@finogeeks2026/finshield-dsh` 版本为 `0.12.6`；`dsh.bundle.platforms` 包含 `win32` 和 `darwin`；`repository.directory` 为 `integrations/dsh` |
+| [公有插件元数据](../../../integrations/dsh/package.json) | 版本为 `0.12.6`，平台声明和仓库目录与 npm 一致 |
+| [DSH 自定义索引](../../../integrations/dsh/index.json) | 最新条目为 `0.12.6`，固定公有提交 `3dbcb184f82d0d124bdeb0db55899f090886ab5e` 和源路径 `integrations/dsh`；包级仓库目录仍标为旧Windows路径 |
 
 npm 元数据通过以下命令读取：
 
 ```sh
-npm view @finogeeks2026/finshield-dsh dist-tags version repository dsh --json
+npm view @finogeeks2026/finshield-dsh dist-tags version repository dsh engines --json
 ```
 
-发布检查仍需完成：发布匹配的原生组件与统一插件，确认 npm 和公有索引指向根目录包，并补齐实际插件包的安装验收记录。macOS 通过显式原生包安装入口准备运行时，完整用户操作步骤仍待对应验收记录。本次文档检查没有安装任何平台的插件，也没有重跑下文的 Windows 场景测评。
+[v0.12.6发行版](https://github.com/finogeeks/finsafe/releases/tag/v0.12.6)已提供Apple芯片和Intel的macOS原生归档。npm与自定义索引的最新源条目已指向统一的根目录包。实际插件包安装验收与macOS完整用户操作仍需记录。本次核对了分发元数据，没有安装任何平台的插件，也没有重跑下文的Windows场景测评。
+
+12月16日核对时，npm latest为`0.12.4`，仅声明`win32`和`integrations/dsh/windows`；索引将该版本固定到公有提交`0b8ccb825d410b9c3d1d664496822f76e4c0cc49`。该历史状态已由上面的新分发结果取代。
 
 ## 默认路径文档核对 {#default-path-rules}
 

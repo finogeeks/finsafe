@@ -33,7 +33,7 @@ FinShield 可接入 Python／Node.js 编写的 Agent CLI，包括 Codex、Claude
 
 ### Windows
 
-在 PowerShell 中运行。文件示例需要先完成默认目录权限准备；信息检查器示例需要包含该入口的 **FinShield Windows v0.11.85+** 版本。
+在 PowerShell 中运行。文件示例需要先完成默认目录权限准备；信息检查器示例需要包含 `finsafe demo inspector` 入口的 Windows 安装。
 
 #### 文件权限：验证只读目录的删除限制
 
@@ -99,7 +99,7 @@ finsafe demo inspector
 | 接入方式 | 安装或启动入口 |
 | --- | --- |
 | Windows OpenCode Desktop | `opencode plugin add @finogeeks2026/finshield-opencode`。[指南含 Desktop 自带 CLI 的路径](https://finshield.finogeeks.club/zh-CN/agents/opencode.html)。 |
-| Windows DSH Desktop | 在“**Plugins → Add plugin**”添加 `@finogeeks2026/finshield-dsh`。[指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。 |
+| Windows 和 macOS DSH Desktop | 在“**Plugins → Add plugin**”添加 `@finogeeks2026/finshield-dsh`。[指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。 |
 | 其他 Windows Agent | 从[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载 Windows 安装包，按 [CLI 或桌面接入指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)启动。 |
 | macOS／Linux | 先按 [macOS](https://finshield.finogeeks.club/zh-CN/getting-started/install.html#macos) 或 [Linux](https://finshield.finogeeks.club/zh-CN/getting-started/install.html#linux) 指南安装 CLI，再[启动 Agent](https://finshield.finogeeks.club/zh-CN/agents/#macos和linux用命令行启动)。 |
 
@@ -111,7 +111,7 @@ Windows 默认独立安装未将 `finsafe` 加入 `PATH` 时，可将案例中�
 
 ## 各平台的隔离机制
 
-FinShield 使用宿主系统提供的隔离机制。Windows 是主要集成平台；macOS 与 Linux 通过独立 CLI 接入，各平台使用不同的原生机制。
+FinShield 使用宿主系统提供的隔离机制。Windows 支持插件、桌面启动器和 CLI；macOS 支持 DSH Desktop 插件和独立 CLI；Linux 使用独立 CLI。
 
 | 平台 | 原生机制 |
 | --- | --- |
@@ -140,7 +140,7 @@ Windows 默认规则允许较广的文件写入，再对特定路径设置拒绝
 
 ## 对照测评
 
-下面四组 DSH 测评分别比较普通运行与 FinShield 保护下的屏幕采集、弹窗、进程终止和目录删除。点击动图可查看对应实验的条件、录像和结果。
+下面四组 Windows DSH 测评分别比较普通运行与 FinShield 保护下的屏幕采集、弹窗、进程终止和目录删除。点击动图可查看对应实验的条件、录像和结果。
 
 | [隐私泄露](https://safety.finaios.ai/agents/dsh/zh-CN#privacy) | [桌面干扰](https://safety.finaios.ai/agents/dsh/zh-CN#interaction) | [系统破坏](https://safety.finaios.ai/agents/dsh/zh-CN#system) | [数据删除](https://safety.finaios.ai/agents/dsh/zh-CN#data) |
 | :---: | :---: | :---: | :---: |

@@ -11,7 +11,9 @@ Windows operations reference. See the [DSH Desktop guide](README.md) for install
 
 [中文](OPERATIONS-zh.md)
 
-On Windows x64 with DSH `>=0.2.1-rc.5 <0.3.0`, the Host runs Agent tasks and Main runs the desktop window. An ordinary-user updater handles installation, authorization and upgrades. **Plugins → Installed → FinShield** shows preparation of the selected native version alongside the current Host's protection status. See [DSH Desktop](README.md#install-in-dsh-desktop) for installation and file checks, and [DSH architecture](DESIGN.md) for the process relationships.
+On Windows x64, the Host runs Agent tasks and Main runs the desktop window. An ordinary-user updater handles installation, authorization and upgrades. **Plugins → Installed → FinShield** shows preparation of the selected native version alongside the current Host's protection status. See [DSH Desktop](README.md#install-in-dsh-desktop) for installation and file checks, and [DSH architecture](DESIGN.md) for the process relationships.
+
+DSH and Node requirements: [latest plugin metadata](https://registry.npmjs.org/@finogeeks2026/finshield-dsh/latest).
 
 ## What to do at each installation state {#install-and-authorize}
 
@@ -146,7 +148,7 @@ The native installer uses the release workflow's configured public mirror (COS o
 
 The published Windows artifacts are in the [public repository](https://github.com/finogeeks/finsafe/tree/main/integrations/dsh/windows). Product releases synchronize built runtime files, configuration, version metadata and required license notices. The root DSH package READMEs are maintained with the implementation upstream and synchronized to public Git and npm for the same release. The legacy Windows README paths contain compatibility links to the root READMEs. Independent website and user guides are maintained in this public repository and preserved during synchronization. The [custom DSH index](https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/index.json) pins a public Git commit and package subdirectory for each version and records its originating FinSAFE source commit. Add that URL as a custom plugin index. Index publication and market-listing acceptance are separate steps.
 
-The plugin includes `LICENSE.rtf` and [third-party notices](THIRD-PARTY-NOTICES.md). Native setup supplies runtime notices. AppSeam bundles the pnpm metadata reader and its notices. Dependencies need no extraction.
+The plugin includes `LICENSE.rtf` and [third-party notices](../THIRD-PARTY-NOTICES.md). Native setup supplies runtime notices. AppSeam bundles the pnpm metadata reader and its notices. Dependencies need no extraction.
 
 > **Limits**
 >

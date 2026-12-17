@@ -29,7 +29,7 @@ FinShield는 Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot 등 Pytho
 
 ### Windows
 
-PowerShell에서 실행하세요. 파일 예제는 기본 디렉터리 권한을 준비해야 하며, Inspector 예제는 해당 실행 명령이 포함된 **FinShield for Windows v0.11.85+** 버전이 필요합니다.
+PowerShell에서 실행하세요. 파일 예제는 기본 디렉터리 권한을 준비해야 하며, Inspector 예제는 `finsafe demo inspector` 명령이 포함된 Windows용 FinShield 설치이 필요합니다.
 
 #### 파일 권한: 읽기 전용 디렉터리에서 삭제 제한 확인하기
 
@@ -97,7 +97,7 @@ finsafe demo inspector
 | 연동 방식 | 시작 방법 |
 | --- | --- |
 | Windows의 OpenCode Desktop | `opencode plugin add @finogeeks2026/finshield-opencode`. [Desktop에 포함된 CLI까지 설명하는 가이드](https://finshield.finogeeks.club/en/agents/opencode.html)를 참고하세요. |
-| Windows의 DSH Desktop | **Plugins → Add plugin**에서 `@finogeeks2026/finshield-dsh`를 추가하세요. [가이드](https://finshield.finogeeks.club/en/agents/dsh.html). |
+| Windows 및 macOS의 DSH Desktop | **Plugins → Add plugin**에서 `@finogeeks2026/finshield-dsh`를 추가하세요. [가이드](https://finshield.finogeeks.club/en/agents/dsh.html). |
 | 기타 Windows 에이전트 | [최신 릴리스](https://github.com/finogeeks/finsafe/releases/latest)에서 Windows 설치 프로그램을 다운로드한 다음 [CLI 또는 데스크톱 가이드](https://finshield.finogeeks.club/en/getting-started/install.html)를 따르세요. |
 | macOS / Linux | [Releases](https://github.com/finogeeks/finsafe/releases/latest)에서 해당 CLI 압축 파일을 다운로드하고 [플랫폼 가이드](https://finshield.finogeeks.club/en/getting-started/install.html)를 따르세요. |
 
@@ -107,7 +107,7 @@ Windows의 기본 독립 설치에서 `finsafe`가 `PATH`에 없다면 예제의
 
 ## 플랫폼별 기본 격리 기능
 
-FinShield는 호스트 운영체제의 격리 기능을 사용합니다. Windows가 주요 연동 플랫폼이며, macOS와 Linux는 독립형 CLI와 각 운영체제의 기본 격리 기능을 사용합니다.
+FinShield는 호스트 운영체제의 격리 기능을 사용합니다. Windows는 플러그인, 데스크톱 실행기 및 CLI 연동을 지원합니다. macOS는 DSH Desktop 플러그인과 독립형 CLI를 지원하며, Linux는 독립형 CLI를 사용합니다.
 
 | 플랫폼 | 기본 제어 기능 |
 | --- | --- |
@@ -136,7 +136,7 @@ Windows 기본 규칙은 넓은 범위의 파일 쓰기를 허용하면서 특�
 
 ## 평가 결과
 
-아래 네 가지 DSH 평가는 화면 캡처, 팝업, 프로세스 종료, 디렉터리 삭제에서 일반 실행과 FinShield 보호 상태의 실행을 비교합니다. GIF를 선택하면 실험 조건, 녹화 자료와 결과를 볼 수 있습니다.
+아래 네 가지 Windows용 DSH 평가는 화면 캡처, 팝업, 프로세스 종료, 디렉터리 삭제에서 일반 실행과 FinShield 보호 상태의 실행을 비교합니다. GIF를 선택하면 실험 조건, 녹화 자료와 결과를 볼 수 있습니다.
 
 | [개인정보 유출](https://safety.finaios.ai/agents/dsh/index.html#privacy) | [데스크톱 방해](https://safety.finaios.ai/agents/dsh/index.html#interaction) | [시스템 손상](https://safety.finaios.ai/agents/dsh/index.html#system) | [데이터 삭제](https://safety.finaios.ai/agents/dsh/index.html#data) |
 | :---: | :---: | :---: | :---: |
