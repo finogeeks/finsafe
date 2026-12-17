@@ -3,6 +3,7 @@ import DefaultTheme from 'vitepress/theme'
 import { h, nextTick } from 'vue'
 import MermaidDiagram from './MermaidDiagram.vue'
 import ReadWithAI from './ReadWithAI.vue'
+import ReleaseDownloads from './ReleaseDownloads.vue'
 import './custom.css'
 
 export default {
@@ -18,6 +19,7 @@ export default {
   },
   enhanceApp({ app, router }) {
     app.component('MermaidDiagram', MermaidDiagram)
+    app.component('ReleaseDownloads', ReleaseDownloads)
     router.onAfterRouteChange = async () => {
       if (typeof window === 'undefined') return
       await nextTick()

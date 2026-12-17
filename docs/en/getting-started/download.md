@@ -15,7 +15,7 @@ next: false
 
 Windows x64 desktop client; macOS and Linux command-line tools.
 
-FinShield Personal Edition is free to use under its product terms. Choose your system below. Download links always open the latest stable release, where you can select the matching file.
+FinShield Personal Edition is free to use under its product terms. Choose your system and processor to get the latest stable release.
 
 [中文](../../zh-CN/getting-started/download.md) · [Release history](https://github.com/finogeeks/finsafe/releases)
 
@@ -23,8 +23,11 @@ FinShield Personal Edition is free to use under its product terms. Choose your s
 
 ## Download for your system
 
+<ReleaseDownloads>
 <div class="fs-cards fs-cards-three fs-platforms">
 <div class="fs-card" id="windows">
+
+<span class="fs-platform-symbol" aria-hidden="true">⊞</span>
 
 ### Windows
 
@@ -32,9 +35,11 @@ FinShield Personal Edition is free to use under its product terms. Choose your s
 
 Choose the file ending in `-x64-setup.exe` in the latest release. The installer includes the desktop entry and command-line tools.
 
-<div class="fs-actions">
+<div class="fs-download-options">
 
-[Get the Windows installer](https://github.com/finogeeks/finsafe/releases/latest)
+<a class="fs-download-button" data-release-asset="windows" href="https://github.com/finogeeks/finsafe/releases/latest">Download for Windows <span aria-hidden="true">↓</span></a>
+
+<span class="fs-download-format">.exe installer · x64</span>
 
 </div>
 
@@ -43,22 +48,32 @@ Choose the file ending in `-x64-setup.exe` in the latest release. The installer 
 </div>
 <div class="fs-card" id="macos">
 
+<span class="fs-platform-symbol" aria-hidden="true">⌘</span>
+
 ### macOS
 
 **Apple Silicon / Intel · CLI**
 
-Use Homebrew on either architecture. The latest release also provides the Apple Silicon archive ending in `-macos-arm64.tar.zst`.
+Choose the archive for your Mac’s processor. Homebrew supports both architectures.
 
-<div class="fs-actions">
+<div class="fs-download-options">
 
-[Get the macOS archive](https://github.com/finogeeks/finsafe/releases/latest)
+<a class="fs-download-button" data-release-asset="macos-arm64" href="https://github.com/finogeeks/finsafe/releases/latest">Download for Apple Silicon <span aria-hidden="true">↓</span></a>
+
+<span class="fs-download-format">.tar.zst · arm64</span>
+
+<a class="fs-download-button" data-release-asset="macos-intel" href="https://github.com/finogeeks/finsafe/releases/latest">Download for Intel <span aria-hidden="true">↓</span></a>
+
+<span class="fs-download-format">.tar.zst · x86_64</span>
 
 </div>
 
-[Homebrew and macOS installation](install.md#homebrew) · [DSH Desktop plugin](https://finshield.finogeeks.club/en/agents/dsh.html)
+[Homebrew installation](install.md#homebrew) · [DSH Desktop plugin](https://finshield.finogeeks.club/en/agents/dsh.html)
 
 </div>
 <div class="fs-card" id="linux">
+
+<span class="fs-platform-symbol" aria-hidden="true">&gt;_</span>
 
 ### Linux
 
@@ -66,9 +81,11 @@ Use Homebrew on either architecture. The latest release also provides the Apple 
 
 Choose the archive ending in `-linux-x64.tar.zst`. Follow the host setup guide for dependencies and sandbox capabilities.
 
-<div class="fs-actions">
+<div class="fs-download-options">
 
-[Get the Linux archive](https://github.com/finogeeks/finsafe/releases/latest)
+<a class="fs-download-button" data-release-asset="linux" href="https://github.com/finogeeks/finsafe/releases/latest">Download for Linux <span aria-hidden="true">↓</span></a>
+
+<span class="fs-download-format">.tar.zst archive · x64</span>
 
 </div>
 
@@ -77,11 +94,25 @@ Choose the archive ending in `-linux-x64.tar.zst`. Follow the host setup guide f
 </div>
 </div>
 
+</ReleaseDownloads>
+
+<div class="fs-download-help">
+
 Release pages provide download mirrors, checksums and release notes. For a preview or an older build, open [all releases](https://github.com/finogeeks/finsafe/releases).
+
+**Not sure which Mac you have?** Open Apple menu → About This Mac. “Chip” identifies Apple Silicon; “Processor” with Intel identifies an Intel Mac.
+
+Intel archive filenames end in `-x86_64-apple-darwin.tar.zst`. Apple Silicon archives end in `-macos-arm64.tar.zst`.
+
+</div>
 
 ## Installed? Connect your Agent
 
+<div class="fs-download-next">
+
 [Choose an Agent integration](../agents/README.md), then [check protection](../protection/verify.md) with one allowed and one denied operation. Each Agent form has its own setup; installing the client does not automatically protect every running application.
+
+</div>
 
 > **Limits**
 >
