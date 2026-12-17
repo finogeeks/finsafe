@@ -110,12 +110,32 @@
   font-weight: 700;
   letter-spacing: .14em;
 }
-.fs-download-hero { max-width: 780px; padding: 32px 0 16px; }
-.vp-doc .fs-download-hero h1 { margin: 0 0 24px; font-size: 2.75rem; line-height: 1.25; text-wrap: balance; }
-.fs-platforms .fs-card { background: var(--vp-c-bg-soft); }
-.fs-platforms .fs-card > .fs-actions { margin-top: auto; }
-.vp-doc .fs-platforms .fs-actions a { padding: 0 16px; font-size: .875rem; }
-.vp-doc .fs-platforms .fs-card > p:last-child { margin: 0; padding: 0; }
+.fs-download-hero { max-width: 880px; padding: 8px 0 0; }
+.vp-doc .fs-download-hero h1 { margin: 0 0 20px; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.2; text-wrap: balance; }
+.fs-download .vp-doc h2 { margin-top: 24px; padding-top: 20px; }
+.vp-doc .fs-download-hero > p { color: var(--vp-c-text-2); }
+.vp-doc .fs-download-hero h1 + p { font-size: 1.125rem; color: var(--vp-c-text-1); }
+.vp-doc .fs-download-hero > p:last-child { font-size: .875rem; }
+.fs-platforms .fs-card { padding: 28px; background: var(--vp-c-bg-soft); scroll-margin-top: calc(var(--vp-nav-height) + 24px); }
+.fs-platform-symbol { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 24px; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg); color: var(--vp-c-brand-1); font: 600 1.5rem var(--vp-font-family-mono); }
+.vp-doc .fs-platforms .fs-card > p:first-child { margin: 0; }
+.vp-doc .fs-platforms h3 { margin-bottom: 4px; font-size: 1.5rem; }
+.fs-download-options { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.vp-doc .fs-download-options > p { margin: 0; line-height: 1.6; }
+.vp-doc .fs-download-options > p:nth-child(3) { margin-top: 8px; }
+.vp-doc .fs-download-button { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; border: 1px solid var(--vp-c-brand-1); border-radius: 8px; background: var(--vp-c-brand-1); color: var(--vp-c-bg); font-size: .875rem; font-weight: 600; text-decoration: none; }
+.vp-doc .fs-download-button:hover { background: var(--vp-c-brand-2); border-color: var(--vp-c-brand-2); color: var(--vp-c-bg); }
+.fs-download a:focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 4px; }
+.fs-download-format { color: var(--vp-c-text-2); font-size: .75rem; line-height: 1.6; }
+.vp-doc .fs-platforms .fs-card > p:last-child { margin-top: auto; padding-top: 0; font-weight: 400; }
+.fs-download-help { padding: 4px 0 16px; max-width: 900px; }
+.vp-doc .fs-download-help p { color: var(--vp-c-text-2); font-size: .875rem; line-height: 1.8; }
+.fs-download-next { padding: 20px 24px; margin: 24px 0; border-left: 3px solid var(--vp-c-brand-1); background: var(--vp-c-brand-soft); border-radius: 0 8px 8px 0; }
+.vp-doc .fs-download-next p { margin: 8px 0; }
+@media (min-width: 640px) and (max-width: 959px) {
+  .fs-cards.fs-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fs-platforms .fs-card:last-child { grid-column: 1 / -1; }
+}
 @media (max-width: 639px) {
   .vp-doc .fs-download-hero h1 { font-size: 2rem; }
 }

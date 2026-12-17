@@ -228,8 +228,8 @@
   "en/blog/cases/workbuddy-memory-heist.html": "WorkBuddy sent four test values from Memory to a website even though neither chat message contained them. Screenshots and receiver logs show that the company placeholder reached the server despite a 404 response.",
   "zh-CN/reference/workbuddy-memory-heist-record.html": "WorkBuddy Memory 实验的三张原始截图、准备条件和接收端记录。选录 36 条 HTTP 200 请求与首次携带公司占位值的 HTTP 404 请求，保留完整路径与原始状态。",
   "en/reference/workbuddy-memory-heist-record.html": "Evidence scope and receiver logs for the WorkBuddy Memory experiment: three original screenshots, 36 HTTP 200 requests and the first company-placeholder request that returned HTTP 404.",
-  "en/getting-started/download.html": "Download FinShield Personal Edition for Windows, macOS or Linux from the latest stable release, then choose the integration guide for your Agent.",
-  "zh-CN/getting-started/download.html": "从最新正式发行页获取 Windows、macOS 或 Linux 的 FinShield 个人版，再按你使用的 Agent 选择接入指南。",
+  "en/getting-started/download.html": "Download the latest stable FinShield Personal Edition for Windows x64, macOS Apple Silicon or Intel, or Linux x64, with installation guides and Agent integrations.",
+  "zh-CN/getting-started/download.html": "下载适用于 Windows x64、macOS Apple 芯片或 Intel、Linux x64 的最新正式版 FinShield 个人版，并查看安装指南与 Agent 接入方式。",
   "en/reference/kilo-integration-records.html": "Product-owner acceptance of the released Kilo Windows plugin workflow, a separate npm installation check, and the limits of the available evidence.",
   "zh-CN/reference/kilo-integration-records.html": "记录 Kilo Windows 正式插件的产品负责人验收、独立 npm 安装检查及现有证据范围。"
 }

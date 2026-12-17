@@ -113,7 +113,11 @@ for (const locale of locales) {
   assert.ok(!catalog.pages.some((page) => page.route === `${locale}/overview/kilo.html`))
   const platformDownloads = [...downloadPage.matchAll(/href="([^"]+)"/g)]
     .map((match) => match[1]).filter((href) => href.includes('/releases/latest'))
-  assert.equal(platformDownloads.length, 3, 'All three platform download actions follow the latest stable release')
+  assert.equal(platformDownloads.length, 4, 'All four platform download actions follow the latest stable release')
+  for (const platform of ['windows', 'macos-arm64', 'macos-intel', 'linux']) {
+    assert.ok(downloadPage.includes(`data-release-asset="${platform}"`), `Expose a download for ${platform}`)
+  }
+  assert.ok(downloadPage.includes('-x86_64-apple-darwin.tar.zst'), 'Identify the actual Intel archive filename')
   assert.ok(content.includes(`href="/${locale}/blog/"`), 'The home page must link to the blog index')
   for (const slug of ['appcontainer-child-processes']) {
     assert.ok(content.includes(`href="/${locale}/blog/${slug}.html"`), 'Featured articles must open real blog routes')
