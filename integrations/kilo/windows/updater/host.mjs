@@ -1,4 +1,4 @@
-import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {nativeAdapter} from './native.js';
@@ -15,19 +15,11 @@ export function stageUpdater(settings) {
   return stagePluginPackage(packageRoot, settings.runtimeRoot);
 }
 
-export function copyClientSupport(settings) {
-  if (!settings.clientSupportDirectory) throw Error('Kilo did not provide its writable state directory');
-  const support = join(settings.clientSupportDirectory, pluginVersion);
-  mkdirSync(join(support, 'bin'), {recursive: true});
-  const dll = join(support, 'bin', 'finshield_kilo_native.dll');
-  if (!existsSync(dll)) cpSync(join(packageRoot, 'bin', 'finshield_kilo_native.dll'), dll);
-  return support;
-}
 export async function hostConnections(settings, dependencies = {}) {
   const native = dependencies.native ?? windowsNative(), identity = native.currentIdentity();
   let support;
   if (identity.appContainer) {
-    support = (dependencies.copyClientSupport ?? copyClientSupport)(settings);
+    support = packageRoot;
   } else support = await (dependencies.stageUpdater ?? stageUpdater)(settings);
   const stage = support, call = dependencies.call ?? nativeAdapter(support);
   const context = {desktop: process.execPath, home: settings.stateDirectory,

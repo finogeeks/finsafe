@@ -1,7 +1,8 @@
 # Third-party notices
 
-FinShield plugin code is proprietary under LICENSE.rtf. The plugin native DLL
-is built from FinShield APIs. The separately installed FinShield runtime supplies
+FinShield plugin code is proprietary under LICENSE.rtf. The bundled public SDK
+carries the product DLL built from FinShield APIs. The plugin has no private
+native DLL. The separately installed FinShield runtime supplies
 its own product license and notices. This package does not redistribute Kilo
 or the full FinShield installer.
 

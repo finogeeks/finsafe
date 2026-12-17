@@ -759,129 +759,6 @@ function protectProfile(_host, send, release) {
   return send("start_protection", release);
 }
 
-// integrations/hermes/windows/desktop/transport.js
-var MAX = 16384;
-var PREFIX = "FS1-OUT:";
-var CLOSED = "FS1-CLOSED";
-var quote = (value) => "'" + value.replaceAll("'", "''") + "'";
-function startupCommand(root) {
-  const runtime = root.replace(/[\\/]$/, "") + "\\finshield-hermes\\runtime";
-  const bootstrap = quote(runtime + "\\bridge\\desktop-bootstrap.mjs");
-  return "$ErrorActionPreference='Stop'; try { $p=Get-CimInstance Win32_Process -Filter ('ProcessId='+$PID); $m=Get-CimInstance Win32_Process -Filter ('ProcessId='+$p.ParentProcessId); $env:ELECTRON_RUN_AS_NODE='1'; $r=(& $m.ExecutablePath " + bootstrap + " | ConvertFrom-Json); Remove-Item Env:ELECTRON_RUN_AS_NODE; if($r.error){throw $r.error}; if(!$r.node){throw 'Hermes Node runtime unavailable'}; & $r.node $r.bridge } catch { $e=@{ok=$false;error=$_.Exception.Message}|ConvertTo-Json -Compress; Write-Output ('FS1-'+'OUT:'+([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($e))).TrimEnd('=').Replace('+','-').Replace('/','_')) } finally { Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue; Write-Output ('FS1-'+'CLOSED') }\r";
-}
-function encodeFrame(value) {
-  const bytes = new TextEncoder().encode(JSON.stringify(value));
-  if (bytes.length > MAX) throw Error("Hermes management request exceeds 16 KiB");
-  return "#FS1:" + btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "") + "\r";
-}
-function decodeFrame(text) {
-  if (text.length > Math.ceil(MAX * 4 / 3)) throw Error("Hermes management response exceeds 16 KiB");
-  const bytes = Uint8Array.from(atob(text.replaceAll("-", "+").replaceAll("_", "/")), (char) => char.charCodeAt(0));
-  if (bytes.length > MAX) throw Error("Hermes management response exceeds 16 KiB");
-  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
-}
-function createDesktopTransport(desktop) {
-  let session, buffer = "", pending, failure, disposed = false, disposal, tail = Promise.resolve();
-  const subscriptions = [];
-  let resolveReady, rejectReady;
-  const ready = new Promise((resolve, reject) => {
-    resolveReady = resolve;
-    rejectReady = reject;
-  });
-  ready.catch(() => {
-  });
-  const release = () => disposal ??= (async () => {
-    disposed = true;
-    for (const stop of subscriptions) stop();
-    if (session) await desktop.terminal.dispose(session.id);
-  })();
-  const fail = (error) => {
-    failure ??= error instanceof Error ? error : Error(String(error));
-    rejectReady(failure);
-    pending?.reject(failure);
-    pending = void 0;
-    void release().catch(() => {
-    });
-  };
-  function receive(data) {
-    try {
-      buffer += data;
-      for (; ; ) {
-        const start = buffer.indexOf(PREFIX), closed = buffer.indexOf(CLOSED);
-        if (closed >= 0 && (start < 0 || closed < start)) {
-          fail(Error("Hermes Desktop bridge exited"));
-          return;
-        }
-        if (start < 0) {
-          buffer = buffer.slice(-(PREFIX.length + CLOSED.length));
-          return;
-        }
-        buffer = buffer.slice(start);
-        const end = buffer.search(/[\r\n]/);
-        if (end < 0) {
-          if (buffer.length > PREFIX.length + Math.ceil(MAX * 4 / 3)) throw Error("Hermes management response exceeds 16 KiB");
-          return;
-        }
-        const encoded = buffer.slice(PREFIX.length, end);
-        buffer = buffer.slice(end + 1);
-        if (!/^[A-Za-z0-9_-]+$/.test(encoded)) throw Error("Invalid Hermes management frame");
-        const value = decodeFrame(encoded);
-        if (value.ready === true) {
-          resolveReady();
-          continue;
-        }
-        if (!pending) throw Error(value.ok === false && typeof value.error === "string" ? value.error : "Unexpected Hermes management response");
-        if (value.ok !== true && !(value.ok === false && typeof value.error === "string")) throw Error("Invalid Hermes management response");
-        const current = pending;
-        pending = void 0;
-        if (value.ok === true) current.resolve(value.value);
-        else current.reject(Error(value.error));
-      }
-    } catch (error) {
-      fail(error);
-    }
-  }
-  void (async () => {
-    const terminal = desktop?.terminal;
-    if (!desktop?.desktopPluginsRoot || !terminal || ["start", "attach", "write", "dispose", "onData", "onExit"].some((key) => typeof terminal[key] !== "function"))
-      throw Error("This Hermes build does not provide the required Desktop terminal bridge");
-    const root = await desktop.desktopPluginsRoot();
-    if (disposed) return;
-    session = await terminal.start({ connectionId: "local", cols: 32767, rows: 24 });
-    if (disposed) {
-      await terminal.dispose(session.id);
-      return;
-    }
-    if (!/^(powershell|pwsh)(\.exe)?$/i.test(session.shell)) throw Error("FinShield Desktop bridge requires PowerShell 5.1 or PowerShell 7");
-    subscriptions.push(terminal.onData(session.id, receive), terminal.onExit(session.id, () => fail(Error("Hermes Desktop terminal exited"))));
-    await terminal.attach(session.id);
-    if (disposed) return;
-    if (await terminal.write(session.id, startupCommand(root)) === false) throw Error("Hermes Desktop terminal is closed");
-  })().catch(fail);
-  return {
-    request(value) {
-      const frame = encodeFrame(value);
-      const result = tail.then(async () => {
-        await ready;
-        if (failure) throw failure;
-        return new Promise((resolve, reject) => {
-          pending = { resolve, reject };
-          Promise.resolve(desktop.terminal.write(session.id, frame)).then((written) => {
-            if (written === false) fail(Error("Hermes Desktop terminal is closed"));
-          }, fail);
-        });
-      });
-      tail = result.catch(() => {
-      });
-      return result;
-    },
-    async dispose() {
-      fail(Error("Hermes Desktop bridge disposed"));
-      await release();
-    }
-  };
-}
-
 // integrations/hermes/windows/desktop/entry.js
 function statusText(status, error) {
   if (error) return error;
@@ -922,33 +799,14 @@ var entry_default = {
   name: "FinShield",
   defaultEnabled: false,
   register(ctx) {
-    const transport = createDesktopTransport(window.hermesDesktop);
-    ctx.onDispose?.(() => {
-      void transport.dispose().catch((error) => host.notifyError(error, "FinShield bridge cleanup failed"));
+    const send = (command, release) => ctx.rest("/command", {
+      method: "POST",
+      body: { command, ...release ? { release } : {} }
     });
-    const selection = () => ({ profile: host.state.profile.get(), connectionId: host.state.connectionId.get() });
-    const send = async (command, release) => {
-      const selected = selection(), fields = { ...selected, ...release ? { release } : {} };
-      const result = await transport.request({ command, ...fields });
-      if (result.connectionState !== "pending") return result;
-      const desktop = window.hermesDesktop;
-      const connection = await desktop.getConnection();
-      const route = {
-        ...connection.profile ? { profile: connection.profile } : {},
-        ...connection.registryScoped ? { connectionId: connection.connectionId } : {}
-      };
-      const apiIdentity = await desktop.api({ method: "GET", path: "/api/host/identity", ...route });
-      return transport.request({
-        command: "confirm",
-        nextCommand: command,
-        ...fields,
-        client: result.client,
-        endpoint: connection.baseUrl,
-        apiIdentity
-      });
-    };
     const store = createProtectionStore(async () => {
-      return send("status");
+      const status = await ctx.rest("/status");
+      if (!status.management) throw Error("Hermes management status is unavailable");
+      return status.management;
     }, (release) => protectProfile(host, send, release), () => send("later"), () => send("ensure"));
     const preparation = Promise.resolve().then(() => send("startup")).then((result) => {
       if (result.error) throw Error(result.error);

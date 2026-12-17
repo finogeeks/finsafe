@@ -55,7 +55,7 @@ const ports = {
   async install(b, release, staged) {
     const candidate = await bound(b, 'stage_configuration'), previous = await bound(b, 'setup_inputs');
     const setup = await installRuntime(b.settings.downloads, release, {...b.settings, ...candidate, ...previous, staged,
-      execute: request => call({action: 'run_setup', request})});
+      execute: request => call({action: 'run_setup', request, job_name: previous.jobName})});
     b.retainedWorker = setup.retainedWorker;
     return {phase: setup.rebootRequired ? 'reboot-required' : 'completed', nativeSetup: {code: setup.exitCode}};
   },
@@ -76,7 +76,7 @@ const ports = {
   },
   preparation: (_b,connection) => readPreparation(connection),
   progress: (_b,connection,attempt) => readPreparation(connection,{attempt}),
-  ready: async () => {}, restore: b => bound(b, 'restore'),
+  ready: async () => {}, restore: async () => {},
   async detach(b) {await b.queue?.pending?.catch(() => {});await call(b.native ? {action: 'detach', native: b.native} : {action: 'detach_startup_main', startup: b.startup});},
   async watchMain(b) {
     await unwatch?.();
@@ -114,7 +114,11 @@ const ports = {
     } finally {terminalSelections.delete(mainKey);replacement = undefined;}
   },
   report,
-  uninstall: b => bound(b, 'run_uninstall'),
+  async uninstall(b) {
+    const {previousInstallation} = await bound(b, 'setup_inputs');
+    if (!previousInstallation) throw Error('selected installation missing');
+    return call({action: 'run_uninstall', installation: previousInstallation});
+  },
   packageCheck: () => packageUpdates.check(),
   cancelPackageChecks: () => packageUpdates.cancelChecks(),
   packageUpdate: (b, target, global) => packageUpdates.install({executable:b.context.desktop,cwd:b.context.cwd},target,global),

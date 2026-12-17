@@ -1,47 +1,13 @@
 // Browser source. build-client.mjs embeds the state model, Remote contract and logo.
 const React=require('react');
 const h=React.createElement;
+const {useProtection,discoverAction,createDiscoverUpdate,registerDiscoverUpdates,scrollPageToTop,safetyDestination,registerDetailScroll}=BROWSER;
 const {projectStatus,createProtectionStore}=PROTECTION_MODEL;
 const {feedbackUrl}=FEEDBACK_MODEL;
 const NS='finshield.windows';
-const DOCS_HOME='https://finshield.finogeeks.club/en/';
 const PACKAGE_NAME='@finogeeks2026/finshield-dsh';
 const CLIENT_DOWNLOAD='https://github.com/finogeeks/finsafe/releases';
-const zh={
-  networkTitle:'网络访问控制',networkBody:'FinShield 支持控制 DSH 的网络行为，包括允许或禁止它访问指定的网站、模型接口和其他网络服务。例如，只允许连接工作所需的模型服务和代码仓库，阻止访问其他网络地址。',networkAvailability:'这项功能目前需要在 FinShield 客户端中配置使用。插件暂不支持，请下载客户端体验。',networkDownload:'下载 FinShield 客户端 ↗',
-  title:'FinShield',loading:'正在读取防护状态',loadingFirst:'正在连接FinShield',loadingSecond:'',loadingBody:'请稍候，防护状态以本次读取结果为准',
-  installingFirst:'正在安装防护组件',installingBody:'DSH可照常使用，安装完成后将继续准备防护。',downloadingFirst:'正在下载更新包',downloadingBody:'DSH可照常使用，下载完成后将继续安装。',
-  authorizing:'正在准备防护',installing:'正在安装防护组件',authorizingFirst:'首次设好安全边界，日常打开直接用',authorizingSecond:'',
-  authorizingBody:'为DSH配置安全隔离规则，约束AI对电脑的访问与操作。完成后，日常启动无需重复准备。',authorizationTitle:'为什么需要管理员确认',authorizationBody:'FinShield需要管理员权限来配置Windows隔离规则，让DSH按设定的访问边界运行',authorizationAction:'出现Windows权限提示时，核对程序信息后选择“是”。',notProtected:'当前会话尚未受保护',
-  updating:'正在准备更新',updatingFirst:'让AI做事，别让它惹事',updatingSecond:'',updatingBody:'正在安装新版本。安装完成后，请关闭应用并手动重新打开。',updateTitle:'更新期间需要做什么',updateBody:'先安装插件，再安装FinShield，下次打开时加载新版',updateAction:'出现Windows权限提示时，核对程序信息后选择“是”。',updateReady:'更新已安装',updateReadyFirst:'新版本已安装，下次打开生效',updateReadySecond:'',updateReadyBody:'插件和FinShield已安装。退出DSH后，请手动重新打开以生效。',currentProtected:'当前会话已受保护',authorizationPending:'目标授权待完成',downloading:'正在下载更新包',
-  ready:'防护已就绪',readyFirst:'准备就绪，重新打开后开启防护',readySecond:'',readyBody:'请先保存工作并退出DSH，然后手动重新打开以启用准备好的防护。',exitTitle:'为什么需要重新打开',exitBody:'准备完成不会改变当前会话。下次正常启动时启用防护。',exitAction:'现在退出，或选择“稍后”继续工作。退出后需要手动重新打开。',
-  protected:'防护已开启',protectedFirst:'让AI做事，别让它惹事',protectedSecond:'',protectedBody:'',
-  exiting:'正在退出DSH',exitingFirst:'正在退出DSH',exitingSecond:'请稍候',exitingBody:'退出后，请从原入口手动重新打开。',
-  failed:'准备未完成',failedFirst:'防护准备未完成',failedSecond:'',failedBody:'DSH可以继续使用。请查看下方原因，或向我们反馈。',cancelled:'授权未完成',cancelledFirst:'这次授权未完成',cancelledSecond:'',cancelledBody:'DSH仍可继续使用',cancelledTitle:'为什么没有完成',cancelledExplanation:'这次授权操作已取消',cancelledAction:'需要完成授权并退出后手动重新打开DSH后，防护才会生效',
-  privacy:'隐私别乱碰',privacyBody:'约束摄录和截屏操作',interaction:'电脑别乱控',interactionBody:'限制窗口和鼠标干扰',system:'系统别乱改',systemBody:'限制进程与系统改动',data:'数据别乱动',dataBody:'保护敏感目录和文件',
-  arena:'了解FinShield如何守护你',arenaUrl:'https://safety.finaios.ai/agents/dsh/zh-CN',documentation:'使用文档',documentationUrl:'https://finshield.finogeeks.club/zh-CN/agents/dsh.html',productLink:'打开FinShield使用文档（新窗口打开）',work:'返回DSH，继续工作',startWork:'返回DSH，开始工作',progress:'查看准备步骤',installed:'插件安装完成',nativePreparing:'正在配置安全权限',waiting:'准备完成后，请退出并手动重新打开应用',
-  resume:'可以继续工作；准备完成后请退出并手动重新打开。',exitReminder:'请先保存工作。此操作将退出应用，不会自动重新打开。',failureReason:'未完成的原因',updateFailure:'本次更新未完成',feedback:'反馈问题 ↗',feedbackLanguage:'zh',
-  exit:'退出DSH',later:'稍后',laterExit:'稍后',details:'查看详情',noticeTitle:'防护已就绪，下次打开生效',noticeBody:'请先保存工作并退出应用，然后手动重新打开。',
-  refresh:'重新读取状态',setupFailed:'组件安装失败，错误码',jobFailure:'会话进程管理未完成',jobFailureBody:'未能将DSH加入FinShield的会话进程组，授权进度与此错误分别显示',technicalDetails:'技术详情',afterExit:'重新打开后开启防护',
-  marketUpdate:'更新到',marketInstalled:'已安装',marketNewer:'已安装较新版本',marketConfirm:'更新FinShield',marketFrom:'当前版本',marketSource:'下载源',marketStart:'开始更新',marketUpdating:'正在更新插件',marketDone:'插件包已更新。防护状态请查看防护页。',marketFailed:'插件更新未完成',marketClose:'关闭',marketCancel:'取消',
-};
-const en={
-  networkTitle:'Network access control',networkBody:"FinShield can control DSH's network access, allowing or blocking connections to specified websites, model APIs and other network services. For example, you can allow connections only to the model services and code repositories needed for work, and block access to other network addresses.",networkAvailability:'Configure and use this feature in the FinShield client. The plugin does not support it yet. Download the client to try it.',networkDownload:'Download the FinShield client ↗',
-  title:'FinShield',loading:'Reading protection status',loadingFirst:'Connecting to FinShield',loadingSecond:'',loadingBody:'Please wait for the current session status',
-  installingFirst:'Installing protection components',installingBody:'You can keep using DSH while installation continues.',downloadingFirst:'Downloading the update',downloadingBody:'You can keep using DSH while the download continues.',
-  authorizing:'Preparing protection',installing:'Installing protection components',authorizingFirst:'Set boundaries once. Reuse them every day.',authorizingSecond:'',authorizingBody:'Configure isolation rules for DSH to limit AI access and actions on your computer. Daily launches reuse this setup.',authorizationTitle:'Why administrator consent is needed',authorizationBody:'FinShield needs administrator permission to configure Windows isolation rules so DSH runs within the selected access boundaries',authorizationAction:'If Windows asks for permission, check the program details, then select Yes.',notProtected:'Current session is not protected yet',
-  updating:'Preparing an update',updatingFirst:'Let AI work. Keep trouble out.',updatingSecond:'',updatingBody:'Installing and configuring the update. Close and reopen manually when preparation is ready.',updateTitle:'What to do during the update',updateBody:'Install the plugin, then FinShield. The next normal start loads the update.',updateAction:'If Windows asks for permission, check the program details, then select Yes.',updateReady:'Update installed',updateReadyFirst:'Update installed. Applies on the next start.',updateReadySecond:'',updateReadyBody:'The plugin and FinShield update are installed. Exit DSH, then open it manually to apply them.',currentProtected:'Current session is protected',authorizationPending:'Target authorization pending',downloading:'Downloading the update',
-  ready:'Protection ready',readyFirst:'Ready. Close and reopen manually to enable protection.',readySecond:'',readyBody:'Save your work, exit DSH, then open it manually to use the prepared protection.',exitTitle:'Why close and reopen?',exitBody:'Preparation does not change this session. The next normal start uses the prepared protection.',exitAction:'Exit now, or choose Later to keep working. Open the application manually after exit.',
-  protected:'Protection is enabled',protectedFirst:'Let AI work. Keep trouble out.',protectedSecond:'',protectedBody:'',
-  exiting:'Exiting DSH',exitingFirst:'Exiting DSH',exitingSecond:'Please wait',exitingBody:'After exit, open the application manually from its normal entry.',
-  failed:'Setup incomplete',failedFirst:'Protection setup is incomplete',failedSecond:'',failedBody:'You can keep using DSH. See the reason below or report the issue.',cancelled:'Authorization incomplete',cancelledFirst:'Authorization did not finish',cancelledSecond:'',cancelledBody:'You can keep using DSH',cancelledTitle:'Why preparation did not finish',cancelledExplanation:'This authorization attempt was cancelled',cancelledAction:'Complete authorization and exit DSH to enable protection',
-  privacy:'Privacy',privacyBody:'Limit recording & screenshots.',interaction:'Controls',interactionBody:'Limit window & mouse use.',system:'System',systemBody:'Limit processes & settings.',data:'Data',dataBody:'Protect sensitive files.',
-  arena:'See how FinShield protects you',arenaUrl:'https://safety.finaios.ai/agents/dsh/index.html',documentation:'Documentation',documentationUrl:'https://finshield.finogeeks.club/en/agents/dsh.html',productLink:'Open FinShield documentation (opens in a new window)',work:'Continue working in DSH',startWork:'Start working in DSH',progress:'View setup steps',installed:'Plugin installed',nativePreparing:'Configuring security permissions',waiting:'When preparation finishes, exit and reopen manually',
-  resume:'Keep working while preparation continues. Close and reopen manually when ready.',exitReminder:'Save your work first. This action exits the application and does not reopen it.',failureReason:'Why setup did not finish',updateFailure:'Update did not finish',feedback:'Report a problem ↗',feedbackLanguage:'en',
-  exit:'Exit DSH',later:'Later',laterExit:'Later',details:'View details',noticeTitle:'Protection ready; applies on the next start',noticeBody:'Save your work, exit the application, then open it manually.',
-  refresh:'Read status again',setupFailed:'Component installation failed with code',jobFailure:'Session process management is incomplete',jobFailureBody:'DSH could not join the FinShield session process group; authorization progress is shown separately',technicalDetails:'Technical details',afterExit:'Protection starts after exit',
-  marketUpdate:'Update to',marketInstalled:'Installed',marketNewer:'A newer version is installed',marketConfirm:'Update FinShield',marketFrom:'Current version',marketSource:'Download source',marketStart:'Start update',marketUpdating:'Updating plugin',marketDone:'The plugin package is updated. Check the protection page for its status.',marketFailed:'Plugin update did not finish',marketClose:'Close',marketCancel:'Cancel',
-};
+const {zh,en}=MESSAGES;
 const styles=`
 [data-plugin-detail="@finogeeks2026/finshield-dsh"],.finshield-page{--fs-line:#e5e7eb;--fs-paper:#fff;--fs-subtle:#f7f7f8;--fs-ink:#202020;--fs-muted:#646970;--fs-brand:#005fb8;--fs-green:#107c41;--fs-blue-bg:#edf5fc;--fs-warning:#925400;--fs-shadow:#20202014;font:14px/1.6 "Microsoft YaHei UI",sans-serif;color:var(--fs-ink)}
 body[data-ds-dark-theme] :is([data-plugin-detail="@finogeeks2026/finshield-dsh"],.finshield-page){--fs-line:#343b45;--fs-paper:#171a1f;--fs-subtle:#12151a;--fs-ink:#edf1f4;--fs-muted:#b2b9c3;--fs-brand:#8dc8ff;--fs-green:#91d8b8;--fs-blue-bg:#202f3c;--fs-warning:#e5bc80;--fs-shadow:#00000042}
@@ -129,134 +95,8 @@ body[data-ds-dark-theme] .finshield-page button.fs-primary{color:#10243a}
 .finshield-page .fs-network p{margin:0;color:var(--fs-muted)}
 .finshield-page .fs-network a{color:var(--fs-brand);width:fit-content;text-decoration:none}
 .finshield-page .fs-network a:hover{text-decoration:underline;text-underline-offset:3px}
-@media(pointer:coarse){.finshield-page button,.finshield-page a,.finshield-page summary{min-height:44px}}
+
 `;
-function useProtection(store){return React.useSyncExternalStore(store.subscribe,store.getSnapshot,store.getSnapshot);}
-function discoverAction(bundle,version){
-  if(!bundle?.installed)return 'install';
-  if(bundle.version===version)return 'installed';
-  if(!/^\d+\.\d+\.\d+$/.test(bundle.version)||!/^\d+\.\d+\.\d+$/.test(version))return null;
-  const before=bundle.version.split('.').map(Number),after=version.split('.').map(Number);
-  const differing=after.findIndex((part,index)=>part!==before[index]);
-  return after[differing]>before[differing]?'update':'newer';
-}
-function createDiscoverUpdate(manager,requestId=()=>crypto.randomUUID()){
-  let snapshot={bundle:null,checked:false,dialog:null};
-  const listeners=new Set(),publish=next=>{snapshot=next;for(const listener of listeners)listener();};
-  const invoke=async pending=>{const answer=await pending;if(!answer.ok)throw Error(answer.error?.message||'DSH request failed');return answer.value;};
-  const store={
-    getSnapshot:()=>snapshot,subscribe:listener=>{listeners.add(listener);return ()=>listeners.delete(listener);},
-    async refresh(){
-      const bundles=await invoke(manager.listBundles());
-      publish({...snapshot,checked:true,bundle:bundles.find(bundle=>bundle.name===PACKAGE_NAME)??null});
-    },
-    open(target){if(discoverAction(snapshot.bundle,target.version)==='update'&&snapshot.dialog?.phase!=='running')publish({...snapshot,dialog:{...target,from:snapshot.bundle.version,phase:'confirm'}});},
-    close(){if(snapshot.dialog?.phase!=='running')publish({...snapshot,dialog:null});},
-    async confirm(){
-      const dialog=snapshot.dialog;if(dialog?.phase!=='confirm')return;
-      publish({...snapshot,dialog:{...dialog,phase:'running'}});
-      try {
-        const outcome=await invoke(manager.updateBundle(PACKAGE_NAME,dialog.version,{requestId:requestId(),...dialog.registry===undefined?{}:{registry:dialog.registry}}));
-        const result=outcome.result;
-        if(!['applied','restart-required'].includes(result.application))throw Error(result.error?.diagnostic||result.error?.code||result.application);
-        publish({...snapshot,dialog:{...dialog,phase:'done',outcome}});
-      } catch(error) {publish({...snapshot,dialog:{...dialog,phase:'failed',error:error.message}});return;}
-      try {await store.refresh();}
-      catch(error) {publish({...snapshot,dialog:{...snapshot.dialog,refreshError:error.message}});}
-    },
-  };
-  return store;
-}
-function DiscoverUpdateDialog({store,t}){
-  const snapshot=React.useSyncExternalStore(store.subscribe,store.getSnapshot,store.getSnapshot),dialog=snapshot.dialog;
-  if(!dialog)return null;
-  const {Modal,Button}=require('@deepseek-ai/dsh-client-ui-primitives');
-  const running=dialog.phase==='running';
-  return h(Modal,{open:true,onClose:store.close,title:t('marketConfirm'),closeLabel:t('marketClose')},
-    h('div',{style:{display:'grid',gap:16,minWidth:260,maxWidth:440}},
-      h('p',null,t('marketFrom')+' '+dialog.from+' → '+dialog.version),
-      dialog.registry?h('p',{style:{overflowWrap:'anywhere'}},t('marketSource')+' '+dialog.registry):null,
-      running?h('p',{role:'status'},t('marketUpdating')):null,
-      dialog.phase==='done'?h('p',{role:'status'},t('marketDone')):null,
-      dialog.refreshError?h('p',{role:'alert'},dialog.refreshError):null,
-      dialog.phase==='failed'?h('p',{role:'alert'},t('marketFailed')+': '+dialog.error):null,
-      h('div',{style:{display:'flex',justifyContent:'flex-end',gap:8}},
-        h(Button,{variant:'outline',disabled:running,onClick:store.close},t(dialog.phase==='confirm'?'marketCancel':'marketClose')),
-        dialog.phase==='confirm'?h(Button,{variant:'primary',onClick:()=>void store.confirm()},t('marketStart')):null)));
-}
-function registerDiscoverUpdates(ctx,t){
-  if(typeof document==='undefined')return;
-  ctx.inject(['remote.pluginManager'],ctx=>{
-    const store=createDiscoverUpdate(ctx.remote.pluginManager);
-    ctx.effect(()=>ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:PACKAGE_NAME+'.discover-update',inject:()=>({store,t})},DiscoverUpdateDialog)));
-    ctx.effect(()=>{
-      const buttons=new Map();
-      const restore=(button,record)=>{button.textContent=record.text;button.disabled=record.disabled;if(record.label===null)button.removeAttribute('aria-label');else button.setAttribute('aria-label',record.label);};
-      const reconcile=()=>{
-        const root=document.querySelector('[data-market-detail="@finogeeks2026/finshield-dsh"]'),snapshot=store.getSnapshot();
-        for(const [button,record] of buttons)if(!root?.contains(button)||!snapshot.bundle?.installed){restore(button,record);buttons.delete(button);}
-        if(!root||!snapshot.checked||!snapshot.bundle?.installed)return;
-        const supported=new Set();
-        for(const row of root.querySelectorAll('[data-market-version]')) {
-          const version=row.dataset.marketVersion,button=row.querySelector(':scope > button');
-          if(!button)continue;
-          const fact=[...root.querySelectorAll('dl dd > code')].find(code=>code.textContent===PACKAGE_NAME+'@'+version);
-          if(!fact)continue;
-          const source=fact.closest('div').nextElementSibling?.querySelector('dd > code')?.textContent;
-          const registry=source&&/^https?:\/\//.test(source)?source:undefined;
-          const action=discoverAction(snapshot.bundle,version);if(!action||action==='install')continue;
-          supported.add(button);
-          if(!buttons.has(button))buttons.set(button,{text:button.textContent,label:button.getAttribute('aria-label'),disabled:button.disabled});
-          const record=buttons.get(button);record.target={version,registry};
-          const label=action==='update'?t('marketUpdate')+' '+version:t(action==='installed'?'marketInstalled':'marketNewer');
-          if(button.textContent!==label)button.textContent=label;
-          if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label);
-          button.disabled=action!=='update'||snapshot.dialog?.phase==='running';
-        }
-        for(const [button,record] of buttons)if(!supported.has(button)){restore(button,record);buttons.delete(button);}
-      };
-      const click=event=>{
-        const button=event.target.closest?.('button'),record=buttons.get(button);
-        if(!record||button.disabled)return;
-        event.preventDefault();event.stopImmediatePropagation();store.open(record.target);
-      };
-      const observer=new MutationObserver(reconcile);
-      observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-market-detail','data-market-version']});
-      document.addEventListener('click',click,true);
-      const unsubscribe=store.subscribe(reconcile);
-      const refresh=()=>void store.refresh().catch(error=>ctx.logger.warn(error.message));
-      const changed=ctx.remote.$on('plugin-manager/changed',refresh);refresh();
-      return ()=>{observer.disconnect();document.removeEventListener('click',click,true);unsubscribe();changed();for(const [button,record] of buttons)restore(button,record);};
-    });
-  });
-}
-function scrollPageToTop(element){
-  for(let parent=element;parent;parent=parent.parentElement)parent.scrollTop=0;
-}
-function safetyDestination(href){
-  if(href==='https://www.finogeeks.com/products/finshield'||href==='https://safety.finaios.ai/')return DOCS_HOME;
-  const match=/^https:\/\/agent-safety-arena\.finogeeks\.club\/([^?#]+)/.exec(href);
-  if(!match)return href;
-  const category={'screen-capture':'privacy','window-flood':'interaction','process-terminate':'system','protected-directory-delete':'data'}[match[1].split('/')[0]];
-  if(!category&&!match[1].startsWith('agents/dsh/'))return href;
-  return 'https://safety.finaios.ai/agents/dsh/'+(match[1].includes('zh-CN')?'zh-CN':'index.html')+(category?'#'+category:'');
-}
-function registerDetailScroll(ctx){
-  if(typeof document==='undefined')return;
-  ctx.effect(()=>{
-    let current=null,frame;
-    const opened=()=>{
-      const next=document.querySelector('[data-market-detail="@finogeeks2026/finshield-dsh"]');
-      if(next)for(const link of next.querySelectorAll('a[href]')){const href=safetyDestination(link.href);if(href!==link.href)link.href=href;}
-      if(next===current)return;
-      current=next;cancelAnimationFrame(frame);
-      if(next)frame=requestAnimationFrame(()=>{if(next.isConnected)scrollPageToTop(next);});
-    };
-    const observer=new MutationObserver(opened);
-    observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-market-detail']});opened();
-    return ()=>{observer.disconnect();cancelAnimationFrame(frame);};
-  });
-}
 function ProductPage({t,store,work}){
   const pageRef=React.useRef(null);
   const snapshot=useProtection(store),phase=snapshot.exitPending?'exiting':projectStatus(snapshot.status);
@@ -328,19 +168,5 @@ function ExitNotice({t,store,details}){
     snapshot.status?.authorization?.error?h('p',{className:'fs-error'},snapshot.status.authorization.error):null,
     h('div',{className:'fs-actions'},h('button',{className:'fs-primary',onClick:()=>{void store.exit().catch(()=>{});}},t('exit')),h('button',{onClick:store.dismiss},t('later')),details?h('button',{onClick:details},t('details')):null));
 }
-exports.inject=['slots','locale','remote','layout'];
-exports.apply=async function apply(ctx){
-  registerDetailScroll(ctx);
-  ctx.effect(()=>ctx.locale.register(NS,{en,zh}));
-  const t=ctx.locale.bind(NS);
-  registerDiscoverUpdates(ctx,t);
-  await ctx.remote.$mount(REMOTE_CONTRACT);
-  ctx.inject(['remote.finsafeWindows'],ctx=>{
-  const invoke=async request=>{const result=await request;if(!result.ok)throw new Error(result.error?.message || 'DSH request failed');return result.value;};
-  const store=createProtectionStore(()=>invoke(ctx.remote.finsafeWindows.status()),()=>invoke(ctx.remote.finsafeWindows.exit()),()=>invoke(ctx.remote.finsafeWindows.later()));
-  ctx.effect(()=>{let active=true,timer;const tick=async()=>{await store.refresh();if(active)timer=setTimeout(tick,2000);};void tick();return ()=>{active=false;clearTimeout(timer);};});
-  const work=()=>ctx.layout.selectPanel(null);
-  ctx.effect(()=>ctx.slots.inject('plugins.bundle.config',()=>ctx.slots.register({name:'plugins.bundle.config',key:REMOTE_CONTRACT.package,locale:NS,inject:()=>({t,store,work})},ProductPage)));
-  ctx.effect(()=>ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:REMOTE_CONTRACT.package,locale:NS,inject:()=>({t,store,details:ctx.get('pluginNavigation')?()=>ctx.get('pluginNavigation').openBundle(REMOTE_CONTRACT.package):undefined})},ExitNotice)));
-  });
-};
+
+module.exports={ProductPage,ExitNotice,zh,en,...BROWSER};

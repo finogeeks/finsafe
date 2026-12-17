@@ -120,6 +120,7 @@ export function registerManagement(api, activation, {observe, sameTerminal = fal
         {title: 'Uninstall selected native FinShield', value: 'uninstall', disabled: state.currentProtected,
           description: 'Remove this native Windows installation.'},
         {title: 'Removal and recovery instructions', value: 'help'},
+        {title: 'About FinShield', value: 'about', category: 'Help'},
       ];
       api.ui.dialog.replace(() => api.ui.DialogSelect({title: preparing ? 'FinShield preparation' : 'FinShield', options: rows,
         skipFilter: true, current: selected, onMove: option => {selected = option.value;}, onSelect: option => {
@@ -130,6 +131,20 @@ export function registerManagement(api, activation, {observe, sameTerminal = fal
         if (option.value === 'refresh') {void show();return;}
         if (option.value === 'setup') {confirmSetup();return;}
         if (option.value === 'restart') {confirmRestart();return;}
+        if (option.value === 'about') {
+          viewing = false;
+          api.ui.dialog.replace(() => api.ui.DialogAlert({title: 'About FinShield', message: [
+            'FinShield uses Windows AppContainer to limit',
+            'file and system access for protected Kilo sessions',
+            'and their tools, according to the configured',
+            'permissions.', '',
+            'Website', 'https://finshield.finogeeks.club/', '',
+            'Usage guide', 'https://finshield.finogeeks.club/en/agents/kilo.html', '',
+            'Download Personal Edition', 'https://finshield.finogeeks.club/en/getting-started/download.html', '',
+            'Copy a URL and open it in your browser.',
+          ].join('\n'), onConfirm: () => api.ui.dialog.clear()}));
+          api.ui.dialog.setSize('large');return;
+        }
         if (option.value === 'update') {
           confirmPackageUpdate();return;
         }

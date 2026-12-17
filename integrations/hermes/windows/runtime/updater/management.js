@@ -43,6 +43,10 @@ export function createManagement({ports,startup,version,bind,verify,discard,conf
       const b=clients.get(raw.client);if(!b)throw Error('Unknown Hermes Desktop binding');
       await verify(message,b);
       let command=raw.operation,proof;
+      if(ports.hostProof&&command!=='confirm') {
+        proof=await ports.hostProof(await coordinator.selection(b,raw.release));
+        if(proof.connectionState==='verified')await ports.confirmed?.(b,proof);
+      }
       if(command==='confirm') {
         if(!['startup','status','ensure','install','exit','later','start_protection'].includes(raw.nextCommand))throw Error('Unknown confirmed Hermes command');
         const selected=await coordinator.selection(b,raw.release);

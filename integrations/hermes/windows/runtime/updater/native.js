@@ -1,5 +1,17 @@
 import {packageSdk} from './common/package.js';
 
+export async function bindHost(call,{connection,context,startup,settings}) {
+  const binding=await call({action:'bind',connection,context,startup});
+  try {
+    const proof=await call.scoped(settings,{action:'host_state',native:binding.native});
+    return {...context,...binding,...proof,...settings,settings};
+  } catch(error) {
+    try {await call({action:'detach',native:binding.native,peerOwner:binding.peerOwner});}
+    catch(cleanup){throw Error(`${error.message}; binding cleanup failed: ${cleanup.message}`);}
+    throw error;
+  }
+}
+
 export function nativeAdapter(root,{sdk,libraryRoot,measure=(_stage,run)=>run()}={}) {
   sdk??=measure('sdk.import',()=>packageSdk(root).load());
   const invoke=measure('sdk.load',()=>sdk.createClient({libraryRoot}));

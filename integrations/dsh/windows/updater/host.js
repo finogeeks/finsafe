@@ -5,7 +5,7 @@ import {resolveSettings} from '../src/settings.js';
 import {readKnownFolders} from '../src/token.js';
 import {readFeedbackEnvironment} from '../src/status.js';
 
-const packageRoot=fileURLToPath(new URL('../',import.meta.url));
+const packageRoot=fileURLToPath(new URL('../../',import.meta.url));
 export function hostConnections({home,runtimeRoot,desktop,vendor}) {
   let connection,support;
   async function loadSupport() {

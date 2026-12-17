@@ -647,22 +647,23 @@ function readPreparation(connection, { attempt, client = sdk().createStatusClien
 }
 var obtainShell = (settings) => sdk().obtainShell(settings);
 
-// updater/common/download.js
+// updater/common/release-download.js
 import { createHash } from "node:crypto";
-function verifyPayload(bytes, sums, name) {
+function verifyPayload(bytes, sums, name, label = "payload") {
   const matches = sums.split(/\r?\n/).map((line) => /^([a-f0-9]{64})\s+\*?(.+)$/i.exec(line)).filter((match) => match?.[2] === name);
-  if (matches.length !== 1) throw new Error("Expected exactly one official Windows payload checksum");
+  if (matches.length !== 1) throw new Error(`Expected exactly one official ${label} checksum`);
   if (createHash("sha256").update(bytes).digest("hex") !== matches[0][1].toLowerCase())
     throw new Error("FinSAFE payload SHA256 mismatch");
 }
-async function downloadInstaller(version2, cdnBaseUrl, options2 = {}) {
+async function downloadRelease(version2, cdnBaseUrl, asset, options2 = {}) {
   options2.signal?.throwIfAborted();
   const controller = new AbortController();
   const signal = options2.signal ? AbortSignal.any([options2.signal, controller.signal]) : controller.signal;
-  const name = `finshield-${version2}-x64-setup.exe`;
+  const request = options2.fetch ?? globalThis.fetch;
+  const { name, kind, extension, description, checksumLabel } = asset;
   async function download(url, format) {
     try {
-      const response = await fetch(url, { signal });
+      const response = await request(url, { signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return await response[format]();
     } catch (error) {
@@ -670,14 +671,16 @@ async function downloadInstaller(version2, cdnBaseUrl, options2 = {}) {
     }
   }
   async function cdn() {
+    if (typeof cdnBaseUrl !== "string" || !cdnBaseUrl) throw new Error("FinShield CDN download base is not configured");
     const base = `${cdnBaseUrl.replace(/\/$/, "")}/releases/download/v${version2}`;
     const metadata = await download(`${base}/release.json`, "json");
-    const assets = metadata?.version === version2 && Array.isArray(metadata.assets) ? metadata.assets.filter((asset2) => asset2?.name === name && asset2.kind === "windows-installer") : [];
-    const asset = assets[0], prefix = `finshield-${version2}-x64-setup-`;
-    if (assets.length !== 1 || typeof asset.mirror_name !== "string" || !asset.mirror_name.startsWith(prefix) || !/^[a-f0-9]{32}\.exe$/.test(asset.mirror_name.slice(prefix.length)) || !/^[a-f0-9]{64}$/i.test(asset.sha256))
-      throw new Error("Invalid FinShield release metadata for requested Windows installer");
-    const bytes = Buffer.from(await download(`${base}/${asset.mirror_name}`, "arrayBuffer"));
-    verifyPayload(bytes, `${asset.sha256}  ${name}`, name);
+    const assets = metadata?.version === version2 && Array.isArray(metadata.assets) ? metadata.assets.filter((item) => item?.name === name && item.kind === kind) : [];
+    const selected = assets[0], prefix = name.slice(0, -extension.length) + "-";
+    const suffix = typeof selected?.mirror_name === "string" ? selected.mirror_name.slice(prefix.length) : "";
+    if (assets.length !== 1 || typeof selected.mirror_name !== "string" || !selected.mirror_name.startsWith(prefix) || suffix.length !== 32 + extension.length || !suffix.endsWith(extension) || !/^[a-f0-9]{32}$/.test(suffix.slice(0, 32)) || !/^[a-f0-9]{64}$/i.test(selected.sha256))
+      throw new Error(`Invalid FinShield release metadata for requested ${description}`);
+    const bytes = Buffer.from(await download(`${base}/${selected.mirror_name}`, "arrayBuffer"));
+    verifyPayload(bytes, `${selected.sha256}  ${name}`, name, checksumLabel);
     return bytes;
   }
   async function github() {
@@ -687,7 +690,7 @@ async function downloadInstaller(version2, cdnBaseUrl, options2 = {}) {
       download(`${base}/SHA256SUMS`, "text")
     ]);
     const bytes = Buffer.from(payload);
-    verifyPayload(bytes, sums, name);
+    verifyPayload(bytes, sums, name, checksumLabel);
     return bytes;
   }
   try {
@@ -701,6 +704,22 @@ async function downloadInstaller(version2, cdnBaseUrl, options2 = {}) {
   } finally {
     controller.abort();
   }
+}
+
+// updater/common/download.js
+async function downloadInstaller(version2, cdnBaseUrl, options2 = {}) {
+  return downloadRelease(
+    version2,
+    cdnBaseUrl,
+    {
+      name: `finshield-${version2}-x64-setup.exe`,
+      kind: "windows-installer",
+      extension: ".exe",
+      description: "Windows installer",
+      checksumLabel: "Windows payload"
+    },
+    options2
+  );
 }
 
 // install/runtime.js

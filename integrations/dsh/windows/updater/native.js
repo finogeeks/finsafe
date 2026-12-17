@@ -2,7 +2,7 @@ import {basename,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {packageSdk} from './common/package.js';
 
-const root=fileURLToPath(new URL('../',import.meta.url));
+const root=fileURLToPath(new URL('../../',import.meta.url));
 // Published 0.11.6/0.11.8 senders copied scripts without dependencies. Their
 // fixed profile layout selects this installed DSH package, never a host SDK.
 export const sourceRoot=basename(dirname(root))==='.finshield-runtime'
@@ -18,7 +18,7 @@ export function nativeAdapter(root,{require,
   const native=clientSdk.createClient({require,libraryRoot});
   const call=request=>native({module:['identity','diagnostic'].includes(request.action)?'prepare':'app_seam.dsh',
     request:['select_slot','stage_configuration'].includes(request.action)?
-      {candidate:join(root,'policy','candidate.yaml'),...request}:request});
+      {candidate:join(root,'windows','policy','candidate.yaml'),...request}:request});
   call.watchMain=(request,onExit)=>native.watchMain({module:'app_seam.dsh',request},onExit);
   call.buildInfo=native.buildInfo;
   call.libraryPath=native.libraryPath;

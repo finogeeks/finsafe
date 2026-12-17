@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {handleRequest,createDiagnostics} from './common/index.js';
-import {nativeAdapter} from './native.js';
+import {nativeAdapter,bindHost} from './native.js';
 import {resolveSettings} from './settings.js';
 import {createManagement} from './management.js';
 import {createOperations} from './operations.js';
@@ -21,7 +21,7 @@ let activeStartup=startup.startup;
 const job=await call({action:'initialize_session_job'});
 const diagnostic=createDiagnostics(request=>call.product({module:'prepare',request}),'hermes-plugin');
 const report=error=>diagnostic({event:'error',error:error.message});
-let mainWatch,mainWatchKey,draining=false;
+let mainWatch,mainWatchKey,protectedEndpoint,draining=false;
 const native=(b,action,fields={})=>{
   const request={action,native:b.native,...fields};
   // Retained-process lifetime is independent of the selected configuration.
@@ -33,7 +33,7 @@ const replacement=createMainReplacement({native,call,report,
   activated:async retained=>{activeStartup=retained.startup;await ports.watchMain(retained);}});
 const ports={
   ...createOperations({call,folders,input,version,packageRoot:root,native}),
-  state:b=>native(b,'desktop_state'),
+  state:b=>native(b,'host_state'),hostProof:b=>native(b,'host_state'),
   alive:b=>native(b,'main_alive'),mainAlive:b=>b.native?native(b,'main_alive'):call({action:'startup_main_alive',startup:activeStartup}),
   exit:b=>native(b,'stop_main'),restore:async()=>{},
   async detach(b){if(b.native){await b.pending?.catch(()=>{});await call({action:'detach',native:b.native,peerOwner:b.peerOwner});}},
@@ -49,6 +49,8 @@ const ports={
   confirmed:(b,proof)=>replacement.confirmed(b,proof),
   replacementPhase:b=>replacement.phase(b),
   async wrap(b,retainMain){
+    protectedEndpoint??=call({action:'server',container:true}).then(value=>{void serve(value.server).catch(fatal);});
+    await protectedEndpoint;
     await replacement.wrap(b,retainMain);
   },report,
 };
@@ -56,9 +58,9 @@ const management=createManagement({ports,startup,version,
   async bind(message,context){
     const identity=context;
     const started=performance.now();diagnostic({event:'bridge_bind',phase:'started'});
-    const b=await call({action:'desktop_bind',connection:message.connection,context:identity});
+    const b=await bindHost(call,{startup:activeStartup,connection:message.connection,context:identity,settings});
     diagnostic({event:'bridge_bind',phase:'completed',durationMs:performance.now()-started});
-    return {...identity,...b,...settings,settings};
+    return b;
   },
   verify:(message,b)=>call({action:'verify_peer',peerOwner:b.peerOwner,connection:message.connection}),
   discard:b=>call({action:'detach',native:b.native,peerOwner:b.peerOwner}),

@@ -14,7 +14,7 @@ import {prepareRuntime,readPreparation,obtainShell} from '../src/preparation.js'
 import {submitDesktopAuthorization,nativeDesktopChild} from '../src/connector.js';
 import {installRuntime,stageRuntime} from '../install/runtime.js';
 
-const root=fileURLToPath(new URL('../',import.meta.url));
+const root=fileURLToPath(new URL('../../',import.meta.url));
 process.stderr.on('error',()=>{});
 const version=JSON.parse(readFileSync(join(root,'package.json'),'utf8')).version;
 const call=nativeAdapter(root);

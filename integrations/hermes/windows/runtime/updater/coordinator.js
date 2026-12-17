@@ -7,8 +7,10 @@ export function createCoordinator({ports}) {
     return ports.select(b,release);
   }
   async function observe(b) {
-    const installation=await ports.installation(b);
-    if(!installation||(b.settings.manageInstallation!==false&&installation.version!==b.requestedRelease))return {phase:'not_prepared',prepared:false};
+    if(b.settings.manageInstallation!==false) {
+      const installation=await ports.installation(b);
+      if(!installation||installation.version!==b.requestedRelease)return {phase:'not_prepared',prepared:false};
+    }
     const connection=await ports.backend(b);
     const state=await ports.preparation(b,connection);
     if(state.authorization_in_progress&&state.attempt&&ports.progress)

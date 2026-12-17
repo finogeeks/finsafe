@@ -9,7 +9,7 @@ const execute=promisify(execFile),sdkName='@finogeeks2026/finsafe-sdk';
 
 // The catalog carries only source. Obtain the separately versioned native SDK;
 // never fetch or replace plugin code. The shared owner stages the complete tree.
-export async function prepareRuntime(root,{base,fetchArchive=fetch}={}) {
+export async function prepareRuntime(root,{base,fetchArchive=fetch,allowDownload=true}={}) {
   const manifest=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
   const catalog=manifest.finshield;
   if(!catalog?.sdkArchive)return root; // Explicit bundled distribution.
@@ -25,6 +25,7 @@ export async function prepareRuntime(root,{base,fetchArchive=fetch}={}) {
   const destination=join(base,sourceDigest),target=join(destination,version);
   try {if((await stat(target)).isDirectory())return target;}
   catch(error){if(error.code!=='ENOENT')throw error;}
+  if(!allowDownload)throw Error('FinShield SDK is not prepared; open an ordinary Hermes Host to prepare it');
   await mkdir(destination,{recursive:true});
   const temporary=await mkdtemp(join(destination,'.sdk-'));
   try {

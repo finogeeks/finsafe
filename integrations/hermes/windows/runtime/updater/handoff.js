@@ -13,7 +13,7 @@ export function createMainReplacement({native,call,activated,report,progress=()=
     phase(binding){
       return current?.pending&&current.binding.mainKey===binding.mainKey?current.phase:undefined;
     },
-    accepts(binding){return current?.pending&&binding.connectionState==='pending'&&binding.profile===current.binding.profile;},
+    accepts(binding){return current?.pending&&['pending','verified'].includes(binding.connectionState)&&binding.profile===current.binding.profile;},
     async confirmed(binding,proof){
       if(!current?.pending)return;
       const entry=current;await entry.ready.promise;

@@ -1,28 +1,26 @@
-import {loadKoffi} from '@finogeeks2026/finsafe-sdk';
+import {packageSdk} from './common/package.js';
 import {join} from 'node:path';
-import {randomUUID} from 'node:crypto';
 
-export function nativeAdapter(root, {require} = {}) {
-  const koffi = require ? require('koffi') : loadKoffi();
-  const library = koffi.load(join(root, 'bin', 'finshield_kilo_native.dll'));
-  const invoke = library.func('void* finshield_kilo_call(str input)');
-  const free = library.func('void finshield_kilo_free(void* value)');
-  const callbackType = koffi.proto(`void FinShieldKiloExit_${randomUUID().replaceAll('-', '')}(void)`);
-  const decode = pointer => {try {const result = JSON.parse(koffi.decode(pointer, 'char', -1));
-    if (!result.ok) throw Error(result.error);return result.value;} finally {free(pointer);}};
-  const call = request => new Promise((resolve, reject) => {
-    const input = JSON.stringify(request);
-    if (Buffer.byteLength(input) > 16384) return reject(Error('Native request exceeds 16 KiB'));
-    invoke.async(input, (error, pointer) => {if (error) return reject(error);
-      try {resolve(decode(pointer));} catch (error) {reject(error);}});
-  });
-  call.watchMain = (request, onExit) => {
-    const callback = koffi.register(onExit, koffi.pointer(callbackType));
-    const watch = library.func('void* finshield_kilo_watch_main(str input, void* callback)');
-    let observer;
-    try {observer = decode(watch(JSON.stringify(request), callback)).observer;}
-    catch (error) {koffi.unregister(callback);throw error;}
-    return async () => {await call({action: 'unwatch_main', observer});koffi.unregister(callback);};
+// Kilo owns Node orchestration; the declared SDK carries product AppSeam.
+export function nativeAdapter(root, {sdk = packageSdk(root).load(), libraryRoot, require} = {}) {
+  const native = sdk.createClient({libraryRoot, require});
+  const call = request => {
+    if (request.action === 'run_setup') return native({module: 'installer',
+      request: {action: 'setup', request: request.request, job_name: request.job_name}});
+    if (request.action === 'run_uninstall') return native({module: 'installer',
+      request: {action: 'uninstall', installation: request.installation}});
+    return native({
+      module: ['identity', 'diagnostic'].includes(request.action) ? 'prepare' : 'app_seam.kilo',
+      request: ['stage_configuration', 'authorization_start'].includes(request.action)
+        ? {...request, candidate: join(root, 'policy', 'candidate.yaml')} : request,
+    });
   };
+  call.watchMain = (request, onExit) => {
+    const identity = native.sync({module: 'app_seam.kilo', request: {action: 'main_identity', ...request}});
+    return native.watchMain({module: 'execution', request: identity}, onExit);
+  };
+  call.buildInfo = native.buildInfo;
+  call.libraryPath = native.libraryPath;
+  call.sdkRoot = native.sdkRoot;
   return call;
 }

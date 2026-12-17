@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 
 const packageName='@finogeeks2026/finshield-dsh';
-const currentVersion=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
+const currentVersion=JSON.parse(readFileSync(new URL('../../package.json',import.meta.url),'utf8')).version;
 const attemptKey=Symbol.for('@finogeeks2026/finshield-dsh.self-update');
 const updateState=entry=>entry[attemptKey]??={busy:false,versions:new Set()};
 

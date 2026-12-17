@@ -1,8 +1,8 @@
-import { remoteContract, packageName } from './contract.js';
+import { remoteContract, packageName } from '../../shared/contract.js';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {platform,release,arch} from 'node:os';
-import packageInfo from '../package.json' with {type:'json'};
+import packageInfo from '../../package.json' with {type:'json'};
 
 export async function readFeedbackEnvironment(runtimeRoot) {
   let dshVersion;

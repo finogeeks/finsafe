@@ -31,7 +31,7 @@ export function connectUpdater(staged,{call}) {
 }
 
 export async function obtainUpdater(staged,settings,{connect,start,context,startup=true,validateHello=()=>{},incompatible,
-  releaseLaunchAfterHello=false}={}) {
+  releaseLaunchAfterHello=false,reuseExisting=false}={}) {
   const connection=connect(staged);
   const old=await connection.call({action:'open_updater_job'});
   let ownsLaunch=false;
@@ -46,6 +46,11 @@ export async function obtainUpdater(staged,settings,{connect,start,context,start
     }
     if(context&&startup){const decision=await connection.request('admit',{context},options);connection.period=decision.period;connection.startupError=decision.error;connection.cancelled=decision.cancelled;connection.admitted=true;}
   };
+  if(old.job&&reuseExisting) {
+    await connection.call({action:'close_updater_job',job:old.job});
+    await admit();
+    return connection;
+  }
   if(old.job)await connection.call({action:'recover_updater_job',job:old.job});
   const launched=await (start??(request=>connection.call({action:'bootstrap',...request})))({
     node:staged.node,entry:staged.entry,

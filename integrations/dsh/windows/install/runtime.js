@@ -51,7 +51,7 @@ export async function installRuntime(destination,version,options={}) {
 
 export async function executeSetup(request,{invoke}={}) {
   if(request.self_update_enabled!==false) throw new Error('Plugin setup must disable FinSAFE self-update');
-  const call=invoke??nativeAdapter(fileURLToPath(new URL('../',import.meta.url)));
+  const call=invoke??nativeAdapter(fileURLToPath(new URL('../../',import.meta.url)));
   return call({action:'run_setup',request});
 }
 

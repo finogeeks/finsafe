@@ -59,10 +59,10 @@ export function runProcess(executable,args,options={}) {
   }));
 }
 
-export async function executeSetup(request,{invoke}={}) {
+export async function executeSetup(request,{invoke,jobName}={}) {
   if(request.self_update_enabled!==false) throw new Error('Plugin setup must disable FinSAFE self-update');
   const call=invoke??nativeAdapter(fileURLToPath(new URL('../',import.meta.url)));
-  return call({action:'run_setup',request});
+  return call({action:'run_setup',request,job_name:jobName});
 }
 
 /** Native setup owns terminal outcomes. Reading one result does not retry setup or authorize. */

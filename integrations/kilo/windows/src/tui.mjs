@@ -1,5 +1,3 @@
-import {join} from 'node:path';
-import {absolutePath} from './options.mjs';
 import {lifecycleSettings} from './lifecycle-settings.mjs';
 import {createActivation} from './activation.js';
 import {registerManagement} from './management.mjs';
@@ -19,10 +17,6 @@ export async function initializeProduct(api, options, injected, metadata) {
     api.ui.toast({variant: 'info', title: 'FinShield', duration: 10000,
       message: 'Starting FinShield. Preparation progress will appear in Kilo; use the FinShield command to reopen it.'});
     const settings = lifecycleSettings(options, ports.env);
-    if (ports.observe().appContainer) {
-      const paths = ports.clientPaths ? await ports.clientPaths() : (await api.client.path.get(undefined, {throwOnError: true})).data;
-      settings.clientSupportDirectory = join(absolutePath(paths?.state, 'Kilo state directory'), 'finshield-native');
-    }
     const connections = await ports.connect(settings, {terminal: createTerminal(api), agentVersion: api.app.version,packageSource:metadata?.source});
     const report = error => api.ui.toast({variant: 'error', message: `FinShield: ${error.message}`});
     const activation = createActivation({observe: ports.observe, obtain: connections.obtain, existing: connections.existing, report});

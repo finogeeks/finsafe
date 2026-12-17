@@ -1,7 +1,19 @@
 {
   "name": "@finogeeks2026/finshield-dsh",
-  "version": "0.12.4",
-  "description": "Harness intelligence 路 Shield your world",
+  "version": "0.12.6",
+  "description": "Sandbox protection and permission controls for DSH Desktop on Windows and macOS.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "finshield",
+    "sandbox",
+    "security",
+    "privacy",
+    "permissions",
+    "file-protection",
+    "windows",
+    "macos"
+  ],
   "homepage": "https://finshield.finogeeks.club/en/agents/dsh.html",
   "icon": "./assets/finshield.png",
   "license": "SEE LICENSE IN LICENSE.rtf",
@@ -10,55 +22,62 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "main": "./src/desktop.js",
+  "main": "./index.js",
   "exports": {
-    ".": "./src/desktop.js",
+    ".": "./index.js",
     "./client": "./client.js",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
   "files": [
-    "src/desktop.js",
-    "src/settings.js",
-    "src/status.js",
-    "src/contract.js",
+    "index.js",
+    "shared",
+    "windows/index.js",
+    "windows/src",
+    "windows/client",
+    "windows/client.cjs",
+    "windows/updater",
+    "windows/install",
+    "windows/policy",
+    "windows/bin/README.md",
+    "release.json",
+    "windows/DESIGN.md",
+    "windows/OPERATIONS.md",
+    "windows/OPERATIONS-zh.md",
+    "unix/index.js",
+    "unix/build-client.mjs",
+    "unix/macos/src",
+    "unix/macos/client",
+    "unix/macos/client.cjs",
+    "unix/macos/README.md",
     "client.js",
-    "assets/finshield.png",
-    "policy/candidate.yaml",
-    "install",
-    "bin/README.md",
-    "src/token.js",
+    "assets",
     "locale",
     "detail",
     "cordis.patch.yml",
     "README.md",
     "README-zh.md",
-    "OPERATIONS.md",
-    "OPERATIONS-zh.md",
-    "src/connector.js",
-    "client/page.cjs",
-    "build-client.mjs",
-    "DESIGN.md",
     "LICENSE.rtf",
     "THIRD-PARTY-NOTICES.md",
-    "src/preparation.js",
-    "client/state.cjs",
-    "client/feedback.cjs",
-    "src/activation.js",
-    "src/self-update.js",
-    "src/removal.js",
+    "build-client.mjs",
+    "windows/build-client.mjs",
+    "windows/build-legacy.mjs",
+    "src",
     "updater",
-    "release.json"
+    "install",
+    "policy",
+    "bin"
   ],
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.1-rc.5 <0.3.0"
+    "dsh": ">=0.2.1-rc.5 <0.3.0 || 0.3.0-rc.2"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml",
       "platforms": [
-        "win32"
+        "win32",
+        "darwin"
       ]
     },
     "client": {
@@ -82,14 +101,16 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/finogeeks/finsafe.git",
-    "directory": "integrations/dsh/windows"
+    "directory": "integrations/dsh"
   },
   "scripts": {
-    "build:policy": "finsafe config resolve --manifest ../../../windows/config/dsh-plugin/manifest.yaml --output policy/candidate.yaml",
+    "build:policy": "finsafe config resolve --manifest ../../windows/config/dsh-plugin/manifest.yaml --output windows/policy/candidate.yaml",
     "build": "node build-client.mjs",
-    "pretest": "node ../../common/windows/build.mjs .",
-    "test": "node --test test/*.test.js",
-    "build:pnpm-parser": "node build-pnpm-parser.mjs"
+    "test": "node --test shared/test/*.test.js",
+    "build:pnpm-parser": "node windows/build-pnpm-parser.mjs",
+    "test:windows": "node --test windows/test/*.test.js",
+    "test:unix": "node --test unix/macos/test/*.test.cjs",
+    "pretest:windows": "node ../common/windows/build.mjs windows"
   },
   "devDependencies": {
     "@deepseek-ai/schemastery": "~3.18.5",
@@ -99,7 +120,7 @@
     "esbuild": "0.25.12"
   },
   "dependencies": {
-    "@finogeeks2026/finsafe-sdk": "0.12.4"
+    "@finogeeks2026/finsafe-sdk": "0.12.6"
   },
   "bundleDependencies": [
     "@finogeeks2026/finsafe-sdk"
