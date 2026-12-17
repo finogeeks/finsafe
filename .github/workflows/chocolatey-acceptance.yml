@@ -12,6 +12,10 @@ on:
         description: Submit the tested package to Chocolatey (main only)
         type: boolean
         default: false
+      community:
+        description: Verify the approved community package instead of the local candidate (does not publish)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [install, upgrade, community]
+        scenario: ${{ inputs.community && fromJSON('["community"]') || fromJSON('["install", "upgrade"]') }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -46,7 +50,7 @@ jobs:
   publish:
     name: Submit tested Chocolatey package
     needs: lifecycle
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && !inputs.community && github.ref == 'refs/heads/main'
     runs-on: windows-2025
     timeout-minutes: 5
     steps:

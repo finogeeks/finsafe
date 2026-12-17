@@ -58,7 +58,7 @@
   "en/enterprise/acceptance.html": "Use one worksheet per platform, entry and version. Record expected and observed task results, missing evidence, exclusions and the people signing the pilot decision.",
   "en/enterprise/governance.html": "Assign business approvals, credentials, policy activation and incident recovery to named owners. Record what happens to active jobs when access changes.",
   "en/getting-started/demos.html": "Try four basic FinShield functions on Windows, macOS and Linux with sample files only: a work folder that works as usual, a read-only file, key files that cannot be read, and a network limit.",
-  "en/getting-started/install.html": "Install FinShield on Windows, macOS or Linux, check the printed version, then run the four basic functions for that system.",
+  "en/getting-started/install.html": "Install FinShield with the Windows installer, Chocolatey, Homebrew or release archives, check the printed version, then run the four basic functions for your system.",
   "en/getting-started/troubleshoot.html": "Match the problem you see on a first use of FinShield and follow the short checks. If they do not help, send a redacted report through GitHub Issues.",
   "en/overview/index.html": "Explore FinShield's zero-trust, low-latency agent sandboxing and integration without source changes, with platform capabilities, protection scope and Windows evaluation evidence.",
   "en/overview/selection-guide.html": "Compare FinShield, built-in sandboxes, containers and model gateways. Choose tools based on where your Agent runs and what you need to limit.",
@@ -122,7 +122,7 @@
   "zh-CN/enterprise/acceptance.html": "每种平台、入口和版本分别填写试点结果，核对任务输出与边界证据，记录排除项、缺失证据和签署人。",
   "zh-CN/enterprise/governance.html": "指定业务授权、凭据、策略生效和故障恢复的负责人，记录撤销后如何核对运行中的任务和远程服务。",
   "zh-CN/getting-started/demos.html": "在Windows、macOS、Linux上用样例文件试FinShield的四个基本功能：工作目录照常读写，只读文件改不了，密钥文件读不到，网络只能访问允许的地址。",
-  "zh-CN/getting-started/install.html": "在 Windows、macOS 或 Linux 上安装 FinShield，核对输出的版本，再运行该系统的四个基本功能。",
+  "zh-CN/getting-started/install.html": "通过 Windows 安装包、Chocolatey、Homebrew 或发行归档安装 FinShield，核对输出版本，再运行对应系统的四个基本功能。",
   "zh-CN/getting-started/troubleshoot.html": "第一次使用 FinShield 时，对照你看到的现象做检查。检查后仍未解决时，将脱敏后的报错提交到 GitHub Issues。",
   "zh-CN/overview/index.html": "了解FinShield智安盾零信任、零侵入、低延迟的Agent沙箱定位，查看无需修改源码的接入方式、平台能力、防护范围及Windows测评证据。",
   "zh-CN/overview/selection-guide.html": "比较 FinShield、Agent 内置沙箱、容器和模型网关各自能管什么，根据 Agent 运行的位置和任务需要选择或搭配使用。",
@@ -231,5 +231,7 @@
   "en/getting-started/download.html": "Download FinShield Personal Edition for Windows, macOS or Linux from the latest stable release, then choose the integration guide for your Agent.",
   "zh-CN/getting-started/download.html": "从最新正式发行页获取 Windows、macOS 或 Linux 的 FinShield 个人版，再按你使用的 Agent 选择接入指南。",
   "en/reference/kilo-integration-records.html": "Product-owner acceptance of the released Kilo Windows plugin workflow, a separate npm installation check, and the limits of the available evidence.",
-  "zh-CN/reference/kilo-integration-records.html": "记录 Kilo Windows 正式插件的产品负责人验收、独立 npm 安装检查及现有证据范围。"
+  "zh-CN/reference/kilo-integration-records.html": "记录 Kilo Windows 正式插件的产品负责人验收、独立 npm 安装检查及现有证据范围。",
+  "en/reference/chocolatey-verification-2026-12-17.html": "Check Chocolatey approval, public-feed installation and uninstall evidence for FinShield 0.12.3, including the clean Windows runner and test scope.",
+  "zh-CN/reference/chocolatey-verification-2026-12-17.html": "核对 FinShield 0.12.3 的 Chocolatey 审批、社区源安装与卸载证据，包括干净 Windows runner 的环境和测试范围。"
 }

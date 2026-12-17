@@ -12,7 +12,7 @@ Install FinShield, check the version, then open [See the results](demos.md) and 
 
 | System | Download | You get |
 | --- | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/finogeeks/finsafe/releases/latest): `finshield-<version>-x64-setup.exe` | Installer, desktop widget, console and the `finsafe` command |
+| Windows x64 | [Windows installer](https://github.com/finogeeks/finsafe/releases/latest) or [Chocolatey](#chocolatey) | Installer, desktop widget, console and the `finsafe` command |
 | macOS, Apple Silicon or Intel | [Homebrew](#homebrew) or [release archives](https://github.com/finogeeks/finsafe/releases/latest) | The `finsafe` command |
 | Linux, x86_64 GNU | `finshield-<version>-linux-x64.tar.zst` | The `finsafe` command and the helper programs |
 
@@ -39,6 +39,16 @@ Run `finsafe probe` and follow the [macOS/Linux host guide](../overview/linux-ma
 **1 Download and install**
 
 Download `finshield-<version>-x64-setup.exe` from the [latest release](https://github.com/finogeeks/finsafe/releases/latest) and double-click it. Confirm the administrator prompt, then follow the installation wizard.
+
+<a id="chocolatey"></a>
+
+If Chocolatey is already installed, you can install the [community package](https://community.chocolatey.org/packages/finshield) instead. Open PowerShell as administrator:
+
+```powershell
+choco install finshield --source=https://community.chocolatey.org/api/v2/ -y
+```
+
+Success ends with `The install of finshield was successful.`
 
 When the widget shows `待准备`, click the round button and choose `开始准备`. Authorize in the console
 
@@ -148,9 +158,10 @@ Go to [See the results](demos.md#linux) and run the four basic functions
 
 > **Limits**
 >
+> - Chocolatey installs the community-approved version, which can lag behind GitHub releases. Check the [package page](https://community.chocolatey.org/packages/finshield) for its version. Installing it needs no publisher API key.
 > - Linux path rules need Landlock. Check with `./finsafe probe`. On a host without Landlock, a file the policy does not name stays readable
 >
-> Record: [Linux verification record](../reference/linux-verification-2026-12-03.md)
+> Records: [Chocolatey installation](../reference/chocolatey-verification-2026-12-17.md) · [Linux verification](../reference/linux-verification-2026-12-03.md)
 
 ## Next
 
