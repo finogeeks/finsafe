@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [install, upgrade]
+        scenario: [install, upgrade, community]
     steps:
       - uses: actions/checkout@v6
         with:

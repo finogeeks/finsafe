@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory)][ValidateSet('install', 'upgrade')][string]$Scenario
+    [Parameter(Mandatory)][ValidateSet('install', 'upgrade', 'community')][string]$Scenario
 )
 
 $ErrorActionPreference = 'Stop'
@@ -67,9 +67,26 @@ try {
     }
     [xml]$manifest = Get-Content (Join-Path $packageRoot 'finshield.nuspec') -Raw
     $version = [string]$manifest.package.metadata.version
-    Invoke-Choco 'pack' @('pack', (Join-Path $packageRoot 'finshield.nuspec'), "--outputdirectory=$packages")
+    if ($Scenario -ne 'community') {
+        Invoke-Choco 'pack' @('pack', (Join-Path $packageRoot 'finshield.nuspec'), "--outputdirectory=$packages")
+    }
     $options = @('-y', '--no-progress', '--execution-timeout=180', '--use-package-exit-codes')
-    if ($Scenario -eq 'upgrade') {
+    if ($Scenario -eq 'community') {
+        $source = 'https://community.chocolatey.org/api/v2/'
+        [xml]$package = (Invoke-WebRequest -Uri "${source}Packages(Id='finshield',Version='$version')").Content
+        $properties = $package.SelectSingleNode("//*[local-name()='properties']")
+        $report.community = [ordered]@{ source = $source; checkedAt = [DateTime]::UtcNow.ToString('o') }
+        foreach ($field in @('Version', 'IsApproved', 'PackageStatus', 'PackageTestResultStatus',
+                             'PackageValidationResultStatus', 'PackageApprovedDate')) {
+            $report.community[$field] = $properties.SelectSingleNode("*[local-name()='$field']").InnerText
+        }
+        if ($report.community.IsApproved -ne 'true' -or $report.community.PackageStatus -ne 'Approved' -or
+            $report.community.PackageTestResultStatus -ne 'Passing' -or $report.community.PackageValidationResultStatus -ne 'Passing') {
+            throw 'The community package must be approved and pass automated checks before acceptance.'
+        }
+        # Exercise the user command against the public feed, without a locally packed package.
+        Invoke-Choco 'install-community' @('install', 'finshield', "--source=$source", '-y')
+    } elseif ($Scenario -eq 'upgrade') {
         # Test-only predecessor built from the same packaging and a pinned public installer.
         # The predecessor is never included in the publishable artifact directory.
         $previous = '0.12.2'
