@@ -6,7 +6,7 @@ pageType: capability
 
 [English](../../en/agents/README.md)
 
-Agent照常安装和使用，启动时改走FinShield。
+Agent照常安装和使用，通过插件或FinShield入口启动受保护的执行进程。
 
 ## 三种接法
 
@@ -18,13 +18,13 @@ Agent照常安装和使用，启动时改走FinShield。
 
 DSH的插件要装在Desktop配置里，`web`配置是另一个安装目标。
 
-从桌面入口启动WorkBuddy、DSH、Hermes Desktop或OpenCode Desktop：
+在Windows上，从桌面入口启动WorkBuddy、DSH、Hermes Desktop或OpenCode Desktop：
 
 1. 在“智能体待命”处展开图标
 2. 点要用的Agent图标，等它跑起来
 3. 再点带绿点的图标，可以回到正在跑的那一个
 
-路径不对，到辅助控制台里改，DSH还要核对Node.js目录。从Agent自带的快捷方式打开的，不在FinShield保护里
+路径不对，到辅助控制台里改，DSH还要核对Node.js目录。未使用插件或FinShield入口时，从Agent自带快捷方式打开的进程不受保护
 
 ## 找你的Agent {#选择平台和启动方式}
 
@@ -32,7 +32,7 @@ DSH的插件要装在Desktop配置里，`web`配置是另一个安装目标。
 
 | Agent | 系统 | 接法 | 指南 |
 | --- | --- | --- | --- |
-| DSH Desktop | Windows | 插件，也可桌面入口 | [安装插件](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md#在dsh桌面版安装) |
+| DSH Desktop | Windows、macOS | 插件；Windows也可用桌面入口 | [插件指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html#在dsh桌面版安装) |
 | OpenCode Desktop | Windows | 插件，也可桌面入口 | [用Desktop自带的CLI安装](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md#opencode-desktop)、[不用CLI安装](https://finshield.finogeeks.club/zh-CN/agents/opencode.html#不使用-cli-安装) |
 | WorkBuddy | Windows | 桌面入口 | [接入指南](workbuddy.md) |
 | Hermes Desktop | Windows | 桌面入口 | [接入指南](hermes.md#hermes-desktop) |
@@ -86,7 +86,7 @@ finsafe --policy /absolute/path/interactive.yaml self-confine -- /absolute/path/
 
 FinShield保护的是跑工具的那个进程。跑在这个进程外面的，不在保护范围内
 
-Windows上的DSH、OpenCode Desktop：受保护的是执行Host，桌面界面只是连到它
+Windows和macOS上的DSH，以及Windows上的OpenCode Desktop：受保护的是执行Host，桌面界面只是连到它
 
 ```mermaid
 flowchart LR

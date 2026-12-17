@@ -29,7 +29,7 @@ FinShield は、Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot �
 
 ### Windows
 
-PowerShell を使います。ファイルの例は既定のディレクトリ権限を準備してから実行してください。Inspector の例には、その起動コマンドを含む **FinShield for Windows v0.11.85+** が必要です。
+PowerShell を使います。ファイルの例は既定のディレクトリ権限を準備してから実行してください。Inspector の例には、`finsafe demo inspector` を含む Windows 版 FinShield が必要です。
 
 #### ファイル権限：読み取り専用ディレクトリで削除を試す
 
@@ -97,7 +97,7 @@ finsafe demo inspector
 | 接続方法 | 最初の手順 |
 | --- | --- |
 | Windows の OpenCode Desktop | `opencode plugin add @finogeeks2026/finshield-opencode`。[Desktop 付属 CLI を含むガイド](https://finshield.finogeeks.club/en/agents/opencode.html)。 |
-| Windows の DSH Desktop | **Plugins → Add plugin** で `@finogeeks2026/finshield-dsh` を追加します。[ガイド](https://finshield.finogeeks.club/en/agents/dsh.html)。 |
+| Windows / macOS の DSH Desktop | **Plugins → Add plugin** で `@finogeeks2026/finshield-dsh` を追加します。[ガイド](https://finshield.finogeeks.club/en/agents/dsh.html)。 |
 | その他の Windows エージェント | [最新リリース](https://github.com/finogeeks/finsafe/releases/latest)から Windows インストーラーをダウンロードし、[CLI またはデスクトップのガイド](https://finshield.finogeeks.club/en/getting-started/install.html)に従います。 |
 | macOS / Linux | [Releases](https://github.com/finogeeks/finsafe/releases/latest) から対応する CLI アーカイブをダウンロードし、[プラットフォーム別ガイド](https://finshield.finogeeks.club/en/getting-started/install.html)に従います。 |
 
@@ -107,7 +107,7 @@ Windows の標準の単体インストールで `finsafe` が `PATH` にない�
 
 ## 各プラットフォームのネイティブ隔離
 
-FinShield はホスト OS の隔離機構を使います。Windows が主な統合プラットフォームで、macOS と Linux は単体 CLI とそれぞれのネイティブ機構を使います。
+FinShield はホスト OS の隔離機構を使います。Windows はプラグイン、デスクトップランチャー、CLI に対応しています。macOS は DSH Desktop プラグインと単体 CLI に対応し、Linux は単体 CLI を使います。
 
 | プラットフォーム | ネイティブの制御機構 |
 | --- | --- |
@@ -136,7 +136,7 @@ Windows の既定ルールは広い範囲へのファイル書き込みを許可
 
 ## 評価結果
 
-以下の 4 つの DSH 評価では、画面キャプチャ、ポップアップ、プロセス終了、ディレクトリ削除について、通常実行と FinShield による保護下での実行を比較しています。GIF を選ぶと、実験の条件、記録、結果を確認できます。
+以下の 4 つの Windows 版 DSH の評価では、画面キャプチャ、ポップアップ、プロセス終了、ディレクトリ削除について、通常実行と FinShield による保護下での実行を比較しています。GIF を選ぶと、実験の条件、記録、結果を確認できます。
 
 | [プライバシー漏えい](https://safety.finaios.ai/agents/dsh/index.html#privacy) | [デスクトップへの干渉](https://safety.finaios.ai/agents/dsh/index.html#interaction) | [システムへの損害](https://safety.finaios.ai/agents/dsh/index.html#system) | [データ削除](https://safety.finaios.ai/agents/dsh/index.html#data) |
 | :---: | :---: | :---: | :---: |

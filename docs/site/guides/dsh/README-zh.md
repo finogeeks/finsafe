@@ -175,4 +175,4 @@ Windows启动会继承环境并应用启动所需覆盖值，没有同一套默�
 
 检查文件规则时，用自己的测试文件分别核对允许写入、只读和拒绝访问的结果，见[检查防护是否生效](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/verify.md)。遇到问题，从插件页点击**反馈问题**，附带版本、保护状态和原始错误。
 
-[Windows运行参考](OPERATIONS-zh.md) · [Windows进程架构](DESIGN.md) · [配置与测评记录](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/reference/dsh-integration-records.md) · [第三方声明](THIRD-PARTY-NOTICES.md) · [产品许可证](LICENSE.rtf)
+[Windows运行参考](OPERATIONS-zh.md) · [Windows进程架构](DESIGN.md) · [配置与测评记录](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/reference/dsh-integration-records.md) · [第三方声明](../THIRD-PARTY-NOTICES.md) · [产品许可证](../LICENSE.rtf)

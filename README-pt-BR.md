@@ -29,7 +29,7 @@ Os exemplos abaixo verificam permissões de arquivos e inspeção do conteúdo d
 
 ### Windows
 
-Use o PowerShell. O exemplo de arquivos exige a preparação das permissões padrão dos diretórios; o exemplo do Inspector exige uma versão do FinShield para Windows **v0.11.85+** que inclua esse comando.
+Use o PowerShell. O exemplo de arquivos exige a preparação das permissões padrão dos diretórios; o exemplo do Inspector exige uma instalação do FinShield para Windows que inclua `finsafe demo inspector`.
 
 #### Permissões de arquivos: teste a exclusão em um diretório somente para leitura
 
@@ -97,7 +97,7 @@ Escolha o agente que você usa. OpenCode e DSH Desktop permitem instalação por
 | Forma de integração | Comece aqui |
 | --- | --- |
 | OpenCode Desktop no Windows | `opencode plugin add @finogeeks2026/finshield-opencode`. [Guia, incluindo a CLI fornecida com o Desktop](https://finshield.finogeeks.club/en/agents/opencode.html). |
-| DSH Desktop no Windows | Em **Plugins → Add plugin**, adicione `@finogeeks2026/finshield-dsh`. [Guia](https://finshield.finogeeks.club/en/agents/dsh.html). |
+| DSH Desktop no Windows e macOS | Em **Plugins → Add plugin**, adicione `@finogeeks2026/finshield-dsh`. [Guia](https://finshield.finogeeks.club/en/agents/dsh.html). |
 | Outros agentes no Windows | Baixe o instalador do Windows na [versão mais recente](https://github.com/finogeeks/finsafe/releases/latest) e siga o [guia de CLI ou desktop](https://finshield.finogeeks.club/en/getting-started/install.html). |
 | macOS / Linux | Baixe o pacote da CLI correspondente em [Releases](https://github.com/finogeeks/finsafe/releases/latest) e siga o [guia da plataforma](https://finshield.finogeeks.club/en/getting-started/install.html). |
 
@@ -107,7 +107,7 @@ Em uma instalação independente padrão do Windows, se `finsafe` não estiver n
 
 ## Isolamento nativo em cada plataforma
 
-O FinShield usa os mecanismos de isolamento do sistema operacional do host. O Windows é a principal plataforma de integração; macOS e Linux usam a CLI independente e seus respectivos mecanismos nativos.
+O FinShield usa os mecanismos de isolamento do sistema operacional do host. O Windows oferece integrações por plugins, inicializadores de desktop e CLI. O macOS oferece o plugin do DSH Desktop e a CLI independente; o Linux usa a CLI independente.
 
 | Plataforma | Controles nativos |
 | --- | --- |
@@ -136,7 +136,7 @@ As regras padrão do Windows permitem gravações amplas no sistema de arquivos,
 
 ## Resultados das avaliações
 
-Estas quatro avaliações de DSH comparam execuções normais com a proteção do FinShield em captura de tela, pop-ups, encerramento de processos e exclusão de diretórios. Selecione um GIF para ver as condições, as gravações e os resultados do experimento.
+Estas quatro avaliações de DSH no Windows comparam execuções normais com a proteção do FinShield em captura de tela, pop-ups, encerramento de processos e exclusão de diretórios. Selecione um GIF para ver as condições, as gravações e os resultados do experimento.
 
 | [Vazamento de privacidade](https://safety.finaios.ai/agents/dsh/index.html#privacy) | [Interferência na área de trabalho](https://safety.finaios.ai/agents/dsh/index.html#interaction) | [Danos ao sistema](https://safety.finaios.ai/agents/dsh/index.html#system) | [Exclusão de dados](https://safety.finaios.ai/agents/dsh/index.html#data) |
 | :---: | :---: | :---: | :---: |

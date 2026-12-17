@@ -6,7 +6,7 @@ pageType: capability
 
 [中文](../../zh-CN/agents/README.md)
 
-Install and use your Agent as usual, but start it through FinShield.
+Install and use your Agent as usual. Use a plugin or a FinShield launch entry to protect its execution process.
 
 ## Three ways to connect
 
@@ -18,13 +18,13 @@ Install and use your Agent as usual, but start it through FinShield.
 
 For DSH, install the plugin in the Desktop profile. The `web` profile is a different installation target.
 
-To start WorkBuddy, DSH, Hermes Desktop or OpenCode Desktop from the desktop entry:
+On Windows, to start WorkBuddy, DSH, Hermes Desktop or OpenCode Desktop from the desktop entry:
 
 1. Expand the icons at `智能体待命`
 2. Click the icon of your Agent and wait until it is running
 3. Click the icon with the green dot to go back to the running instance
 
-If a path is wrong, correct it in the console. DSH also needs the Node.js directory. An Agent that you open from its own shortcut is not protected by FinShield
+If a path is wrong, correct it in the console. DSH also needs the Node.js directory. Without a plugin or FinShield launch entry, an Agent opened from its own shortcut is not protected
 
 ## Find your Agent {#select-a-platform-and-a-launch-route}
 
@@ -32,7 +32,7 @@ The desktop version, the IDE extension and the command-line version of one Agent
 
 | Agent | System | Way | Guide |
 | --- | --- | --- | --- |
-| DSH Desktop | Windows | Plugin, or desktop entry | [Install the plugin](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md#install-in-dsh-desktop) |
+| DSH Desktop | Windows, macOS | Plugin; Windows also has a desktop entry | [Plugin guide](https://finshield.finogeeks.club/en/agents/dsh.html#install-in-dsh-desktop) |
 | OpenCode Desktop | Windows | Plugin, or desktop entry | [Install with the bundled CLI](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md#opencode-desktop), [install without the CLI](https://finshield.finogeeks.club/en/agents/opencode.html#install-without-the-cli) |
 | WorkBuddy | Windows | Desktop entry | [Guide](workbuddy.md) |
 | Hermes Desktop | Windows | Desktop entry | [Guide](hermes.md#hermes-desktop) |
@@ -86,7 +86,7 @@ After the check, end the process that runs the tools. For the files and the auth
 
 FinShield protects the process that runs the tools. Something that runs outside that process is not protected
 
-DSH and OpenCode Desktop on Windows: the execution Host is protected. The desktop UI only connects to it
+DSH on Windows and macOS, and OpenCode Desktop on Windows: the execution Host is protected. The desktop UI only connects to it
 
 ```mermaid
 flowchart LR

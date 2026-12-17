@@ -138,7 +138,8 @@ Use the same Agent and the same account.
 
 | Platform | Agent | Integration |
 | --- | --- | --- |
-| Windows | [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md), [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) | Plugin |
+| Windows | [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) | Plugin |
+| Windows, macOS | [DSH Desktop](https://finshield.finogeeks.club/en/agents/dsh.html) | Plugin |
 | Windows | [WorkBuddy](agents/workbuddy.md), [Hermes Desktop](agents/hermes.md#hermes-desktop) | Start from the FinShield desktop entry |
 | Windows | [Codex CLI](agents/codex.md), [Claude Code CLI](agents/claude.md) | Command line |
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | Plugin |
@@ -179,7 +180,7 @@ For desktop plugins, start with [OpenCode Desktop](https://github.com/finogeeks/
 
 ### macOS
 
-Command-line tool for Apple Silicon.
+Use the [DSH Desktop plugin](https://finshield.finogeeks.club/en/agents/dsh.html), or the command-line tool for other Agents on Apple Silicon or Intel.
 
 [Install on macOS](getting-started/install.md#macos) → [Launch your Agent](agents/README.md#macos-and-linux-start-from-the-command-line)
 

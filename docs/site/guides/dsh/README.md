@@ -173,4 +173,4 @@ After updating, disabling or removing the plugin in DSH, save your work, reopen 
 
 Check writable, read-only and denied paths with test files you own. See [Check that protection works](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/verify.md). For problems, use **Feedback** on the plugin page and include the version, protection status and original error.
 
-[Windows operations](OPERATIONS.md) · [Windows process architecture](DESIGN.md) · [Configuration and evaluation records](https://github.com/finogeeks/finsafe/blob/main/docs/en/reference/dsh-integration-records.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Product license](LICENSE.rtf)
+[Windows operations](OPERATIONS.md) · [Windows process architecture](DESIGN.md) · [Configuration and evaluation records](https://github.com/finogeeks/finsafe/blob/main/docs/en/reference/dsh-integration-records.md) · [Third-party notices](../THIRD-PARTY-NOTICES.md) · [Product license](../LICENSE.rtf)

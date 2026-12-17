@@ -10,7 +10,7 @@ pageType: capability
 
 [中文](../../zh-CN/overview/linux-macos.md)
 
-On macOS and x86_64 GNU/Linux, FinShield starts protected commands through the CLI. macOS uses Seatbelt to control access. On Linux, the kernel and host permissions determine which file and resource limits can take effect. Check your host before choosing a policy.
+On macOS, DSH Desktop supports the [FinShield plugin](https://finshield.finogeeks.club/en/agents/dsh.html). Other macOS Agents and x86_64 GNU/Linux use the CLI to start protected commands. macOS uses Seatbelt to control access. On Linux, the kernel and host permissions determine which file and resource limits can take effect. Check your host before choosing a policy.
 
 <a id="choose-a-cli-and-agent-route"></a>
 
@@ -27,7 +27,7 @@ Start the workload with the `run` or `self-confine` entry supported by your vers
 
 ## How macOS restricts a command
 
-FinShield applies Seatbelt policy to the launched program through the system `sandbox-exec`. The selected policy governs file, process and network access. With a deny-by-default policy and explicit allowed paths, the declared workspace supported reads and writes, and the read-only directory supported reads. Writes outside the workspace, reads of undeclared custom credentials and reads of the workspace `.env` covered by the deny rule were rejected. Agents have no shared default path list.
+FinShield applies Seatbelt policy to the launched program through the system `sandbox-exec`. The selected policy governs file, process and network access. With a deny-by-default policy and explicit allowed paths, the declared workspace supported reads and writes, and the read-only directory supported reads. Writes outside the workspace, reads of undeclared custom credentials and reads of the workspace `.env` covered by the deny rule were rejected. The generic CLI uses the selected policy; the DSH plugin has its own [default path rules](https://finshield.finogeeks.club/en/agents/dsh.html#macos-files).
 
 Seatbelt uses neither Linux helpers nor cgroups. `timeout_ms` ended a short `run` task, but the tested commands could exceed the memory and process-count settings. The demo health interface reported no CPU enforcement. Actual CPU quota was not measured. `visual-sandbox` serves a loopback web page and provides no desktop screen-capture controls.
 

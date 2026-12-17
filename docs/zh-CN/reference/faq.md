@@ -12,19 +12,19 @@ pageType: article
 
 ### FinShield 支持哪些操作系统？
 
-要看电脑的处理器架构。Windows x64 提供安装程序、桌面应用和 Agent 插件。Apple Silicon Mac 和 x86_64 GNU/Linux 使用命令行压缩包。v0.11.87 没有 Intel Mac 版本。见[安装指南](../getting-started/install.md)。
+Windows x64 提供安装程序、桌面应用和 Agent 插件。macOS 支持 DSH Desktop 插件，以及适用于 Apple 芯片和 Intel 的命令行工具。Linux x86_64 GNU 使用命令行工具。见[安装指南](../getting-started/install.md)。
 
 ### 我的 Agent 应该用插件、桌面入口还是命令行？
 
-在 Windows 上，DSH Desktop 和 OpenCode Desktop 推荐用插件，WorkBuddy 和 Hermes Desktop 用桌面入口，Codex CLI 和 Claude Code CLI 用命令行。macOS 和 Linux 只有命令行入口，可用 `finsafe run` 按选定的策略启动程序。见 [Agent 兼容表](../agents/compatibility.md)。
+在 Windows 上，DSH Desktop 和 OpenCode Desktop 推荐用插件，WorkBuddy 和 Hermes Desktop 用桌面入口，Codex CLI 和 Claude Code CLI 用命令行。macOS 上的 DSH Desktop 与 Windows 使用同一个插件包；其他 macOS Agent 和 Linux 可用 `finsafe run` 按选定的策略启动程序。见 [Agent 兼容表](../agents/compatibility.md)。
 
 ### 只安装 FinShield，原来的 Agent 就会自动受保护吗？
 
-不会。只有通过 FinShield 启动的执行进程才受保护。在 Windows 上，按插件提示重启 Agent，或通过 FinShield 的桌面入口或命令行入口启动。macOS 和 Linux 用户可用 `finsafe run` 加载策略并启动 Agent。见[安装指南](../getting-started/install.md)。
+不会。只有通过 FinShield 启动的执行进程才受保护。在 Windows 上，按插件提示重启 Agent，或通过 FinShield 的桌面入口或命令行入口启动。macOS 上的 DSH 按[插件指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)启动；其他 macOS Agent 和 Linux 用户可用 `finsafe run` 加载策略并启动。见[安装指南](../getting-started/install.md)。
 
 ### 试用前需要安装 Agent 或注册账号吗？
 
-不需要。在 Windows 上，可以用 PowerShell 测试文件权限，也可以运行 `finsafe demo inspector`（从 v0.11.85 起提供）。在 macOS 和 Linux 上，进入解压后的目录，运行 `./finsafe --visual` 即可打开文件访问对比页面。见[免账号演示](../getting-started/demos.md)。
+不需要。在 Windows 上，可以用 PowerShell 测试文件权限，也可以运行 `finsafe demo inspector`（需要安装中包含该入口）。在 macOS 和 Linux 上，进入解压后的目录，运行 `./finsafe --visual` 即可打开文件访问对比页面。见[免账号演示](../getting-started/demos.md)。
 
 ### 页面显示“已受保护”，怎样检查文件限制？
 
@@ -32,11 +32,11 @@ pageType: article
 
 ### 停用插件和卸载 FinShield 是同一件事吗？
 
-不是。Agent 插件仅在 Windows 上提供。停用插件后，FinShield 程序仍在，已受保护的执行进程也仍受限制。要卸载程序，请打开 Windows 设置。在 macOS 和 Linux 上，先结束受保护的任务，再移除解压后的程序目录。见[升级与卸载](../protection/lifecycle.md#升级与卸载)。
+不是。DSH 插件在 Windows 和 macOS 上提供。停用插件不会解除正在运行的执行 Host 的限制，请按[插件指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html#文档与支持)重新打开 DSH。原生程序和保留的数据需分别处理；独立安装包见[升级与卸载](../protection/lifecycle.md#升级与卸载)。
 
 ### 为什么 macOS 或 Linux 命令行显示的版本比发布版本旧？
 
-2026 年 12 月 4 日发布的 v0.11.87 沿用了 macOS 和 Linux 的 0.11.48 命令行程序。在该版本的 `release.json` 里找到对应的压缩包，`artifact_version` 就是包内程序的版本。见 [v0.11.87 发布清单](https://github.com/finogeeks/finsafe/releases/download/v0.11.87/release.json)。
+发行版可能沿用已有的命令行程序。在对应发行版的 `release.json` 里找到压缩包，`artifact_version` 就是包内程序的版本，可与 `finsafe --version` 对照。带日期的示例见[平台记录](platform-records.md)。
 
 ## 产品选型与防护范围 {#finshield}
 
@@ -46,7 +46,7 @@ pageType: article
 
 ### 操作系统已经有 AppContainer、Seatbelt 等机制，FinShield 增加了什么产品价值？ {#26-操作系统已经有-appcontainerseatbelt-等机制finshield-增加了什么产品价值}
 
-取决于使用的平台。FinShield 把系统的隔离机制用到具体的 Agent 上，让你选好资源权限，再按这些权限启动它。在 Windows 上可以用插件、桌面入口或命令行。macOS 和 Linux 则通过命令行选择策略。见[各平台的接入方式](../overview/README.md)。
+取决于使用的平台。FinShield 把系统的隔离机制用到具体的 Agent 上，让你选好资源权限，再按这些权限启动它。在 Windows 上可以用插件、桌面入口或命令行。macOS 另有 DSH Desktop 插件；其他 macOS Agent 和 Linux 通过命令行选择策略。见[各平台的接入方式](../overview/README.md)。
 
 ### 为什么选择在现有电脑上约束 Agent，而不是把整个任务搬进虚拟机或远程环境？ {#27-为什么选择在现有电脑上约束-agent而不是把整个任务搬进虚拟机或远程环境}
 
@@ -66,7 +66,7 @@ pageType: article
 
 ### FinShield 明确不能解决哪些问题？哪些能力并非默认开启？ {#31-finshield-明确不能解决哪些问题哪些能力并非默认开启}
 
-FinShield 限制的是资源访问，无法判断模型答案是否正确，也不能找回已删除的文件。Agent 有写权限的文件仍可能被改写或删除。DSH 和 OpenCode Desktop 的插件仅在 Windows 上提供，默认使用宿主网络，不开启网站过滤、HTTPS 内容检查或个人信息脱敏。见[默认防护](../protection/defaults.md)。
+FinShield 限制的是资源访问，无法判断模型答案是否正确，也不能找回已删除的文件。Agent 有写权限的文件仍可能被改写或删除。Windows、macOS 上的 DSH 插件，以及 Windows 上的 OpenCode Desktop 插件默认使用宿主网络，不开启网站过滤、HTTPS 内容检查或个人信息脱敏。见[默认防护](../protection/defaults.md)。
 
 ### 如果其他 Agent 厂商继续加强原生沙箱，FinShield 长期存在的价值是什么？ {#32-如果其他-agent-厂商继续加强原生沙箱finshield-长期存在的价值是什么}
 

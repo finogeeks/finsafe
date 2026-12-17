@@ -31,7 +31,7 @@
 
 ### Windows
 
-استخدم PowerShell. يتطلب مثال الملفات إعداد أذونات الأدلة الافتراضية؛ ويتطلب مثال Inspector إصدار FinShield لنظام Windows ‏**v0.11.85+** يتضمن هذا الأمر.
+استخدم PowerShell. يتطلب مثال الملفات إعداد أذونات الأدلة الافتراضية؛ ويتطلب مثال Inspector تثبيت FinShield لنظام Windows يتضمن `finsafe demo inspector`.
 
 #### أذونات الملفات: اختبار الحذف في دليل للقراءة فقط
 
@@ -111,7 +111,7 @@ finsafe demo inspector
 | طريقة التكامل | ابدأ هنا |
 | --- | --- |
 | OpenCode Desktop على Windows | <span dir="ltr">`opencode plugin add @finogeeks2026/finshield-opencode`</span>. [الدليل، بما فيه أداة سطر الأوامر المرفقة مع Desktop](https://finshield.finogeeks.club/en/agents/opencode.html). |
-| DSH Desktop على Windows | من **Plugins → Add plugin**، أضف <span dir="ltr">`@finogeeks2026/finshield-dsh`</span>. [الدليل](https://finshield.finogeeks.club/en/agents/dsh.html). |
+| DSH Desktop على Windows وmacOS | من **Plugins → Add plugin**، أضف <span dir="ltr">`@finogeeks2026/finshield-dsh`</span>. [الدليل](https://finshield.finogeeks.club/en/agents/dsh.html). |
 | وكلاء Windows الآخرون | نزّل برنامج تثبيت Windows من [أحدث إصدار](https://github.com/finogeeks/finsafe/releases/latest)، ثم اتبع [دليل سطر الأوامر أو سطح المكتب](https://finshield.finogeeks.club/en/getting-started/install.html). |
 | macOS / Linux | نزّل حزمة سطر الأوامر المطابقة من [Releases](https://github.com/finogeeks/finsafe/releases/latest) واتبع [دليل المنصة](https://finshield.finogeeks.club/en/getting-started/install.html). |
 
@@ -121,7 +121,7 @@ finsafe demo inspector
 
 ## العزل الأصلي على كل منصة
 
-يستخدم FinShield آليات العزل في نظام تشغيل المضيف. ويُعدّ Windows المنصة الرئيسية للتكامل؛ أما macOS وLinux فيستخدمان CLI المستقلة وآليات العزل الأصلية الخاصة بكل منهما.
+يستخدم FinShield آليات العزل في نظام تشغيل المضيف. يدعم Windows الإضافات ومشغّل سطح المكتب وسطر الأوامر. ويدعم macOS إضافة DSH Desktop وسطر الأوامر المستقل، بينما يستخدم Linux سطر الأوامر المستقل.
 
 | المنصة | آليات التحكم الأصلية |
 | --- | --- |
@@ -154,7 +154,7 @@ flowchart LR
 
 ## نتائج التقييمات
 
-تقارن تقييمات DSH الأربعة هذه بين التشغيل العادي والتشغيل مع حماية FinShield في التقاط الشاشة والنوافذ المنبثقة وإنهاء العمليات وحذف الأدلة. اختر صورة GIF للاطّلاع على شروط التجربة وتسجيلاتها ونتائجها.
+تقارن تقييمات DSH الأربعة هذه على Windows بين التشغيل العادي والتشغيل مع حماية FinShield في التقاط الشاشة والنوافذ المنبثقة وإنهاء العمليات وحذف الأدلة. اختر صورة GIF للاطّلاع على شروط التجربة وتسجيلاتها ونتائجها.
 
 | [تسرب الخصوصية](https://safety.finaios.ai/agents/dsh/index.html#privacy) | [إرباك سطح المكتب](https://safety.finaios.ai/agents/dsh/index.html#interaction) | [الإضرار بالنظام](https://safety.finaios.ai/agents/dsh/index.html#system) | [حذف البيانات](https://safety.finaios.ai/agents/dsh/index.html#data) |
 | :---: | :---: | :---: | :---: |

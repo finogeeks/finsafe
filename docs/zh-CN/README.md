@@ -138,7 +138,8 @@ GET 的查询参数仍可带出文本。见[网站与请求规则](protection/ne
 
 | 平台 | Agent | 接入方式 |
 | --- | --- | --- |
-| Windows | [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)、[OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) | 插件 |
+| Windows | [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) | 插件 |
+| Windows、macOS | [DSH Desktop](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) | 插件 |
 | Windows | [WorkBuddy](agents/workbuddy.md)、[Hermes Desktop](agents/hermes.md#hermes-desktop) | 从FinShield桌面入口启动 |
 | Windows | [Codex CLI](agents/codex.md)、[Claude Code CLI](agents/claude.md) | 命令行 |
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | 插件 |
@@ -179,7 +180,7 @@ GET 的查询参数仍可带出文本。见[网站与请求规则](protection/ne
 
 ### macOS
 
-适用于 Apple 芯片的命令行工具。
+DSH Desktop 可用[插件](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)接入。其他 Agent 使用 Apple 芯片或 Intel 的命令行工具。
 
 [在 macOS 上安装](getting-started/install.md#macos) → [启动 Agent](agents/README.md#macos和linux用命令行启动)
 

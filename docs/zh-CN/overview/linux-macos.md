@@ -10,7 +10,7 @@ pageType: capability
 
 [English](../../en/overview/linux-macos.md)
 
-在macOS和x86_64 GNU/Linux上，FinShield用CLI启动受保护的命令。macOS用Seatbelt控制访问，Linux的文件和资源限制还取决于主机内核与授权。选择策略前先检查本机支持哪些机制
+macOS上的DSH Desktop可用[FinShield插件](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)接入。其他macOS Agent和x86_64 GNU/Linux使用CLI启动受保护的命令。macOS用Seatbelt控制访问，Linux的文件和资源限制还取决于主机内核与授权。选择策略前先检查本机支持哪些机制
 
 <a id="选择-cli-与-agent-入口"></a>
 
@@ -27,7 +27,7 @@ pageType: capability
 
 ## macOS怎样限制命令
 
-FinShield通过系统`sandbox-exec`把Seatbelt策略应用到启动的程序。文件、进程和网络访问由所选策略决定。在明确列出允许路径、默认拒绝的策略下，工作区能读写，只读目录能读取。工作区外写入、未声明的自定义凭据和命中拒绝规则的工作区`.env`都被拒绝。不同Agent没有共用的默认路径表
+FinShield通过系统`sandbox-exec`把Seatbelt策略应用到启动的程序。文件、进程和网络访问由所选策略决定。在明确列出允许路径、默认拒绝的策略下，工作区能读写，只读目录能读取。工作区外写入、未声明的自定义凭据和命中拒绝规则的工作区`.env`都被拒绝。通用CLI按所选策略授权；DSH插件的默认路径见[DSH手册](https://finshield.finogeeks.club/zh-CN/agents/dsh.html#macos-files)。
 
 Seatbelt不使用Linux的helper或cgroup。`timeout_ms`能结束短时`run`任务，但所测命令能超过内存和进程数设置。演示的健康接口报告CPU限制未强制执行，实际CPU配额没有测量。`visual-sandbox`是本机回环网页，不能用它控制桌面截屏
 
