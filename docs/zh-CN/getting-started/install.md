@@ -12,7 +12,7 @@ Windows 或 macOS 上的 DSH Desktop 请看 [DSH 插件指南](https://finshield
 
 | 系统 | 下载 | 装好后有什么 |
 | --- | --- | --- |
-| Windows x64 | [Windows 安装包](https://github.com/finogeeks/finsafe/releases/latest)：`finshield-<版本>-x64-setup.exe` | 安装程序、桌面悬浮控件、辅助控制台和`finsafe`命令 |
+| Windows x64 | [Windows 安装包](https://github.com/finogeeks/finsafe/releases/latest)或 [Chocolatey](#chocolatey) | 安装程序、桌面悬浮控件、辅助控制台和`finsafe`命令 |
 | macOS（Apple 芯片或 Intel） | [Homebrew](#homebrew) 或[发行归档](https://github.com/finogeeks/finsafe/releases/latest) | `finsafe` 命令行工具 |
 | Linux（x86_64 GNU） | `finshield-<版本>-linux-x64.tar.zst` | `finsafe`命令行工具及配套程序 |
 
@@ -39,6 +39,16 @@ finsafe <版本号>
 **1 下载并安装**
 
 从[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载 `finshield-<版本>-x64-setup.exe`，双击运行。出现管理员授权窗口时确认，再按安装向导完成安装。
+
+<a id="chocolatey"></a>
+
+如果已经安装 Chocolatey，也可以改用[社区包](https://community.chocolatey.org/packages/finshield)。以管理员身份打开 PowerShell：
+
+```powershell
+choco install finshield --source=https://community.chocolatey.org/api/v2/ -y
+```
+
+成功后显示 `The install of finshield was successful.`。
 
 悬浮控件显示“待准备”时，点击圆形按钮，选择“开始准备”，在辅助控制台授权
 
@@ -148,9 +158,10 @@ $ ./finsafe doctor
 
 > **限制**
 >
+> - Chocolatey 安装社区已审批的版本，可能晚于 GitHub 发行版；安装前可在[包页面](https://community.chocolatey.org/packages/finshield)查看版本。用户安装无需发布者 API 密钥。
 > - Linux路径规则需要Landlock。用`./finsafe probe`检查。主机没有Landlock时，策略没有列出的文件仍可读取
 >
-> 记录：[Linux验证记录](../reference/linux-verification-2026-12-03.md)
+> 记录：[Chocolatey 安装验证](../reference/chocolatey-verification-2026-12-17.md) · [Linux验证](../reference/linux-verification-2026-12-03.md)
 
 ## 下一步
 

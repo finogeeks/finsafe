@@ -166,6 +166,7 @@ function sections(language: 'en' | 'zh-CN') {
           item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
           item('Earlier whitepapers and experiments', '历史白皮书与实验记录', 'reference/history'),
           group('All records', '全部记录', [
+            item('Chocolatey installation verification', 'Chocolatey 安装验证', 'reference/chocolatey-verification-2026-12-17'),
             item('Windows verification (2026-12-03)', 'Windows验证（2026-12-03）', 'reference/windows-verification-2026-12-03'),
             item('macOS verification (2026-12-03)', 'macOS验证（2026-12-03）', 'reference/macos-verification-2026-12-03'),
             item('Linux verification (2026-12-03)', 'Linux验证（2026-12-03）', 'reference/linux-verification-2026-12-03'),
