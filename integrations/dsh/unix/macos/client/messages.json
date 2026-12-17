@@ -6,7 +6,7 @@
     "macUpdateReopen": "保存工作，从 DSH 菜单退出，再重新打开以使用新版本。",
     "macLater": "稍后",
     "macDetails": "查看详情",
-    "macReopen": "请先保存工作，从DSH菜单退出，再正常打开原来的DSH以启用防护。",
+    "macReopen": "请先保存工作，从 DSH 菜单退出，再重新打开原来的 DSH 以启用防护。",
     "macCustomNote": "当前使用自定义策略，保护范围以所选策略为准。",
     "macFiles": "文件访问",
     "macFilesBody": "工作区可读写，敏感路径禁止访问，其余目录按策略限权。",
@@ -29,7 +29,16 @@
     "arenaUrl": "https://safety.finaios.ai/agents/dsh/zh-CN",
     "documentation": "使用文档",
     "documentationUrl": "https://finshield.finogeeks.club/zh-CN/agents/dsh.html",
-    "feedback": "反馈问题 ↗"
+    "feedback": "反馈问题 ↗",
+    "macReady": "防护已就绪",
+    "macDownloading": "正在下载 FinShield",
+    "macVerifying": "正在校验 FinShield",
+    "macInstalling": "正在安装 FinShield",
+    "macPreparingBody": "准备期间可以继续使用 DSH，当前防护状态如上所示。完成后将提醒你重新打开。",
+    "macRetry": "重试安装",
+    "macReopenAction": "重新打开 DSH",
+    "macReopenBody": "请先保存工作。重新打开 DSH 会中断正在运行的任务，并启用防护。",
+    "macReopening": "正在重新打开 DSH…"
   },
   "en": {
     "macTitle": "DSH sandbox protection",
@@ -61,6 +70,15 @@
     "arenaUrl": "https://safety.finaios.ai/agents/dsh/index.html",
     "documentation": "Documentation",
     "documentationUrl": "https://finshield.finogeeks.club/en/agents/dsh.html",
-    "feedback": "Report a problem ↗"
+    "feedback": "Report a problem ↗",
+    "macReady": "Protection ready",
+    "macDownloading": "Downloading FinShield",
+    "macVerifying": "Verifying FinShield",
+    "macInstalling": "Installing FinShield",
+    "macPreparingBody": "You can keep using DSH while preparation runs. The current protection status is shown above. A reminder appears when it is ready to reopen.",
+    "macRetry": "Retry installation",
+    "macReopenAction": "Reopen DSH",
+    "macReopenBody": "Save your work first. Reopening DSH stops running tasks and enables protection.",
+    "macReopening": "Reopening DSH…"
   }
 }

@@ -6,7 +6,7 @@ function projectStatus(status) {
   return 'loading';
 }
 
-function createProtectionStore(read,exit,later) {
+function createProtectionStore(read,exit,later,prepare) {
   let snapshot={status:null,notice:false,pageVisible:false,exitPending:false,requestError:undefined};
   let readySeen=false,reminderSeen,requesting=false,readVersion=0;
   const listeners=new Set();
@@ -30,6 +30,11 @@ function createProtectionStore(read,exit,later) {
       publish({...snapshot,requestError:error.message});
     });},
     showPage(pageVisible){publish({...snapshot,pageVisible});},
+    async prepare(){
+      publish({...snapshot,requestError:undefined});
+      try {await prepare();await this.refresh();}
+      catch(error){publish({...snapshot,requestError:error.message});}
+    },
     async exit(){
       if(snapshot.exitPending)return;
       readVersion++;

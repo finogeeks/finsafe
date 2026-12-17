@@ -1,7 +1,7 @@
 // Generated from this platform's client sources.
 module.exports=function({require,PROTECTION_MODEL,FEEDBACK_MODEL,BRAND_LOGO,BROWSER}){
 const module={exports:{}};const exports=module.exports;
-const MESSAGES={"zh":{"macTitle":"DSH 沙箱防护","macProtected":"已受保护","macUpdateReady":"更新已就绪","macUpdateReopen":"保存工作，从 DSH 菜单退出，再重新打开以使用新版本。","macLater":"稍后","macDetails":"查看详情","macReopen":"请先保存工作，从DSH菜单退出，再正常打开原来的DSH以启用防护。","macCustomNote":"当前使用自定义策略，保护范围以所选策略为准。","macFiles":"文件访问","macFilesBody":"工作区可读写，敏感路径禁止访问，其余目录按策略限权。","macPrivacy":"隐私权限","macPrivacyBody":"限制剪贴板、麦克风与钥匙串机密访问。","macProcesses":"进程控制","macProcessesBody":"限制跨沙箱进程查询、信号操作与外部应用启动。","macEnvironment":"环境变量","macEnvironmentBody":"仅传入基础变量与显式授权变量。","macNetworkAvailability":"这项功能目前需要在 FinShield 个人版中配置使用。插件暂不支持，请下载个人版体验。","macNetworkDownload":"下载 FinShield 个人版 ↗","title":"FinShield","loading":"正在读取防护状态","notProtected":"当前会话尚未受保护","refresh":"重新读取状态","feedbackLanguage":"zh","networkTitle":"网络访问控制","networkBody":"FinShield 支持控制 DSH 的网络行为，包括允许或禁止它访问指定的网站、模型接口和其他网络服务。例如，只允许连接工作所需的模型服务和代码仓库，阻止访问其他网络地址。","arena":"了解FinShield如何守护你","arenaUrl":"https://safety.finaios.ai/agents/dsh/zh-CN","documentation":"使用文档","documentationUrl":"https://finshield.finogeeks.club/zh-CN/agents/dsh.html","feedback":"反馈问题 ↗"},"en":{"macTitle":"DSH sandbox protection","macProtected":"Protected","macUpdateReady":"Update ready","macUpdateReopen":"Save your work, quit from the DSH menu, then reopen to use the new version.","macLater":"Later","macDetails":"Details","macReopen":"Save your work, quit from the DSH menu, then open the original DSH normally to enable protection.","macCustomNote":"A custom policy is selected. It defines the protection scope.","macFiles":"File access","macFilesBody":"Read/write access to workspaces. Sensitive paths are blocked; other directories follow the policy.","macPrivacy":"Privacy permissions","macPrivacyBody":"Restrict clipboard, microphone and keychain secret access.","macProcesses":"Process controls","macProcessesBody":"Restrict cross-sandbox process queries, signals and external application launches.","macEnvironment":"Environment variables","macEnvironmentBody":"Pass only baseline and explicitly authorized variables.","macNetworkAvailability":"Configure and use this feature in FinShield Personal. The plugin does not support it yet. Download the personal edition to try it.","macNetworkDownload":"Download FinShield Personal ↗","title":"FinShield","loading":"Reading protection status","notProtected":"Current session is not protected yet","refresh":"Read status again","feedbackLanguage":"en","networkTitle":"Network access control","networkBody":"FinShield can control DSH's network access, allowing or blocking connections to specified websites, model APIs and other network services. For example, you can allow connections only to the model services and code repositories needed for work, and block access to other network addresses.","arena":"See how FinShield protects you","arenaUrl":"https://safety.finaios.ai/agents/dsh/index.html","documentation":"Documentation","documentationUrl":"https://finshield.finogeeks.club/en/agents/dsh.html","feedback":"Report a problem ↗"}};
+const MESSAGES={"zh":{"macTitle":"DSH 沙箱防护","macProtected":"已受保护","macUpdateReady":"更新已就绪","macUpdateReopen":"保存工作，从 DSH 菜单退出，再重新打开以使用新版本。","macLater":"稍后","macDetails":"查看详情","macReopen":"请先保存工作，从 DSH 菜单退出，再重新打开原来的 DSH 以启用防护。","macCustomNote":"当前使用自定义策略，保护范围以所选策略为准。","macFiles":"文件访问","macFilesBody":"工作区可读写，敏感路径禁止访问，其余目录按策略限权。","macPrivacy":"隐私权限","macPrivacyBody":"限制剪贴板、麦克风与钥匙串机密访问。","macProcesses":"进程控制","macProcessesBody":"限制跨沙箱进程查询、信号操作与外部应用启动。","macEnvironment":"环境变量","macEnvironmentBody":"仅传入基础变量与显式授权变量。","macNetworkAvailability":"这项功能目前需要在 FinShield 个人版中配置使用。插件暂不支持，请下载个人版体验。","macNetworkDownload":"下载 FinShield 个人版 ↗","title":"FinShield","loading":"正在读取防护状态","notProtected":"当前会话尚未受保护","refresh":"重新读取状态","feedbackLanguage":"zh","networkTitle":"网络访问控制","networkBody":"FinShield 支持控制 DSH 的网络行为，包括允许或禁止它访问指定的网站、模型接口和其他网络服务。例如，只允许连接工作所需的模型服务和代码仓库，阻止访问其他网络地址。","arena":"了解FinShield如何守护你","arenaUrl":"https://safety.finaios.ai/agents/dsh/zh-CN","documentation":"使用文档","documentationUrl":"https://finshield.finogeeks.club/zh-CN/agents/dsh.html","feedback":"反馈问题 ↗","macReady":"防护已就绪","macDownloading":"正在下载 FinShield","macVerifying":"正在校验 FinShield","macInstalling":"正在安装 FinShield","macPreparingBody":"准备期间可以继续使用 DSH，当前防护状态如上所示。完成后将提醒你重新打开。","macRetry":"重试安装","macReopenAction":"重新打开 DSH","macReopenBody":"请先保存工作。重新打开 DSH 会中断正在运行的任务，并启用防护。","macReopening":"正在重新打开 DSH…"},"en":{"macTitle":"DSH sandbox protection","macProtected":"Protected","macUpdateReady":"Update ready","macUpdateReopen":"Save your work, quit from the DSH menu, then reopen to use the new version.","macLater":"Later","macDetails":"Details","macReopen":"Save your work, quit from the DSH menu, then open the original DSH normally to enable protection.","macCustomNote":"A custom policy is selected. It defines the protection scope.","macFiles":"File access","macFilesBody":"Read/write access to workspaces. Sensitive paths are blocked; other directories follow the policy.","macPrivacy":"Privacy permissions","macPrivacyBody":"Restrict clipboard, microphone and keychain secret access.","macProcesses":"Process controls","macProcessesBody":"Restrict cross-sandbox process queries, signals and external application launches.","macEnvironment":"Environment variables","macEnvironmentBody":"Pass only baseline and explicitly authorized variables.","macNetworkAvailability":"Configure and use this feature in FinShield Personal. The plugin does not support it yet. Download the personal edition to try it.","macNetworkDownload":"Download FinShield Personal ↗","title":"FinShield","loading":"Reading protection status","notProtected":"Current session is not protected yet","refresh":"Read status again","feedbackLanguage":"en","networkTitle":"Network access control","networkBody":"FinShield can control DSH's network access, allowing or blocking connections to specified websites, model APIs and other network services. For example, you can allow connections only to the model services and code repositories needed for work, and block access to other network addresses.","arena":"See how FinShield protects you","arenaUrl":"https://safety.finaios.ai/agents/dsh/index.html","documentation":"Documentation","documentationUrl":"https://finshield.finogeeks.club/en/agents/dsh.html","feedback":"Report a problem ↗","macReady":"Protection ready","macDownloading":"Downloading FinShield","macVerifying":"Verifying FinShield","macInstalling":"Installing FinShield","macPreparingBody":"You can keep using DSH while preparation runs. The current protection status is shown above. A reminder appears when it is ready to reopen.","macRetry":"Retry installation","macReopenAction":"Reopen DSH","macReopenBody":"Save your work first. Reopening DSH stops running tasks and enables protection.","macReopening":"Reopening DSH…"}};
 const React=require('react');
 const h=React.createElement;
 const {projectStatus}=PROTECTION_MODEL;
@@ -68,37 +68,58 @@ body[data-ds-dark-theme] :is([data-plugin-detail="@finogeeks2026/finshield-dsh"]
 .finshield-page a:hover{text-decoration:underline}
 .finshield-page button{font:inherit;min-height:36px;border:1px solid var(--fs-line);border-radius:8px;padding:7px 13px;background:var(--fs-paper);color:var(--fs-ink)}
 .finshield-page .fs-actions{margin-top:10px}
+.finshield-page .fs-visible-progress{margin:16px 0;color:var(--fs-brand)}
+.finshield-page progress{display:block;width:100%;height:7px;margin:10px 0;accent-color:var(--fs-brand)}
 
 `;
 function versionSwitch(status){return [status.currentRelease||'?',status.requestedRelease||'?'].join(' → ');}
+function readyTitle(status){return status.reason==='update'||status.currentProtected?'macUpdateReady':'macReady';}
 function ExitNotice({store,t,details}){
   const snapshot=useProtection(store),status=snapshot.status;
-  if(!snapshot.notice||snapshot.pageVisible||!status?.restartRequired||!status.targetReady||status.reminderDismissed)return null;
+  const error=status?.error||snapshot.requestError;
+  if(snapshot.pageVisible||status?.phase!=='ready'||!status.restartRequired||!status.targetReady||status.reminderDismissed)return null;
+  if(!snapshot.notice&&!error)return null;
   return h('aside',{className:'finshield-mac-notice',role:'status',style:{position:'fixed',right:24,bottom:24,zIndex:1000,maxWidth:360,padding:18,border:'1px solid ButtonBorder',borderRadius:10,background:'Canvas',color:'CanvasText',boxShadow:'0 4px 20px #0002',pointerEvents:'auto'}},
-    h('strong',null,t('macUpdateReady')),h('p',null,versionSwitch(status)),h('p',null,t('macUpdateReopen')),
+    h('strong',null,t(readyTitle(status))),status.currentProtected?h('p',null,versionSwitch(status)):null,
+    h('p',null,t(status.canReopen?'macReopenBody':'macUpdateReopen')),
+    error?h('p',{role:'alert'},error):null,
+    status.canReopen?h('button',{onClick:()=>void store.exit().catch(()=>{})},t('macReopenAction')):null,
     details?h('button',{onClick:details},t('macDetails')):null,
     h('button',{onClick:()=>void store.dismiss()},t('macLater')));
 }
-function ProductPage({t,store}){
+function ProductPage({t,store,work}){
   const pageRef=React.useRef(null),snapshot=useProtection(store),phase=projectStatus(snapshot.status);
   const feedback=feedbackUrl({status:snapshot.status,language:t('feedbackLanguage')});
   React.useEffect(()=>{store.showPage(true);return ()=>store.showPage(false);},[store]);
   React.useEffect(()=>{const frame=requestAnimationFrame(()=>scrollPageToTop(pageRef.current));return ()=>cancelAnimationFrame(frame);},[]);
-  const selected=snapshot.status,protectedNow=(selected.currentProtected??selected.protected)===true;
+  const selected=snapshot.status??{},protectedNow=(selected.currentProtected??selected.protected)===true;
   const observed=typeof (selected.currentProtected??selected.protected)==='boolean';
   const custom=!!selected.policy,error=selected.error||snapshot.requestError;
   const status=t(!observed?'loading':protectedNow?'macProtected':'notProtected');
+  const preparing=['downloading','installing'].includes(selected.phase);
+  const ready=selected.phase==='ready'&&selected.restartRequired&&selected.targetReady;
+  const stage=selected.progress?.stage??(selected.phase==='downloading'?'downloading':'installing');
+  const progressLabel=t(stage==='verifying'?'macVerifying':stage==='downloading'?'macDownloading':'macInstalling');
   const features=['macFiles','macPrivacy','macProcesses','macEnvironment'].map(feature=>({title:t(feature),description:t(feature+'Body')}));
   return h('section',{ref:pageRef,className:'finshield-page','data-platform':'darwin','data-phase':phase,'aria-label':t('title')},h('style',null,styles),h('div',{className:'fs-panel'},
     h('div',{className:'fs-mac-hero'},h('div',null,h('h2',{className:'fs-mac-title'},t('macTitle'))),
       h('div',{className:'fs-mac-status','data-protected':protectedNow},h('span',{className:'fs-mac-shield','aria-hidden':true},protectedNow?'✓':observed?'!':'…'),h('strong',{role:'status'},status),protectedNow?h('p',null,'Seatbelt',selected.currentRelease?' · '+selected.currentRelease:''):null)),
-    observed&&!protectedNow?h('p',{className:'fs-exit-reminder'},t('macReopen')):null,
-    selected.phase==='ready'&&selected.restartRequired&&selected.targetReady?h('p',{className:'fs-exit-reminder',role:'status'},t('macUpdateReady'),' · ',versionSwitch(selected),' · ',t('macUpdateReopen')):null,
+    ready?h('div',{className:'fs-exit-reminder',role:'status'},
+      h('p',null,t(readyTitle(selected)),protectedNow?' · '+versionSwitch(selected):'',' · ',t(selected.canReopen?'macReopenBody':'macReopen')),
+      selected.canReopen?h('div',{className:'fs-actions'},
+        h('button',{disabled:snapshot.exitPending,onClick:()=>void store.exit().catch(()=>{})},t('macReopenAction')),
+        h('button',{onClick:()=>{void store.dismiss();work();}},t('macLater'))):null):null,
+    phase==='exiting'?h('p',{role:'status'},t('macReopening')):null,
+    preparing?h('div',{className:'fs-visible-progress'},
+      h('p',{role:'status'},progressLabel,typeof selected.progress?.overall_percent==='number'?' '+selected.progress.overall_percent+'%':null),
+      h('progress',{max:100,value:selected.progress?.overall_percent,'aria-label':progressLabel}),
+      h('p',{className:'fs-mac-description'},t('macPreparingBody'))):null,
     error?h('p',{className:'fs-error',role:'alert'},error):null,
     custom?h('p',{className:'fs-mac-description'},t('macCustomNote')):null,
     h('div',{className:'fs-mac-features'},...features.map((feature,index)=>h('section',{className:'fs-mac-feature',key:feature.title},h('span',{className:'fs-mac-feature-icon','aria-hidden':true},['▱','◇','⌘','▤'][index]),h('h3',null,feature.title),h('p',null,feature.description)))),
     h('section',{className:'fs-network','aria-label':t('networkTitle')},h('h3',null,t('networkTitle')),h('p',null,t('networkBody')),h('p',null,t('macNetworkAvailability')),h('a',{href:CLIENT_DOWNLOAD,target:'_blank',rel:'noopener noreferrer'},t('macNetworkDownload'))),
-    error?h('div',{className:'fs-actions'},h('button',{onClick:()=>void store.refresh()},t('refresh'))):null,
+    error?h('div',{className:'fs-actions'},selected.canPrepare?h('button',{onClick:()=>void store.prepare()},t('macRetry')):null,
+      h('button',{onClick:()=>void store.refresh()},t('refresh'))):null,
     h('footer',{className:'fs-footer'},h('a',{href:t('arenaUrl'),target:'_blank',rel:'noopener noreferrer'},t('arena')+' ↗'),h('a',{href:t('documentationUrl'),target:'_blank',rel:'noopener noreferrer'},t('documentation')+' ↗'),h('a',{href:feedback,target:'_blank',rel:'noopener noreferrer'},t('feedback')))));
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "@finogeeks2026/finshield-dsh",
-  "version": "0.12.6",
+  "version": "0.12.7",
   "description": "Sandbox protection and permission controls for DSH Desktop on Windows and macOS.",
   "keywords": [
     "dsh-plugin",
@@ -120,7 +120,7 @@
     "esbuild": "0.25.12"
   },
   "dependencies": {
-    "@finogeeks2026/finsafe-sdk": "0.12.6"
+    "@finogeeks2026/finsafe-sdk": "0.12.7"
   },
   "bundleDependencies": [
     "@finogeeks2026/finsafe-sdk"

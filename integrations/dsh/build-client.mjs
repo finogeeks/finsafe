@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {createRequire} from 'node:module';
-import {remoteContract} from './shared/contract.js';
+import {macRemoteContract as remoteContract} from './shared/contract.js';
 import {buildWindowsClient} from './windows/build-client.mjs';
 import {buildUnixClient} from './unix/build-client.mjs';
 import {buildLegacyDelivery} from './windows/build-legacy.mjs';

@@ -64,37 +64,58 @@ body[data-ds-dark-theme] :is([data-plugin-detail="@finogeeks2026/finshield-dsh"]
 .finshield-page a:hover{text-decoration:underline}
 .finshield-page button{font:inherit;min-height:36px;border:1px solid var(--fs-line);border-radius:8px;padding:7px 13px;background:var(--fs-paper);color:var(--fs-ink)}
 .finshield-page .fs-actions{margin-top:10px}
+.finshield-page .fs-visible-progress{margin:16px 0;color:var(--fs-brand)}
+.finshield-page progress{display:block;width:100%;height:7px;margin:10px 0;accent-color:var(--fs-brand)}
 
 `;
 function versionSwitch(status){return [status.currentRelease||'?',status.requestedRelease||'?'].join(' → ');}
+function readyTitle(status){return status.reason==='update'||status.currentProtected?'macUpdateReady':'macReady';}
 function ExitNotice({store,t,details}){
   const snapshot=useProtection(store),status=snapshot.status;
-  if(!snapshot.notice||snapshot.pageVisible||!status?.restartRequired||!status.targetReady||status.reminderDismissed)return null;
+  const error=status?.error||snapshot.requestError;
+  if(snapshot.pageVisible||status?.phase!=='ready'||!status.restartRequired||!status.targetReady||status.reminderDismissed)return null;
+  if(!snapshot.notice&&!error)return null;
   return h('aside',{className:'finshield-mac-notice',role:'status',style:{position:'fixed',right:24,bottom:24,zIndex:1000,maxWidth:360,padding:18,border:'1px solid ButtonBorder',borderRadius:10,background:'Canvas',color:'CanvasText',boxShadow:'0 4px 20px #0002',pointerEvents:'auto'}},
-    h('strong',null,t('macUpdateReady')),h('p',null,versionSwitch(status)),h('p',null,t('macUpdateReopen')),
+    h('strong',null,t(readyTitle(status))),status.currentProtected?h('p',null,versionSwitch(status)):null,
+    h('p',null,t(status.canReopen?'macReopenBody':'macUpdateReopen')),
+    error?h('p',{role:'alert'},error):null,
+    status.canReopen?h('button',{onClick:()=>void store.exit().catch(()=>{})},t('macReopenAction')):null,
     details?h('button',{onClick:details},t('macDetails')):null,
     h('button',{onClick:()=>void store.dismiss()},t('macLater')));
 }
-function ProductPage({t,store}){
+function ProductPage({t,store,work}){
   const pageRef=React.useRef(null),snapshot=useProtection(store),phase=projectStatus(snapshot.status);
   const feedback=feedbackUrl({status:snapshot.status,language:t('feedbackLanguage')});
   React.useEffect(()=>{store.showPage(true);return ()=>store.showPage(false);},[store]);
   React.useEffect(()=>{const frame=requestAnimationFrame(()=>scrollPageToTop(pageRef.current));return ()=>cancelAnimationFrame(frame);},[]);
-  const selected=snapshot.status,protectedNow=(selected.currentProtected??selected.protected)===true;
+  const selected=snapshot.status??{},protectedNow=(selected.currentProtected??selected.protected)===true;
   const observed=typeof (selected.currentProtected??selected.protected)==='boolean';
   const custom=!!selected.policy,error=selected.error||snapshot.requestError;
   const status=t(!observed?'loading':protectedNow?'macProtected':'notProtected');
+  const preparing=['downloading','installing'].includes(selected.phase);
+  const ready=selected.phase==='ready'&&selected.restartRequired&&selected.targetReady;
+  const stage=selected.progress?.stage??(selected.phase==='downloading'?'downloading':'installing');
+  const progressLabel=t(stage==='verifying'?'macVerifying':stage==='downloading'?'macDownloading':'macInstalling');
   const features=['macFiles','macPrivacy','macProcesses','macEnvironment'].map(feature=>({title:t(feature),description:t(feature+'Body')}));
   return h('section',{ref:pageRef,className:'finshield-page','data-platform':'darwin','data-phase':phase,'aria-label':t('title')},h('style',null,styles),h('div',{className:'fs-panel'},
     h('div',{className:'fs-mac-hero'},h('div',null,h('h2',{className:'fs-mac-title'},t('macTitle'))),
       h('div',{className:'fs-mac-status','data-protected':protectedNow},h('span',{className:'fs-mac-shield','aria-hidden':true},protectedNow?'✓':observed?'!':'…'),h('strong',{role:'status'},status),protectedNow?h('p',null,'Seatbelt',selected.currentRelease?' · '+selected.currentRelease:''):null)),
-    observed&&!protectedNow?h('p',{className:'fs-exit-reminder'},t('macReopen')):null,
-    selected.phase==='ready'&&selected.restartRequired&&selected.targetReady?h('p',{className:'fs-exit-reminder',role:'status'},t('macUpdateReady'),' · ',versionSwitch(selected),' · ',t('macUpdateReopen')):null,
+    ready?h('div',{className:'fs-exit-reminder',role:'status'},
+      h('p',null,t(readyTitle(selected)),protectedNow?' · '+versionSwitch(selected):'',' · ',t(selected.canReopen?'macReopenBody':'macReopen')),
+      selected.canReopen?h('div',{className:'fs-actions'},
+        h('button',{disabled:snapshot.exitPending,onClick:()=>void store.exit().catch(()=>{})},t('macReopenAction')),
+        h('button',{onClick:()=>{void store.dismiss();work();}},t('macLater'))):null):null,
+    phase==='exiting'?h('p',{role:'status'},t('macReopening')):null,
+    preparing?h('div',{className:'fs-visible-progress'},
+      h('p',{role:'status'},progressLabel,typeof selected.progress?.overall_percent==='number'?' '+selected.progress.overall_percent+'%':null),
+      h('progress',{max:100,value:selected.progress?.overall_percent,'aria-label':progressLabel}),
+      h('p',{className:'fs-mac-description'},t('macPreparingBody'))):null,
     error?h('p',{className:'fs-error',role:'alert'},error):null,
     custom?h('p',{className:'fs-mac-description'},t('macCustomNote')):null,
     h('div',{className:'fs-mac-features'},...features.map((feature,index)=>h('section',{className:'fs-mac-feature',key:feature.title},h('span',{className:'fs-mac-feature-icon','aria-hidden':true},['▱','◇','⌘','▤'][index]),h('h3',null,feature.title),h('p',null,feature.description)))),
     h('section',{className:'fs-network','aria-label':t('networkTitle')},h('h3',null,t('networkTitle')),h('p',null,t('networkBody')),h('p',null,t('macNetworkAvailability')),h('a',{href:CLIENT_DOWNLOAD,target:'_blank',rel:'noopener noreferrer'},t('macNetworkDownload'))),
-    error?h('div',{className:'fs-actions'},h('button',{onClick:()=>void store.refresh()},t('refresh'))):null,
+    error?h('div',{className:'fs-actions'},selected.canPrepare?h('button',{onClick:()=>void store.prepare()},t('macRetry')):null,
+      h('button',{onClick:()=>void store.refresh()},t('refresh'))):null,
     h('footer',{className:'fs-footer'},h('a',{href:t('arenaUrl'),target:'_blank',rel:'noopener noreferrer'},t('arena')+' ↗'),h('a',{href:t('documentationUrl'),target:'_blank',rel:'noopener noreferrer'},t('documentation')+' ↗'),h('a',{href:feedback,target:'_blank',rel:'noopener noreferrer'},t('feedback')))));
 }
 

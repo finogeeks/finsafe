@@ -28,7 +28,7 @@ exports.apply=async function apply(ctx){
   await ctx.remote.$mount(REMOTE_CONTRACT);
   ctx.inject(['remote.finsafeWindows'],ctx=>{
     const invoke=async request=>{const result=await request;if(!result.ok)throw new Error(result.error?.message||'DSH request failed');return result.value;};
-    const store=createProtectionStore(()=>invoke(ctx.remote.finsafeWindows.status()),()=>invoke(ctx.remote.finsafeWindows.exit()),()=>invoke(ctx.remote.finsafeWindows.later()));
+    const store=createProtectionStore(()=>invoke(ctx.remote.finsafeWindows.status()),()=>invoke(ctx.remote.finsafeWindows.exit()),()=>invoke(ctx.remote.finsafeWindows.later()),()=>invoke(ctx.remote.finsafeWindows.prepare()));
     ctx.effect(()=>{let active=true,timer;const tick=async()=>{await store.refresh();if(active)timer=setTimeout(tick,2000);};void tick();return ()=>{active=false;clearTimeout(timer);};});
     const work=()=>ctx.layout.selectPanel(null),locale='finshield.windows';
     ctx.effect(()=>ctx.slots.inject('plugins.bundle.config',()=>ctx.slots.register({name:'plugins.bundle.config',key:REMOTE_CONTRACT.package,locale,inject:()=>({windowsT,unixT,store,work})},ProductPage)));

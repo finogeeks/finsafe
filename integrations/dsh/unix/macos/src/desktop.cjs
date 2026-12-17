@@ -14,7 +14,7 @@ function sampleRunning(ctx) {
   return running;
 }
 
-async function activate({ config, running = false, context, invoke }) {
+async function activate({ config, running = false, context, runtimeReady = true, invoke }) {
   for (const key of ['executable']) {
     if (typeof config?.[key] !== 'string' || !path.isAbsolute(config[key])) {
       throw Error(`FinShield ${key} must be an explicit absolute path`);
@@ -36,7 +36,7 @@ async function activate({ config, running = false, context, invoke }) {
     if (result.sandboxed !== true) throw Error('FinShield launch context exists but the current Host is not sandboxed');
     return { protected: true, restartRequired: false };
   }
-  if (running) return { protected: false, restartRequired: true };
+  if (running || !runtimeReady) return { protected: false, restartRequired: true };
   await invoke('startup');
   throw Error('FinShield ordinary Host survived its startup handoff');
 }
@@ -67,11 +67,20 @@ function invokeNative(config, mode, log) {
   });
 }
 
+async function reopen(config, status, invoke = () => invokeNative(config, 'startup', () => {})) {
+  if (!status.targetReady || !status.restartRequired || !status.canReopen) {
+    throw Error('FinShield is not ready to reopen this DSH session');
+  }
+  // Reuse the native identity-checked old-Main handoff and protected launch.
+  // A confined Host cannot request ordinary process control through this path.
+  await invoke();
+  throw Error('FinShield ordinary Host survived its reopen handoff');
+}
+
 exports.name = 'finshield-macos';
 exports.inject = ['appReady', 'appExit'];
-exports.apply = async (ctx, config = {}) => {
+exports.apply = async (ctx, config = {}, running = sampleRunning(ctx)) => {
   if (process.platform !== 'darwin') throw Error('FinShield DSH macOS requires macOS');
-  const running = sampleRunning(ctx);
   const context = globalThis[contextKey];
   let log = () => {};
   try {
@@ -86,8 +95,14 @@ exports.apply = async (ctx, config = {}) => {
   log({ type: 'plugin-activation', hostPid: process.pid, mainPid: process.ppid, running, context: !!context });
   let result;
   try {
-    config = { ...config, executable: resolveSettings({executable: config.executable}).executable };
-    result = await activate({ config, running, context,
+    const settings = resolveSettings({executable: config.executable});
+    config = { ...config, executable: settings.executable };
+    let runtimeReady = true;
+    if (!context && settings.managed) {
+      try { await fs.promises.access(settings.executable, fs.constants.X_OK); }
+      catch (error) { if (error.code !== 'ENOENT') throw error; runtimeReady = false; }
+    }
+    result = await activate({ config, running, context, runtimeReady,
       invoke: mode => invokeNative(mode === 'observe' && context?.finsafe ? {...config, executable: context.finsafe} : config, mode, log) });
   } catch (error) {
     log({ type: 'plugin-error', error: error.message });
@@ -104,3 +119,4 @@ exports.apply = async (ctx, config = {}) => {
 };
 exports.activate = activate;
 exports.sampleRunning = sampleRunning;
+exports.reopen = reopen;

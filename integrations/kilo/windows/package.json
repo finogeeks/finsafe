@@ -1,6 +1,6 @@
 {
   "name": "@finogeeks2026/finshield-kilo",
-  "version": "0.12.6",
+  "version": "0.12.7",
   "description": "FinShield lifecycle and AppContainer protection for the Windows Kilo CLI",
   "type": "module",
   "bin": {
@@ -52,7 +52,7 @@
     "opencode": ">=7.8.40 <7.9.0"
   },
   "dependencies": {
-    "@finogeeks2026/finsafe-sdk": "0.12.6"
+    "@finogeeks2026/finsafe-sdk": "0.12.7"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -68,7 +68,7 @@
     "url": "https://github.com/finogeeks/finsafe/issues"
   },
   "finshield": {
-    "nativeVersion": "0.12.6"
+    "nativeVersion": "0.12.7"
   },
   "bundleDependencies": [
     "@finogeeks2026/finsafe-sdk"

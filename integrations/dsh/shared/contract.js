@@ -11,3 +11,7 @@ export const exitDescriptor = {
 export const laterDescriptor={...descriptor,id:`${packageName}#finsafeWindows/later`,method:'later',
   description:'Dismiss this selected exit reminder while retaining the current session'};
 export const remoteContract = {package:packageName,descriptors:[descriptor,exitDescriptor,laterDescriptor]};
+export const macRemoteContract = {...remoteContract,descriptors:[...remoteContract.descriptors,{
+  ...descriptor,id:`${packageName}#finsafeWindows/prepare`,method:'prepare',
+  description:'Retry preparation of the current managed Mac runtime from an ordinary Host',
+}]};

@@ -6,15 +6,31 @@ const {promisify} = require('node:util');
 const {access} = require('node:fs/promises');
 const {constants} = require('node:fs');
 const {resolveSettings} = require('./settings.cjs');
+const {installRuntimeInWorker} = require('./runtime.cjs');
 const packageName = '@finogeeks2026/finshield-dsh';
 const stateKey = Symbol.for('finshield.dsh.macos.operation');
 
-function operationState(ctx, holder = globalThis) {
-  const state = holder[stateKey] ??= {};
+function operationState(ctx, {running = false, holder = globalThis} = {}) {
+  // Running installation can load this plugin after the manager emitted started.
+  // Only the user's dismissal survives a new activation in this Host.
+  const state = {pending: running, dismissed: holder[stateKey]?.dismissed};
+  holder[stateKey] = state;
   ctx.on('plugin-manager/operation', operation => {
     if (![packageName, 'finsafe-windows'].includes(operation.target)) return;
-    if (operation.phase === 'started') {state.pending = true;state.target = undefined;}
-    if (operation.phase === 'settled') {state.pending = false;void state.refresh?.();}
+    if (operation.phase === 'started') {
+      state.pending = true;
+      state.packageError = state.commandError = undefined;
+      state.target?.controller?.abort(Error('DSH package selection changed'));
+      state.target = undefined;
+    }
+    if (operation.phase === 'settled') {
+      state.pending = false;
+      if (!['applied', 'restart-required'].includes(operation.application)) {
+        state.packageError = operation.errorCode || operation.application || 'Unknown DSH package result';
+        return;
+      }
+      void state.refresh?.();
+    }
   });
   return state;
 }
@@ -32,10 +48,19 @@ async function nativeVersion(executable) {
   return version;
 }
 
-async function prepareTarget(active, settings, state, inspect = nativeVersion) {
-  if (!active.activeExecutable || active.activeExecutable === settings.executable || state.target?.executable === settings.executable) return;
-  const target = state.target = {executable: settings.executable, pending: true};
-  try {target.version = await inspect(settings.executable);}
+async function prepareTarget(active, settings, state, inspect = nativeVersion, install = installRuntimeInWorker) {
+  if (active.activeExecutable === settings.executable || state.target?.executable === settings.executable) return;
+  const target = state.target = {executable: settings.executable, pending: true,
+    controller: new AbortController(), progress: {phase: 'installing', stage: 'verifying'}};
+  try {
+    try {target.version = await inspect(settings.executable);}
+    catch (error) {
+      if (error.code !== 'ENOENT' || active.protected || !settings.managed) throw error;
+      const result = await install(settings, {signal: target.controller.signal,
+        onProgress: progress => {target.progress = progress;}});
+      target.version = result.version;
+    }
+  }
   catch (error) {target.error = error.message;}
   finally {target.pending = false;}
 }
@@ -43,19 +68,23 @@ async function prepareTarget(active, settings, state, inspect = nativeVersion) {
 async function readUpgradeStatus(active, settings, state, readAccess = executable => access(executable, constants.X_OK)) {
   const status = {...active, currentProtected: active.protected,
     phase: active.protected ? 'protected' : 'ready'};
-  if (!active.activeExecutable || active.activeExecutable === settings.executable) {
+  if (active.activeExecutable === settings.executable) {
     return {...status, restartRequired: active.restartRequired ?? false};
   }
   status.restartRequired = true;
-  status.reason = 'update';
+  status.reason = active.protected ? 'update' : 'install';
   status.requestedRelease = settings.version;
+  if (state.packageError) return {...status, targetReady: false, phase: 'failed', error: state.packageError};
   const target = state.target;
-  if (target?.executable !== settings.executable || target.pending) {
-    return {...status, targetReady: false, phase: state.pending ? 'installing' : status.phase};
+  if (target?.executable !== settings.executable || target.pending || state.pending) {
+    const progress = target?.pending ? target.progress : undefined;
+    return {...status, targetReady: false,
+      phase: progress?.phase ?? 'installing', progress};
   }
   try {
     if (target.error) throw Error(target.error);
     await readAccess(settings.executable);
+    if (state.target !== target) return {...status, phase: 'installing', targetReady: false};
     const version = target.version;
     if (settings.managed && version !== settings.version) {
       throw Error(`FinShield target version mismatch: expected ${settings.version}, got ${version}`);
@@ -63,13 +92,24 @@ async function readUpgradeStatus(active, settings, state, readAccess = executabl
     status.requestedRelease = version;
     status.targetReady = true;
     status.reminderId = settings.executable;
+    status.canReopen = !active.protected;
     status.reminderDismissed = state.dismissed === status.reminderId;
-    status.phase = state.pending ? 'installing' : 'ready';
+    status.phase = 'ready';
   } catch (error) {
     status.targetReady = false;
     status.error = error.message;
+    status.canPrepare = !active.protected && settings.managed;
+    status.phase = active.protected ? 'protected' : 'failed';
   }
   return status;
 }
 
-module.exports = {readUpgradeStatus, prepareTarget, operationState, selectedSettings};
+function retryTarget(active, settings, state) {
+  if (active.protected) throw Error('Protected Host cannot install native FinShield');
+  if (!settings.managed) throw Error('Cannot install over an explicit executable selection');
+  if (state.target?.pending) return;
+  state.target = undefined;
+  void state.refresh();
+}
+
+module.exports = {readUpgradeStatus, prepareTarget, retryTarget, operationState, selectedSettings};
