@@ -1,7 +1,3 @@
----
-pageType: task
----
-
 # FinShield for Kilo CLI on Windows
 
 **[FinShield website](https://finshield.finogeeks.club/en/) · [Installation and use](https://finshield.finogeeks.club/en/agents/kilo.html) · [Download Personal Edition](https://finshield.finogeeks.club/en/getting-started/download.html) · [简体中文](README-zh.md)**

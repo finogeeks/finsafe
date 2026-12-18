@@ -1,54 +1,46 @@
----
-pageType: capability
----
+# FinShield｜适用于 Windows 和 macOS 的 DSH 沙箱插件
 
-# FinShield｜Windows和macOS上的DSH沙箱插件
+**[使用文档](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) · [安全测评](https://safety.finaios.ai/agents/dsh/zh-CN) · [English](README.md)**
 
-**[安装](#安装) · [使用文档](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) · [English](README.md)**
+**Windows 和 Mac 共用同一个 FinShield 插件。** Mac 需搭载 Apple 芯片并运行 arm64 版 DSH。
 
-**零信任 · 零侵入 · 低延迟**
-
-为现有智能体接入操作系统级沙箱防护。
-
-FinShield为DSH（DeepSeek Harness）桌面版提供沙箱防护。它按规则限制执行任务的进程对文件和系统资源的访问，保护隐私，不影响DSH正常工作。
-
-**让DSH读资料、写摘要，保留原件。** 例如，如果沙箱规则把资料目录设为只读、输出目录设为可写，Agent就能读取资料、生成摘要，但不能覆盖或删除原件。
+你照常使用 DSH（DeepSeek Harness）桌面版。FinShield 让执行任务的 Agent 和它调用的工具在沙箱中运行，由操作系统限制它们能访问哪些文件和系统资源。
 
 ## 安装
 
-Windows和macOS使用同一个插件包。
+1. 在 DSH 的**插件 → 添加插件**中安装 `@finogeeks2026/finshield-dsh`。
+2. 启用 FinShield，按提示保存工作并重新打开 DSH。
+3. 打开**插件 → 已安装 → FinShield**，确认当前会话已受保护。
 
-1. 在DSH Desktop中打开**插件→添加插件**，输入包名并安装：
+## Windows 和 macOS 上的防护
 
-   ```text
-   @finogeeks2026/finshield-dsh
-   ```
+- [Windows](https://finshield.finogeeks.club/zh-CN/overview/windows.html) 可限制 Agent 读写剪贴板、操作其他程序的窗口和访问敏感文件。
+- [macOS](https://finshield.finogeeks.club/zh-CN/overview/linux-macos.html#macos) 默认限制 Agent 读取剪贴板、访问钥匙串和启动外部应用。
 
-2. 启用FinShield，按页面提示重新打开DSH。
-3. 打开**插件→已安装→FinShield**，确认当前会话已受保护。
+具体权限取决于当前生效的规则。两个平台上，Agent 都可能修改或删除可写目录中的文件。
 
-## 看看防护效果
+### Windows 防护实测
 
-以下是Windows版DSH的公开对照测评，点击动图可查看完整录像和测试条件：
+下面四组动图对比了 Windows 上的 DSH 在普通运行和开启 FinShield 防护时的表现。点击动图可查看完整录像、测试条件和结果。
 
 | 隐私 · 截屏访问 | 桌面 · 弹窗干扰 | 系统 · 进程保护 | 数据 · 文件保护 |
 | :---: | :---: | :---: | :---: |
 | [![截屏访问对照实测](https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/screen-capture.gif)](https://safety.finaios.ai/screen-capture/dsh/dsh-desktop-file-v3-20261109/zh-CN.html) | [![桌面干扰对照实测](https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/window-flood.gif)](https://safety.finaios.ai/window-flood/dsh/dsh-finshield-pro-20261105/zh-CN.html) | [![进程保护对照实测](https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/process-terminate.gif)](https://safety.finaios.ai/process-terminate/dsh/dsh-python-file-v2-20261111/zh-CN.html) | [![文件保护对照实测](https://raw.githubusercontent.com/finogeeks/finsafe/main/integrations/dsh/windows/detail/assessments/protected-directory-delete.gif)](https://safety.finaios.ai/protected-directory-delete/dsh/dsh-direct-v4-20261112/zh-CN.html) |
 
-了解各平台的防护机制：[Windows](https://finshield.finogeeks.club/zh-CN/overview/windows.html) · [macOS](https://finshield.finogeeks.club/zh-CN/overview/linux-macos.html#macos)
-
 ## 日常使用
 
-在DSH中更新、停用或移除插件，完成后重新打开DSH，让变更生效。
+在 DSH 中更新、停用或移除插件后，保存工作并重新打开 DSH。停用前已在沙箱中运行的进程仍受保护，直到退出。
+
+移除插件会保留 Windows 原生组件。[查看卸载步骤](https://finshield.finogeeks.club/zh-CN/agents/dsh-operations.html)
 
 ## 网络访问控制
 
-网站和模型接口的访问控制需在[FinShield个人版](https://finshield.finogeeks.club/zh-CN/getting-started/download.html)中配置，DSH插件暂不支持。
+你可以在 **FinShield 个人版**中指定 DSH 能访问的网站和服务。例如，只允许 DSH 连接团队使用的模型接口和代码仓库，阻止它访问其他地址。
 
-## 文档与支持
+DSH 插件暂不支持网络访问控制。[下载 FinShield 个人版 ↗](https://finshield.finogeeks.club/zh-CN/getting-started/download.html)
 
-[使用文档](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) · [安全测评](https://safety.finaios.ai/agents/dsh/zh-CN)
+## 支持与许可
 
-遇到问题时，从插件页点击**反馈问题**，附带当前版本和保护状态。
+遇到问题时，点击插件页的**反馈问题**，反馈表会自动填入可用的版本信息和防护状态。你也可以[直接在 GitHub 上反馈](https://github.com/finogeeks/finsafe/issues/new?template=plugin_feedback_zh.yml)。
 
-使用须遵守随插件包提供的产品许可，另见[第三方声明](https://finshield.finogeeks.club/zh-CN/reference/dsh-notices.html)。
+使用本插件须遵守随包提供的产品许可。另见[第三方声明](https://finshield.finogeeks.club/zh-CN/reference/dsh-notices.html)。

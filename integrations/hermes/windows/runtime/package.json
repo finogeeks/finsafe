@@ -1,6 +1,6 @@
 {
   "name": "@finogeeks2026/finshield-hermes",
-  "version": "0.12.7",
+  "version": "0.12.8",
   "private": true,
   "type": "module",
   "description": "FinShield integration for Hermes Desktop on Windows",
@@ -14,9 +14,9 @@
   ],
   "finshield": {
     "sdkArchive": {
-      "url": "https://registry.npmjs.org/@finogeeks2026/finsafe-sdk/-/finsafe-sdk-0.12.7.tgz",
-      "sha256": "3353f8c2dc72ed08e2667f201d07be69ebf01b117f179799de914be503d5e7e1"
+      "url": "https://registry.npmjs.org/@finogeeks2026/finsafe-sdk/-/finsafe-sdk-0.12.8.tgz",
+      "sha256": "69dee81f8fe2d8f641faf00bee9d86d6d6e6aa57d90c915423642a9e5d4fe850"
     },
-    "sourceDigest": "43ecb0d043d2acc174d17e18eb927641e399ad6eb41f7b64f6bc430e7e7a19f2"
+    "sourceDigest": "3f54555f34bdc3165958d25670c0061fb42d4efc9958a2f26820e9ab43232008"
   }
 }

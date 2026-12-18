@@ -1,7 +1,3 @@
----
-pageType: capability
----
-
 # FinShield for Hermes Desktop
 
 [简体中文](#简体中文)
