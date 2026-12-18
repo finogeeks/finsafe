@@ -8,16 +8,16 @@ pageType: task
 
 [English](../../en/agents/hermes.md)
 
-从FinShield的桌面入口启动，不用装实验插件。受保护的是执行Host，它在AppContainer里。桌面窗口在AppContainer外面，只是连到它
+在 Windows 上，你可以安装 FinShield 的 Git 插件，也可以从 FinShield 桌面入口启动 Hermes Desktop。两种方式都保护在 AppContainer 中运行的执行 Host。桌面窗口在沙箱外运行。
 
 | 项 | 范围 |
 | --- | --- |
 | 系统 | Windows x64 |
 | Agent | Hermes Desktop。辅助控制台和悬浮控件能发现已注册的MSIX和源码安装 |
 | FinShield | 独立安装。先做完[Windows安装和准备](../getting-started/install.md#windows) |
-| 不含 | macOS和Linux的Hermes CLI、实验性Hermes插件 |
+| 不含 | macOS 和 Linux 上的 Hermes CLI |
 
-另有[通过 Git 分发的测试版插件](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows)，说明见插件 README。
+使用插件请查看[Git 插件安装说明](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows#readme)。插件要求 Hermes 0.23.1 或更高版本。以下步骤适用于独立客户端，无需安装插件。
 
 ## 开始前
 
@@ -34,8 +34,6 @@ pageType: task
 
 从FinShield的安全启动入口运行。要回到已经开着的桌面，用“打开”
 
-从Hermes自己的入口直接打开的，不在FinShield保护里
-
 ## 检查一次
 
 用自己的临时文件做[三件检查](README.md#检查一次任务并处理失败)
@@ -43,4 +41,4 @@ pageType: task
 > **限制**
 >
 > - macOS和Linux的Hermes CLI用当前发行版的命令行帮助和策略示例。不要套用本页的Windows桌面步骤
-> - 从Hermes自己的入口直接打开的，不在FinShield保护里。这条桌面入口不用实验插件
+> - 未启用插件时，请从 FinShield 启动 Hermes。直接打开 Hermes 不会启用防护。

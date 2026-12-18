@@ -113,13 +113,13 @@ Windows用`policy.resources.<字段>`。macOS和Linux个人CLI的wrapper用顶�
 
 </div>
 
-DSH和OpenCode这两行只适用于Windows。这些指南没有写出macOS或Linux的插件支持。Kilo和其他桌面入口仍按各自的[安装和版本要求](../getting-started/install.md)操作。下面的macOS个人CLI和Codex host-network步骤，已经对照过已安装的0.11.48的`finsafe --help`。Linux的结果写在Linux记录里，不能当成这台Mac的Seatbelt结果
+DSH和OpenCode这两行只适用于Windows。macOS 上的 DSH 插件见[使用指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。Kilo和其他桌面入口仍按各自的[安装和版本要求](../getting-started/install.md)操作。下面的macOS个人CLI和Codex host-network步骤，已经对照过已安装的0.11.48的`finsafe --help`。Linux的结果写在Linux记录里，不能当成这台Mac的Seatbelt结果
 
 按你要做的事，打开对应的指南
 
 | 你正在做什么 | 从哪里操作或查阅 | 当前说明的范围 |
 | --- | --- | --- |
-| 安装、授权或更新Agent插件 | [DSH](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)和[OpenCode](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)指南 | 插件负责自己的准备和运行状态。目录默认值见[插件默认防护](defaults.md) |
+| 安装、授权或更新Agent插件 | [DSH](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)和[OpenCode](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)指南 | 插件负责自己的准备和运行状态。目录默认值见[插件默认防护](defaults.md) |
 | 理解插件的文件权限和网络基线 | 本页字段表和[随包配置来源](defaults.md) | 公开的YAML可以用来解释默认值。这些资料没有提供任意路径、网站或PII的通用插件编辑流程 |
 | 从独立的Windows安装运行自己的命令 | [Windows步骤](configuration-windows.md)，再用[CLI运行示例](../development/integration-guide.md#最小-windows-cli-接入) | 使用安装器提供的个人基线，生成明确的Effective，并验证允许和拒绝的操作 |
 | 配置Windows PII外部插件 | [脱敏示例接入](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README-zh.md) | 使用匹配版本的开发包、配置脚本和生效步骤 |

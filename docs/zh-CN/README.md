@@ -140,7 +140,8 @@ GET 的查询参数仍可带出文本。见[网站与请求规则](protection/ne
 | --- | --- | --- |
 | Windows | [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) | 插件 |
 | Windows、macOS | [DSH Desktop](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) | 插件 |
-| Windows | [WorkBuddy](agents/workbuddy.md)、[Hermes Desktop](agents/hermes.md#hermes-desktop) | 从FinShield桌面入口启动 |
+| Windows | [WorkBuddy](agents/workbuddy.md) | 从 FinShield 桌面入口启动 |
+| Windows | [Hermes Desktop](agents/hermes.md#hermes-desktop) | Git 插件或桌面入口 |
 | Windows | [Codex CLI](agents/codex.md)、[Claude Code CLI](agents/claude.md) | 命令行 |
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | 插件 |
 | macOS、Linux | Python、Node.js命令行Agent | 先按 [macOS](getting-started/install.md#macos) 或 [Linux](getting-started/install.md#linux) 指南安装，再[启动 Agent](agents/README.md#macos和linux用命令行启动) |
@@ -171,7 +172,7 @@ GET 的查询参数仍可带出文本。见[网站与请求规则](protection/ne
 
 ### Windows
 
-使用桌面插件，直接看 [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) 或 [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md) 插件指南。
+查看 [Agent 插件列表](getting-started/download.md#agent-插件)，选择适合你的应用和系统的安装说明。
 
 [其他 Agent 的 Windows 安装步骤](getting-started/install.md#windows)
 

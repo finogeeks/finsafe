@@ -12,7 +12,7 @@ pageType: capability
 
 On Windows, DSH Main runs the desktop window. A separate Host runs the Agent and its tools. On a protected start, FinShield places the Host and tool processes in AppContainer. Main and the updater that coordinates installation and authorization stay outside.
 
-This integration supports DSH Desktop `>=0.2.1-rc.5 <0.3.0` on Windows x64. To install the plugin and check current Host protection, see the [DSH Desktop guide](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md).
+This integration supports DSH Desktop `>=0.2.1-rc.5 <0.3.0` on Windows x64. To install the plugin and check current Host protection, see the [DSH Desktop guide](https://finshield.finogeeks.club/en/agents/dsh.html).
 
 <span id="components-and-ownership"></span>
 <span id="ipc-and-bound-targets"></span>
@@ -130,6 +130,6 @@ Removing the package keeps native components, downloads, logs, configuration and
 
 ## How to check a file operation
 
-Follow the [DSH Desktop guide](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md) to install the plugin. Record the DSH, plugin, native FinShield and Windows versions, configuration and current Host status. Edit your own test file in a writable workspace and confirm that the new content was saved. If you have a read-only test directory, try editing a file there. Record the tool error and confirm the original content remains.
+Follow the [DSH Desktop guide](https://finshield.finogeeks.club/en/agents/dsh.html) to install the plugin. Record the DSH, plugin, native FinShield and Windows versions, configuration and current Host status. Edit your own test file in a writable workspace and confirm that the new content was saved. If you have a read-only test directory, try editing a file there. Record the tool error and confirm the original content remains.
 
 If results differ from the rules, use the [public feedback form](https://github.com/finogeeks/finsafe/issues/new/choose). Include the shortest steps that reproduce the problem, both results and the redacted original error. Report Host status separately so readers can distinguish a startup problem from a file rule.

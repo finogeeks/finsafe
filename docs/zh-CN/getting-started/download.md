@@ -106,6 +106,15 @@ Intel 归档文件名以 `-x86_64-apple-darwin.tar.zst` 结尾。Apple 芯片归
 
 </div>
 
+## Agent 插件
+
+| 应用 | 支持平台 | 分发方式 | 安装说明 |
+| --- | --- | --- | --- |
+| DSH Desktop | Windows / macOS（Apple 芯片） | npm | [查看说明](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) |
+| OpenCode Desktop | Windows | npm | [查看说明](https://finshield.finogeeks.club/zh-CN/agents/opencode.html) |
+| Kilo CLI | Windows | npm | [查看说明](https://finshield.finogeeks.club/zh-CN/agents/kilo.html) |
+| Hermes Desktop | Windows | Git | [查看说明](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows#readme) |
+
 ## 装好之后，接入你的 Agent
 
 <div class="fs-download-next">

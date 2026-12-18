@@ -10,7 +10,7 @@ Start with the [compatibility matrix](en/agents/compatibility.md) to confirm the
 
 | Route | Where to start |
 | --- | --- |
-| Plugin (preferred) | Use the [released DSH Desktop Windows plugin](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md); follow its guide to install native components and confirm protection status. OpenCode Desktop uses the [released FinShield plugin](#opencode-desktop) |
+| Plugin (preferred) | [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/README.md) supports Windows and Apple silicon Macs. On Windows, you can also use the [OpenCode Desktop plugin](#opencode-desktop) or the Hermes Desktop [Git plugin](https://github.com/finogeeks/finsafe/blob/main/integrations/hermes/windows/README.md). |
 | CLI | [Codex CLI (Windows)](en/agents/codex.md) and [Claude Code CLI (Windows)](en/agents/claude.md) are both supported and require no plugin |
 | Desktop launcher | WorkBuddy, DSH, Hermes Desktop and OpenCode Desktop use the FinShield Console / Widget; see Windows below |
 | Plugin | [Kilo CLI local interactive TUI](#kilo-cli), with native components prepared by the plugin |
@@ -83,7 +83,7 @@ To use OpenCode without the plugin, install and prepare standalone FinShield, se
 
 On Windows x64, install Hermes Desktop separately, then install and prepare standalone FinShield as above. The Console and Widget discover both registered MSIX and source-installed Hermes Desktop. Confirm the selected executable and native profile, then start it through FinShield's secure launch entry. Use Open to return to the existing desktop instance.
 
-FinShield starts the execution Host in AppContainer and connects the ordinary desktop to it. The desktop UI itself is outside AppContainer. Starting Hermes directly is a different route and does not establish protection. This desktop launcher does not require the experimental Hermes FinShield plugin. Check allowed and denied file operations with [Verify permission scope](#verify-permission-scope).
+FinShield starts the execution Host in AppContainer and connects the ordinary desktop to it. The desktop UI itself is outside AppContainer. Starting Hermes directly is a different route and does not establish protection. The desktop launcher works without a plugin. The [Git plugin](https://github.com/finogeeks/finsafe/blob/main/integrations/hermes/windows/README.md) is a separate option. Check allowed and denied file operations with [Verify permission scope](#verify-permission-scope).
 
 For Hermes CLI on macOS / Linux, use the current release's CLI help and documented policy examples; the Windows desktop instructions do not apply.
 

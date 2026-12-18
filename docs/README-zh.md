@@ -13,7 +13,7 @@ FinShield 为主流 Agent 提供文件、系统与桌面的安全边界。优先
 初次了解？先看[常见问题](zh-CN/reference/faq.md)：32 问讲清 AI safety、Agent safety、沙箱边界，以及为什么需要 FinShield。
 
 1. [查看兼容矩阵](zh-CN/agents/compatibility.md)，确认 Agent 形态、平台、插件状态与验证范围。
-2. [选择接入方式并安装](zh-CN/getting-started/install.md)：DSH／OpenCode Windows 按插件指南接入；Hermes Desktop 可从 FinShield 桌面启动，Kilo CLI 使用正式插件；Codex／Claude CLI 按各自指南接入。
+2. [选择接入方式并安装](zh-CN/getting-started/install.md)。DSH、OpenCode、Kilo 和 Hermes 的插件见下表。Codex 和 Claude CLI 请按各自的指南接入。
 3. [验证保护生效](zh-CN/protection/verify.md#验证授权范围)，检查允许与拒绝两种操作。
 
 ## Agent 接入指南
@@ -21,11 +21,11 @@ FinShield 为主流 Agent 提供文件、系统与桌面的安全边界。优先
 | Agent | 推荐入口 | 可用接入 |
 | --- | --- | --- |
 | WorkBuddy 桌面版（Windows） | [桌面安装与启动](zh-CN/agents/workbuddy.md) | 桌面入口 |
-| DSH Desktop（Windows） | [插件安装与使用](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md) | 已发布：`@finogeeks2026/finshield-dsh` |
+| DSH Desktop（Windows、macOS Apple 芯片） | [插件安装与使用](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/README-zh.md) | 已发布：`@finogeeks2026/finshield-dsh` |
 | Codex CLI（Windows） | [命令行接入](zh-CN/agents/codex.md) | **已支持 CLI 接入** |
 | Claude Code CLI（Windows） | [命令行接入](zh-CN/agents/claude.md) | **已支持 CLI 接入** |
 | OpenCode Desktop（Windows） | [插件安装与使用](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md) | **已发布**：`@finogeeks2026/finshield-opencode`；也可从 FinShield 桌面启动 |
-| Hermes Desktop（Windows） | [桌面安装与启动](zh-CN/agents/hermes.md#hermes-desktop) | FinShield 桌面入口 |
+| Hermes Desktop（Windows） | [Git 插件](https://github.com/finogeeks/finsafe/blob/main/integrations/hermes/windows/README.md) · [桌面安装与启动](zh-CN/agents/hermes.md#hermes-desktop) | Git 插件或 FinShield 桌面入口 |
 | Kilo CLI（Windows） | [插件接入](zh-CN/agents/kilo.md#kilo-cli) | `@finogeeks2026/finshield-kilo`（正式版，本地交互 TUI） |
 | 其他 Agent／Linux／macOS | [兼容范围与通用 CLI 示例](zh-CN/agents/compatibility.md) | 按具体 Agent 确认 |
 

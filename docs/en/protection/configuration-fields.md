@@ -113,13 +113,13 @@ The table below says where each public entry keeps its configuration, and what y
 
 </div>
 
-The DSH and OpenCode rows apply to Windows only. Those guides do not describe plugin support on macOS or Linux. Kilo and the other desktop entries still follow their own [installation and version requirements](../getting-started/install.md). The macOS personal CLI steps and the Codex host-network steps below were checked against `finsafe --help` of the installed 0.11.48. The Linux results are in the Linux record. Do not treat them as this Mac's Seatbelt results
+The DSH and OpenCode rows apply to Windows only. For DSH on macOS, see the [plugin guide](https://finshield.finogeeks.club/en/agents/dsh.html). Kilo and the other desktop entries still follow their own [installation and version requirements](../getting-started/install.md). The macOS personal CLI steps and the Codex host-network steps below were checked against `finsafe --help` of the installed 0.11.48. The Linux results are in the Linux record. Do not treat them as this Mac's Seatbelt results
 
 Open the guide that matches the job you are doing
 
 | What you are doing | Where you operate or read | What the current text covers |
 | --- | --- | --- |
-| Install, authorize, or update an Agent plugin | The [DSH](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md) and [OpenCode](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) guides | The plugin owns its own preparation and running state. Directory defaults: [plugin defaults](defaults.md) |
+| Install, authorize, or update an Agent plugin | The [DSH](https://finshield.finogeeks.club/en/agents/dsh.html) and [OpenCode](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) guides | The plugin owns its own preparation and running state. Directory defaults: [plugin defaults](defaults.md) |
 | Understand the plugin file permissions and the network baseline | The field tables on this page and the [shipped configuration source](defaults.md) | Published YAML can explain the defaults. These materials do not provide a general plugin editor for an arbitrary path, website, or PII rule |
 | Run your own command from a standalone Windows install | The [Windows steps](configuration-windows.md), then the [CLI run example](../development/integration-guide.md#minimal-windows-cli-integration) | Use the personal baseline from the installer, generate an explicit Effective, and check the allowed and denied operations |
 | Configure the Windows external PII plugin | The [redactor example](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/examples/redactor/README.md) | Use the matching development package, configuration script, and activation steps |

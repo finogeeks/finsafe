@@ -12,7 +12,7 @@ Agent照常安装和使用，通过插件或FinShield入口启动受保护的执
 
 | 接法 | 你要做的 | 哪些Agent |
 | --- | --- | --- |
-| 插件 | 在Agent里安装FinShield插件 | DSH Desktop、OpenCode Desktop、Kilo CLI |
+| 插件 | 在Agent里安装FinShield插件 | DSH Desktop、OpenCode Desktop、Kilo CLI、Hermes Desktop |
 | 桌面入口 | 从[悬浮控件或辅助控制台](../getting-started/install.md#windows)启动Agent | WorkBuddy、Hermes Desktop。DSH和OpenCode Desktop也可以 |
 | 命令行 | 用`finsafe`命令启动Agent | Windows上的Codex CLI、Claude Code CLI。macOS和Linux上的命令行Agent |
 
@@ -35,7 +35,7 @@ DSH的插件要装在Desktop配置里，`web`配置是另一个安装目标。
 | DSH Desktop | Windows、macOS | 插件；Windows也可用桌面入口 | [插件指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html#在dsh桌面版安装) |
 | OpenCode Desktop | Windows | 插件，也可桌面入口 | [用Desktop自带的CLI安装](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md#opencode-desktop)、[不用CLI安装](https://finshield.finogeeks.club/zh-CN/agents/opencode.html#不使用-cli-安装) |
 | WorkBuddy | Windows | 桌面入口 | [接入指南](workbuddy.md) |
-| Hermes Desktop | Windows | 桌面入口 | [接入指南](hermes.md#hermes-desktop) |
+| Hermes Desktop | Windows | [Git 插件](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows#readme)或桌面入口 | [接入指南](hermes.md#hermes-desktop) |
 | Codex CLI | Windows | 命令行 | [接入指南](codex.md) |
 | Claude Code CLI | Windows | 命令行 | [接入指南](claude.md) |
 | Kilo CLI | Windows | 插件 | [接入指南](kilo.md#kilo-cli) |
