@@ -13,7 +13,7 @@ pageType: capability
 
 在Windows上，DSH的桌面窗口由Main进程运行，Agent和工具由另一个进程（Host）执行。受保护启动时，FinShield把Host和工具进程放进AppContainer。Main和负责安装、授权的更新器仍在沙箱外
 
-适用于Windows x64上的DSH Desktop `>=0.2.1-rc.5 <0.3.0`。安装插件和查看当前Host的保护状态，见[DSH桌面版](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)
+适用于Windows x64上的DSH Desktop `>=0.2.1-rc.5 <0.3.0`。安装插件和查看当前Host的保护状态，见[DSH桌面版](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)
 
 <span id="组件与所有权"></span>
 <span id="ipc-and-bound-targets"></span>
@@ -142,6 +142,6 @@ flowchart TD
 
 ## 如何核对一次文件操作
 
-按[DSH桌面版](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)完成安装，记下DSH、插件、原生FinShield和Windows的版本、所用配置及当前Host状态。用自己的测试文件做两次操作：在可写工作区改一份文件，确认新内容已保存；如果有只读测试目录，试着改里面的文件，记下工具返回的错误，并确认原文仍在
+按[DSH桌面版](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)完成安装，记下DSH、插件、原生FinShield和Windows的版本、所用配置及当前Host状态。用自己的测试文件做两次操作：在可写工作区改一份文件，确认新内容已保存；如果有只读测试目录，试着改里面的文件，记下工具返回的错误，并确认原文仍在
 
 如果结果和规则不符，用[公开反馈表](https://github.com/finogeeks/finsafe/issues/new/choose)提交复现所需的最少步骤、两次操作的实际结果和脱敏后的原始错误。把Host状态单独列出，方便区分启动问题和文件规则问题

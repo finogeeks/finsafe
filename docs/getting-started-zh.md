@@ -12,7 +12,7 @@
 
 | 接入方式 | 从哪里开始 |
 | --- | --- |
-| 插件（优先） | DSH Desktop Windows 使用[已发布插件](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README-zh.md)；按其指南安装原生组件并确认保护状态。OpenCode Desktop 使用[已发布的 FinShield 插件](#opencode-desktop) |
+| 插件（优先） | [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/README-zh.md) 支持 Windows 和搭载 Apple 芯片的 Mac。Windows 还支持 [OpenCode Desktop](#opencode-desktop) 和 Hermes Desktop 的[Git 插件](https://github.com/finogeeks/finsafe/blob/main/integrations/hermes/windows/README.md)。 |
 | 命令行 | [Codex CLI（Windows）](zh-CN/agents/codex.md)和[Claude Code CLI（Windows）](zh-CN/agents/claude.md)均已支持，无需安装插件 |
 | 桌面入口 | WorkBuddy、DSH、Hermes Desktop、OpenCode Desktop 可从 FinShield 辅助控制台／悬浮控件启动，见下文 Windows 步骤 |
 | 插件 | [Kilo CLI 本地交互 TUI](#kilo-cli)，由插件准备配套原生组件 |
@@ -85,7 +85,7 @@ $openCodeCli = "$env:LOCALAPPDATA\Programs\ai.opencode.desktop\resources\opencod
 
 Windows x64 用户先单独安装 Hermes Desktop，再按上文安装并准备独立 FinShield。辅助控制台与悬浮控件可发现已注册的 MSIX 和源码安装的 Hermes Desktop。确认所选程序与原生配置后，通过 FinShield 的安全启动入口运行；后续可用“打开”返回已有桌面实例。
 
-FinShield 将执行 Host 放入 AppContainer，普通桌面连接该 Host；桌面界面本身仍在 AppContainer 外。直接启动 Hermes 是另一条入口，不能据此认定已受保护。该桌面启动方式无需安装实验性的 Hermes FinShield 插件。按[验证授权范围](#验证授权范围)检查允许与拒绝两种文件操作。
+FinShield 将执行 Host 放入 AppContainer，普通桌面连接该 Host；桌面界面本身仍在 AppContainer 外。直接启动 Hermes 是另一条入口，不能据此认定已受保护。桌面启动无需插件。也可单独使用[Git 插件](https://github.com/finogeeks/finsafe/blob/main/integrations/hermes/windows/README.md)。按[验证授权范围](#验证授权范围)检查允许与拒绝两种文件操作。
 
 macOS／Linux 的 Hermes CLI 请使用当前发行版的命令行帮助和策略示例，勿套用 Windows 桌面步骤。
 

@@ -15,7 +15,6 @@ FinShield能在Windows、macOS和Linux上用。每个Agent的形态、接法和�
 | 词 | 意思 |
 | --- | --- |
 | 已发布 | 有公开的安装入口 |
-| 测试版 | 有公开的测试插件，表里写明还缺什么 |
 | 命令行可接 | 现在就能用`finsafe`命令行接 |
 | 有示例 | 有策略样例。用之前按你装的版本核对 |
 
@@ -29,7 +28,7 @@ FinShield能在Windows、macOS和Linux上用。每个Agent的形态、接法和�
 | --- | --- | --- | --- |
 | DSH Desktop | **已发布**。插件`@finogeeks2026/finshield-dsh`，也可以从FinShield桌面入口启动 | DSH与Node要求见[npm元数据](https://registry.npmjs.org/@finogeeks2026/finshield-dsh/latest) | [插件指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html#在dsh桌面版安装) |
 | OpenCode Desktop | **已发布**。插件`@finogeeks2026/finshield-opencode`，也可以从辅助控制台或悬浮控件启动。受保护的是执行Host，桌面Main是普通进程 | 接入要求与退出检查见[插件指南](https://finshield.finogeeks.club/zh-CN/agents/opencode.html) | [指南](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md#opencode-desktop) |
-| Hermes Desktop | 从辅助控制台或悬浮控件的桌面入口启动。能找到已注册的MSIX安装和源码安装。受保护的是执行Host，桌面窗口在保护外面。Hermes实验插件是另一回事 | — | [指南](hermes.md#hermes-desktop) |
+| Hermes Desktop | **已发布**。通过 Git 安装插件，也可从辅助控制台或悬浮控件启动 | 插件要求 Hermes 0.23.1 或更高版本。防护范围是执行 Host，桌面窗口在沙箱外运行 | [Git 插件](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows#readme) · [桌面入口](hermes.md#hermes-desktop) |
 | Kilo CLI | **已发布**。插件 `@finogeeks2026/finshield-kilo`，接入本地交互 TUI | 插件准备原生组件并切换到受保护终端。会话恢复和退出已由产品负责人验收；Kilo 与 Node.js 要求以 [npm 包清单](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo?activeTab=code)为准，见[接入记录](../reference/kilo-integration-records.md) | [指南](kilo.md#kilo-cli) |
 | Codex CLI | **命令行可接**，没有公开插件。`self-confine`包住`app-server`，TUI连到这个服务 | 接入要求与检查见[Agent指南](codex.md) | [指南](codex.md) |
 | Claude Code CLI | **命令行可接**，没有公开插件。`self-confine`包住Claude CLI | 接入要求与检查见[Agent指南](claude.md) | [指南](claude.md) |
@@ -67,7 +66,7 @@ DSH Desktop可用已发布的macOS插件。CLI条目的测试环境和版本见[
 
 ## 两类插件
 
-- **Agent接入插件**：把FinShield接到Agent上，管安装、启动、授权和保护状态。DSH、OpenCode Desktop和Kilo CLI插件是这一类
+- **Agent接入插件**：把FinShield接到Agent上，管安装、启动、授权和保护状态。DSH Desktop、OpenCode Desktop、Kilo CLI 和 Hermes Desktop 都有这类插件。
 - **PII检测和脱敏插件**：扩展敏感信息的识别和文本改写规则。已有[Windows开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md)，里面有SDK、协议、示例和本地调试工具。它不是Codex或Claude的接入插件
 
 开发包用`pii-plugins/release.json`标明配套的产品版本。本地调试通过，不等于某个Agent的真实请求已经被检查。正式接入还要对上产品版本、网络配置和能检查到的请求路径。商用要先拿到书面许可，见[开发包许可](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/LICENSE)

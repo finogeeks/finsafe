@@ -106,6 +106,15 @@ Intel archive filenames end in `-x86_64-apple-darwin.tar.zst`. Apple Silicon arc
 
 </div>
 
+## Agent plugins
+
+| Application | Platform | Distribution | Instructions |
+| --- | --- | --- | --- |
+| DSH Desktop | Windows / macOS (Apple silicon) | npm | [Read guide](https://finshield.finogeeks.club/en/agents/dsh.html) |
+| OpenCode Desktop | Windows | npm | [Read guide](https://finshield.finogeeks.club/en/agents/opencode.html) |
+| Kilo CLI | Windows | npm | [Read guide](https://finshield.finogeeks.club/en/agents/kilo.html) |
+| Hermes Desktop | Windows | Git | [Read guide](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows#readme) |
+
 ## Installed? Connect your Agent
 
 <div class="fs-download-next">

@@ -140,7 +140,8 @@ Use the same Agent and the same account.
 | --- | --- | --- |
 | Windows | [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) | Plugin |
 | Windows, macOS | [DSH Desktop](https://finshield.finogeeks.club/en/agents/dsh.html) | Plugin |
-| Windows | [WorkBuddy](agents/workbuddy.md), [Hermes Desktop](agents/hermes.md#hermes-desktop) | Start from the FinShield desktop entry |
+| Windows | [WorkBuddy](agents/workbuddy.md) | Start from the FinShield desktop entry |
+| Windows | [Hermes Desktop](agents/hermes.md#hermes-desktop) | Git plugin or desktop entry |
 | Windows | [Codex CLI](agents/codex.md), [Claude Code CLI](agents/claude.md) | Command line |
 | Windows | [Kilo CLI](agents/kilo.md#kilo-cli) | Plugin |
 | macOS, Linux | Python / Node.js command-line Agents | Install for [macOS](getting-started/install.md#macos) or [Linux](getting-started/install.md#linux), then [launch your Agent](agents/README.md#macos-and-linux-start-from-the-command-line) |
@@ -171,7 +172,7 @@ See [what is not protected](overview/README.md#what-is-not-protected) for the li
 
 ### Windows
 
-For desktop plugins, start with [OpenCode Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) or [DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/README.md).
+Find the installation guide for your app and platform in the [Agent plugins table](getting-started/download.md#agent-plugins).
 
 [Windows installer for other Agents](getting-started/install.md#windows)
 
