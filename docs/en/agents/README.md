@@ -12,7 +12,7 @@ Install and use your Agent as usual. Use a plugin or a FinShield launch entry to
 
 | Way | What you do | Which Agents |
 | --- | --- | --- |
-| Plugin | Install the FinShield plugin in the Agent | DSH Desktop, OpenCode Desktop, Kilo CLI, Hermes Desktop |
+| Plugin or provider | Install the FinShield integration in the Agent | DSH Desktop, OpenCode Desktop, Kilo CLI, Hermes Desktop; DeerFlow Python source preview |
 | Desktop entry | Start the Agent from the [widget or console](../getting-started/install.md#windows) | WorkBuddy, Hermes Desktop. DSH and OpenCode Desktop too |
 | Command line | Start the Agent with the `finsafe` command | Codex CLI and Claude Code CLI on Windows. CLI Agents on macOS and Linux |
 
@@ -39,6 +39,7 @@ The desktop version, the IDE extension and the command-line version of one Agent
 | Codex CLI | Windows | Command line | [Guide](codex.md) |
 | Claude Code CLI | Windows | Command line | [Guide](claude.md) |
 | Kilo CLI | Windows | Plugin | [Guide](kilo.md#kilo-cli) |
+| DeerFlow | Windows, macOS, Linux | Python provider, source preview | [Package and configuration](https://finshield.finogeeks.club/en/agents/deerflow.html) |
 | Codex CLI | macOS | Command line | [Install](../getting-started/install.md#macos), [steps](#macos-and-linux-start-from-the-command-line) |
 | Hermes CLI | macOS | Command line, or `finsafe hermes` | [Steps](#macos-and-linux-start-from-the-command-line), [macOS record](../reference/macos-verification-2026-12-03.md) |
 | Claude Code CLI | macOS | Command line | [Steps](#macos-and-linux-start-from-the-command-line), [macOS record](../reference/macos-verification-2026-12-03.md) |

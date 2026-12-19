@@ -20,6 +20,12 @@ FinShield能在Windows、macOS和Linux上用。每个Agent的形态、接法和�
 
 没有公开插件，不影响用命令行接
 
+## DeerFlow 源码预览
+
+DeerFlow 通过外部 Python 提供程序接入 Windows、macOS 和 Linux。
+首个 alpha 版本提供源码预览，PyPI 发布尚未完成。
+见[包与配置](https://finshield.finogeeks.club/zh-CN/agents/deerflow.html)及[发布记录](../reference/deerflow-integration-records.md)。
+
 ## Windows
 
 都是Windows x64

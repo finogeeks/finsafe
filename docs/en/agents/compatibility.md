@@ -20,6 +20,12 @@ FinShield runs on Windows, macOS and Linux. Connection routes and versions depen
 
 "No public plugin" does not stop a command-line connection
 
+## DeerFlow source preview
+
+DeerFlow has an external Python provider for Windows, macOS and Linux.
+The initial alpha source is available here; PyPI publication is pending.
+See [package and configuration](https://finshield.finogeeks.club/en/agents/deerflow.html) and the [release record](../reference/deerflow-integration-records.md).
+
 ## Windows
 
 All rows are Windows x64

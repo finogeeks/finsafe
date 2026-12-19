@@ -52,6 +52,7 @@ function sections(language: 'en' | 'zh-CN') {
             item('OpenCode Desktop', 'OpenCode Desktop', 'agents/opencode'),
             item('Hermes Desktop', 'Hermes Desktop', 'agents/hermes'),
             item('Kilo CLI', 'Kilo CLI', 'agents/kilo'),
+            item('DeerFlow Python provider', 'DeerFlow Python 接入', 'agents/deerflow'),
           ], true),
         ]),
         group('Settings', '防护设置', [
@@ -158,6 +159,7 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
         group('Test records', '测试记录', [
           item('Kilo integration acceptance', 'Kilo接入验收', 'reference/kilo-integration-records'),
+          item('DeerFlow package release record', 'DeerFlow 包发布记录', 'reference/deerflow-integration-records'),
           item('Codex loan attachment record', 'Codex贷款附件实验记录', 'reference/codex-loan-attachment-record'),
           item('DSH tutorial exfiltration record', 'DSH教程外传实验记录', 'reference/dsh-tutorial-exfiltration-record'),
           item('WorkBuddy memory experiment record', 'WorkBuddy 记忆实验记录', 'reference/workbuddy-memory-heist-record'),
