@@ -37,7 +37,14 @@ jobs:
           import tomllib
           from packaging.version import Version
 
-          project = tomllib.loads(Path('integrations/deerflow/pyproject.toml').read_text())['project']
+          package = Path('integrations/deerflow')
+          if os.environ['GITHUB_EVENT_NAME'] == 'pull_request' and all(
+              path.name in {'README.md', 'README-zh.md'} for path in package.iterdir()
+          ):
+              print('Only guides are present. The first stable release will sync the package source.')
+              raise SystemExit(0)
+
+          project = tomllib.loads((package / 'pyproject.toml').read_text())['project']
           if project['name'] != 'finshield-deerflow':
               raise SystemExit('Expected finshield-deerflow')
           version = project['version']
@@ -54,9 +61,12 @@ jobs:
               output.write('version=' + version + '\n')
       - run: python -m unittest discover -s tests -p test_deerflow_release.py
       - name: Build wheel and source distribution from this public checkout
-        run: python -m build integrations/deerflow --outdir dist
-      - run: python -m twine check dist/*
+        if: steps.package.outputs.version != ''
+        run: |
+          python -m build integrations/deerflow --outdir dist
+          python -m twine check dist/*
       - uses: actions/upload-artifact@v6
+        if: steps.package.outputs.version != ''
         with:
           name: finshield-deerflow-${{ steps.package.outputs.version }}
           path: dist/*

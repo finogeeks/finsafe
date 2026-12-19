@@ -1,6 +1,6 @@
 # DeerFlow 接入 FinShield
 
-Python 3.12 或更高版本 · DeerFlow 2.3 开发版 API · 源码预览
+Python 3.12 或更高版本 · DeerFlow 2.3 开发版 API · 尚未发布到 PyPI
 
 [English](https://github.com/finogeeks/finsafe/blob/main/integrations/deerflow/README.md)
 
@@ -20,7 +20,8 @@ worker 之外运行。
 
 ## 包与配置
 
-此目录提供首个 alpha 版本的源码，PyPI 发布尚未完成。
+每次发布 FinShield 稳定版时，发布脚本会把提供程序的源码同步到
+[公开仓库的 `integrations/deerflow/` 目录](https://github.com/finogeeks/finsafe/tree/main/integrations/deerflow)。
 [公开库构建流程](https://github.com/finogeeks/finsafe/blob/main/.github/workflows/publish-finshield-deerflow.yml)从此仓库
 生成 wheel 和源码包。Python 包与原生 FinShield 分别管理版本。
 
@@ -42,10 +43,10 @@ Windows 使用已安装的 `finsafe.exe`、准备好的 Effective YAML、受保�
 
 > **限制**
 >
-> - 当前为源码预览，包发布后再选择对应的公开版本。
+> - 如需从 PyPI 安装，请等待首个版本发布。
 > - 先正常安装 DeerFlow，其开发版 harness 是单独的依赖。
 >
 > API 基线与发布状态见[接入记录](https://finshield.finogeeks.club/zh-CN/reference/deerflow-integration-records.html)。
 
-适配器采用 [MIT 许可证](https://github.com/finogeeks/finsafe/blob/main/integrations/deerflow/LICENSE)，来源与署名见 [NOTICE](https://github.com/finogeeks/finsafe/blob/main/integrations/deerflow/NOTICE)。
+发布脚本会随源码同步适配器的 MIT 许可证（`LICENSE`）和署名说明（`NOTICE`）。
 原生 FinShield 单独安装和授权。
