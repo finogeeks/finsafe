@@ -1,0 +1,90 @@
+name: Build or publish finshield-deerflow
+
+on:
+  pull_request:
+    paths: ['integrations/deerflow/**', 'tests/test_deerflow_release.py', '.github/workflows/publish-finshield-deerflow.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the selected package tag to PyPI
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine packaging
+      - name: Validate the public package and selected tag
+        id: package
+        shell: python
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          import os
+          from pathlib import Path
+          import tomllib
+          from packaging.version import Version
+
+          package = Path('integrations/deerflow')
+          if os.environ['GITHUB_EVENT_NAME'] == 'pull_request' and all(
+              path.name in {'README.md', 'README-zh.md'} for path in package.iterdir()
+          ):
+              print('Only guides are present. The first stable release will sync the package source.')
+              raise SystemExit(0)
+
+          project = tomllib.loads((package / 'pyproject.toml').read_text())['project']
+          if project['name'] != 'finshield-deerflow':
+              raise SystemExit('Expected finshield-deerflow')
+          version = project['version']
+          if str(Version(version)) != version:
+              raise SystemExit('Use a canonical Python package version')
+          tagged = os.environ.get('GITHUB_REF_TYPE') == 'tag'
+          if tagged and os.environ.get('GITHUB_REF_NAME') != 'finshield-deerflow-v' + version:
+              raise SystemExit('The package tag must match pyproject.toml')
+          if os.environ.get('PUBLISH') == 'true' and (
+              not tagged or os.environ.get('GITHUB_REPOSITORY') != 'finogeeks/finsafe'
+          ):
+              raise SystemExit('Publishing requires a package tag in finogeeks/finsafe')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('version=' + version + '\n')
+      - run: python -m unittest discover -s tests -p test_deerflow_release.py
+      - name: Build wheel and source distribution from this public checkout
+        if: steps.package.outputs.version != ''
+        run: |
+          python -m build integrations/deerflow --outdir dist
+          python -m twine check dist/*
+      - uses: actions/upload-artifact@v6
+        if: steps.package.outputs.version != ''
+        with:
+          name: finshield-deerflow-${{ steps.package.outputs.version }}
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/finshield-deerflow/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: finshield-deerflow-${{ needs.build.outputs.version }}
+          path: dist
+      - name: Publish the built distributions with PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1

@@ -39,6 +39,7 @@ The desktop version, the IDE extension and the command-line version of one Agent
 | Codex CLI | Windows | Command line | [Guide](codex.md) |
 | Claude Code CLI | Windows | Command line | [Guide](claude.md) |
 | Kilo CLI | Windows | Plugin | [Guide](kilo.md#kilo-cli) |
+| DeerFlow | Windows, macOS, Linux | Python provider (PyPI release pending) | [Package and configuration](https://finshield.finogeeks.club/en/agents/deerflow.html) |
 | Codex CLI | macOS | Command line | [Install](../getting-started/install.md#macos), [steps](#macos-and-linux-start-from-the-command-line) |
 | Hermes CLI | macOS | Command line, or `finsafe hermes` | [Steps](#macos-and-linux-start-from-the-command-line), [macOS record](../reference/macos-verification-2026-12-03.md) |
 | Claude Code CLI | macOS | Command line | [Steps](#macos-and-linux-start-from-the-command-line), [macOS record](../reference/macos-verification-2026-12-03.md) |

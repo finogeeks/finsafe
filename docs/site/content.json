@@ -102,6 +102,17 @@
       "pageType": "record"
     },
     {
+      "source": "integrations/deerflow/README.md",
+      "destination": "en/agents/deerflow.md",
+      "pageType": "capability"
+    },
+    {
+      "source": "integrations/deerflow/README-zh.md",
+      "destination": "zh-CN/agents/deerflow.md",
+      "translationOf": "integrations/deerflow/README.md",
+      "pageType": "capability"
+    },
+    {
       "source": "docs/site/guides/opencode/README.md",
       "destination": "en/agents/opencode.md",
       "linkSource": "integrations/opencode/windows/README.md"
