@@ -8,7 +8,7 @@ pageType: reference
 
 # DSH桌面版：默认保护了什么
 
-适用于Windows和macOS上的FinShield DSH插件。
+Windows 和 Mac 共用同一个 FinShield 插件，支持搭载 Apple 或 Intel 芯片的 Mac。
 
 [English](README.md)
 
