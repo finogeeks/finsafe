@@ -8,7 +8,7 @@ pageType: reference
 
 # DSH桌面版：默认保护了什么
 
-适用于Windows和macOS上的FinShield DSH插件。
+适用于Windows和macOS上的FinShield DSH插件，Mac支持Apple Silicon（M系列，arm64）和Intel（x64）版DSH。
 
 [English](README.md)
 
@@ -20,6 +20,8 @@ FinShield通过操作系统限制执行Agent任务的进程能访问哪些资源
 <a id="开始前"></a>
 
 ## 安装与确认 {#在dsh桌面版安装}
+
+Windows和Mac共用同一个插件包。macOS上，插件会按当前运行的DSH架构选择原生组件，无需另装Mac专用插件。
 
 1. 在DSH Desktop中打开**插件→添加插件**，安装同一个包：
 

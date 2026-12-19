@@ -8,7 +8,7 @@ pageType: reference
 
 # DSH Desktop: what is protected by default
 
-Applies to the FinShield DSH plugin on Windows and macOS.
+Applies to the FinShield DSH plugin on Windows and macOS, including Apple Silicon (M-series, arm64) and Intel (x64) versions of DSH.
 
 [中文](README-zh.md)
 
@@ -19,6 +19,8 @@ FinShield uses operating-system controls to restrict resource access by processe
 <a id="before-you-install"></a>
 
 ## Install and confirm protection {#install-in-dsh-desktop}
+
+Windows and Mac use the same plugin package. On macOS, the plugin selects the native runtime that matches the running DSH architecture; no separate Mac plugin is needed.
 
 1. In DSH Desktop, open **Plugins → Add plugin** and install the same package on either platform:
 
