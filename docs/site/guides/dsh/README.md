@@ -8,7 +8,7 @@ pageType: reference
 
 # DSH Desktop: what is protected by default
 
-Applies to the FinShield DSH plugin on Windows and macOS, including Apple silicon and Intel Macs.
+Windows and Mac use the same FinShield plugin, which supports Macs powered by Apple or Intel chips.
 
 [中文](README-zh.md)
 
