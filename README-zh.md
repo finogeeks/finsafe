@@ -14,16 +14,42 @@ FinShield 让受支持的 Agent 执行进程及其工具在操作系统沙箱中
 
 **案例与实测** · [Codex 房贷复核与隐藏外传指令](https://finshield.finogeeks.club/zh-CN/blog/cases/codex-loan-attachment.html) · [DSH 教程夹带外传指令与 Inspector 拦截](https://finshield.finogeeks.club/zh-CN/blog/cases/dsh-tutorial-exfiltration.html) · [Linux 命令延迟](https://finshield.finogeeks.club/zh-CN/blog/linux-sandbox-performance.html) · [可转发的短文与图表](docs/promotion/README-zh.md)
 
+## 产品架构
+
+[![FinShield 动态架构图：受保护的 Agent 与本地 MCP、文件检查，以及远程 MCP 和模型服务的网络／请求管控](docs/assets/architecture/finshield-architecture-zh-CN.svg)](https://finshield.finogeeks.club/zh-CN/architecture/#interactive-architecture)
+
+点击图可打开交互版，支持放大、暂停和查看组件说明。
+
 ## 支持的 Agent
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-logos/finshield-agent-icons-dark.png">
-  <img src="docs/assets/agent-logos/finshield-agent-icons-light.png" width="100%" alt="Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot, Kilo, Hermes, OpenCode, DeepSeek Harness, WorkBuddy, Qwen, Doubao and more Python / Node.js agent CLIs">
-</picture>
+<table>
+<tr>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/codex.html"><img src="docs/assets/agent-logos/individual/codex.svg" width="48" height="48" alt=""><br><strong>Codex</strong><br>接入指南</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/claude.html"><img src="docs/assets/agent-logos/individual/claude.svg" width="48" height="48" alt=""><br><strong>Claude Code</strong><br>接入指南</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/index.html"><img src="docs/assets/agent-logos/individual/pi.svg" width="48" height="48" alt=""><br><strong>Pi</strong><br>通用接入</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/index.html"><img src="docs/assets/agent-logos/individual/gemini.svg" width="48" height="48" alt=""><br><strong>Gemini</strong><br>通用接入</a></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/index.html"><img src="docs/assets/agent-logos/individual/kimi.png" width="48" height="48" alt=""><br><strong>Kimi Code</strong><br>通用接入</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-logos/individual/copilot_dark.svg"><img src="docs/assets/agent-logos/individual/copilot.svg" width="48" height="48" alt=""></picture><br><strong>GitHub Copilot</strong><br>通用接入</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/kilo.html"><img src="docs/assets/agent-logos/individual/kilo.svg" width="48" height="48" alt=""><br><strong>Kilo</strong><br>接入指南</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/hermes.html"><img src="docs/assets/agent-logos/individual/hermes.svg" width="48" height="48" alt=""><br><strong>Hermes</strong><br>接入指南</a></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/opencode.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-logos/individual/opencode_dark.svg"><img src="docs/assets/agent-logos/individual/opencode.svg" width="48" height="48" alt=""></picture><br><strong>OpenCode</strong><br>接入指南</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/dsh.html"><img src="docs/assets/agent-logos/individual/dsh.svg" width="48" height="48" alt=""><br><strong>DeepSeek Harness</strong><br>接入指南</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/workbuddy.html"><img src="docs/assets/agent-logos/individual/workbuddy-green.png" width="48" height="48" alt=""><br><strong>WorkBuddy</strong><br>接入指南</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/index.html"><img src="docs/assets/agent-logos/individual/qwen.png" width="48" height="48" alt=""><br><strong>Qwen / 千问</strong><br>通用接入</a></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/index.html"><img src="docs/assets/agent-logos/individual/doubao.png" width="48" height="48" alt=""><br><strong>Doubao / 豆包</strong><br>通用接入</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/development/integration-guide.html"><img src="docs/site/public/agent-logos/agentscope.svg" width="48" height="48" alt=""><br><strong>AgentScope</strong><br>通用接入</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/deerflow.html"><img src="docs/site/public/agent-logos/deerflow.ico" width="48" height="48" alt=""><br><strong>DeerFlow</strong><br>接入指南</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/zh-CN/agents/index.html"><code>&gt;_</code><br><strong>Python / Node.js</strong><br>通用接入</a></td>
+</tr>
+</table>
 
-FinShield 可接入 Python／Node.js 编写的 Agent CLI，包括 Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot 等。桌面应用通过启动器或插件接入，图中标出了对应方式。请按实际使用的 Agent 形态选择指南。
-
-[WorkBuddy](https://finshield.finogeeks.club/zh-CN/agents/workbuddy.html) · [DSH](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) · [Codex](https://finshield.finogeeks.club/zh-CN/agents/codex.html) · [Claude Code](https://finshield.finogeeks.club/zh-CN/agents/claude.html) · [OpenCode](https://finshield.finogeeks.club/zh-CN/agents/opencode.html) · [Hermes](https://finshield.finogeeks.club/zh-CN/agents/hermes.html) · [Kilo 插件](https://finshield.finogeeks.club/zh-CN/agents/kilo.html) · [全部接入方式](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)
+点击 Agent 打开接入指南，没有专页的条目进入通用接入说明。平台、Agent 形态与版本范围见[兼容矩阵](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)。
 
 <a id="亲手试一下"></a>
 

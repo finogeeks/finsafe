@@ -14,16 +14,42 @@ FinShield runs supported Agent execution processes and their tools in an OS sand
 
 **Case studies and benchmarks** · [Codex mortgage review and hidden instructions](https://finshield.finogeeks.club/en/blog/cases/codex-loan-attachment.html) · [DSH tutorial and Inspector block](https://finshield.finogeeks.club/en/blog/cases/dsh-tutorial-exfiltration.html) · [Linux command latency](https://finshield.finogeeks.club/en/blog/linux-sandbox-performance.html) · [Shareable summaries and visuals](docs/promotion/README.md)
 
+## Product architecture
+
+[![Animated FinShield architecture: protected Agent and local MCP processes, file checks, and network/request controls for remote MCP and model services](docs/assets/architecture/finshield-architecture-en.svg)](https://finshield.finogeeks.club/en/architecture/#interactive-architecture)
+
+Select the diagram to open the interactive version with zoom, pause and component links.
+
 ## Supported agents
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-logos/finshield-agent-icons-dark.png">
-  <img src="docs/assets/agent-logos/finshield-agent-icons-light.png" width="100%" alt="Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot, Kilo, Hermes, OpenCode, DeepSeek Harness, WorkBuddy, Qwen, Doubao and more Python / Node.js agent CLIs">
-</picture>
+<table>
+<tr>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/codex.html"><img src="docs/assets/agent-logos/individual/codex.svg" width="48" height="48" alt=""><br><strong>Codex</strong><br>Integration guide</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/claude.html"><img src="docs/assets/agent-logos/individual/claude.svg" width="48" height="48" alt=""><br><strong>Claude Code</strong><br>Integration guide</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/index.html"><img src="docs/assets/agent-logos/individual/pi.svg" width="48" height="48" alt=""><br><strong>Pi</strong><br>Generic integration</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/index.html"><img src="docs/assets/agent-logos/individual/gemini.svg" width="48" height="48" alt=""><br><strong>Gemini</strong><br>Generic integration</a></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/index.html"><img src="docs/assets/agent-logos/individual/kimi.png" width="48" height="48" alt=""><br><strong>Kimi Code</strong><br>Generic integration</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-logos/individual/copilot_dark.svg"><img src="docs/assets/agent-logos/individual/copilot.svg" width="48" height="48" alt=""></picture><br><strong>GitHub Copilot</strong><br>Generic integration</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/kilo.html"><img src="docs/assets/agent-logos/individual/kilo.svg" width="48" height="48" alt=""><br><strong>Kilo</strong><br>Integration guide</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/hermes.html"><img src="docs/assets/agent-logos/individual/hermes.svg" width="48" height="48" alt=""><br><strong>Hermes</strong><br>Integration guide</a></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/opencode.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-logos/individual/opencode_dark.svg"><img src="docs/assets/agent-logos/individual/opencode.svg" width="48" height="48" alt=""></picture><br><strong>OpenCode</strong><br>Integration guide</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/dsh.html"><img src="docs/assets/agent-logos/individual/dsh.svg" width="48" height="48" alt=""><br><strong>DeepSeek Harness</strong><br>Integration guide</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/workbuddy.html"><img src="docs/assets/agent-logos/individual/workbuddy-green.png" width="48" height="48" alt=""><br><strong>WorkBuddy</strong><br>Integration guide</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/index.html"><img src="docs/assets/agent-logos/individual/qwen.png" width="48" height="48" alt=""><br><strong>Qwen / 千问</strong><br>Generic integration</a></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/index.html"><img src="docs/assets/agent-logos/individual/doubao.png" width="48" height="48" alt=""><br><strong>Doubao / 豆包</strong><br>Generic integration</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/development/integration-guide.html"><img src="docs/site/public/agent-logos/agentscope.svg" width="48" height="48" alt=""><br><strong>AgentScope</strong><br>Generic integration</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/deerflow.html"><img src="docs/site/public/agent-logos/deerflow.ico" width="48" height="48" alt=""><br><strong>DeerFlow</strong><br>Integration guide</a></td>
+<td align="center" width="25%"><a href="https://finshield.finogeeks.club/en/agents/index.html"><code>&gt;_</code><br><strong>Python / Node.js</strong><br>Generic integration</a></td>
+</tr>
+</table>
 
-FinShield integrates with Python / Node.js agent CLIs, including Codex, Claude Code, Pi, Gemini, Kimi Code and GitHub Copilot. Desktop applications use launcher or plugin integrations, as labeled in the image. Choose the guide for the Agent form you use.
-
-[Codex](https://finshield.finogeeks.club/en/agents/codex.html) · [Claude Code](https://finshield.finogeeks.club/en/agents/claude.html) · [OpenCode](https://finshield.finogeeks.club/en/agents/opencode.html) · [DSH](https://finshield.finogeeks.club/en/agents/dsh.html) · [WorkBuddy](https://finshield.finogeeks.club/en/agents/workbuddy.html) · [Hermes](https://finshield.finogeeks.club/en/agents/hermes.html) · [Kilo plugin](https://finshield.finogeeks.club/en/agents/kilo.html) · [All routes](https://finshield.finogeeks.club/en/agents/compatibility.html)
+Select an Agent to open its integration guide. Entries without a dedicated guide open the generic route. Check the [compatibility matrix](https://finshield.finogeeks.club/en/agents/compatibility.html) for the platform, Agent form and version scope.
 
 <a id="try-it-yourself"></a>
 
