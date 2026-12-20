@@ -657,10 +657,19 @@ function verifyPayload(bytes, sums, name, label = "payload") {
 }
 async function downloadRelease(version2, cdnBaseUrl, asset, options2 = {}) {
   options2.signal?.throwIfAborted();
+  const pinned = Object.hasOwn(options2, "expectedSha256");
+  if (pinned && (typeof options2.expectedSha256 !== "string" || !/^[a-f0-9]{64}$/i.test(options2.expectedSha256)))
+    throw new Error("Invalid pinned payload SHA256");
   const controller = new AbortController();
   const signal = options2.signal ? AbortSignal.any([options2.signal, controller.signal]) : controller.signal;
   const request = options2.fetch ?? globalThis.fetch;
   const { name, kind, extension, description, checksumLabel } = asset;
+  function verify(bytes, sums) {
+    verifyPayload(bytes, sums, name, checksumLabel);
+    if (pinned && createHash("sha256").update(bytes).digest("hex") !== options2.expectedSha256.toLowerCase())
+      throw new Error("FinShield pinned payload SHA256 mismatch");
+    return bytes;
+  }
   async function download(url, format) {
     try {
       const response = await request(url, { signal });
@@ -680,8 +689,7 @@ async function downloadRelease(version2, cdnBaseUrl, asset, options2 = {}) {
     if (assets.length !== 1 || typeof selected.mirror_name !== "string" || !selected.mirror_name.startsWith(prefix) || suffix.length !== 32 + extension.length || !suffix.endsWith(extension) || !/^[a-f0-9]{32}$/.test(suffix.slice(0, 32)) || !/^[a-f0-9]{64}$/i.test(selected.sha256))
       throw new Error(`Invalid FinShield release metadata for requested ${description}`);
     const bytes = Buffer.from(await download(`${base}/${selected.mirror_name}`, "arrayBuffer"));
-    verifyPayload(bytes, `${selected.sha256}  ${name}`, name, checksumLabel);
-    return bytes;
+    return verify(bytes, `${selected.sha256}  ${name}`);
   }
   async function github() {
     const base = `https://github.com/finogeeks/finsafe/releases/download/v${version2}`;
@@ -690,8 +698,7 @@ async function downloadRelease(version2, cdnBaseUrl, asset, options2 = {}) {
       download(`${base}/SHA256SUMS`, "text")
     ]);
     const bytes = Buffer.from(payload);
-    verifyPayload(bytes, sums, name, checksumLabel);
-    return bytes;
+    return verify(bytes, sums);
   }
   try {
     return await Promise.any([cdn(), github()]);

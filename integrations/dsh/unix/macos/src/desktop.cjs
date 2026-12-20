@@ -41,15 +41,18 @@ async function activate({ config, running = false, context, runtimeReady = true,
   throw Error('FinShield ordinary Host survived its startup handoff');
 }
 
-function invokeNative(config, mode, log) {
-  const args = [...(config.policy ? ['--policy', config.policy] : []), '--json', 'dsh', '--app-bundle',
+function invokeNative(config, mode, log, context) {
+  // During a plugin update, observe the launcher that started this Host using its own CLI.
+  const active = mode === 'observe' && context?.finsafe;
+  const command = active && !context.namedAppLaunch ? ['dsh'] : ['app', 'launch', 'dsh-desktop'];
+  const args = [...(config.policy ? ['--policy', config.policy] : []), '--json', ...command, '--app-bundle',
     path.resolve(process.execPath, '../../..'), '--dsh-home', path.resolve(process.cwd(), '../..'),
     '--plugin-configuration', mode === 'observe' ? '--plugin-observe' : '--plugin-startup'];
   if (mode === 'startup') args.push('--plugin-log', config.diagnosticFile || path.join(os.tmpdir(), `finshield-dsh-${process.pid}.log`));
   if (config.userDataDir) args.push('--user-data-dir', config.userDataDir);
   for (const directory of config.workspaces || []) args.push('--workspace', directory);
   for (const directory of config.packagePaths || []) args.push('--package-path', directory);
-  const child = spawn(config.executable, args, {
+  const child = spawn(active || config.executable, args, {
     detached: mode === 'startup', stdio: ['ignore', 'pipe', 'pipe'],
   });
   log({ type: 'native-started', pid: child.pid, mode });
@@ -103,7 +106,7 @@ exports.apply = async (ctx, config = {}, running = sampleRunning(ctx)) => {
       catch (error) { if (error.code !== 'ENOENT') throw error; runtimeReady = false; }
     }
     result = await activate({ config, running, context, runtimeReady,
-      invoke: mode => invokeNative(mode === 'observe' && context?.finsafe ? {...config, executable: context.finsafe} : config, mode, log) });
+      invoke: mode => invokeNative(config, mode, log, context) });
   } catch (error) {
     log({ type: 'plugin-error', error: error.message });
     // DSH only warns about optional plugin failures. End this startup through

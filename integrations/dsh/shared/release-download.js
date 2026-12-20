@@ -11,10 +11,19 @@ export function verifyPayload(bytes,sums,name,label='payload') {
 /** Race the existing official sources; only verified bytes can win. */
 export async function downloadRelease(version,cdnBaseUrl,asset,options={}) {
   options.signal?.throwIfAborted();
+  const pinned=Object.hasOwn(options,'expectedSha256');
+  if(pinned&&(typeof options.expectedSha256!=='string'||!(/^[a-f0-9]{64}$/i).test(options.expectedSha256)))
+    throw new Error('Invalid pinned payload SHA256');
   const controller=new AbortController();
   const signal=options.signal?AbortSignal.any([options.signal,controller.signal]):controller.signal;
   const request=options.fetch??globalThis.fetch;
   const {name,kind,extension,description,checksumLabel}=asset;
+  function verify(bytes,sums) {
+    verifyPayload(bytes,sums,name,checksumLabel);
+    if(pinned&&createHash('sha256').update(bytes).digest('hex')!==options.expectedSha256.toLowerCase())
+      throw new Error('FinShield pinned payload SHA256 mismatch');
+    return bytes;
+  }
   async function download(url,format) {
     try {
       const response=await request(url,{signal});
@@ -37,16 +46,14 @@ export async function downloadRelease(version,cdnBaseUrl,asset,options={}) {
       ||!(/^[a-f0-9]{32}$/).test(suffix.slice(0,32))||!(/^[a-f0-9]{64}$/i).test(selected.sha256))
       throw new Error(`Invalid FinShield release metadata for requested ${description}`);
     const bytes=Buffer.from(await download(`${base}/${selected.mirror_name}`,'arrayBuffer'));
-    verifyPayload(bytes,`${selected.sha256}  ${name}`,name,checksumLabel);
-    return bytes;
+    return verify(bytes,`${selected.sha256}  ${name}`);
   }
   async function github() {
     const base=`https://github.com/finogeeks/finsafe/releases/download/v${version}`;
     const [payload,sums]=await Promise.all([
       download(`${base}/${name}`,'arrayBuffer'),download(`${base}/SHA256SUMS`,'text')]);
     const bytes=Buffer.from(payload);
-    verifyPayload(bytes,sums,name,checksumLabel);
-    return bytes;
+    return verify(bytes,sums);
   }
   try {
     return await Promise.any([cdn(),github()]);

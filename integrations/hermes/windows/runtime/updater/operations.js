@@ -43,8 +43,15 @@ export function createOperations({call,folders,input,version,packageRoot,native}
     },
     async stage(b,release,signal){
       requireManaged(b);
+      const {finshield}=JSON.parse(await readFile(join(packageRoot,'package.json'),'utf8'));
+      const options={signal};
+      if(finshield){
+        if(finshield.installer?.version!==release)
+          throw Error(`No reviewed installer for FinShield ${release}; update the plugin through Hermes`);
+        options.expectedSha256=finshield.installer.sha256;
+      }
       const {cdnBaseUrl}=JSON.parse(await readFile(new URL('./download-source.json',import.meta.url),'utf8'));
-      const bytes=await downloadInstaller(release,cdnBaseUrl,{signal});
+      const bytes=await downloadInstaller(release,cdnBaseUrl,options);
       await mkdir(b.settings.downloads,{recursive:true});
       const root=await mkdtemp(join(b.settings.downloads,release+'-'));
       const path=join(root,`finshield-${release}-x64-setup.exe`);await writeFile(path,bytes);

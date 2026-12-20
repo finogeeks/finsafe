@@ -2,7 +2,7 @@
 
 **[使用文档](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) · [安全测评](https://safety.finaios.ai/agents/dsh/zh-CN) · [English](README.md)**
 
-**Windows 和 Mac 共用同一个 FinShield 插件。** Mac 需搭载 Apple 芯片并运行 arm64 版 DSH。
+**Windows 和 Mac 共用同一个 FinShield 插件，支持搭载 Apple 或 Intel 芯片的 Mac。**
 
 你照常使用 DSH（DeepSeek Harness）桌面版。FinShield 让执行任务的 Agent 和它调用的工具在沙箱中运行，由操作系统限制它们能访问哪些文件和系统资源。
 
@@ -30,6 +30,8 @@
 ## 日常使用
 
 在 DSH 中更新、停用或移除插件后，保存工作并重新打开 DSH。停用前已在沙箱中运行的进程仍受保护，直到退出。
+
+在 Mac 上，插件使用启动当前会话的运行时检查防护状态。如果你指定了可执行文件路径，请在重新打开 DSH 前确认该程序支持 `finsafe app launch dsh-desktop`。
 
 移除插件会保留 Windows 原生组件。[查看卸载步骤](https://finshield.finogeeks.club/zh-CN/agents/dsh-operations.html)
 

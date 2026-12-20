@@ -2,7 +2,7 @@
 
 **[User guide](https://finshield.finogeeks.club/en/agents/dsh.html) · [Safety evaluations](https://safety.finaios.ai/agents/dsh/) · [简体中文](README-zh.md)**
 
-**Windows and Mac use the same FinShield plugin.** On a Mac, you need Apple silicon and the arm64 version of DSH.
+**Windows and Mac use the same FinShield plugin, which supports Macs powered by Apple or Intel chips.**
 
 Use DSH (DeepSeek Harness) Desktop as usual. FinShield runs the agent and the tools it calls in a sandbox. The operating system limits which files and system resources they can access.
 
@@ -30,6 +30,8 @@ These four examples compare DSH on Windows with and without FinShield. Select a 
 ## Everyday use
 
 After updating, disabling, or removing the plugin in DSH, save your work and reopen DSH. If you disable the plugin, sandboxed processes stay protected until they exit.
+
+On Mac, the plugin checks the current session with the runtime that started it. If you set a custom executable path, make sure that executable supports `finsafe app launch dsh-desktop` before you reopen DSH.
 
 Removing the plugin leaves the Windows native components installed. [How to uninstall them](https://finshield.finogeeks.club/en/agents/dsh-operations.html)
 
