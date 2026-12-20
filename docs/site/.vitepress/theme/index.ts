@@ -5,6 +5,8 @@ import MermaidDiagram from './MermaidDiagram.vue'
 import ReadWithAI from './ReadWithAI.vue'
 import ReleaseDownloads from './ReleaseDownloads.vue'
 import GuidePlatforms from './GuidePlatforms.vue'
+import AgentLinks from './AgentLinks.vue'
+import ProductArchitecture from './ProductArchitecture.vue'
 import './custom.css'
 
 export default {
@@ -22,6 +24,8 @@ export default {
     app.component('MermaidDiagram', MermaidDiagram)
     app.component('ReleaseDownloads', ReleaseDownloads)
     app.component('GuidePlatforms', GuidePlatforms)
+    app.component('AgentLinks', AgentLinks)
+    app.component('ProductArchitecture', ProductArchitecture)
     router.onAfterRouteChange = async () => {
       if (typeof window === 'undefined') return
       await nextTick()

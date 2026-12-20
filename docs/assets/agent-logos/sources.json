@@ -75,6 +75,14 @@
     "finshield": {
       "url": "https://raw.githubusercontent.com/finogeeks/finsafe/main/docs/site/public/finshield-logo.webp",
       "sha256": "0a3bca056471262ec023426890640b706df0dccb02ec0f725e1f33eff8a62c21"
+    },
+    "agentscope": {
+      "url": "https://img.alicdn.com/imgextra/i1/O1CN01nTg6w21NqT5qFKH1u_!!6000000001621-55-tps-550-550.svg",
+      "sha256": "b7fdef512f46cc38f82ca73ca547de203841e8deb1ac593d5326497f881551ce"
+    },
+    "deerflow": {
+      "url": "https://raw.githubusercontent.com/bytedance/deer-flow/main/frontend/public/favicon.ico",
+      "sha256": "b139c92d057530040959e4e9bb88b06ab0cd294d29ec668951fc3655a0f6a459"
     }
   }
 }

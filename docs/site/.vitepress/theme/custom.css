@@ -73,8 +73,10 @@
 /* Language home pages: no sidebar, wide content, result cards. */
 .fs-home .VPDoc .container,
 .fs-home .VPDoc .content,
-.fs-home .VPDoc .content-container { max-width: 1152px !important; }
-.fs-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 48px; align-items: center; padding: 16px 0 32px; }
+.fs-home .VPDoc .content-container { max-width: 1320px !important; }
+.fs-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); grid-template-areas: "copy diagram"; gap: 40px; align-items: center; padding: 16px 0 32px; }
+.fs-hero-copy { grid-area: copy; min-width: 0; }
+.fs-hero-architecture { grid-area: diagram; min-width: 0; }
 .vp-doc .fs-hero h1 { margin: 0 0 20px; font-size: 2.5rem; line-height: 1.25; text-wrap: balance; }
 /* Chinese: break the heading only at punctuation, not inside a phrase. */
 .vp-doc :lang(zh-CN) .fs-hero h1 { word-break: keep-all; overflow-wrap: anywhere; }
@@ -88,11 +90,6 @@
 .vp-doc .fs-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid var(--vp-c-divider); border-radius: 8px; color: var(--vp-c-text-1); font-weight: 600; text-decoration: none; }
 .vp-doc .fs-actions a:first-child { border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-1); color: var(--vp-c-bg); }
 .vp-doc .fs-actions a:hover { border-color: var(--vp-c-brand-1); }
-.fs-hero-proof { padding: 20px 24px; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg-soft); }
-.vp-doc .fs-hero-proof p { margin: 8px 0; font-size: .875rem; line-height: 1.7; }
-.vp-doc .fs-hero-proof table { margin: 12px 0; background: var(--vp-c-bg); }
-.vp-doc .fs-hero-proof div[class*='language-'] { margin: 12px 0; }
-.vp-doc .fs-hero-proof div[class*='language-'] code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .fs-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
 .fs-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .fs-card { display: flex; flex-direction: column; padding: 20px 24px; border: 1px solid var(--vp-c-divider); border-radius: 12px; }
@@ -143,7 +140,7 @@
 .vp-doc .fs-card > p:last-child { margin: auto 0 0; padding-top: 8px; font-weight: 600; }
 @media (max-width: 959px) {
   .fs-hero, .fs-cards-three { grid-template-columns: minmax(0, 1fr); }
-  .fs-hero { gap: 24px; }
+  .fs-hero { gap: 24px; grid-template-areas: "copy" "diagram"; }
 }
 @media (max-width: 639px) {
   .fs-cards { grid-template-columns: minmax(0, 1fr); }
@@ -196,3 +193,8 @@
   .whitepaper-hero { grid-template-columns: 1fr; gap: 20px; }
   .whitepaper-cover { width: 160px; }
 }
+
+/* Give the product architecture room while keeping the normal documentation sidebar. */
+.fs-architecture-page .VPDoc .container { max-width: 1280px; }
+.fs-architecture-page .VPDoc .content { max-width: none; }
+.fs-architecture-page .VPDoc .content-container { max-width: none; }

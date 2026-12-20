@@ -14,7 +14,7 @@ next: false
 
 为现有智能体接入操作系统级沙箱防护。
 
-FinShield（智安盾）用操作系统的沙箱约束运行工具的进程。Agent 按你选的策略读文件、写工作区、运行命令或访问网络。第一次使用，可以先看下面的文件对照，再按自己的系统安装。
+FinShield（智安盾）用操作系统的沙箱约束运行工具的进程。Agent 按你选的策略读文件、写工作区、运行命令或访问网络。按自己的系统选择安装方式。
 
 <div class="fs-actions">
 
@@ -25,22 +25,9 @@ FinShield（智安盾）用操作系统的沙箱约束运行工具的进程。Ag
 [English](../en/README.md) · [GitHub](https://github.com/finogeeks/finsafe) · [下载个人版](getting-started/download.md)
 
 </div>
-<div class="fs-hero-proof">
+<div class="fs-hero-architecture">
 
-**同样两份文件，关沙箱读一次，开沙箱读一次**
-
-| 文件 | 关闭沙箱 | 开启沙箱 |
-| --- | --- | --- |
-| 项目简报 | 可读 | 可读 |
-| 薪酬数据 | 可读 | 读不到 |
-
-开启沙箱后读薪酬数据，终端显示：
-
-```text
-head: vault/HR-Salaries-2026.csv: Operation not permitted
-```
-
-这是 macOS 上的实测输出，可以[自己跑一遍](getting-started/demos.md#macos-和-linux对比文件访问)。
+<ProductArchitecture compact />
 
 </div>
 </div>
@@ -134,7 +121,7 @@ GET 的查询参数仍可带出文本。见[网站与请求规则](protection/ne
 
 继续使用原来的 Agent 和账号。
 
-![Codex、Claude Code、Pi、Gemini、Kimi Code、GitHub Copilot、Kilo、Hermes、OpenCode、DeepSeek Harness、WorkBuddy、千问、豆包及更多Python、Node.js命令行Agent](../assets/agent-logos/finshield-agent-icons-light.png)
+<AgentLinks src="../assets/agent-logos/finshield-agent-icons-light.png" dark-src="../assets/agent-logos/finshield-agent-icons-dark.png" />
 
 | 平台 | Agent | 接入方式 |
 | --- | --- | --- |
@@ -147,6 +134,8 @@ GET 的查询参数仍可带出文本。见[网站与请求规则](protection/ne
 | macOS、Linux | Python、Node.js命令行Agent | 先按 [macOS](getting-started/install.md#macos) 或 [Linux](getting-started/install.md#linux) 指南安装，再[启动 Agent](agents/README.md#macos和linux用命令行启动) |
 
 支持的版本见[兼容矩阵](agents/compatibility.md)，接入自己的程序见[开发与集成](development/README.md)。
+
+[查看交互式产品架构图](architecture/README.md#interactive-architecture)。
 
 <span id="企业-ai-安全治理白皮书"></span>
 

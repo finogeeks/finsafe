@@ -14,7 +14,7 @@ next: false
 
 Drop-in, OS-enforced sandboxing for your existing AI agents.
 
-FinShield uses the operating system’s sandbox to restrict the process that runs your tools. The policy you choose determines which files it can read, where it can write, which commands it can run and what network access it has. Start with the file comparison below, then choose your platform.
+FinShield uses the operating system’s sandbox to restrict the process that runs your tools. The policy you choose determines which files it can read, where it can write, which commands it can run and what network access it has. Choose your platform to install FinShield.
 
 <div class="fs-actions">
 
@@ -25,22 +25,9 @@ FinShield uses the operating system’s sandbox to restrict the process that run
 [中文](../zh-CN/README.md) · [GitHub](https://github.com/finogeeks/finsafe) · [Download Personal Edition](getting-started/download.md)
 
 </div>
-<div class="fs-hero-proof">
+<div class="fs-hero-architecture">
 
-**The same two files, read with the sandbox off and on**
-
-| File | Sandbox off | Sandbox on |
-| --- | --- | --- |
-| Project brief | Readable | Readable |
-| Salary data | Readable | Refused |
-
-With the sandbox on, the terminal shows this for the salary data:
-
-```text
-head: vault/HR-Salaries-2026.csv: Operation not permitted
-```
-
-Real output on macOS, [run it yourself](getting-started/demos.md#macos-and-linux-compare-file-access).
+<ProductArchitecture compact />
 
 </div>
 </div>
@@ -134,7 +121,7 @@ A GET query can still carry text. See [website and request rules](protection/net
 
 Use the same Agent and the same account.
 
-![Codex, Claude Code, Pi, Gemini, Kimi Code, GitHub Copilot, Kilo, Hermes, OpenCode, DeepSeek Harness, WorkBuddy, Qwen, Doubao and more Python / Node.js agent CLIs](../assets/agent-logos/finshield-agent-icons-light.png)
+<AgentLinks src="../assets/agent-logos/finshield-agent-icons-light.png" dark-src="../assets/agent-logos/finshield-agent-icons-dark.png" />
 
 | Platform | Agent | Integration |
 | --- | --- | --- |
@@ -147,6 +134,8 @@ Use the same Agent and the same account.
 | macOS, Linux | Python / Node.js command-line Agents | Install for [macOS](getting-started/install.md#macos) or [Linux](getting-started/install.md#linux), then [launch your Agent](agents/README.md#macos-and-linux-start-from-the-command-line) |
 
 Check supported versions in the [compatibility matrix](agents/compatibility.md). To connect your own program, see [development and integration](development/README.md).
+
+[Explore the interactive architecture](architecture/README.md#interactive-architecture).
 
 <span id="enterprise-ai-security-governance-whitepaper"></span>
 

@@ -118,6 +118,22 @@ for (const locale of locales) {
     assert.ok(downloadPage.includes(`data-release-asset="${platform}"`), `Expose a download for ${platform}`)
   }
   assert.ok(downloadPage.includes('-x86_64-apple-darwin.tar.zst'), 'Identify the actual Intel archive filename')
+  assert.ok(content.includes('fs-hero-architecture') && content.includes('fs-architecture-diagram'), 'The home hero includes the animated product architecture')
+  assert.ok(!content.includes('fs-hero-proof'), 'The architecture replaces the old file-comparison hero card')
+  const agentCards = /<nav\b[^>]*class="fs-agent-links"[^>]*>([\s\S]*?)<\/nav>/.exec(content)?.[1] ?? ''
+  assert.equal([...agentCards.matchAll(/<a\b/g)].length, 16, 'Each Agent artwork entry has its own accessible link')
+  for (const agent of [...agents, 'deerflow']) assert.ok(agentCards.includes(`href="/${locale}/agents/${agent}.html"`), 'Agent cards open localized guides')
+  assert.ok(agentCards.includes(`href="/${locale}/agents/index.html"`), 'Other Agents have a generic integration entry')
+  for (const framework of ['AgentScope', 'DeerFlow']) assert.ok(agentCards.includes(framework), 'Framework cards remain discoverable')
+  assert.ok(agentCards.includes(`href="/${locale}/development/integration-guide.html"`), 'AgentScope opens the localized framework integration guide')
+  const architecture = await read(`${locale}/architecture/index.html`)
+  assert.ok(architecture.includes('fs-architecture-diagram'), 'Render the full architecture as a vector diagram')
+  assert.ok(architecture.includes('PROTECTED EXECUTION') || architecture.includes('受保护的执行边界'), 'The diagram identifies the protected execution boundary')
+  assert.ok(architecture.includes('id="interactive-architecture"'), 'Keep the home page architecture anchor reachable')
+  assert.ok(architecture.includes('fs-architecture-transcript'), 'Architecture paths remain readable without playback')
+  for (const target of ['protection/file-access.html', 'protection/network-pii.html', 'architecture/inspector.html']) {
+    assert.ok(architecture.includes(`href="/${locale}/${target}"`), 'Every walkthrough path links to the owning guide')
+  }
   assert.ok(content.includes(`href="/${locale}/blog/"`), 'The home page must link to the blog index')
   for (const slug of ['appcontainer-child-processes']) {
     assert.ok(content.includes(`href="/${locale}/blog/${slug}.html"`), 'Featured articles must open real blog routes')
