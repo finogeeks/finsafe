@@ -104,13 +104,13 @@
     {
       "source": "integrations/deerflow/README.md",
       "destination": "en/agents/deerflow.md",
-      "pageType": "capability"
+      "pageType": "task"
     },
     {
       "source": "integrations/deerflow/README-zh.md",
       "destination": "zh-CN/agents/deerflow.md",
       "translationOf": "integrations/deerflow/README.md",
-      "pageType": "capability"
+      "pageType": "task"
     },
     {
       "source": "docs/site/guides/opencode/README.md",
