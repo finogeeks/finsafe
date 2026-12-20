@@ -1,52 +1,271 @@
+---
+pageType: task
+outline: false
+---
+
 # DeerFlow 接入 FinShield
 
-Python 3.12 或更高版本 · DeerFlow 2.3 开发版 API · 尚未发布到 PyPI
+FinShield ≥ 0.12.9 · Python ≥ 3.12 · DeerFlow ≥ 2.3.0-dev
 
 [English](https://github.com/finogeeks/finsafe/blob/main/integrations/deerflow/README.md)
 
-`finshield-deerflow` 是 DeerFlow 的外部沙箱提供程序。它通过已安装的
-FinShield，在 Windows、macOS 和 Linux 上执行命令与文件操作，无需修改
-DeerFlow 源码。
+<GuidePlatforms>
 
-## 保护哪些操作
+<div id="guide-panel-windows" role="tabpanel" aria-labelledby="guide-tab-windows" tabindex="0" data-guide-platform="windows">
 
-在 DeerFlow 中选择 `finshield_deerflow.provider:FinShieldSandboxProvider`。
-提供程序把每次命令或文件操作交给原生 worker：Windows 使用 AppContainer，
-macOS 使用 Seatbelt，Linux 使用 bubblewrap。DeerFlow 客户端和模型连接在这些
-worker 之外运行。
+## 1. 安装 Git 和 uv
 
-工作区、上传文件和产物沿用 DeerFlow 的目录。访问范围由原生策略决定，网络
-也遵循该策略；默认的 `network: host` 使用宿主机网络。
+在 PowerShell 安装 [Git](https://git-scm.com/install/windows) 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)：
 
-## 包与配置
-
-每次发布 FinShield 稳定版时，发布脚本会把提供程序的源码同步到
-[公开仓库的 `integrations/deerflow/` 目录](https://github.com/finogeeks/finsafe/tree/main/integrations/deerflow)。
-[公开库构建流程](https://github.com/finogeeks/finsafe/blob/main/.github/workflows/publish-finshield-deerflow.yml)从此仓库
-生成 wheel 和源码包。Python 包与原生 FinShield 分别管理版本。
-
-先正常安装 DeerFlow 和 FinShield。选用的受保护 Python 环境中须有 DeerFlow
-harness 和本包。下面的路径需换成实际安装路径：
-
-```yaml
-sandbox:
-  use: finshield_deerflow.provider:FinShieldSandboxProvider
-  executable: /absolute/path/to/finsafe
-  effective: /absolute/path/to/existing-policy.yaml
-  python: /absolute/path/to/protected-venv/bin/python
-  shell: /bin/bash
+```powershell
+winget install --id Git.Git -e --source winget
+winget install --id astral-sh.uv -e --source winget
 ```
 
-Windows 使用已安装的 `finsafe.exe`、准备好的 Effective YAML、受保护环境的
-`Scripts/python.exe`，以及 PowerShell 或 cmd.exe。提供程序沿用已有授权，不负责
-安装 FinShield 或准备权限。
+安装完成后，重新打开 PowerShell，继续下面的步骤。
 
-> **限制**
->
-> - 如需从 PyPI 安装，请等待首个版本发布。
-> - 先正常安装 DeerFlow，其开发版 harness 是单独的依赖。
->
-> API 基线与发布状态见[接入记录](https://finshield.finogeeks.club/zh-CN/reference/deerflow-integration-records.html)。
+## 2. 安装 FinShield
 
-发布脚本会随源码同步适配器的 MIT 许可证（`LICENSE`）和署名说明（`NOTICE`）。
-原生 FinShield 单独安装和授权。
+从[最新版本](https://github.com/finogeeks/finsafe/releases/latest)下载 `finshield-<版本>-x64-setup.exe` 并安装。在悬浮窗选择“开始准备”，确认 UAC，然后检查：
+
+```powershell
+& 'C:/Program Files/FinSAFE/finsafe.exe' --version
+& 'C:/Program Files/FinSAFE/finsafe.exe' prepare check --yaml-path C:/ProgramData/FinSAFE/config/effective.yaml --json
+```
+
+准备检查的 `result` 应为 `same`。
+
+## 3. 安装 DeerFlow 和适配器
+
+```powershell
+$root = Join-Path $env:LOCALAPPDATA 'FinSAFE\development\deerflow'
+New-Item -ItemType Directory -Force -Path $root | Out-Null
+uv python install 3.12 --install-dir "$root/python" --no-bin --no-registry
+$python = (Get-ChildItem "$root/python/cpython-3.12*-windows-x86_64-none/python.exe" | Select-Object -First 1).FullName
+git clone --depth 1 https://github.com/bytedance/deer-flow.git "$root/deer-flow"
+Set-Location "$root/deer-flow"
+uv sync --locked --project backend --python $python
+uv pip install --python backend/.venv/Scripts/python.exe --index-url https://pypi.org/simple --upgrade "finshield-deerflow>=0.12.9"
+& $python scripts/configure.py
+```
+
+## 4. 配置
+
+打开 `config.yaml`，替换 `models` 和 `sandbox`，保留其余配置：
+
+```yaml
+models:
+  - name: deepseek-v4
+    use: deerflow.models.patched_deepseek:PatchedChatDeepSeek
+    model: deepseek-v4-pro
+    api_key: $DEEPSEEK_API_KEY
+    timeout: 600.0
+    max_retries: 2
+    max_tokens: 8192
+    supports_thinking: true
+    supports_vision: false
+    when_thinking_enabled:
+      extra_body:
+        thinking: {type: enabled}
+    when_thinking_disabled:
+      extra_body:
+        thinking: {type: disabled}
+sandbox:
+  use: finshield_deerflow.provider:FinShieldSandboxProvider
+  executable: C:/Program Files/FinSAFE/finsafe.exe
+  effective: C:/ProgramData/FinSAFE/config/effective.yaml
+  python: $DEER_FLOW_PYTHON
+  shell: C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
+  request_timeout: 30
+  bash_command_timeout: 600
+```
+
+## 5. 运行
+
+回到刚才的 PowerShell 窗口，输入模型 key 并运行：
+
+```powershell
+$env:DEER_FLOW_PROJECT_ROOT = "$root/deer-flow"
+$env:DEER_FLOW_CONFIG_PATH = "$root/deer-flow/config.yaml"
+$env:DEER_FLOW_PYTHON = "$root/deer-flow/backend/.venv/Scripts/python.exe"
+$env:DEER_FLOW_HOME = Join-Path $env:USERPROFILE 'Documents/FinShieldDeerFlow/local-data'
+$modelKey = Read-Host 'DeepSeek API key' -AsSecureString
+$env:DEEPSEEK_API_KEY = [System.Net.NetworkCredential]::new('', $modelKey).Password
+uv run --no-sync --project backend deerflow --print '当前是 Windows PowerShell。请写 Python 脚本，用 python 实际运行，计算 1 到 100 的和。把 report.md 和 result.csv 保存到 /mnt/user-data/outputs，读取核对，再报告实际结果。'
+```
+
+结果应为 `5050`。在 `DEER_FLOW_HOME` 下打开 `users/default/threads/<会话ID>/user-data/outputs`，可以看到报告和 CSV。
+
+</div>
+
+<div id="guide-panel-macos" role="tabpanel" aria-labelledby="guide-tab-macos" tabindex="0" data-guide-platform="macos">
+
+Apple 芯片和 Intel Mac 使用同一组命令，安装时自动选择对应版本。
+
+## 1. 安装 Git 和 uv
+
+打开终端，输入 `bash`。安装 [Git 命令行工具](https://git-scm.com/install/mac)：
+
+```bash
+xcode-select --install
+```
+
+完成弹窗中的安装，再安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 和 Python：
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+uv python install 3.12
+```
+
+## 2. 安装 FinShield
+
+```bash
+mkdir -p "$HOME/Downloads/finshield"
+cd "$HOME/Downloads/finshield"
+release_url=https://github.com/finogeeks/finsafe/releases/latest/download
+curl -fL --max-time 120 -o SHA256SUMS "$release_url/SHA256SUMS"
+arch=$(uname -m)
+case "$arch" in
+  arm64) target=aarch64-apple-darwin ;;
+  x86_64) target=x86_64-apple-darwin ;;
+esac
+cli_archive=$(tr -d '\r' < SHA256SUMS | awk -v suffix="-$target.tar.zst" 'index($2, "finsafe-v") == 1 && substr($2, length($2) - length(suffix) + 1) == suffix {print $2; exit}')
+curl -fL --max-time 120 -o "$cli_archive" "$release_url/$cli_archive"
+tr -d '\r' < SHA256SUMS | awk -v name="$cli_archive" '$2 == name {print}' | shasum -a 256 -c -
+tar -xf "$cli_archive"
+mkdir -p "$HOME/.local/bin"
+install -m 755 "${cli_archive%.tar.zst}/finsafe" "$HOME/.local/bin/finsafe"
+"$HOME/.local/bin/finsafe" version
+```
+
+校验应为 `OK`，版本应符合上面的最低要求。
+
+## 3. 安装 DeerFlow 和适配器
+
+```bash
+git clone https://github.com/bytedance/deer-flow.git "$HOME/deer-flow"
+cd "$HOME/deer-flow"
+make config
+uv sync --locked --project backend --python 3.12
+uv pip install --python backend/.venv/bin/python --index-url https://pypi.org/simple --upgrade "finshield-deerflow>=0.12.9"
+backend/.venv/bin/python -c 'import sys; print(sys.base_prefix)'
+```
+
+记下输出的 Python 基础目录，下一步要用。
+
+## 4. 配置
+
+```bash
+mkdir -p "$HOME/.config/finsafe/policies" "$HOME/.local/share/deerflow-finshield"
+```
+
+把以下内容保存到 `~/.config/finsafe/policies/deerflow.yaml`。将 `YOUR_USER` 换成用户名，把上一步的 Python 基础目录加到 `read_only_paths`：
+
+```yaml
+schema_version: 1
+kind: local-wrapper
+program_mode: short-lived
+degrade:
+  allow_fallback: false
+audit:
+  require_policy_digest: true
+  require_resolved_posture: true
+network: host
+resources:
+  memory_max: 2G
+  pids_max: '256'
+  cpu_max: '100000 100000'
+filesystem:
+  read_only_paths:
+    - /opt/homebrew
+    - /usr/local
+    - /Users/YOUR_USER/deer-flow
+  read_write_paths:
+    - /Users/YOUR_USER/.local/share/deerflow-finshield
+  skip_default_deny_read: false
+environment:
+  passthrough: []
+```
+
+打开 DeerFlow 的 `config.yaml`，替换 `models`、`sandbox` 和 `database`。将 `YOUR_USER` 换成用户名：
+
+```yaml
+models:
+  - name: deepseek-v4-pro
+    use: deerflow.models.patched_deepseek:PatchedChatDeepSeek
+    model: deepseek-v4-pro
+    api_key: $DEEPSEEK_API_KEY
+    api_base: https://api.deepseek.com
+    supports_thinking: true
+    when_thinking_disabled:
+      extra_body:
+        thinking: {type: disabled}
+sandbox:
+  use: finshield_deerflow.provider:FinShieldSandboxProvider
+  executable: /Users/YOUR_USER/.local/bin/finsafe
+  effective: /Users/YOUR_USER/.config/finsafe/policies/deerflow.yaml
+  python: /Users/YOUR_USER/deer-flow/backend/.venv/bin/python
+  shell: /bin/bash
+database:
+  backend: sqlite
+  sqlite_dir: /Users/YOUR_USER/.local/share/deerflow-finshield/data
+```
+
+## 5. 运行
+
+在 DeerFlow 目录执行：
+
+```bash
+export DEER_FLOW_PROJECT_ROOT="$HOME/deer-flow"
+export DEER_FLOW_CONFIG_PATH="$HOME/deer-flow/config.yaml"
+export DEER_FLOW_HOME="$HOME/.local/share/deerflow-finshield"
+read -r -s -p 'DeepSeek API key: ' DEEPSEEK_API_KEY
+export DEEPSEEK_API_KEY
+printf '\n'
+uv run --no-sync --project backend deerflow --print '请实际运行 Python 脚本计算 1 到 100 的和，把 Markdown 报告和 CSV 保存到 /mnt/user-data/outputs，读取核对，再报告实际结果。'
+unset DEEPSEEK_API_KEY
+```
+
+结果应为 `5050`。在 `DEER_FLOW_HOME` 下打开 `users/default/threads/<会话ID>/user-data/outputs`，可以看到报告和 CSV。
+
+</div>
+
+<div id="guide-panel-linux" role="tabpanel" aria-labelledby="guide-tab-linux" tabindex="0" data-guide-platform="linux">
+
+## 1. 安装工具
+
+以下命令用于 Debian / Ubuntu，在 Bash 中执行：
+
+```bash
+sudo apt-get install -y git curl bubblewrap zstd
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+uv python install 3.12
+```
+
+## 2. 安装 FinShield
+
+```bash
+mkdir -p "$HOME/Downloads/finshield"
+cd "$HOME/Downloads/finshield"
+release_url=https://github.com/finogeeks/finsafe/releases/latest/download
+curl -fL --max-time 120 -o SHA256SUMS "$release_url/SHA256SUMS"
+tr -d '\r' < SHA256SUMS | awk '$2 ~ /linux-x64[.]tar[.]zst$/ {print}' > SHA256SUMS.linux
+cli_archive=$(awk '{print $2}' SHA256SUMS.linux)
+curl -fL --max-time 120 -o "$cli_archive" "$release_url/$cli_archive"
+sha256sum -c SHA256SUMS.linux
+tar -xf "$cli_archive"
+cd finsafe-*/
+./finsafe --version
+./finsafe probe
+./finsafe doctor
+```
+
+保留解压后的整个目录。`doctor` 应显示 0 个 error。
+
+DeerFlow 的完整配置与真实模型流程待补验。[验证记录](https://finshield.finogeeks.club/zh-CN/reference/deerflow-integration-records.html)
+
+</div>
+
+</GuidePlatforms>

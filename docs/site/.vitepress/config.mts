@@ -52,7 +52,7 @@ function sections(language: 'en' | 'zh-CN') {
             item('OpenCode Desktop', 'OpenCode Desktop', 'agents/opencode'),
             item('Hermes Desktop', 'Hermes Desktop', 'agents/hermes'),
             item('Kilo CLI', 'Kilo CLI', 'agents/kilo'),
-            item('DeerFlow Python provider', 'DeerFlow Python 接入', 'agents/deerflow'),
+            item('DeerFlow', 'DeerFlow', 'agents/deerflow'),
           ], true),
         ]),
         group('Settings', '防护设置', [
