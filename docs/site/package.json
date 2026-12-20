@@ -9,7 +9,8 @@
     "preview": "vitepress preview .generated --host 127.0.0.1",
     "test": "node --test prepare.test.mjs intake.test.mjs readability.test.mjs analytics.test.mjs release-downloads.test.mjs",
     "readability": "node readability.mjs",
-    "check": "npm test && npm run build && node check.mjs && node acceptance.mjs && node readability.mjs"
+    "export:architecture": "node export-architecture.mjs",
+    "check": "npm test && npm run build && node check.mjs && node acceptance.mjs && node readability.mjs && node export-architecture.mjs --check"
   },
   "devDependencies": {
     "mermaid": "^11.12.0",
