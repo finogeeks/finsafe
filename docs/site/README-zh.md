@@ -39,6 +39,8 @@ flowchart LR
     C --> D[部署 GitHub Pages]
 ```
 
+`AgentLinks.vue` 将首页 Agent 标识渲染为独立链接，使用已审阅的浅色和深色图稿作为 CSS 精灵图；更换图稿时保持坐标对应。两个图片路径由 Markdown 传入，确保内容准备步骤复制已批准的资源。有专页的卡片进入 Agent 指南，其余进入通用接入页。AgentScope 和 DeerFlow 使用 `public/agent-logos/` 中未经修改的上游标识，来源与哈希记录在 `docs/assets/agent-logos/sources.json`，AgentScope 卡片链接到框架接入指南，DeerFlow 卡片链接到专属 Agent 指南。`ProductArchitecture.vue` 嵌入 `ArchitectureDiagram.vue` 的完整 SVG 拓扑，提供请求流动光点、暂停与继续、放大视图和文字说明，并遵循减少动态效果的偏好。首页首屏用紧凑图替换文件对照卡，左侧放产品介绍，右侧留出更宽的空间放图；窄屏先显示介绍，再显示图。文档中心和放大视图保留完整图。图中用 FinShield 策略范围框包含进程防护、文件检查和网络／请求管控。本地 MCP 位于受保护执行区；远程 MCP、模型和 API 服务通过网络／请求管控层连接。配置分支由详细指南说明，平台机制和远端执行权限须与指南一致。
+
 每种语言有四个栏目，由 `.vitepress/config.mts` 的 `sections()` 定义：为什么用 FinShield、使用指南、技术博客、技术参考。顶部导航显示这四个栏目和下载。每个页面只属于一个栏目。侧边栏在每个页面上都一样：显示四个栏目，当前页面所在的栏目展开，分组可以折叠。语言首页是落地页：有顶部导航，没有侧边栏，使用宽版布局（`pageClass: fs-home`，样式在 `.vitepress/theme/custom.css`）。首页卡片把 Markdown 写在 HTML 块之间，链接仍是 Markdown 链接，在 GitHub 上也能正常阅读。原技术白皮书保留旧 URL，作为历史机制与测评资料，与正式出版物区分；AI 全文包只保留历史链接，不重复收录旧版正文。
 
 “为什么用 FinShield”包含产品概览、动手体验、选型指南、企业方案和正式白皮书。“使用指南”包含安装、各 Agent 接入页、防护设置、日常使用、CLI 参考和开发集成。“技术博客”包含博客首页和每篇文章。“技术参考”包含安全原理、平台说明、测试记录和版本记录。一个栏目可以包含其他栏目目录下的单个页面，例如“使用指南”里的 `reference/faq`；这类页面写在 `config.mts` 里该栏目的 `activeMatch` 和 `acceptance.mjs` 里该栏目的 `owns` 规则中。新增页面时，在 `config.mts` 里给它指定栏目和侧边栏条目。页面不属于任何栏目、同时属于两个栏目或没有条目时，站点验收会失败。

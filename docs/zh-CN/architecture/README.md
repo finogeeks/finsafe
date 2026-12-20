@@ -1,5 +1,7 @@
 ---
 pageType: capability
+aside: false
+pageClass: fs-architecture-page
 ---
 
 # 安全原理与架构
@@ -7,6 +9,12 @@ pageType: capability
 FinShield 通过操作系统的沙箱执行策略，本文涉及 Windows x64 版（0.11.87），以及 macOS arm64 和 Linux x86_64 的命令行版（0.11.48）。下表列出各平台限制访问的机制，后面的图说明这些机制管到哪里。
 
 [English](../../en/architecture/README.md) · [文档首页](../README.md)
+
+## 交互式产品架构图 {#interactive-architecture}
+
+图中同时展示执行边界、文件检查和网络路径，光点沿请求方向流动。点击组件可打开对应说明，也可放大查看。
+
+<ProductArchitecture />
 
 ## 各平台如何执行策略
 

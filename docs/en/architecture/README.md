@@ -1,5 +1,7 @@
 ---
 pageType: capability
+aside: false
+pageClass: fs-architecture-page
 ---
 
 # Security mechanisms and architecture
@@ -7,6 +9,12 @@ pageType: capability
 FinShield uses the operating system’s sandbox to enforce policy on Windows x64 (0.11.87) and through the macOS arm64 and Linux x86_64 CLI (0.11.48). The table identifies the mechanism on each platform, and the diagrams show where its authority ends.
 
 [中文](../../zh-CN/architecture/README.md) · [Documentation](../README.md)
+
+## Interactive product architecture {#interactive-architecture}
+
+The diagram shows the execution boundary, file checks and network paths together. Moving dots show request direction. Select a component to open its guide, or enlarge the diagram for a closer view.
+
+<ProductArchitecture />
 
 ## Enforcement on each platform
 
