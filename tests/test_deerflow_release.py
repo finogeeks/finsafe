@@ -6,10 +6,30 @@ import sys
 import tempfile
 import unittest
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class DeerFlowRelease(unittest.TestCase):
+    def test_source_sync_to_main_builds_without_pypi_publication(self):
+        workflow = yaml.load(
+            (ROOT / '.github/workflows/publish-finshield-deerflow.yml').read_text(),
+            Loader=yaml.BaseLoader,
+        )
+        push = workflow['on']['push']
+        self.assertEqual(push['branches'], ['main'])
+        self.assertIn('integrations/deerflow/**', push['paths'])
+        self.assertIn('tests/test_deerflow_release.py', push['paths'])
+        self.assertIn('.github/workflows/publish-finshield-deerflow.yml', push['paths'])
+        self.assertNotIn('tags', push)
+        self.assertEqual(workflow['permissions'], {'contents': 'read'})
+        self.assertEqual(workflow['jobs']['publish']['if'], 'inputs.publish')
+        self.assertEqual(workflow['jobs']['publish']['needs'], 'build')
+        result, output = self.validate(event='push')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(output, 'version=0.1.0a1\n')
+
     def validate(self, *, tag=None, publish=False, repository='finogeeks/finsafe',
                  event='workflow_dispatch', source=True):
         workflow = (ROOT / '.github/workflows/publish-finshield-deerflow.yml').read_text()

@@ -1,6 +1,9 @@
 name: Build or publish finshield-deerflow
 
 on:
+  push:
+    branches: [main]
+    paths: ['integrations/deerflow/**', 'tests/test_deerflow_release.py', '.github/workflows/publish-finshield-deerflow.yml']
   pull_request:
     paths: ['integrations/deerflow/**', 'tests/test_deerflow_release.py', '.github/workflows/publish-finshield-deerflow.yml']
   workflow_dispatch:
@@ -25,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -m pip install build twine packaging
+      - run: python -m pip install build twine packaging pyyaml
       - name: Validate the public package and selected tag
         id: package
         shell: python
