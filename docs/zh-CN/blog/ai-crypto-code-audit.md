@@ -7,7 +7,7 @@ pageClass: crypto-audit-article
 
 <p class="crypto-article-subtitle">——AI 辅助的密码学代码审计</p>
 
-[English](../../en/blog/ai-crypto-code-audit.md)
+[English](../../en/blog/ai-crypto-code-audit.md) · [实验记录](../reference/ai-crypto-audit-record.md)
 
 <figure class="crypto-article-cover">
   <img src="/blog/ai-crypto-code-audit-cover.webp" alt="概念插图：闭合挂锁保护着文件夹，周围是文件与数据图标" width="1672" height="941">
