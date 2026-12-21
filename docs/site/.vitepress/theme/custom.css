@@ -70,6 +70,21 @@
   .blog-secondary-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Keep this article’s subtitle adjacent to its main title. */
+.crypto-audit-article .vp-doc h1 + .crypto-article-subtitle {
+  margin: 8px 0 20px;
+  color: var(--vp-c-text-2);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.crypto-audit-article .vp-doc .crypto-article-cover { margin: 24px 0 32px; }
+.crypto-audit-article .vp-doc .crypto-article-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
 /* Language home pages: no sidebar, wide content, result cards. */
 .fs-home .VPDoc .container,
 .fs-home .VPDoc .content,

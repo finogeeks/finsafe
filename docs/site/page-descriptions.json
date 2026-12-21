@@ -239,5 +239,7 @@
   "en/reference/chocolatey-verification-2026-12-17.html": "Check Chocolatey approval, public-feed installation and uninstall evidence for FinShield 0.12.3, including the clean Windows runner and test scope.",
   "zh-CN/reference/chocolatey-verification-2026-12-17.html": "核对 FinShield 0.12.3 的 Chocolatey 审批、社区源安装与卸载证据，包括干净 Windows runner 的环境和测试范围。",
   "zh-CN/blog/ai-crypto-code-audit.html": "从报价保密说起，介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析，以及功能测试为什么容易遗漏这类错误。",
-  "en/blog/ai-crypto-code-audit.html": "Starting with confidential price quotes, an AI-assisted code audit examines 20 checking rules, 8 issues, and why functional tests can miss implementation errors."
+  "en/blog/ai-crypto-code-audit.html": "Starting with confidential price quotes, an AI-assisted code audit examines 20 checking rules, 8 issues, and why functional tests can miss implementation errors.",
+  "zh-CN/reference/ai-crypto-audit-record.html": "AI 辅助密码学代码审计的实验记录选录：四份材料的目录、20 条规则到 8 项问题的过程摘要，以及两项业务调用核查。",
+  "en/reference/ai-crypto-audit-record.html": "Selected records from the AI-assisted cryptographic code audit: four source documents, the process from 20 rules to 8 issue analyses, and two application call-path checks."
 }
