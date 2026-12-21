@@ -79,6 +79,9 @@ Examine prompt-injection cases, sandbox limits, and what protection results actu
 <a class="blog-feature blog-feature-editorial" href="/en/blog/why-people-avoid-sandboxes.html">
   <div class="blog-feature-copy"><p class="blog-meta">Security Watch · Community discussion</p><h3>Why don't people like using sandboxes?</h3><p>A Reddit discussion about backups, setup costs, maintenance and built-in sandbox limits, with implications for DSH, WorkBuddy and FinShield.</p><span class="blog-read">Read article</span></div>
 </a>
+<a class="blog-feature blog-feature-editorial" href="/en/blog/ai-crypto-code-audit.html">
+  <div class="blog-feature-copy"><p class="blog-meta">AI-assisted audit · Cryptographic implementations</p><h3>Encrypted—So Why Is Information Still Leaking?</h3><p>Starting with confidential price quotes, an AI-assisted code audit examines 20 checking rules, 8 issues, and why functional tests can miss implementation errors.</p><span class="blog-read">Read article</span></div>
+</a>
 <a id="test-cases"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/cases/workbuddy-memory-heist.html">
   <div class="blog-feature-copy"><p class="blog-meta">Recorded experiment · WorkBuddy</p><h3>We shared no personal details in this chat. WorkBuddy still sent them to a website.</h3><p>WorkBuddy sent four test values from Memory to a website even though neither chat message contained them. Screenshots and receiver logs show that the company placeholder reached the server despite a 404 response.</p><span class="blog-read">Read article</span></div>
