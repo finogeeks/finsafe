@@ -181,6 +181,19 @@ for (const locale of locales) {
       'Preserve the distinction between audit findings and confirmed exploitation')
     const rows = main.match(/<tbody>[\s\S]*?<\/tbody>/)?.[0].match(/<tr>/g) ?? []
     assert.equal(rows.length, 6, 'Retain the six additional findings')
+    assert.match(main, /<h1\b[^>]*>[\s\S]*?<\/h1>\s*<p class="crypto-article-subtitle">/,
+      'Keep the main title and subtitle together, before the language link')
+    assert.ok(main.includes('/blog/ai-crypto-code-audit-cover.webp'), 'The article includes its editorial illustration')
+    assert.ok(await exists('blog/ai-crypto-code-audit-cover.webp'))
+    const recordRoute = `${locale}/reference/ai-crypto-audit-record.html`
+    assert.ok(main.includes('../reference/ai-crypto-audit-record.html'), 'The article links to selected experiment records')
+    const record = await read(recordRoute)
+    const recordMain = record.split('<main')[1].split('</main>')[0]
+    assert.ok(recordMain.includes('../blog/ai-crypto-code-audit.html'), 'The record links back to the article')
+    assert.ok(record.includes(`hreflang="${otherLocale}" href="https://finshield.finogeeks.club/${otherLocale}/reference/ai-crypto-audit-record.html"`))
+    for (const filename of ['README.md', '01_crypto_patterns_schema.md', '02_fate_pss_crypto_audit.md', '03_critical_findings_verification.md']) {
+      assert.ok(recordMain.includes(filename), 'Keep the supplied-material inventory')
+    }
   }
   for (const slug of designArticles) {
     const route = `${locale}/blog/${slug}.html`

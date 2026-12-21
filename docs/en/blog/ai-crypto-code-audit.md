@@ -1,12 +1,17 @@
 ---
 pageType: article
+pageClass: crypto-audit-article
 ---
 
 # Encrypted—So Why Is Information Still Leaking?
 
+<p class="crypto-article-subtitle">—AI-assisted audit of cryptographic code</p>
+
 [中文](../../zh-CN/blog/ai-crypto-code-audit.md)
 
-—An AI-assisted audit of cryptographic code
+<figure class="crypto-article-cover">
+  <img src="/blog/ai-crypto-code-audit-cover.webp" alt="Concept illustration: a closed padlock protects a folder, surrounded by document and data symbols" width="1672" height="941">
+</figure>
 
 In the Internet age, encryption and decryption are things we encounter almost every day. We enter a password to log in to social media, and bank card payments often require one too. These are examples we see directly. Many other encryption and decryption processes are less noticeable. Data sent over the Internet, for example, usually needs to be encrypted and decrypted. It is no exaggeration to say that encryption and decryption are the foundation of the entire Internet.
 
@@ -27,6 +32,8 @@ We chose the open-source project FATE for the audit. FATE is a well-known projec
 There is a direct reason for choosing this kind of code: privacy protection is one of its main goals, so the code draws extensively on cryptography and contains many related implementations. It is also a well-known open-source project. There is reason to believe that other systems draw on its implementations to some extent when adding cryptographic functions. This is especially relevant in the age of AI coding, when open-source code on GitHub is an important source of learning material for AI.
 
 We first compiled 20 checking rules from cryptography textbooks and papers, then asked AI to check the code against them. For example, we checked which values must not be reused under the same key, and whether the random numbers used to generate keys were suitable. For the main issues found, we then looked at how the code was called in the actual application, what data it processed, who received the results, and what effects the issues might have. We ended up with analyses of 8 issues. For 2 of them, we also checked the application call paths.
+
+[Experiment record and source inventory](../reference/ai-crypto-audit-record.md)
 
 ## What we found
 

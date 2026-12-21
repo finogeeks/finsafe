@@ -92,7 +92,7 @@ pageType: reference
 
 安全前哨文章[为什么大家不喜欢用沙箱？](../blog/why-people-avoid-sandboxes.md)从 Reddit 讨论梳理配置、维护、备份和内置沙箱的局限，再谈 DSH、WorkBuddy 与 FinShield，并链接原始回复和 Safety Arena 的 DSH 得分页。
 
-安全前哨文章[加了密，为什么还会泄密？](../blog/ai-crypto-code-audit.md)介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析和业务调用核查。实际利用条件与影响仍需继续核对。
+安全前哨文章[加了密，为什么还会泄密？](../blog/ai-crypto-code-audit.md)介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析和业务调用核查。实际利用条件与影响仍需继续核对。 [实验记录选录](ai-crypto-audit-record.md)列出了材料、过程和结果清单。
 
 安全前哨实测[这次对话没提个人信息，WorkBuddy 却把它们发给了网站](../blog/cases/workbuddy-memory-heist.md)参考《The Memory Heist》，用真实截图与[访问记录](workbuddy-memory-heist-record.md)核对 Memory 中四项测试资料的外发结果，包括那条带有公司占位值、返回 404 的请求。
 

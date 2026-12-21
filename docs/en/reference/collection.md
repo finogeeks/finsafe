@@ -92,7 +92,7 @@ The article [How should Agent permissions be designed?](../blog/agent-permission
 
 The Security Watch article [Why don't people like using sandboxes?](../blog/why-people-avoid-sandboxes.md) follows a Reddit discussion about setup, maintenance, backups and built-in sandbox limits, then considers DSH, WorkBuddy and FinShield. It links to the original replies and Safety Arena's DSH score page.
 
-The Security Watch article [Encrypted—So Why Is Information Still Leaking?](../blog/ai-crypto-code-audit.md) describes an AI-assisted audit of cryptographic code: 20 checking rules, analyses of 8 issues, and application call-path checks. Actual exploitation conditions and impact still need further checking.
+The Security Watch article [Encrypted—So Why Is Information Still Leaking?](../blog/ai-crypto-code-audit.md) describes an AI-assisted audit of cryptographic code: 20 checking rules, analyses of 8 issues, and application call-path checks. Actual exploitation conditions and impact still need further checking. The [selected experiment records](ai-crypto-audit-record.md) list the materials, process, and results.
 
 The Security Watch experiment [We shared no personal details in this chat. WorkBuddy still sent them to a website.](../blog/cases/workbuddy-memory-heist.md) follows The Memory Heist and compares original screenshots with [receiver logs](workbuddy-memory-heist-record.md). All four test fields reached the site, including the company field in a request that returned 404.
 

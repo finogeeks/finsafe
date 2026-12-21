@@ -159,6 +159,7 @@ function sections(language: 'en' | 'zh-CN') {
           ], true),
         ]),
         group('Test records', '测试记录', [
+          item('Cryptographic code audit record', '密码学代码审计实验记录', 'reference/ai-crypto-audit-record'),
           item('Kilo integration acceptance', 'Kilo接入验收', 'reference/kilo-integration-records'),
           item('DeerFlow package release record', 'DeerFlow 包发布记录', 'reference/deerflow-integration-records'),
           item('Codex loan attachment record', 'Codex贷款附件实验记录', 'reference/codex-loan-attachment-record'),
