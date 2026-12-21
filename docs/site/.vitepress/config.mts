@@ -132,6 +132,7 @@ function sections(language: 'en' | 'zh-CN') {
         ]),
         group('Security Watch', '安全前哨', [
           item("Why don't people like using sandboxes?", '为什么大家不喜欢用沙箱？', 'blog/why-people-avoid-sandboxes'),
+          item('Encrypted—So Why Is Information Still Leaking?', '加了密，为什么还会泄密？', 'blog/ai-crypto-code-audit'),
           item('WorkBuddy memory disclosure', 'WorkBuddy 记忆外泄实测', 'blog/cases/workbuddy-memory-heist'),
           item('Codex mortgage fees and attachments', 'Codex 房贷核对与附件外发', 'blog/cases/codex-loan-attachment'),
           item('DSH tutorial exfiltration', 'DSH 教程外传实测', 'blog/cases/dsh-tutorial-exfiltration'),

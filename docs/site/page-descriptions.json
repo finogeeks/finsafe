@@ -237,5 +237,7 @@
   "en/reference/kilo-integration-records.html": "Product-owner acceptance of the released Kilo Windows plugin workflow, a separate npm installation check, and the limits of the available evidence.",
   "zh-CN/reference/kilo-integration-records.html": "记录 Kilo Windows 正式插件的产品负责人验收、独立 npm 安装检查及现有证据范围。",
   "en/reference/chocolatey-verification-2026-12-17.html": "Check Chocolatey approval, public-feed installation and uninstall evidence for FinShield 0.12.3, including the clean Windows runner and test scope.",
-  "zh-CN/reference/chocolatey-verification-2026-12-17.html": "核对 FinShield 0.12.3 的 Chocolatey 审批、社区源安装与卸载证据，包括干净 Windows runner 的环境和测试范围。"
+  "zh-CN/reference/chocolatey-verification-2026-12-17.html": "核对 FinShield 0.12.3 的 Chocolatey 审批、社区源安装与卸载证据，包括干净 Windows runner 的环境和测试范围。",
+  "zh-CN/blog/ai-crypto-code-audit.html": "从报价保密说起，介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析，以及功能测试为什么容易遗漏这类错误。",
+  "en/blog/ai-crypto-code-audit.html": "Starting with confidential price quotes, an AI-assisted code audit examines 20 checking rules, 8 issues, and why functional tests can miss implementation errors."
 }

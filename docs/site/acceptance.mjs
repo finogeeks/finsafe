@@ -22,7 +22,7 @@ const authorizationArticles = ['script-approval', 'agent-credential-custody', 't
 const casePages = ['cases/codex-loan-attachment', 'cases/dsh-tutorial-exfiltration', 'cases/workbuddy-memory-heist']
 const evidenceArticles = ['sandbox-block-evidence', 'agent-task-completion', 'enterprise-protection-readiness']
 const blogArticles = ['linux-sandbox-performance', 'appcontainer-child-processes', 'msys-git-bash-compatibility', ...boundaryArticles,
-  ...executionArticles, ...authorizationArticles, ...evidenceArticles, ...designArticles, 'why-people-avoid-sandboxes']
+  ...executionArticles, ...authorizationArticles, ...evidenceArticles, ...designArticles, 'why-people-avoid-sandboxes', 'ai-crypto-code-audit']
 
 function sidebarStructure(html) {
   const sidebar = /<aside\b[^>]*>[\s\S]*?<\/aside>/.exec(html)?.[0] ?? ''
@@ -164,6 +164,24 @@ for (const locale of locales) {
   assert.deepEqual(catalog.pages.filter((page) => page.route.startsWith(`${locale}/blog/`)).map((page) => page.route).sort(),
     ['index', ...blogArticles, ...casePages].map((slug) => `${locale}/blog/${slug}.html`).sort(),
     'Keep the approved compatibility, execution, data-boundary, authorization and evidence articles and blog index in each language')
+  {
+    const slug = 'ai-crypto-code-audit'
+    const route = `${locale}/blog/${slug}.html`
+    const article = await read(route)
+    const main = article.split('<main')[1].split('</main>')[0]
+    const otherLocale = locale === 'en' ? 'zh-CN' : 'en'
+    assert.ok(blogIndex.includes(`href="/${route}"`), 'Discover the cryptographic audit article in the blog index')
+    assert.ok((await read(`${locale}/blog/llms.txt`)).includes(`/blog/${slug}.md`))
+    assert.ok(article.includes(`hreflang="${otherLocale}" href="https://finshield.finogeeks.club/${otherLocale}/blog/${slug}.html"`))
+    assert.ok(main.includes(`../../${otherLocale}/blog/${slug}.html`), 'Keep the visible translation link')
+    for (const source of ['developers.google.com/tink/aead', 'github.com/FederatedAI/FATE', 'www.pycryptodome.org/src/cipher/classic#ofb-mode', 'www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/ai-impact-cyber-threat']) {
+      assert.ok(main.includes(source), 'Keep the audit article’s supporting sources')
+    }
+    assert.ok(main.includes(locale === 'zh-CN' ? '实际利用条件和影响仍需要继续核对' : 'The actual conditions for exploitation and the impact still need further checking'),
+      'Preserve the distinction between audit findings and confirmed exploitation')
+    const rows = main.match(/<tbody>[\s\S]*?<\/tbody>/)?.[0].match(/<tr>/g) ?? []
+    assert.equal(rows.length, 6, 'Retain the six additional findings')
+  }
   for (const slug of designArticles) {
     const route = `${locale}/blog/${slug}.html`
     const article = await read(route)
