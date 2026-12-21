@@ -7,7 +7,7 @@ pageClass: crypto-audit-article
 
 <p class="crypto-article-subtitle">—AI-assisted audit of cryptographic code</p>
 
-[中文](../../zh-CN/blog/ai-crypto-code-audit.md)
+[中文](../../zh-CN/blog/ai-crypto-code-audit.md) · [Experiment record](../reference/ai-crypto-audit-record.md)
 
 <figure class="crypto-article-cover">
   <img src="/blog/ai-crypto-code-audit-cover.webp" alt="Concept illustration: a closed padlock protects a folder, surrounded by document and data symbols" width="1672" height="941">
