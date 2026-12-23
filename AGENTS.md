@@ -51,6 +51,7 @@ even when a tool's skill picker does not list it.
 | Task | Procedure |
 | --- | --- |
 | Write, revise, or translate public guides and articles | [finsafe-write-docs](skills/finsafe-write-docs/SKILL.md) |
+| Review public pages for non-branded Google SEO and AI search (GEO) discovery | [seo-geo-review](skills/seo-geo-review/SKILL.md) |
 | Review the language of any new or revised public-facing text | [humanizer](skills/humanizer/SKILL.md), alongside the task's own procedure |
 | Report a bug, collect evidence, check duplicates, or verify a fix | [finsafe-report-bug](skills/finsafe-report-bug/SKILL.md) |
 | Run, verify, or troubleshoot a sandbox; deploy managed policies | Select the matching [operator skill](skills/README.md) |

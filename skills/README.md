@@ -15,6 +15,7 @@ For contribution and publication scope, see [CONTRIBUTING.md](../CONTRIBUTING.md
 | Skill | Use when |
 | --- | --- |
 | [finsafe-write-docs](finsafe-write-docs/SKILL.md) | Outline, write, edit, or translate public quickstarts, guides, capability explanations, reference pages, and technical articles |
+| [seo-geo-review](seo-geo-review/SKILL.md) | Review public documentation, integration guides, and technical articles for non-branded Google Search (SEO) and AI search (GEO) discovery |
 | [humanizer](humanizer/SKILL.md) | Review every new or revised piece of English or Simplified Chinese public-facing prose for natural wording while preserving facts and technical meaning |
 | [finsafe-report-bug](finsafe-report-bug/SKILL.md) | Collect evidence, check duplicates, file English bug reports, and verify fixes |
 
