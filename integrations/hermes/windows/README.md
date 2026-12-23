@@ -16,10 +16,10 @@ The Git package contains the Desktop entry and runtime source. On first startup,
 
 ### Downloads, permissions and local activity
 
-- SDK downloads use `registry.npmjs.org`. Native installer downloads use the versioned `finogeeks/finsafe` GitHub release and Finogeeks' Tencent COS distribution endpoint (`temp-1251849568.cos.ap-guangzhou.myqcloud.com`). Installer bytes are checked against the official release checksums.
+- SDK downloads use `registry.npmjs.org`. Native installer downloads use the versioned `finogeeks/finsafe` GitHub release and Finogeeks' Tencent COS distribution endpoint (`temp-1251849568.cos.ap-guangzhou.myqcloud.com`). The catalog package fixes the installer version and SHA-256 in its reviewed source. Installer bytes must match that pin and the release checksums.
 - The plugin uses Python, the Node.js runtime managed by Hermes and `tar` to start local management and prepare the runtime. Windows can request administrator authorization to install native components and configure isolation.
 - It reads the selected Hermes profile settings, installation and update records, process metadata and protection status. It writes runtime caches and diagnostic logs under the user's FinSAFE local application data, and uses the selected FinShield installation and configuration directories.
-- Local management runs in a background process. The protected Host can continue running after the desktop window closes. The plugin does not request model API keys, read credential stores, or send telemetry.
+- Local management runs in a background process. Its Node bridge inherits only declared Windows runtime variables, excluding model API keys and Hermes session tokens. The protected Host can continue running after the desktop window closes. The plugin does not request model API keys, read credential stores, or send telemetry.
 
 Network access control requires [FinShield Personal](https://github.com/finogeeks/finsafe/releases). Configure it in the Personal edition; the plugin does not support it yet.
 
@@ -47,10 +47,10 @@ Git 插件包包含 Desktop 入口和运行源码。首次启动时，从官方 
 
 ### 下载、权限与本地操作
 
-- SDK 从 `registry.npmjs.org` 下载。原生安装包从 `finogeeks/finsafe` 的对应版本 GitHub Release 和凡泰的腾讯云 COS 分发地址（`temp-1251849568.cos.ap-guangzhou.myqcloud.com`）下载，并按官方发行版的校验和验证。
+- SDK 从 `registry.npmjs.org` 下载。原生安装包从 `finogeeks/finsafe` 的对应版本 GitHub Release 和凡泰的腾讯云 COS 分发地址（`temp-1251849568.cos.ap-guangzhou.myqcloud.com`）下载。目录包在已审核的源码中固定安装包版本和 SHA-256；下载内容必须同时符合这个固定值和发行版校验和。
 - 插件使用 Python、Hermes 管理的 Node.js 运行环境和 `tar` 启动本地管理组件并准备运行环境。安装原生组件和配置隔离时，Windows 可能请求管理员授权。
 - 插件读取所选 Hermes 配置、安装与更新记录、进程信息和防护状态。运行缓存和诊断日志写入用户的 FinSAFE 本地应用数据目录，并使用所选 FinShield 安装和配置目录。
-- 本地管理组件在后台进程中运行。关闭桌面窗口后，受保护的 Host 可以继续运行。插件不索取模型 API 密钥，不读取凭据存储，也不发送遥测数据。
+- 本地管理组件在后台进程中运行。其 Node bridge 只继承已声明的 Windows 运行变量，不继承模型 API 密钥和 Hermes 会话令牌。关闭桌面窗口后，受保护的 Host 可以继续运行。插件不索取模型 API 密钥，不读取凭据存储，也不发送遥测数据。
 
 网络访问控制需要下载 [FinShield 个人版](https://github.com/finogeeks/finsafe/releases)，并在个人版中配置使用，插件暂不支持。
 

@@ -8,6 +8,8 @@ from starlette.concurrency import run_in_threadpool
 
 MAX_FRAME = 16_384
 ENTRY = Path(__file__).with_name('host.mjs')
+WINDOWS_RUNTIME_ENV = ('SystemRoot', 'SystemDrive', 'PATH', 'TEMP', 'TMP', 'USERPROFILE',
+                       'LOCALAPPDATA', 'APPDATA', 'ProgramData', 'ProgramFiles')
 
 
 def validate(request):
@@ -36,6 +38,7 @@ def exchange(request, settings, home, protected_host):
         raise ValueError('Hermes bridge request exceeds 16 KiB')
     with subprocess.Popen([str(runtime.binary), str(ENTRY)], stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          env={name: os.environ[name] for name in WINDOWS_RUNTIME_ENV if name in os.environ},
                           creationflags=subprocess.CREATE_NO_WINDOW) as child:
         try:
             child.stdin.write(encoded + b'\n')
