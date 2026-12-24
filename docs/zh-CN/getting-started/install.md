@@ -6,7 +6,7 @@ pageType: task
 
 [English](../../en/getting-started/install.md)
 
-Windows 或 macOS 上的 DSH Desktop 请看 [DSH 插件指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。只接入 Kilo CLI？先看 [Kilo 插件指南](../agents/kilo.md)，无需预装独立客户端。下载其他个人版安装包，请到[下载页](download.md)。
+DSH Desktop 请先比较[插件与 Windows 个人版入口](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。只接入 Kilo CLI？先看 [Kilo 插件指南](../agents/kilo.md)，无需预装独立客户端。下载其他个人版安装包，请到[下载页](download.md)。
 
 装好FinShield，核对版本，再打开[先看效果](demos.md)，把四个基本功能跑一遍
 

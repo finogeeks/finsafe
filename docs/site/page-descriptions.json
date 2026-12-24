@@ -34,7 +34,7 @@
   "en/agents/codex.html": "Start a protected Codex app-server on Windows with finsafe, connect your ordinary terminal, check one task and stop the server. No plugin. The desktop app, the IDE extension, macOS and Linux are separate routes.",
   "en/agents/compatibility.html": "See which route connects your Agent on Windows, macOS and Linux: a released plugin, a desktop entry or the finsafe command, and which versions those routes record.",
   "en/agents/workbuddy.html": "Prepare and start WorkBuddy on Windows from the FinShield widget, confirm the install path, then check one task. A window opened from WorkBuddy's own shortcut is not protected.",
-  "en/agents/dsh.html": "Windows and Mac use the same FinShield plugin, which supports Macs powered by Apple or Intel chips. Look up default file, privacy, process, environment and network controls.",
+  "en/agents/dsh.html": "Compare the FinShield plugin and Personal Edition for DeepSeek Harness (DSH) sandbox protection. Choose a supported Desktop entry, check file and network controls, and verify a task.",
   "en/agents/dsh-operations.html": "Look up DSH installation and authorization states, restart and updater behavior, paths, removal and development checks on Windows.",
   "en/agents/opencode.html": "Install the FinShield plugin on OpenCode Desktop for Windows, prepare permissions, exit and reopen, then check Host protection and a workspace test file.",
   "en/agents/hermes.html": "Choose the Git plugin or the FinShield desktop launcher for Hermes Desktop on Windows. The execution Host runs in AppContainer and the desktop window stays outside.",
@@ -100,7 +100,7 @@
   "zh-CN/agents/codex.html": "在 Windows 上用 finsafe 启动受保护的 Codex app-server，再用平时的终端连接，检查一次后停止服务。无需插件。桌面版、IDE 扩展、macOS 和 Linux 需另选接入方式。",
   "zh-CN/agents/compatibility.html": "查看你的 Agent 在 Windows、macOS、Linux 上应通过已发布插件、桌面入口还是 finsafe 命令接入，以及各接入方式记录的版本。",
   "zh-CN/agents/workbuddy.html": "在 Windows 上从 FinShield 悬浮控件准备并启动 WorkBuddy，核对安装路径，再检查一次。从 WorkBuddy 自身快捷方式启动的窗口不受保护。",
-  "zh-CN/agents/dsh.html": "Windows 和 Mac 共用同一个 FinShield 插件，支持搭载 Apple 或 Intel 芯片的 Mac。查看默认文件、隐私、进程、环境变量和网络规则。",
+  "zh-CN/agents/dsh.html": "DeepSeek Harness（DSH）沙箱防护怎么选？比较 FinShield 插件与个人版的支持平台、文件与系统资源权限、网络控制和接入入口，并查看验证方法与案例。",
   "zh-CN/agents/dsh-operations.html": "查阅Windows版DSH的安装与授权状态、重启和更新器行为、配置路径、移除及开发检查方法",
   "zh-CN/agents/opencode.html": "给Windows上的OpenCode Desktop装上FinShield插件，准备权限后退出再打开，检查执行Host保护状态，并用自己的测试文件核对工作区。",
   "zh-CN/agents/hermes.html": "在 Windows 上通过 Git 插件或 FinShield 桌面入口接入 Hermes Desktop。执行 Host 在 AppContainer 中运行，桌面窗口在沙箱外。",
@@ -241,5 +241,7 @@
   "zh-CN/blog/ai-crypto-code-audit.html": "从报价保密说起，介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析，以及功能测试为什么容易遗漏这类错误。",
   "en/blog/ai-crypto-code-audit.html": "Starting with confidential price quotes, an AI-assisted code audit examines 20 checking rules, 8 issues, and why functional tests can miss implementation errors.",
   "zh-CN/reference/ai-crypto-audit-record.html": "AI 辅助密码学代码审计的实验记录选录：四份材料的目录、20 条规则到 8 项问题的过程摘要，以及两项业务调用核查。",
-  "en/reference/ai-crypto-audit-record.html": "Selected records from the AI-assisted cryptographic code audit: four source documents, the process from 20 rules to 8 issue analyses, and two application call-path checks."
+  "en/reference/ai-crypto-audit-record.html": "Selected records from the AI-assisted cryptographic code audit: four source documents, the process from 20 rules to 8 issue analyses, and two application call-path checks.",
+  "en/agents/dsh-plugin.html": "Install the FinShield security plugin for DeepSeek Harness (DSH) Desktop on Windows or macOS. Look up default file, credential, clipboard, process and network permissions, with platform limits.",
+  "zh-CN/agents/dsh-plugin.html": "查阅 Windows、macOS 上 DeepSeek Harness（DSH）FinShield 安全插件的安装、默认文件与凭据权限、剪贴板、进程和网络限制，以及配置与测评记录。"
 }
