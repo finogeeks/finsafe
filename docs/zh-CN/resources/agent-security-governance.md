@@ -5,7 +5,9 @@ outline: [2, 2]
 
 <a id="agent时代-企业信息安全治理白皮书"></a>
 
-# 白皮书介绍与PDF下载
+# AI 安全白皮书：介绍、阅读与 PDF 下载
+
+<a id="白皮书介绍与pdf下载"></a>
 
 [English](../../en/resources/agent-security-governance.md)
 
@@ -20,7 +22,7 @@ outline: [2, 2]
       <a href="/whitepapers/agent-security-governance-2026-11.pdf" download="Agent时代_企业信息安全治理白皮书_202611.pdf">下载 PDF（2.8 MB）</a>
     </div>
     <p class="whitepaper-reading-note">网页版支持手机阅读，可按章查找或分享小节链接。</p>
-    <p>Agent 能够读取文件、使用服务账户并调用业务工具时，企业该在哪里限制权限？白皮书从真实事件入手，讨论数据流向、执行身份、业务后果及审计，再用 FinShield 智安盾的架构与测试场景说明这些问题如何出现在一次任务中。</p>
+    <p>这份AI安全白皮书面向能够读取文件、使用服务账户和调用业务工具的Agent应用，讨论企业如何限制权限、追踪数据流、明确执行身份并审计业务后果。2026年11月版结合真实事件和FinShield智安盾架构与测试场景，说明这些治理问题如何出现在一次任务中。</p>
     <p>企业 IT 与安全负责人、架构师，以及建设或评估 AI 应用的团队，可以先读第四章的试点规划，再查第五、六章的产品说明与实测例子。</p>
 
   </div>

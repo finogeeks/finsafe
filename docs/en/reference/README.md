@@ -2,13 +2,15 @@
 pageType: reference
 ---
 
-# Reference
+# Agent security resources: FinShield references and records
+
+<a id="reference"></a>
 
 [中文](../../zh-CN/reference/README.md)
 
 <a id="reference-and-support"></a>
 
-For commands available on your machine, start with `finsafe help`. For a protection result, look for a record that matches your version, platform and launch entry.
+FinShield’s Agent security resources link setup and configuration references to dated protection and performance records. For commands available on your machine, start with `finsafe help`. For a protection result, look for a record that matches your version, platform and launch entry.
 
 | Question | Where to start |
 | --- | --- |

@@ -3,11 +3,13 @@ pageType: record
 outline: [2, 3]
 ---
 
-# Agent-Era Enterprise Information Security Governance Whitepaper — HTML Full Text
+# Agent security governance: enterprise whitepaper full text (2026-11)
+
+<a id="agent-era-enterprise-information-security-governance-whitepaper--html-full-text"></a>
 
 [中文](../../zh-CN/resources/agent-security-governance-full.md) · [Whitepaper introduction](agent-security-governance.md) · [Download English PDF](/whitepapers/agent-security-governance-2026-11-en.pdf) · [Chinese original PDF](/whitepapers/agent-security-governance-2026-11.pdf)
 
-This is the English translation of the November 2026 Chinese whitepaper published by Shenzhen Finogeeks Technology Co., Ltd. It retains the source's six chapters, text, figures' labels and relationships, tables and 29 references. The English PDF preserves the original 37-page layout.
+Agent security governance in this whitepaper covers enterprise data flows, identities, execution environments and auditing. This is the English translation of the November 2026 Chinese whitepaper published by Shenzhen Finogeeks Technology Co., Ltd. It retains the source's six chapters, text, figures' labels and relationships, tables and 29 references. The English PDF preserves the original 37-page layout.
 
 Figures below retain the original graphics, backgrounds and connections, with only text translated; English transcriptions, tables and text flows remain available for accessibility and search. If wording or presentation differs, consult the Chinese original. This is a dated publication; use current product guides and your installed release for installation, configuration and support scope.
 

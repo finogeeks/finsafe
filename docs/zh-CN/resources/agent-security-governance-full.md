@@ -2,9 +2,11 @@
 pageType: record
 ---
 
-# Agent时代 企业信息安全治理白皮书（HTML 全文）
+# Agent 安全治理：企业信息安全白皮书全文（2026-11）
 
-本文为 2026 年 11 月版《Agent时代 企业信息安全治理白皮书》的连续网页全文。原始 [PDF 正式版本](/whitepapers/agent-security-governance-2026-11.pdf)为权威版本。本出版物保留书中所列日期、版本及研究范围；当前产品的安装、配置和支持状态请查阅现行产品文档。返回[专题介绍](agent-security-governance.md)。
+<a id="agent时代-企业信息安全治理白皮书html-全文"></a>
+
+Agent安全治理在本书中涉及数据、身份、执行环境和审计。本文为 2026 年 11 月版《Agent时代 企业信息安全治理白皮书》的连续网页全文。原始 [PDF 正式版本](/whitepapers/agent-security-governance-2026-11.pdf)为权威版本。本出版物保留书中所列日期、版本及研究范围；当前产品的安装、配置和支持状态请查阅现行产品文档。返回[专题介绍](agent-security-governance.md)。
 
 [English](../../en/resources/agent-security-governance-full.md)
 

@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# Configuration and test records by platform
+# Agent platform verification: configuration and test records
+
+<a id="configuration-and-test-records-by-platform"></a>
 
 [中文](../../zh-CN/reference/platform-records.md)
 
-Use the dated platform table on this page to locate evidence, including unverified combinations. Windows plugin host networking does not establish inspection; macOS local detector results do not establish model-request coverage; Linux Docker results do not establish native-server or complete-Agent acceptance. The [evidence index](verification.md) owns those limits. This page adds no new product trial.
+For Agent platform verification, use the dated FinShield configuration and test table to locate evidence, including unverified combinations. Windows plugin host networking does not establish inspection; macOS local detector results do not establish model-request coverage; Linux Docker results do not establish native-server or complete-Agent acceptance. The [evidence index](verification.md) owns those limits. This page adds no new product trial.
 
 ## Recorded configurations and results by platform {#compare-protection-by-platform}
 

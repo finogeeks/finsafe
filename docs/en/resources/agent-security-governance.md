@@ -5,7 +5,9 @@ outline: [2, 2]
 
 <a id="agent-era-enterprise-information-security-governance-whitepaper"></a>
 
-# Overview & PDF
+# AI security whitepaper: overview and PDF download
+
+<a id="overview--pdf"></a>
 
 [中文](../../zh-CN/resources/agent-security-governance.md)
 
@@ -20,7 +22,7 @@ outline: [2, 2]
       <a href="/whitepapers/agent-security-governance-2026-11-en.pdf" download="Agent-Era_Enterprise_Information_Security_Governance_Whitepaper_202611_EN.pdf">Download English PDF</a>
     </div>
     <p class="whitepaper-reading-note">Read on a phone, jump to a chapter or share a section link in the web edition.</p>
-    <p>Where should a business limit access when an Agent can read files, use service accounts and call business tools? The whitepaper uses real incidents to examine data flow, execution identity, business consequences and auditing. FinShield architecture and test scenarios show how those questions arise in a single task.</p>
+    <p>This AI security whitepaper examines where businesses should limit access when Agents can read files, use service accounts and call business tools. The November 2026 edition uses real incidents to examine data flow, execution identity, business consequences and auditing, with FinShield architecture and test scenarios showing how those questions arise in a single task.</p>
     <p>IT and security leaders, architects and teams building or assessing AI applications can start with pilot planning in chapter 4, then turn to chapters 5 and 6 for product and test examples.</p>
 
   </div>

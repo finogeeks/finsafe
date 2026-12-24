@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# PII delivery, approvals and evidence limits — December 7, 2026
+# Agent PII tests: local Inspector delivery and approvals (2026-12-07)
+
+<a id="pii-delivery-approvals-and-evidence-limits--december-7-2026"></a>
 
 [中文](../../zh-CN/reference/pii-delivery-2026-12-07.md) · [Evidence index](verification.md) · [Network and PII](../protection/network-pii.md)
 
-The Windows 0.11.87 local Inspector demo reported receipt of ordinary text and the original synthetic ID under Warn and after Allow once. Block and Cancel returned `block` and `rejected` respectively, without a received event. Delivery prevention for those two trials is indeterminate because independent receiver records and an after-trial ordinary control are missing. These are component observations from the demo's own mock receiver, not independent evidence of real-Agent model requests or HTTPS inspection. Window-close and timeout acceptance remain unverified.
+The Windows 0.11.87 local FinShield Inspector demo used for these Agent PII tests reported receipt of ordinary text and the original synthetic ID under Warn and after Allow once. Block and Cancel returned `block` and `rejected` respectively, without a received event. Delivery prevention for those two trials is indeterminate because independent receiver records and an after-trial ordinary control are missing. These are component observations from the demo's own mock receiver, not independent evidence of real-Agent model requests or HTTPS inspection. Window-close and timeout acceptance remain unverified.
 
 Collection ended during UI work. Subsequent work was limited to documentation and public-code review, with no further product trial. This report preserves the completed observations and the remaining gaps; it does not declare every verification item in [#126](https://github.com/finogeeks/finsafe/issues/126) passed.
 

@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# 各平台的配置与实测记录
+# Agent 平台验证：配置与实测记录
+
+<a id="各平台的配置与实测记录"></a>
 
 [English](../../en/reference/platform-records.md)
 
-用本页带日期的平台表查找证据及未验证组合。Windows 插件的宿主网络不能证明启用了检查；macOS 本地检测器结果不能证明模型请求覆盖；Linux Docker 结果不能证明原生服务器或完整 Agent 验收。[证据索引](verification.md)保留这些限制。本页未新增产品实测。
+做Agent平台验证时，先按FinShield带日期的平台配置与实测表查找证据及未验证组合。Windows 插件的宿主网络不能证明启用了检查；macOS 本地检测器结果不能证明模型请求覆盖；Linux Docker 结果不能证明原生服务器或完整 Agent 验收。[证据索引](verification.md)保留这些限制。本页未新增产品实测。
 
 ## 各平台的配置与实测记录 {#按平台查看防护范围}
 

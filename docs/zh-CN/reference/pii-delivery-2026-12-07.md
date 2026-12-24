@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# PII 交付、审批与证据边界——2026 年 12 月 7 日
+# Agent PII 实测：本机 Inspector 交付与审批记录（2026-12-07）
+
+<a id="pii-交付审批与证据边界2026-年-12-月-7-日"></a>
 
 [English](../../en/reference/pii-delivery-2026-12-07.md) · [证据索引](verification.md) · [网络与 PII](../protection/network-pii.md)
 
-Windows 0.11.87 本机 Inspector 演示报告接收了普通文本，以及告警模式和“仅发送这一次”后的合成身份证原文。阻止与取消分别返回 `block`、`rejected`，没有出现接收事件。由于缺少独立接收记录和试次后的普通对照，这两项的交付阻断效果无法判定。这些是演示自身模拟接收端的组件观察，不是独立的真实 Agent 模型请求或 HTTPS 检查证据。关闭窗口和超时验收仍未验证。
+用于本次Agent PII实测的Windows 0.11.87本机FinShield Inspector演示报告接收了普通文本，以及告警模式和“仅发送这一次”后的合成身份证原文。阻止与取消分别返回 `block`、`rejected`，没有出现接收事件。由于缺少独立接收记录和试次后的普通对照，这两项的交付阻断效果无法判定。这些是演示自身模拟接收端的组件观察，不是独立的真实 Agent 模型请求或 HTTPS 检查证据。关闭窗口和超时验收仍未验证。
 
 采集在界面操作阶段结束，后续仅整理文档和审阅公开代码，没有继续产品试验。本报告保留已完成观察及剩余缺口，不将 [#126](https://github.com/finogeeks/finsafe/issues/126) 的所有验证项声明为通过。
 
