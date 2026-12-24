@@ -3,6 +3,7 @@ import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { siteOrigin, siteUrl, pageHead, contentHead, renderHead, publicLink, analyticsHead } from './.vitepress/site.mjs'
 import { applyPageType } from './readability.mjs'
+import { buildSearchIndex } from './search-freshness.mjs'
 
 const siteRoot = dirname(fileURLToPath(import.meta.url))
 const locales = ['en', 'zh-CN']
@@ -315,6 +316,7 @@ hero:
       link: /en/
 ---
 `)
+  await buildSearchIndex({ repositoryRoot: resolve(siteRoot, '../..'), output, documents: imports.documents, publications })
   console.log(`Prepared ${pages.length} canonical documentation pages in ${output}`)
 }
 

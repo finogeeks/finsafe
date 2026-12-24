@@ -119,6 +119,20 @@ python3 whitepapers/render-english.py \
 
 构建还会从同一份路由清单生成 `/sitemap.txt`，每行一个绝对规范网址，包含独立图解页。两种格式都在 `robots.txt` 中列出，并与构建页面核对。搜索平台无法处理 XML 时，可提交文本版，再检查读取状态和发现网址数。实际抓取成功或收到提交回执，不代表 sitemap 处理或网页收录已完成。见 [Google 支持的 sitemap 格式](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#text)。
 
+Git 历史能够确定页面输入的日期时，XML sitemap 会输出 `lastmod`。`search-freshness.mjs` 核对实际来源文件、该页的摘要及导入／出版物条目、引用的媒体和自定义 Vue 组件。修改一条摘要不会刷新其他摘要的日期；重复构建同一份内容也不会刷新日期。根目录语言跳转页没有独立的正文来源，因此省略日期。输入未提交、未跟踪或 Git 历史过浅时，也省略日期，不使用构建时间代替；CI 会检出完整历史。这些日期只描述来源变更，不代表新增产品实测或出版版本。见 [Google 的 lastmod 说明](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#additional-notes-about-xml-sitemaps)。
+
+`/search-index.json` 只发布上线提交、规范网址、内容指纹和可确定的日期，不含正文或私有输入。构建检查其网址覆盖范围和 sitemap 日期。它属于控制资源，不进入 sitemap。
+
+### IndexNow 通知
+
+`search-config.json` 复用已有的 `public/b7e4c91a2f6083d5.txt` 验证文件，文件内容须与配置中的 key 一致。`notify-search` 任务只在 `main` 部署成功后运行，PR 和本地构建不发送通知。向 [IndexNow 接口](https://www.indexnow.org/documentation)提交之前，脚本会核对线上清单是否对应本次上线，以及线上验证文件是否与配置一致。
+
+首次提交包含当前页面清单，以及 `retiredRoutes` 中十个已删除的双语参考网址。后续对比最后一次已确认提交的内容指纹，提交新增、修改和删除的网址。新登记的退役网址也会单独通知一次，即使它在检查点记录前就已删除；内容不变时不提交。通知成功后，在主分支 Actions 缓存中保存检查点。缓存被清理时，会重新进行一次首次提交，不代表内容有新变化。今后删除其他页面时，把其旧规范路由加入 `retiredRoutes`，确保缓存失效后仍能通知删除。删除不再需要通知后，才移除对应的退役条目。
+
+HTTP 200 只表示服务收到通知，不代表已经收录；202 表示验证 key 尚待确认。验证待确认、请求被拒绝或网络失败时，检查点不前移。临时服务器错误与限流最多尝试三次，并遵守有上限的退避等待。任务摘要和保留 30 天的尝试产物记录提交网址及 HTTP 回执。部署后的通知失败时，网站已经发布；先核对结果，再重新运行失败的通知任务。下一次成功部署也会重试最后检查点之后的变化。
+
+本地构建后，用 `npm run indexnow -- --dry-run` 检查队列。它输出新增／修改／删除网址的数量，并写入 `.search-indexnow/attempt/urls.json`，不发送请求。自动提交使用 `--submit`，只允许主分支推送或手动工作流运行。IndexNow 通知 Bing 等参与引擎，不会通过 Google 受限的 Indexing API 提交普通文档。Google 仍需在 Search Console 确认 sitemap 处理成功，并为少量重点页面请求重新抓取；重复请求同一网址不会更快。见 [Google 重新抓取说明](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)。
+
 Bing 使用平台签发的验证方式，或导入已验证的 Search Console 资源。不添加占位验证令牌或统计 ID。比较相同时长的完整统计周期，按语言、查询和落地页查看曝光、点击、CTR、排名和已收录页面。AI 回答及引用检查单独记录，`llms.txt` 不保证平台收录或回答准确。
 
 部署后在搜索平台中检查产品、安装、WFP、Inspector、集成与企业入口，核对抓取权限、选定 canonical、语言对应、摘要和结构化数据。浏览器连续切换主题与语言，确认元数据没有停留在上一页。记录站点版本及收录错误，提交当前 sitemap，不提交废弃副本。

@@ -2,6 +2,9 @@ import { defineConfig } from 'vitepress'
 import { siteBase, siteOrigin, siteUrl, canonicalPath, pageHead, contentHead, configurePublicLinks, analyticsHead } from './site.mjs'
 import routes from '../routes.json'
 import metadata from '../metadata.json'
+import searchIndex from '../public/search-index.json'
+
+const modified = new Map(searchIndex.pages.map((page) => [page.url, page.lastmod]))
 
 const repo = 'https://github.com/finogeeks/finsafe'
 
@@ -248,8 +251,10 @@ export default defineConfig({
   sitemap: {
     hostname: siteOrigin,
     transformItems: (items) => [
-      ...items.filter((item) => item.url !== '404.html').map((item) => ({ ...item, url: canonicalPath(item.url) })),
-      ...routes.filter((route) => route.endsWith('-diagram.html')).map((route) => ({ url: siteUrl(route) })),
+      ...items.filter((item) => item.url !== '404.html').map((item) => ({ ...item,
+        url: canonicalPath(item.url), lastmod: modified.get(siteUrl(item.url)) ?? undefined })),
+      ...routes.filter((route) => route.endsWith('-diagram.html')).map((route) => ({ url: siteUrl(route),
+        lastmod: modified.get(siteUrl(route)) ?? undefined })),
     ],
   },
   locales: {

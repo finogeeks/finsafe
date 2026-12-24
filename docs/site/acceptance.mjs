@@ -466,6 +466,8 @@ for (const [name, damaged, message] of [
   [article, html.replace('rel="canonical"', 'rel="broken-canonical"'), 'incorrect canonical'],
   [article, html.replace('hreflang="zh-CN"', 'hreflang="xx"'), 'incorrect reciprocal hreflang'],
   ['sitemap.xml', sitemap.replaceAll('https://finshield.finogeeks.club/', 'https://wrong.example/'), 'sitemap:'],
+  ['sitemap.xml', sitemap.replace(/<lastmod>[^<]+<\/lastmod>/, '<lastmod>2000-01-01</lastmod>'), 'sitemap: lastmod differs'],
+  ['b7e4c91a2f6083d5.txt', 'Damaged verification key', 'IndexNow: verification file differs'],
   [windows, windowsHtml.replaceAll('target="_self"', ''), 'standalone HTML must bypass client routing'],
   [article, html.replace('</body>', '<a href="https://github.com/Geeksfino/finsafe/pull/409">Private PR</a></body>'), 'inaccessible public reference'],
   [article, html.replace(/<meta\b(?=[^>]*\bname="description")[^>]*>/,

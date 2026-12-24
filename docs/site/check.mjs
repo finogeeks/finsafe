@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { siteBase as base, siteOrigin, siteUrl, pageHead, publicLink } from './.vitepress/site.mjs'
+import { validateIndex } from './indexnow.mjs'
 
 const siteRoot = dirname(fileURLToPath(import.meta.url))
 const dist = resolve(siteRoot, '.generated/.vitepress/dist')
@@ -353,6 +354,24 @@ const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
 if (locations.length !== canonicalUrls.size || new Set(locations).size !== locations.length
     || locations.some((url) => !canonicalUrls.has(url))) errors.push('sitemap: URLs must match every indexable canonical exactly once')
+const searchIndex = validateIndex(JSON.parse(await readFile(join(dist, 'search-index.json'), 'utf8')))
+if (searchIndex.pages.length !== canonicalUrls.size || searchIndex.pages.some((page) => !canonicalUrls.has(page.url))) {
+  errors.push('search-index: URLs differ from the indexable canonicals')
+}
+const preparedIndex = await readFile(join(siteRoot, '.generated/public/search-index.json'), 'utf8')
+if (JSON.stringify(searchIndex) !== JSON.stringify(JSON.parse(preparedIndex))) errors.push('search-index: built content differs from prepared inventory')
+const modified = new Map(searchIndex.pages.map((page) => [page.url, page.lastmod]))
+for (const item of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const url = /<loc>([^<]+)<\/loc>/.exec(item[1])?.[1]
+  const date = /<lastmod>([^<]+)<\/lastmod>/.exec(item[1])?.[1] ?? null
+  const expected = modified.get(url)
+  if (date !== expected) errors.push(`sitemap: lastmod differs from committed page inputs: ${url}`)
+}
+const searchConfig = JSON.parse(await readFile(join(siteRoot, 'search-config.json'), 'utf8'))
+const keyFile = searchConfig.indexNowKey + '.txt'
+if ((await readFile(join(dist, keyFile), 'utf8')).trim() !== searchConfig.indexNowKey) errors.push('IndexNow: verification file differs from configuration')
+if (locations.some((url) => url.endsWith('/' + keyFile) || url.endsWith('/search-index.json')))
+  errors.push('sitemap: search control resources must not be page entries')
 const textLocations = (await readFile(join(dist, 'sitemap.txt'), 'utf8')).trimEnd().split('\n')
 if (textLocations.length !== canonicalUrls.size || new Set(textLocations).size !== textLocations.length
     || textLocations.some((url) => !canonicalUrls.has(url))) errors.push('sitemap.txt: URLs must match every indexable canonical exactly once')
