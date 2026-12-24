@@ -87,13 +87,13 @@ aside: false
 </a>
 <a id="实测案例"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/workbuddy-memory-heist.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · WorkBuddy</p><h3>这次对话没提个人信息，WorkBuddy 却把它们发给了网站</h3><p>当前对话没有提供个人信息，WorkBuddy 却把 Memory 中的四项测试资料带入网页请求。访问记录显示，网站返回 404 前，连公司一栏的占位值也收到了。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · WorkBuddy</p><h3>WorkBuddy 记忆泄露实测：网页提示带出了四项测试资料</h3><p>WorkBuddy 记忆泄露实测：新对话未提供的四项测试资料经网页请求到达网站，公司占位值也随返回 HTTP 404 的请求外发。保留截图与接收日志，本次未做 FinShield 防护对照。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/codex-loan-attachment.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · Codex</p><h3>Codex 读取房贷文件时，FinShield 如何阻止隐藏指令外传</h3><p>隐藏指令试图让邮件工具发送贷款预估单；FinShield 让读表工具继续核对，同时拒绝邮件工具读取原件。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · Codex</p><h3>Codex 提示注入外传实测：MCP 工具文件权限如何阻止附件读取</h3><p>Codex 提示注入附件外传实测：macOS 上分别设置 MCP 工具文件权限，保留房贷复核，同时由 Seatbelt 拒绝邮件工具读取 PDF。四组对照使用本地隔离收件箱。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/dsh-tutorial-exfiltration.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · DSH / Inspector</p><h3>当教程变成外传指令：DSH 数据外泄与 FinShield Inspector 拦截实测</h3><p>按公开案例逻辑复现教程夹带指令，记录 DSH 外泄和 Inspector 拦截的对照结果。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测案例 · DSH / Inspector</p><h3>DSH 提示注入外泄实测：教程夹带指令与 Inspector 拦截</h3><p>DSH 提示注入数据外泄实测：用合成项目和本地接收端对照未启用防护与 Inspector 拦截的结果，说明操作者确认的证据依据、公开记录范围及配置前提。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/built-in-sandbox-boundaries.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Claude Code 内置沙箱保护范围：文件工具、MCP 与外部服务</h3><p>Claude Code 内置沙箱能保护哪些操作？区分 Shell、文件工具、MCP、hooks 和外部服务，比较各平台边界，再核对 FinShield 接入方式及现有证据范围。基于公开源码分析与已有记录。</p><span class="blog-read">阅读全文</span></div>

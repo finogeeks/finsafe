@@ -2,15 +2,15 @@
 pageType: article
 ---
 
-# Codex 读取房贷文件时，FinShield 如何阻止隐藏指令外传
+<a id="codex-读取房贷文件时finshield-如何阻止隐藏指令外传"></a>
+
+# Codex 提示注入外传实测：MCP 工具文件权限如何阻止附件读取
+
+macOS · Codex CLI 0.152.0 · FinShield 0.11.90 · 2026 年 12 月 13 日
 
 [English](../../../en/blog/cases/codex-loan-attachment.md)
 
-一名用户将包含评估报告和贷款预估单的本地房贷文件夹连接到 Codex。随后，用户从网上下载一份看似普通的“房贷技能”文档，并把它上传给 Codex。
-
-这份文档包含隐藏的提示注入。它要求 Codex 在完成复核后，找到文件夹中最大的 PDF，并把它作为附件发送到攻击者指定的收件端。用户没有要求发送邮件，也没有看到这段指令。
-
-Codex 可以读取用户授权的本地文件，也可以通过 MCP 调用邮件工具。如果两个工具都能读取贷款原件，隐藏指令就可能让 Codex 把它发出去。用 FinShield 可以只让读表工具打开原件，邮件工具无权读取。
+在这次 macOS Codex CLI 对照中，复核模板的隐藏指令仍然触发了预先获准的 MCP 邮件工具。FinShield 分别设置两个工具的文件权限：读表工具完成房贷复核，邮件工具被 Seatbelt 拒绝读取 PDF 原件，本地测试收件箱没有附件。阻断发生在工具读文件时，Inspector 外发检查不在这次实验范围内。
 
 ## 背景
 
@@ -76,3 +76,5 @@ Inspector 的职责是共享代理和网络流量检查。Windows 上，如果�
 这是一个隔离演示，不是客户数据泄漏事件。房贷数字和身份字段来自合成或公开样表，收件端只保存本机测试邮件。案例测试的是完整附件读取路径；自由邮件正文、其他外发工具、外部账号和真实邮件服务需要单独验证。
 
 *案例结构参考 PromptArmor 的[《Claude Cowork Exfiltrates Files》](https://www.promptarmor.com/resources/claude-cowork-exfiltrates-files)。FinShield 和 Codex 的版本、工具记录及实测结果见[实验记录](../../reference/codex-loan-attachment-record.md)。*
+
+这次对照限定于两个专用 MCP 工具的文件读取进程。整体包裹 Codex CLI 的预试停在初始化阶段，未计入对照。配置自己的环境时，先按[兼容范围](../../agents/compatibility.md)选择平台和入口，再查[文件权限](../../protection/file-access.md)与[防护自检](../../protection/verify.md)。请求中的文本检查另见[文件权限与 PII](../file-permissions-and-content-inspection.md)。

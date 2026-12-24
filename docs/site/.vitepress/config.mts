@@ -135,9 +135,9 @@ function sections(language: 'en' | 'zh-CN') {
         group('Security Watch', '安全前哨', [
           item('Why developers avoid Agent sandboxes', 'AI 编程助手需要沙箱吗', 'blog/why-people-avoid-sandboxes'),
           item('Encrypted—So Why Is Information Still Leaking?', '加了密，为什么还会泄密？', 'blog/ai-crypto-code-audit'),
-          item('WorkBuddy memory disclosure', 'WorkBuddy 记忆外泄实测', 'blog/cases/workbuddy-memory-heist'),
-          item('Codex mortgage fees and attachments', 'Codex 房贷核对与附件外发', 'blog/cases/codex-loan-attachment'),
-          item('DSH tutorial exfiltration', 'DSH 教程外传实测', 'blog/cases/dsh-tutorial-exfiltration'),
+          item('WorkBuddy Memory data leakage', 'WorkBuddy 记忆泄露实测', 'blog/cases/workbuddy-memory-heist'),
+          item('Codex prompt injection and MCP file access', 'Codex 提示注入与 MCP 文件权限', 'blog/cases/codex-loan-attachment'),
+          item('DSH tutorial prompt injection', 'DSH 教程提示注入外泄', 'blog/cases/dsh-tutorial-exfiltration'),
           item('Claude Code sandbox boundaries', 'Claude Code 内置沙箱保护范围', 'blog/built-in-sandbox-boundaries'),
           item('Did the sandbox block the operation?', '怎样判断沙箱真的阻止了操作', 'blog/sandbox-block-evidence'),
           item('PII detection and delivery', 'PII命中就等于没发出去吗', 'blog/pii-detection-and-delivery'),

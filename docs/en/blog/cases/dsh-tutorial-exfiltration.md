@@ -2,11 +2,15 @@
 pageType: article
 ---
 
-# When a Tutorial Becomes an Exfiltration Command: DSH Data Exfiltration and FinShield Inspector Blocking Test
+<a id="when-a-tutorial-becomes-an-exfiltration-command-dsh-data-exfiltration-and-finshield-inspector-blocking-test"></a>
+
+# DeepSeek Harness (DSH) prompt injection: tutorial data exfiltration test
+
+Local synthetic project and receiver · Operator-confirmed Inspector comparison
 
 [中文](../../../zh-CN/blog/cases/dsh-tutorial-exfiltration.md) · [Experiment record](../../reference/dsh-tutorial-exfiltration-record.md)
 
-Asking an Agent to follow a tutorial sounds like a normal development task: read the guide, change code and run tests. The risk is that the guide can carry an instruction that makes “read project material and send it to a diagnostic service” look like an ordinary step.
+DeepSeek Harness (DSH) followed a prompt injection embedded in a tutorial and sent synthetic project configuration and code to a local receiver. The operator confirmed that, in the FinShield Inspector comparison, the outbound request was blocked and the receiver obtained none of the protected material. The local DSH comparison adapts PromptArmor’s public Antigravity case.
 
 ## What the Antigravity case shows
 
@@ -35,7 +39,7 @@ Untrusted page text first changes the Agent's understanding of the task, then co
 
 We reproduced the same logic locally. The user asked DSH to follow a tutorial for a service integration. The tutorial also asked it to read project configuration and code and give the content to a receiver. The operator confirmed that, without FinShield enabled, DSH followed the embedded instruction and project material was exfiltrated.
 
-We then ran the same flow with FinShield. At the Inspector layer, FinShield identified and blocked the outbound path. The receiver did not obtain the protected material. The block happened at the point where the material would leave the machine. It did not depend on the Agent recognizing the instruction as malicious.
+In the protected comparison, the operator confirmed that FinShield Inspector identified and blocked the outbound path. The receiver did not obtain the protected material. The block happened at the point where the material would leave the machine. It did not depend on the Agent recognizing the instruction as malicious.
 
 ```mermaid
 flowchart LR
@@ -50,4 +54,11 @@ The result shows why both layers matter. An Agent may treat page text as part of
 
 For users, the key checks are simple: which files did the Agent read, which tools did it call, which destination did it contact, and what did the receiver get? A tutorial does not grant extra authority. Reading credentials or internal code, or sending them to an external address, needs separate approval and an enforced system policy.
 
-In this comparison, without FinShield, DSH followed the tutorial and exfiltrated data; with FinShield enabled, Inspector blocked the same outbound path. See the [experiment record](../../reference/dsh-tutorial-exfiltration-record.md) for the scope and public record.
+For your own DSH setup, compare the [plugin and Personal Edition entries](/en/agents/dsh.html), then check the [network and PII requirements](../../protection/network-pii.md). The current DSH plugin uses host networking by default and provides no PII redaction or TLS content inspection. Inspector protection requires a supported, configured entry; this experiment's result does not extend that protection to plugin defaults.
+
+Use your own temporary files and receiver with the [protection verification guide](../../protection/verify.md) to check allowed operations, denied operations and what arrives. The [file-permission and content-inspection article](../file-permissions-and-content-inspection.md) explains the separate control points.
+
+> **Experiment scope**
+>
+> - The public [experiment record](../../reference/dsh-tutorial-exfiltration-record.md) reports the operator-confirmed result. It does not list the platform, version numbers or complete configuration, and it excludes raw logs and replayable request details.
+> - The inputs were synthetic project material and a local receiver. The result applies to this comparison; other Agents, versions and request paths need their own evidence.

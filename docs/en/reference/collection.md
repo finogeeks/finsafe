@@ -94,7 +94,7 @@ The Security Watch article [Why developers avoid AI Agent sandboxes: setup, perm
 
 The Security Watch article [Encrypted—So Why Is Information Still Leaking?](../blog/ai-crypto-code-audit.md) describes an AI-assisted audit of cryptographic code: 20 checking rules, analyses of 8 issues, and application call-path checks. Actual exploitation conditions and impact still need further checking. The [selected experiment records](ai-crypto-audit-record.md) list the materials, process, and results.
 
-The Security Watch experiment [We shared no personal details in this chat. WorkBuddy still sent them to a website.](../blog/cases/workbuddy-memory-heist.md) follows The Memory Heist and compares original screenshots with [receiver logs](workbuddy-memory-heist-record.md). All four test fields reached the site, including the company field in a request that returned 404.
+The Security Watch experiment [WorkBuddy Memory data leakage: four saved values reached a website](../blog/cases/workbuddy-memory-heist.md) follows The Memory Heist and compares original screenshots with [receiver logs](workbuddy-memory-heist-record.md). All four test fields reached the site, including the company field in a request that returned 404.
 
 ## Public original-source map {#public-sources}
 

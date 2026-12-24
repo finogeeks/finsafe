@@ -35,14 +35,14 @@ FinShield uses the operating system’s sandbox to restrict the process that run
 <div class="fs-cards fs-cards-three">
 <div class="fs-card">
 
-A hidden instruction in a mortgage review template made Codex call the mail tool. FinShield **kept the review working and denied the mail tool access to the original PDF**.
+In the macOS Codex comparison, a hidden template instruction called the MCP mail tool. Split FinShield file permissions **kept the review working and denied that tool access to the original PDF**.
 
 [See the mortgage attachment comparison](blog/cases/codex-loan-attachment.md)
 
 </div>
 <div class="fs-card">
 
-Without FinShield, DSH followed an instruction embedded in a tutorial and sent test data. With FinShield, **Inspector blocked the request**.
+In an operator-confirmed comparison using synthetic project data, DSH followed a tutorial’s embedded instruction. With FinShield Inspector enabled, **the receiver obtained none of the protected material**.
 
 [See the DSH receiver comparison](blog/cases/dsh-tutorial-exfiltration.md)
 
