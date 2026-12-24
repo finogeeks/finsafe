@@ -4,11 +4,13 @@ pageType: capability
 
 <a id="inspector-how-network-requests-reach-content-inspection"></a>
 
-# Inspector
+# Agent content inspection: FinShield Inspector
+
+<a id="inspector"></a>
 
 [中文](../../zh-CN/architecture/inspector.md)
 
-When an Agent sends text from a file to a model, Inspector can check requests routed through its proxy. Depending on policy, Inspector can warn, block, wait for approval or forward edited text. The DSH and OpenCode Windows plugins default to `host` networking. To inspect the body, configure the proxy, content policy and HTTPS trust for the entry that sends the request.
+FinShield Inspector checks selected current-input text in supported Agent model requests sent through its proxy, then applies the configured warning, blocking, approval or rewrite policy. The DSH and OpenCode Windows plugins default to `host` networking. To inspect request bodies, configure the proxy, content policy and HTTPS trust for the entry that sends the request.
 
 <a id="try-the-content-path-locally"></a>
 

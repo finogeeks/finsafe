@@ -4,11 +4,13 @@ pageType: capability
 
 <a id="windows-桌面交互与-job-ui"></a>
 
-# Windows桌面交互与Job UI
+# Agent 剪贴板限制：Windows Job UI 与桌面交互
+
+<a id="windows桌面交互与job-ui"></a>
 
 [English](../../en/architecture/windows-job-ui.md)
 
-在Windows AppContainer中，Agent可以有权把报表写入目录，同时没有权限读取剪贴板或修改鼠标设置。文件规则控制报表写入，Job UI限制进程与桌面的交互。带分组UI选项的`run`和`self-confine`支持这些设置，具体选项见本机版本的命令帮助
+FinShield用Windows Job UI分别控制Agent的剪贴板读取和写入，文件权限另由文件规则管理。在AppContainer中，Agent可以获准写入报表，却没有权限读取剪贴板或修改鼠标设置。带分组UI选项的`run`和`self-confine`入口支持这些设置，具体选项见本机版本的命令帮助。
 
 <a id="job-object-与-ui-限制的关系"></a>
 

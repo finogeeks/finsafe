@@ -2,11 +2,13 @@
 pageType: article
 ---
 
-# 常见问题
+# Agent 沙箱问答：FinShield 安装与防护边界
+
+<a id="常见问题"></a>
 
 [English](../../en/reference/faq.md) · [文档首页](../README.md)
 
-这里解答 FinShield 怎么安装、怎样检查防护、什么时候值得用，相关概念见[背景问答：AI 安全、Agent 安全与沙箱](background-questions.md)。
+要让Agent使用FinShield保护，先选择受支持的插件、桌面或CLI入口启动，再核对实际执行进程与文件权限。只安装软件不会让已有Agent进程自动进入沙箱。下面的问答说明接入方式、默认限制和移除范围，相关概念见[背景问答：AI 安全、Agent 安全与沙箱](background-questions.md)。
 
 ## 安装与日常使用
 

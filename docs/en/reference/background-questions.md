@@ -2,13 +2,15 @@
 pageType: reference
 ---
 
-# Background questions
+# AI safety basics: Agent permissions and sandbox boundaries
+
+<a id="background-questions"></a>
 
 [中文](../../zh-CN/reference/background-questions.md)
 
 <a id="background-questions-ai-safety-agent-safety-and-sandboxes"></a>
 
-What can go wrong in a model’s answer? Once it has tools, who can stop it from changing the wrong file? Find a question about model behavior, authorization for Agent actions or resources that a sandbox restricts. See [Common questions](faq.md) for FinShield installation and product questions.
+AI safety addresses harm from model errors, outputs and misuse. When an Agent can use tools, also check who authorized its actions and which resources it can access. A sandbox limits those resources; it cannot judge whether an answer or business action is correct. See [Common questions](faq.md) for FinShield installation and product questions.
 
 ## AI safety
 

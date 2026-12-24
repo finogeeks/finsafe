@@ -2,11 +2,13 @@
 pageType: reference
 ---
 
-# CLI and configuration reference
+# Agent sandbox CLI: FinShield commands and options
+
+<a id="cli-and-configuration-reference"></a>
 
 [中文](../../zh-CN/reference/cli-configuration.md)
 
-Use this reference to look up configuration commands, published Job and UI launch options, and PII configuration for the Windows personal edition. To edit a rule, see [Change one rule on a Windows standalone install](../protection/configuration-windows.md). To find out when a saved change takes effect, see [Change and apply settings](../protection/configuration.md).
+Use FinShield’s Agent sandbox CLI reference to look up Windows Personal Edition configuration and preparation commands, published Job/UI launch options and PII settings. To edit a rule, see [Change one rule on a Windows standalone install](../protection/configuration-windows.md). To find out when a saved change takes effect, see [Change and apply settings](../protection/configuration.md).
 
 For Linux and macOS policy and runtime requirements, see [Linux and macOS prerequisites](../overview/linux-macos.md) and [Install FinShield](../getting-started/install.md). To find the supported way to connect your Agent, see [Compatibility](../agents/compatibility.md).
 

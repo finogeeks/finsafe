@@ -4,11 +4,13 @@ pageType: capability
 
 <a id="windows-网络隔离与-wfp"></a>
 
-# Windows网络隔离与WFP
+# Agent 网络隔离：Windows WFP 与代理
+
+<a id="windows网络隔离与wfp"></a>
 
 [English](../../en/architecture/windows-network.md)
 
-Windows用WFP（Windows Filtering Platform）限制AppContainer进程能建立哪些连接。Agent能连接模型时，要检查请求里的文本，还需要让请求经过支持该协议的代理和Inspector。DSH和OpenCode Windows插件默认使用`host`，没有自动启用目标限制或PII检查。见[插件默认配置](../protection/defaults.md)
+FinShield为Agent的AppContainer身份设置Windows WFP（Windows Filtering Platform）规则，限制该身份的连接。WFP检查连接；请求文本要经过已配置且支持其协议的代理与Inspector才会受检。DSH和OpenCode Windows插件默认使用`host`，不会自动启用目标限制或PII检查。见[插件默认配置](../protection/defaults.md)。
 
 <a id="wfp-管住哪一层"></a>
 

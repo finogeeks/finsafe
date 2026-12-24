@@ -6,11 +6,13 @@ pageType: capability
 <span id="opencode-windows-插件架构"></span>
 <span id="opencode-windows-plugin-architecture"></span>
 
-# OpenCode Desktop
+# OpenCode Agent 隔离：Windows 桌面防护架构
+
+<a id="opencode-desktop"></a>
 
 [English](DESIGN.md)
 
-在Windows x64的OpenCode Desktop中，Main运行桌面窗口，Host执行Agent和工具。受保护启动把Host放进AppContainer，Main和负责安装、授权的更新器留在外面。插件按OpenCode Desktop/SDK `2.3.0`接口接入，其他版本需要单独验收；WSL不适用。安装入口见[OpenCode教程](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)
+在Windows x64上，FinShield通过受保护启动把OpenCode Desktop的Agent执行Host放入AppContainer，Main和更新器留在沙箱外。Host执行Agent和工具，Main显示桌面窗口，更新器处理安装与授权。插件按OpenCode Desktop/SDK `2.3.0`接口接入，其他版本需要单独验收；WSL不适用。安装入口见[OpenCode教程](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)。
 
 <a id="组件如何连接"></a>
 <span id="复用-opencode-运行时11892026-11-25"></span>

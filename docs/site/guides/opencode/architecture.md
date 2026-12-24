@@ -5,11 +5,13 @@ pageType: capability
 <a id="how-finshield-protects-opencode-desktop"></a>
 <span id="opencode-windows-plugin-architecture"></span>
 
-# OpenCode Desktop
+# OpenCode Agent isolation: Windows Desktop architecture
+
+<a id="opencode-desktop"></a>
 
 [中文](DESIGN-zh.md)
 
-On Windows x64, Main runs the OpenCode Desktop window and the Host executes Agents and tools. Protected startup places the Host in AppContainer. Main and the updater that handles installation and authorization stay outside. The plugin uses the OpenCode Desktop/SDK `2.3.0` contract. Other versions need compatibility testing. This entry does not support WSL. See the [OpenCode tutorial](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) for installation.
+On Windows x64, FinShield places OpenCode Desktop’s Agent execution Host in AppContainer during protected startup while Main and the updater remain outside. The Host runs Agents and tools, Main displays the desktop window, and the updater handles installation and authorization. The plugin uses the OpenCode Desktop/SDK `2.3.0` contract. Other versions need compatibility testing. This entry does not support WSL. See the [OpenCode tutorial](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md) for installation.
 
 <a id="how-the-components-connect"></a>
 <span id="reuse-opencodes-runtime-1189-2026-11-25"></span>

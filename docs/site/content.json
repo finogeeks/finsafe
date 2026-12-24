@@ -14,7 +14,7 @@
     {
       "source": "docs/site/guides/dsh/OPERATIONS.md",
       "destination": "en/agents/dsh-operations.md",
-      "title": "DSH operations for Windows",
+      "title": "DSH Agent operations: Windows install, update and removal",
       "pageType": "reference",
       "linkSource": "integrations/dsh/windows/OPERATIONS.md"
     },
@@ -50,7 +50,7 @@
     {
       "source": "docs/site/guides/dsh/OPERATIONS-zh.md",
       "destination": "zh-CN/agents/dsh-operations.md",
-      "title": "DSH运行说明（Windows）",
+      "title": "DSH Agent 运维：Windows 安装、升级与移除",
       "pageType": "reference",
       "linkSource": "integrations/dsh/windows/OPERATIONS-zh.md"
     },

@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Windows network isolation and WFP
+# Agent network isolation on Windows: WFP and proxy
+
+<a id="windows-network-isolation-and-wfp"></a>
 
 [中文](../../zh-CN/architecture/windows-network.md)
 
-Windows uses the Windows Filtering Platform (WFP) to limit connections from AppContainer processes. If an Agent can reach a model, inspecting the request text also requires a proxy and Inspector path that supports its protocol. The DSH and OpenCode Windows plugins default to `host` and do not automatically enable destination limits or PII inspection. See [plugin defaults](../protection/defaults.md).
+FinShield uses Windows Filtering Platform (WFP) rules to restrict connections from an Agent’s protected AppContainer identity. WFP handles connections; Inspector checks request text on a configured proxy path that supports its protocol. The DSH and OpenCode Windows plugins default to `host` and do not automatically enable destination limits or PII inspection. See [plugin defaults](../protection/defaults.md).
 
 <a id="which-layer-wfp-controls"></a>
 

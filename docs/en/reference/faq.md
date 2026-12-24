@@ -2,11 +2,13 @@
 pageType: article
 ---
 
-# Common questions
+# Agent sandbox FAQ: FinShield setup and protection limits
+
+<a id="common-questions"></a>
 
 [中文](../../zh-CN/reference/faq.md) · [Documentation](../README.md)
 
-Find answers about installing FinShield, checking its protection and deciding when to use it, with [background reading on AI safety, Agent safety and sandboxes](background-questions.md).
+For FinShield protection, start the Agent through a supported plugin, desktop launcher or CLI entry and check the actual execution process and its file permissions. Installation alone does not place an existing Agent process in the sandbox. Use this Agent sandbox FAQ for setup, default limits and removal, with [background reading on AI safety, Agent safety and sandboxes](background-questions.md) for concepts.
 
 ## Installation and everyday use
 
