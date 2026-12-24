@@ -1,16 +1,27 @@
-# <img src="docs/site/public/finshield-logo.webp" width="36" alt=""> FinShield · 智安盾
+<a id="-finshield--智安盾"></a>
+
+# <img src="docs/site/public/finshield-logo.webp" width="36" alt=""> FinShield · 智安盾 — Agent 安全沙箱
 
 [English](README.md) · **简体中文** · [Español](README-es.md) · [العربية](README-ar.md) · [Français](README-fr.md) · [Português (Brasil)](README-pt-BR.md) · [日本語](README-ja.md) · [한국어](README-ko.md)
 
-**零信任 · 零侵入 · 低延迟**
-
-为现有智能体接入操作系统级沙箱防护。
+FinShield（智安盾）是本机 Agent 安全沙箱，用操作系统原生机制约束受支持的执行进程及其工具，按配置限制文件访问、系统操作，以及 Windows 桌面与设备访问。
 
 Agent 完成任务，需要读取文件、执行命令，还会启动 Python、Node.js 等工具。这些程序通常沿用当前用户的权限，能够处理项目资料，也可能改动任务之外的文件。
 
-FinShield 让受支持的 Agent 执行进程及其工具在操作系统沙箱中运行，按配置限制文件访问、系统操作，以及 Windows 桌面与设备访问。信息检查器（Inspector）可留存受支持的模型交互，并在请求发送前检查敏感文本，按策略告警、询问或阻止。
+在已接入并配置的受支持请求路径中，信息检查器（Inspector）可留存模型交互，在发送前检查敏感文本，并按策略告警、询问或阻止。
 
-[快速开始](#安装并接入自己的-agent) · [文档中心](https://finshield.finogeeks.club/zh-CN/) · [Safety Arena](https://safety.finaios.ai/) · [下载个人版](https://finshield.finogeeks.club/zh-CN/getting-started/download.html)
+[选插件还是个人版](#选择-agent-插件或个人版) · [快速开始](#安装并接入自己的-agent) · [文档中心](https://finshield.finogeeks.club/zh-CN/) · [Safety Arena](https://safety.finaios.ai/) · [下载个人版](https://finshield.finogeeks.club/zh-CN/getting-started/download.html)
+
+## 选择 Agent 插件或个人版
+
+| 入口 | 适合什么需求 | 平台与起点 |
+| --- | --- | --- |
+| **Agent 插件** | 你使用的 Agent 已有正式 FinShield 接入，希望在该 Agent 内完成设置并查看状态。 | DeepSeek Harness（DSH）Desktop：Windows、macOS；OpenCode Desktop、Kilo CLI 本地交互 TUI、Hermes Desktop：Windows。[插件接入](#安装并接入自己的-agent)。 |
+| **个人版** | 希望使用独立的 FinShield 启动入口，为受支持的 Agent 或程序管理配置。 | Windows 提供桌面客户端和 CLI；macOS、Linux 提供 CLI。[下载个人版](https://finshield.finogeeks.club/zh-CN/getting-started/download.html)。 |
+
+插件与个人版入口可能使用不同的策略和授权。按所选入口的流程修改配置；安装客户端或插件不会自动保护所有应用。具体 Agent 形态见[兼容矩阵](https://finshield.finogeeks.club/zh-CN/agents/compatibility.html)。
+
+Windows DSH 与 OpenCode 插件默认允许较广的文件写入，并使用宿主网络，未开启目标过滤或 PII 检查。可写路径中的文件仍可能被修改或删除。按入口核对[默认规则](https://finshield.finogeeks.club/zh-CN/protection/defaults.html)与 [PII 范围](https://finshield.finogeeks.club/zh-CN/protection/network-pii.html)。
 
 **案例与实测** · [Codex 房贷复核与隐藏外传指令](https://finshield.finogeeks.club/zh-CN/blog/cases/codex-loan-attachment.html) · [DSH 教程夹带外传指令与 Inspector 拦截](https://finshield.finogeeks.club/zh-CN/blog/cases/dsh-tutorial-exfiltration.html) · [Linux 命令延迟](https://finshield.finogeeks.club/zh-CN/blog/linux-sandbox-performance.html) · [可转发的短文与图表](docs/promotion/README-zh.md)
 
@@ -116,20 +127,20 @@ finsafe demo inspector
 | **Windows 桌面与设备** | 按配置限制受支持的屏幕采集、摄像头、麦克风访问及桌面操作。 |
 | **信息检查器** | 在已接入的请求路径中，按配置留存受支持的对话和工具交互，检查外发敏感文本，并告警、询问或阻止。 |
 
-生效范围取决于实际配置和启动方式。例如，DSH、OpenCode Windows 插件默认使用主机网络，安装插件本身不会启用请求内容检查。详见[默认规则](https://finshield.finogeeks.club/zh-CN/protection/defaults.html)与 [PII 范围](https://finshield.finogeeks.club/zh-CN/protection/network-pii.html)。
-
 ## 安装并接入自己的 Agent
 
-选择你正在使用的 Agent。OpenCode、DSH 桌面版可安装插件；其他接入方式按指南通过 FinShield 启动。
+使用插件时，按 Agent 选择对应行；使用个人版时，先按操作系统安装，再按该 Agent 的独立接入指南启动。
 
 | 接入方式 | 安装或启动入口 |
 | --- | --- |
-| Windows OpenCode Desktop | `opencode plugin add @finogeeks2026/finshield-opencode`。[指南含 Desktop 自带 CLI 的路径](https://finshield.finogeeks.club/zh-CN/agents/opencode.html)。 |
-| Windows 和 macOS DSH Desktop | 在“**Plugins → Add plugin**”添加 `@finogeeks2026/finshield-dsh`。[指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。 |
-| 其他 Windows Agent | 从[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载 Windows 安装包，按 [CLI 或桌面接入指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)启动。 |
-| macOS／Linux | 先按 [macOS](https://finshield.finogeeks.club/zh-CN/getting-started/install.html#macos) 或 [Linux](https://finshield.finogeeks.club/zh-CN/getting-started/install.html#linux) 指南安装 CLI，再[启动 Agent](https://finshield.finogeeks.club/zh-CN/agents/#macos和linux用命令行启动)。 |
+| Windows OpenCode Desktop 插件 | `opencode plugin add @finogeeks2026/finshield-opencode`。[指南含 Desktop 自带 CLI 的路径](https://finshield.finogeeks.club/zh-CN/agents/opencode.html)。 |
+| Windows 和 macOS DSH Desktop 插件 | 在“**Plugins → Add plugin**”添加 `@finogeeks2026/finshield-dsh`。[指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。 |
+| Windows Kilo CLI 插件 | 按 [Kilo 指南](https://finshield.finogeeks.club/zh-CN/agents/kilo.html)接入本地交互 TUI，并完成受保护重启。 |
+| Windows Hermes Desktop 插件 | 按 [Hermes 指南](https://finshield.finogeeks.club/zh-CN/agents/hermes.html)安装 Git 插件并完成准备。 |
+| Windows 个人版 | 从[最新发行版](https://github.com/finogeeks/finsafe/releases/latest)下载 Windows 安装包，按 [CLI 或桌面接入指南](https://finshield.finogeeks.club/zh-CN/getting-started/install.html)启动。 |
+| macOS／Linux 个人版 CLI | 先按 [macOS](https://finshield.finogeeks.club/zh-CN/getting-started/install.html#macos) 或 [Linux](https://finshield.finogeeks.club/zh-CN/getting-started/install.html#linux) 指南安装 CLI，再[启动 Agent](https://finshield.finogeeks.club/zh-CN/agents/#macos和linux用命令行启动)。 |
 
-插件会在后台准备原生组件和目录权限，安装或升级时按提示完成授权。准备完成并提示重启后，保存任务，退出并重新打开 Agent。后续从该接入入口启动时，应用已准备的权限规则。独立 CLI 和桌面启动器的准备步骤见各自指南。
+DSH 与 OpenCode 插件会在后台准备原生组件和目录权限，安装或升级时按提示完成授权。准备完成并提示重启后，保存任务，退出并重新打开 Agent。后续从该接入入口启动时，应用已准备的权限规则。Kilo 与 Hermes 按各自指南完成准备和重启。独立 CLI 和桌面启动器的准备步骤见各自指南。
 
 启动 Agent 后做一次[防护自检](https://finshield.finogeeks.club/zh-CN/protection/verify.html)，确认允许的操作能成功，禁止的操作会被拒绝。
 
