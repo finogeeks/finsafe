@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Make one policy active on macOS and Linux
+<a id="make-one-policy-active-on-macos-and-linux"></a>
+
+# Apply AI agent CLI policy changes on macOS and Linux
 
 [中文](../../zh-CN/protection/configuration-macos-linux.md)
 
-Edit the wrapper YAML for the next `finsafe --policy` launch, start the program again, and compare the `digest=` printed at launch
+To apply AI agent CLI policy changes on macOS or Linux, edit the wrapper YAML selected by `finsafe --policy` and start a new process. Compare `digest=` and actual file results.
 
 `finsafe prepare` is for Windows only. There is no prepare, generate, or reload command here. Saving a file does not change a process that is already running. To check which processes use the new setting, see [Change and apply settings](configuration.md#activation-scope).
 

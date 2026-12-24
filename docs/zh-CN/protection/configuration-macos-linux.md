@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 在macOS和Linux上让一条策略生效
+<a id="在macos和linux上让一条策略生效"></a>
+
+# Agent CLI 策略生效：macOS 与 Linux 的重启检查
 
 [English](../../en/protection/configuration-macos-linux.md)
 
-改下一次`finsafe --policy`要用的wrapper YAML，重新启动程序，再对比启动时打印的`digest=`
+让 Agent CLI 策略生效，先修改下一次 `finsafe --policy` 启动所选的 wrapper YAML，再启动新进程。对比启动时的 `digest=` 与实际文件读写结果。
 
 `finsafe prepare`只用于Windows。这里没有准备、生成和热加载的命令：保存文件不会改变已经在跑的进程。哪些进程会用上新设置，见[修改设置并生效](configuration.md#activation-scope)
 

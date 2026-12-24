@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 在macOS上检查文件权限
+<a id="在macos上检查文件权限"></a>
+
+# macOS Agent 文件权限：用临时文件核对读写范围
 
 [English](../../en/protection/file-access-macos.md)
 
-检查可写目录、只读参考目录，以及未声明的敏感路径
+用 FinShield 选定的 Seatbelt 策略检查 macOS Agent 文件权限：工作区可写、参考目录只读，再测试未声明的合成敏感路径。每项操作启动新的 CLI 进程，并在普通主机会话核对文件内容。 这里先检查 CLI 的 Shell 路径，Agent 工具的覆盖范围需另行核对。
 
 ## 开始前
 

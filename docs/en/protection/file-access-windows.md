@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Check file permissions on Windows
+<a id="check-file-permissions-on-windows"></a>
+
+# Windows AI agent file permissions: check prepared paths
 
 [中文](../../zh-CN/protection/file-access-windows.md)
 
-Check three prepared paths: writable, read-only and denied
+Check Windows AI agent file permissions in FinShield with owned files on prepared writable, read-only and denied paths. Use the EXE and authorized Effective from the same installation, then compare the protected tool’s result with file contents on the host. These shell checks cover this CLI path; Agent tools need separate checks.
 
 ## Before you start
 

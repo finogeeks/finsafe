@@ -6,11 +6,13 @@ pageType: capability
 <a id="finshield-on-macos-and-linux"></a>
 <span id="finshield-linuxmacos-product-introduction"></span>
 
-# Linux and macOS
+<a id="linux-and-macos"></a>
+
+# Linux AI agent sandbox: FinShield CLI and macOS controls
 
 [中文](../../zh-CN/overview/linux-macos.md)
 
-On macOS, DSH Desktop supports the [FinShield plugin](https://finshield.finogeeks.club/en/agents/dsh.html). Other macOS Agents and x86_64 GNU/Linux use the CLI to start protected commands. macOS uses Seatbelt to control access. On Linux, the kernel and host permissions determine which file and resource limits can take effect. Check your host before choosing a policy.
+FinShield starts supported Agent commands under local OS policies: bubblewrap and available kernel controls on x86_64 GNU/Linux, Seatbelt on macOS. Linux read and resource restrictions depend on host capabilities; check them before choosing a policy. On macOS, DSH Desktop also supports the [FinShield plugin](https://finshield.finogeeks.club/en/agents/dsh.html), while other Agents use the CLI.
 
 <a id="choose-a-cli-and-agent-route"></a>
 

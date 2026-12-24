@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Task permissions and file access
+<a id="task-permissions-and-file-access"></a>
+
+# AI agent file access control: writable, read-only or denied
 
 [中文](../../zh-CN/protection/file-access.md)
 
-Set three kinds of paths for an Agent task: writable work files, read-only reference material, and denied sensitive directories
+For an Agent task in FinShield, make work paths writable, reference material read-only and sensitive paths denied. Choose the supported configuration route for your platform, then verify the result with owned temporary files.
 
 File permissions do not back up files and do not undo changes: a writable file can still be overwritten or deleted. Content that can be read can still leave through an allowed network path. See [network and content checks](network-pii.md)
 

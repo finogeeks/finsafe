@@ -2,11 +2,13 @@
 pageType: reference
 ---
 
-# 配置字段与生效对照
+<a id="配置字段与生效对照"></a>
+
+# Agent 沙箱配置参数：字段含义与生效对照
 
 [English](../../en/protection/configuration-fields.md)
 
-在这里查阅Windows Candidate里文件、网络、PII和资源字段的含义。生效对照表还列出各入口的配置位置、进程何时用上新设置，以及每次确认批准的内容。
+查阅 FinShield Windows Candidate 的文件、网络、PII 与资源字段时，按下面的参数表确认含义。生效对照表还说明各入口的配置位置、进程何时用上新设置，以及每次确认批准什么。
 
 这些字段怎样变成正在使用的设置，见[修改设置并生效](configuration.md)。单位、默认值和触限结果以[运行时限与资源限制](resource-limits.md)为准
 

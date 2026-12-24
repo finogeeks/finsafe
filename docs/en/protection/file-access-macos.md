@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Check file permissions on macOS
+<a id="check-file-permissions-on-macos"></a>
+
+# macOS AI agent file permissions: check a Seatbelt policy
 
 [中文](../../zh-CN/protection/file-access-macos.md)
 
-Check a writable directory, a read-only reference and an undeclared sensitive path
+Check macOS AI agent file permissions with FinShield’s selected Seatbelt policy: allow workspace writes, keep a reference read-only and test an omitted synthetic sensitive path. Use a new CLI run for each operation, then compare the files from the ordinary host shell. These shell checks cover this CLI path; Agent tools need separate checks.
 
 ## Before you start
 

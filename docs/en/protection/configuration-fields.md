@@ -2,11 +2,13 @@
 pageType: reference
 ---
 
-# Configuration fields and activation tables
+<a id="configuration-fields-and-activation-tables"></a>
+
+# AI agent sandbox configuration reference: fields and activation
 
 [中文](../../zh-CN/protection/configuration-fields.md)
 
-Look up the file, network, PII, and resource fields in a Windows Candidate. The activation tables also show where each entry keeps its configuration, when a process uses a new setting, and what each confirmation approves.
+Use this FinShield configuration reference to look up file, network, PII and resource fields in a Windows Candidate. The activation tables identify each entry’s configuration location, when a process uses changed settings and what each approval covers.
 
 How these fields become the setting in use: [Change and apply settings](configuration.md). Units, defaults, and limit results: [time and resource limits](resource-limits.md)
 
