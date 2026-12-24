@@ -88,11 +88,11 @@ Find the answer in the second column. In the third, P and S1–S8 identify the [
 
 Additional performance article: [FinSAFE on Linux](../blog/linux-sandbox-performance.md) presents command duration and resource measurements at 100, 500 and 1,000 concurrent CLI calls from report v5.1, dated December 8, 2026. It uses a FinSAFE 0.11.88 test build and Docker 29.1.3; the article lists the environment, statistics and scope.
 
-The article [How should Agent permissions be designed?](../blog/agent-permissions-design.md) draws on NIST zero-trust principles and Thomas LJ’s three-layer framework to discuss approval limits and the role of finshield. The database table is a policy example and the two diagrams show conceptual relationships.
+The article [AI agent permissions: when to allow, ask or deny](../blog/agent-permissions-design.md) draws on NIST zero-trust principles and Thomas LJ’s three-layer framework to discuss approval limits and the role of finshield. The database table is a policy example and the two diagrams show conceptual relationships.
 
 The Security Watch article [Why is sandboxing an AI Agent so much work?](../blog/why-people-avoid-sandboxes.md) follows a Reddit discussion about setup, maintenance, backups and built-in sandbox limits, then considers DSH, WorkBuddy and FinShield. It links to the original replies and Safety Arena's DSH score page.
 
-The Security Watch article [Encrypted—So Why Is Information Still Leaking?](../blog/ai-crypto-code-audit.md) describes an AI-assisted audit of cryptographic code: 20 checking rules, analyses of 8 issues, and application call-path checks. Actual exploitation conditions and impact still need further checking. The [selected experiment records](ai-crypto-audit-record.md) list the materials, process, and results.
+The Security Watch article [AI code security review: why passing tests is not enough](../blog/ai-crypto-code-audit.md) describes an AI-assisted audit of cryptographic code: 20 checking rules, analyses of 8 issues, and application call-path checks. Actual exploitation conditions and impact still need further checking. The [selected experiment records](ai-crypto-audit-record.md) list the materials, process, and results.
 
 The Security Watch experiment [WorkBuddy memory leakage: what reached the website?](../blog/cases/workbuddy-memory-heist.md) follows The Memory Heist and compares original screenshots with [receiver logs](workbuddy-memory-heist-record.md). All four test fields reached the site, including the company field in a request that returned 404.
 

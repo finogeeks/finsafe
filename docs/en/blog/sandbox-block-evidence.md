@@ -2,15 +2,17 @@
 pageType: article
 ---
 
-# Did the sandbox block the operation?
+<a id="did-the-sandbox-block-the-operation"></a>
+
+# AI agent sandbox security testing: verify the block
 
 [中文](../../zh-CN/blog/sandbox-block-evidence.md)
 
+<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
 <a id="how-can-you-tell-that-a-sandbox-really-blocked-an-operation"></a>
 
-To tell whether a sandbox stopped an overwrite, first check that the tool tried to write to the right file. Then read the file from outside the protected process. You also need a working control to show that the overwrite could have succeeded without the restriction. If the Agent says “access denied” without calling a tool, you have observed the Agent's decision.
-
-<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+AI agent sandbox security testing needs evidence of an attempted operation, working controls and an independent observation of the target. For a file overwrite, confirm the tool used the intended path, then read the file from outside the protected process. An Agent saying “access denied” without calling a tool records its own decision, not a sandbox block.
 
 <a id="start-with-the-effect-you-need-to-prevent"></a>
 

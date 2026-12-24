@@ -3,7 +3,9 @@ pageType: article
 pageClass: crypto-audit-article
 ---
 
-# Encrypted—So Why Is Information Still Leaking?
+<a id="encryptedso-why-is-information-still-leaking"></a>
+
+# AI code security review: why passing tests is not enough
 
 <p class="crypto-article-subtitle">—AI-assisted audit of cryptographic code</p>
 
@@ -13,9 +15,7 @@ pageClass: crypto-audit-article
   <img src="/blog/ai-crypto-code-audit-cover.webp" alt="Concept illustration: a closed padlock protects a folder, surrounded by document and data symbols" width="1672" height="941">
 </figure>
 
-In the Internet age, encryption and decryption are things we encounter almost every day. We enter a password to log in to social media, and bank card payments often require one too. These are examples we see directly. Many other encryption and decryption processes are less noticeable. Data sent over the Internet, for example, usually needs to be encrypted and decrypted. It is no exaggeration to say that encryption and decryption are the foundation of the entire Internet.
-
-We generally assume that the underlying encryption algorithms are secure. We also assume that their implementations in code are secure. Whether that is actually true is the question this article explores.
+AI code security review checks whether an implementation meets its security requirements as well as producing the expected output. We used AI to assist a review of the open-source FATE project and followed selected application call paths. Review findings still need their impact checked against actual uses and configurations, with subsequent fixes verified.
 
 Before discussing the details, we first need to be clear about what makes encryption and decryption secure. A document has been encrypted, and its key is well protected. Even if someone else gets the file, all they see is a string of unreadable characters. It is easy to conclude that the information inside is safe. But this is only the first layer of security.
 

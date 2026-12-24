@@ -88,11 +88,11 @@ pageType: reference
 
 新增性能文章：[FinSAFE 的 Linux 沙箱性能实测](../blog/linux-sandbox-performance.md)根据 2026-12-08 报告 v5.1，展示 100、500、1,000 并发 CLI 调用的耗时与资源数据。使用 FinSAFE 0.11.88 测试构建和 Docker 29.1.3；具体环境、统计口径及适用范围见文章。
 
-权限设计总论[应该如何设计 Agent 权限](../blog/agent-permissions-design.md)借鉴 NIST 的零信任原则和 Thomas LJ 的三层防护框架，讨论审批弊端与 finshield 的定位。数据库权限表是策略示例，两张流程图说明概念关系。
+权限设计总论[Agent 权限设计：哪些操作允许、询问或拒绝？](../blog/agent-permissions-design.md)借鉴 NIST 的零信任原则和 Thomas LJ 的三层防护框架，讨论审批弊端与 finshield 的定位。数据库权限表是策略示例，两张流程图说明概念关系。
 
 安全前哨文章[为什么给 AI 助手配置沙箱这么麻烦？](../blog/why-people-avoid-sandboxes.md)从 Reddit 讨论梳理配置、维护、备份和内置沙箱的局限，再谈 DSH、WorkBuddy 与 FinShield，并链接原始回复和 Safety Arena 的 DSH 得分页。
 
-安全前哨文章[加了密，为什么还会泄密？](../blog/ai-crypto-code-audit.md)介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析和业务调用核查。实际利用条件与影响仍需继续核对。 [实验记录选录](ai-crypto-audit-record.md)列出了材料、过程和结果清单。
+安全前哨文章[AI 代码安全审计：功能正确就够了吗？](../blog/ai-crypto-code-audit.md)介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析和业务调用核查。实际利用条件与影响仍需继续核对。 [实验记录选录](ai-crypto-audit-record.md)列出了材料、过程和结果清单。
 
 安全前哨实测[WorkBuddy 记忆泄露：网站收到了什么？](../blog/cases/workbuddy-memory-heist.md)参考《The Memory Heist》，用真实截图与[访问记录](workbuddy-memory-heist-record.md)核对 Memory 中四项测试资料的外发结果，包括那条带有公司占位值、返回 404 的请求。
 

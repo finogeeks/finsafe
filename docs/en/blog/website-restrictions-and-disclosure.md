@@ -2,15 +2,17 @@
 pageType: article
 ---
 
-# Website restrictions and disclosure
+<a id="website-restrictions-and-disclosure"></a>
+
+# Can an AI agent network allowlist prevent data leaks?
 
 [中文](../../zh-CN/blog/website-restrictions-and-disclosure.md)
 
+<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
 <a id="can-website-restrictions-prevent-sensitive-data-disclosure"></a>
 
-Website restrictions can reduce the destinations an Agent can reach. An allowed model service or repository can still receive content that should stay local. For a document submission, check which repository will receive it, what the request body contains and which other repositories the token can write to
-
-<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+An AI agent network allowlist limits which destinations the executor may reach. A permitted model service or repository can still receive sensitive content, so check the request body and the receiving account's permissions separately. For a document submission, confirm the repository, visibility and token scope as well as the effective network path.
 
 <a id="a-permitted-host-can-serve-many-accounts-and-actions"></a>
 

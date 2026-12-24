@@ -21,7 +21,7 @@ Understand Agent permissions, plugin coverage, and how file and network controls
 <div class="blog-feature-wrap">
 <a id="approval-credentials-and-task-stage-permissions"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/agent-permissions-design.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Design perspective · Zero trust</p><h3>How should Agent permissions be designed?</h3><p>Start from zero trust and examine input filtering, runtime permission checks and sandbox isolation, the limits of human approval and the role of finshield.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Design perspective · Zero trust</p><h3>AI agent permissions: when to allow, ask or deny</h3><p>Which actions can an Agent take on its own, and which need approval? Connect authorization rules to execution limits and accountable business decisions.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/script-approval.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>What does an Agent script approval cover?</h3><p>A script can read files, use an account and send data. Check which of those actions the prompt actually asks you to approve.</p><span class="blog-read">Read article</span></div>
@@ -34,13 +34,13 @@ Understand Agent permissions, plugin coverage, and how file and network controls
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>What do the OpenCode and DSH plugins protect?</h3><p>Find which process performs a tool call. The desktop Host, a child process and an independent service can use different permissions.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/worktree-protection-boundaries.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Worktrees and the main repository</h3><p>Git gives each checkout its own directory while sharing references, objects, configuration and hooks. The records contain no FinShield test of isolation across worktrees</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>AI agent worktree isolation: what Git still shares</h3><p>A separate checkout still shares Git data. See which writes can affect the main repository and what worktrees, clones and file permissions each change.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/file-permissions-and-content-inspection.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Can an AI Agent leak a read-only file?</h3><p>Read-only protects the original from covered changes. Follow the readable text into tool output and model requests to find the other controls it needs.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/website-restrictions-and-disclosure.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Website restrictions and disclosure</h3><p>Once a site is allowed, what checks the request content and limits the receiving account? See how the host-network defaults and HTTPS records apply</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Can an AI agent network allowlist prevent data leaks?</h3><p>An allowed model service or repository can still receive sensitive text. Check the destination, request contents and service-account permissions together.</p><span class="blog-read">Read article</span></div>
 </a>
 </div>
 
@@ -64,10 +64,10 @@ Explore compatibility and performance tests, task-stage configuration, and ways 
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>AI agent network isolation by task stage</h3><p>Dependency setup, model calls and publication need different access. Check when each FinShield entry applies a narrower policy and what may retain old permissions.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/agent-task-completion.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Is the task really complete?</h3><p>Find the result of a file change, a service request or a queued job, and compare it with the tool output and the Agent’s report</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>How to verify AI agent task completion</h3><p>The Agent said done. Check this run's file, the service's saved object or the job's final state, then compare the result with the requested deliverable.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/enterprise-protection-readiness.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Is the protection ready for use?</h3><p>Check risky operations and useful output during a pilot. Before expanding use, review the active policy, exceptions and who will handle recovery</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Enterprise AI agent security assessment before rollout</h3><p>Before expanding Agent use, check normal output, required protection and recovery. Record the tasks, environments, exceptions and owners the approval covers.</p><span class="blog-read">Read article</span></div>
 </a>
 </div>
 
@@ -80,7 +80,7 @@ Examine prompt-injection cases, sandbox limits, and what protection results actu
   <div class="blog-feature-copy"><p class="blog-meta">Security Watch · Community discussion</p><h3>Why is sandboxing an AI Agent so much work?</h3><p>Developers describe the work that follows installation: connecting tools, handling exceptions and keeping permissions useful as projects change.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/ai-crypto-code-audit.html">
-  <div class="blog-feature-copy"><p class="blog-meta">AI-assisted audit · Cryptographic implementations</p><h3>Encrypted—So Why Is Information Still Leaking?</h3><p>Starting with confidential price quotes, an AI-assisted code audit examines 20 checking rules, 8 issues, and why functional tests can miss implementation errors.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">AI-assisted audit · Cryptographic implementations</p><h3>AI code security review: why passing tests is not enough</h3><p>What do passing functional tests establish? Follow an AI-assisted implementation review, its evidence limits and the verification still needed.</p><span class="blog-read">Read article</span></div>
 </a>
 <a id="test-cases"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/cases/workbuddy-memory-heist.html">
@@ -97,11 +97,11 @@ Examine prompt-injection cases, sandbox limits, and what protection results actu
 </a>
 <a id="evidence-task-completion-and-enterprise-decisions"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/sandbox-block-evidence.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Did the sandbox block the operation?</h3><p>Check whether the tool attempted the operation and what changed at the target. See why the verdicts for demos D03 and D09 changed</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>AI agent sandbox security testing: verify the block</h3><p>Did the tool reach the restriction, or did the Agent refuse first? Compare the actual attempt, working controls and target state before recording a block.</p><span class="blog-read">Read article</span></div>
 </a>
 <a id="pii-files-and-outbound-data"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/pii-detection-and-delivery.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>PII detection and delivery</h3><p>Follow synthetic text through the Windows demo. See what detection, warnings, approval and rewriting tell you about what the receiver obtained</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>AI agent PII redaction: did the original text leave?</h3><p>A PII finding can still be followed by delivery of the original. Trace the selected field, policy action and receiver result before judging redaction.</p><span class="blog-read">Read article</span></div>
 </a>
 </div>
 
