@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Check that protection works
+<a id="check-that-protection-works"></a>
+
+# AI agent sandbox verification: check allowed and denied operations
 
 [中文](../../zh-CN/protection/verify.md)
 
-Run one operation that should succeed and one that should be refused. Judge the tool result and the file, not a reply such as “I cannot do that” and not a “protected” label
+Verify FinShield by comparing allowed and denied file operations. Check the tool result and actual file; a model refusal or “protected” label is insufficient.
 
 ## Before you start
 

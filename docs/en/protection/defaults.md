@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Plugin default protection
+<a id="plugin-default-protection"></a>
+
+# AI agent plugin default permissions: DSH and OpenCode on Windows
 
 [中文](../../zh-CN/protection/defaults.md)
 
-You installed the DSH or OpenCode Windows plugin and changed nothing. This page shows what is protected. Other Agents, macOS and Linux have different defaults: see [Compatibility](../agents/compatibility.md) and [Records by platform](README.md#compare-protection-by-platform)
+FinShield’s Windows plugins for DeepSeek Harness (DSH) and OpenCode protect selected folders with path rules. The baseline permits broad writes, while host networking leaves destination filtering and PII inspection off. For other Agents, macOS and Linux, check [Compatibility](../agents/compatibility.md) and [Records by platform](README.md#compare-protection-by-platform).
 
 ## At a glance
 

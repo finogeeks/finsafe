@@ -2,13 +2,13 @@
 pageType: capability
 ---
 
-# Compatibility
+<a id="compatibility"></a>
+
+# AI agent sandbox compatibility matrix for FinShield
 
 [中文](../../zh-CN/agents/compatibility.md)
 
-If a plugin is released for your Agent, use the plugin. If not, connect with the `finsafe` command line
-
-FinShield runs on Windows, macOS and Linux. Connection routes and versions depend on the Agent and its form. Find your row in the tables below
+Use this AI agent sandbox compatibility matrix to find a FinShield entry for your Agent, operating system and delivery form. Published plugins, supported CLI routes and policy examples have different requirements. Read the evidence column before treating a launch or component check as a complete Agent-task result.
 
 ## Words in the tables
 
@@ -23,7 +23,7 @@ FinShield runs on Windows, macOS and Linux. Connection routes and versions depen
 ## DeerFlow Python provider
 
 DeerFlow has an external Python provider for Windows, macOS and Linux.
-Stable FinShield releases sync the source to this repository. PyPI publication is pending.
+Stable FinShield releases sync the source to this repository. The provider is published on PyPI; the release record identifies the tested platforms and remaining gaps.
 See [package and configuration](https://finshield.finogeeks.club/en/agents/deerflow.html) and the [release record](../reference/deerflow-integration-records.md).
 
 ## Windows

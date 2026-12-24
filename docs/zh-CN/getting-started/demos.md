@@ -2,13 +2,15 @@
 pageType: task
 ---
 
-# 先看效果
+<a id="先看效果"></a>
+
+# Agent 沙箱演示：对照允许与拒绝的操作
 
 [English](../../en/getting-started/demos.md) · [安装FinShield](install.md)
 
-四个基本功能，Windows、macOS、Linux都支持，装好就能自己跑一遍。只用样例文件，不需要Agent、模型账号和API Key
+这组 Agent 沙箱演示用 FinShield 对照允许的操作与被拒绝的文件、网络操作。先选平台并核对主机条件和策略，安装本身不会打开所有控制。下面的本机检查不需要 Agent、模型账号或 API Key。
 
-| 功能 | 效果 |
+| 功能 | 满足策略条件时核对的结果 |
 | --- | --- |
 | 1 工作目录 | 新建、读取、删除文件，一切照常 |
 | 2 只读文件 | 读得到，改不了，删不掉 |
@@ -18,6 +20,15 @@ pageType: task
 选你的系统：[Windows](#windows) · [macOS](#macos) · [Linux](#linux)
 
 每条命令下面的`#`注释是要看的结果。`finsafe`另外打印的状态信息可以先不看
+
+> **限制**
+>
+> - Linux 拒绝读取策略未列出的路径需要 Landlock。使用敏感文件示例前，先核对[主机条件](../overview/linux-macos.md)。
+> - 网络过滤需要受支持且已配置的路径。先查[平台和入口](../protection/network-pii.md#先选择平台与入口)；宿主网络不会打开目标过滤或 PII 检查。
+>
+> - 目标白名单示例需按已装 CLI 另行核对。要做已有记录的 macOS/Linux 对照，使用 [host/none 网络检查](../protection/network-check-unix.md)。
+>
+> 记录：[Linux](../reference/linux-verification-2026-12-03.md) · [网络范围](../protection/network-pii.md)
 
 ## Windows
 

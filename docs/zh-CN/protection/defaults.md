@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# 插件默认防护
+<a id="插件默认防护"></a>
+
+# Agent 插件默认权限：DSH 与 OpenCode Windows 插件
 
 [English](../../en/protection/defaults.md)
 
-装了DSH或OpenCode的Windows插件，什么都不改，防的就是这页列的内容。别的Agent、macOS和Linux的默认值不一样，见[兼容范围](../agents/compatibility.md)和[各平台的记录](README.md#按平台查看防护范围)
+FinShield 的 DeepSeek Harness（DSH）和 OpenCode Windows 插件按路径规则保护列出的目录。文件基线仍允许较广的写入，宿主网络默认不启用目标过滤或 PII 检查。其他 Agent、macOS 和 Linux 的默认值不同，见[兼容范围](../agents/compatibility.md)和[各平台的记录](README.md#按平台查看防护范围)。
 
 ## 一眼看懂
 

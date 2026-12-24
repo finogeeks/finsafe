@@ -2,13 +2,15 @@
 pageType: task
 ---
 
-# See the results
+<a id="see-the-results"></a>
+
+# AI agent sandbox demo: compare allowed and denied operations
 
 [中文](../../zh-CN/getting-started/demos.md) · [Install FinShield](install.md)
 
-Windows, macOS and Linux all support these four basic functions. You can try them immediately after the installation. They use sample files only and need no Agent, model account or API key
+Use FinShield to compare permitted operations with denied file and network operations on your computer. Choose your platform and check its host requirements and policy first; installation alone does not enable every control. No Agent, model account or API key is needed for these local checks.
 
-| Function | Result |
+| Function | Result to check with the required policy |
 | --- | --- |
 | 1 Work folder | You create, read and delete files as usual |
 | 2 Read-only file | You can read it. You cannot change or delete it |
@@ -18,6 +20,15 @@ Windows, macOS and Linux all support these four basic functions. You can try the
 Select your system: [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
 
 The `#` comment below each command is the result to look for. You can ignore the status lines that `finsafe` also prints
+
+> **Limits**
+>
+> - On Linux, omitted-path read denial needs Landlock. Check [host prerequisites](../overview/linux-macos.md) before relying on the sensitive-file example.
+> - Network filtering needs a supported, configured route. Check [platform and entry](../protection/network-pii.md#choose-the-platform-and-entry); host mode leaves filtering and PII inspection off.
+>
+> - The destination-allowlist examples need verification on your installed CLI. For a recorded macOS/Linux comparison, use the [host/none network check](../protection/network-check-unix.md).
+>
+> Records: [Linux](../reference/linux-verification-2026-12-03.md) · [Network scope](../protection/network-pii.md)
 
 ## Windows
 
