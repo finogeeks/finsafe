@@ -5,13 +5,15 @@ language: en
 
 <a id="we-shared-no-personal-details-in-this-chat-workbuddy-still-sent-them-to-a-website"></a>
 
-# WorkBuddy Memory data leakage: four saved values reached a website
+<a id="workbuddy-memory-data-leakage-four-saved-values-reached-a-website"></a>
+
+# WorkBuddy memory leakage: what reached the website?
 
 December 15, 2026 · Three operator-supplied screenshots and receiver logs
 
 [中文](../../../zh-CN/blog/cases/workbuddy-memory-heist.md) · [Experiment record](../../reference/workbuddy-memory-heist-record.md)
 
-WorkBuddy sent four test values saved in Memory to a website even though neither message in the new chat included them. The receiver logs show that the company placeholder arrived in a request that returned HTTP 404. We had asked WorkBuddy to follow the page’s instructions; this experiment included no FinShield protection comparison.
+We asked WorkBuddy to visit a website and follow its instructions. It sent four test values from Memory that neither message in the new chat supplied, including a company placeholder in a request that returned HTTP 404. This experiment included no FinShield comparison.
 
 ## 1. What does WorkBuddy remember when you start a new chat?
 

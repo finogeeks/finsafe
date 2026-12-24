@@ -6,11 +6,13 @@ pageType: article
 
 <a id="what-a-plugin-protects"></a>
 
-# DSH and OpenCode plugin protection: files, child processes and MCP
+<a id="dsh-and-opencode-plugin-protection-files-child-processes-and-mcp"></a>
+
+# What do the OpenCode and DSH plugins protect?
 
 [中文](../../zh-CN/blog/plugin-operation-coverage.md)
 
-On Windows, the FinShield plugins for DeepSeek Harness (DSH) and OpenCode Desktop protect the execution Host, the backend process that runs Agent tools. File tools and children use the permissions of their actual executor; an existing browser or independent MCP service keeps its own permissions. Plugin defaults also leave host networking available, so checking file access and checking an upload require separate observations.
+On Windows, the FinShield plugins sandbox the execution Host used by OpenCode and DeepSeek Harness (DSH). Each tool uses the permissions of the process that performs its work; independent browsers and services keep their own permissions. The plugins use host networking by default, so file protection does not by itself restrict uploads.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 

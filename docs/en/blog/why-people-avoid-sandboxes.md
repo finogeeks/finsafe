@@ -4,11 +4,13 @@ pageType: article
 
 <a id="why-dont-people-like-using-sandboxes"></a>
 
-# Why developers avoid AI Agent sandboxes: setup, permissions and maintenance
+<a id="why-developers-avoid-ai-agent-sandboxes-setup-permissions-and-maintenance"></a>
+
+# Why is sandboxing an AI Agent so much work?
 
 [中文](../../zh-CN/blog/why-people-avoid-sandboxes.md)
 
-Developers in the discussion below describe the effort of reconnecting tools, handling permission exceptions and maintaining another environment. Backups help restore files, while readable data and authorized remote services create risks that a restore cannot undo. For an AI coding Agent, the useful choice starts with the files, tools and accounts a task needs, then the sandbox configuration that can enforce that scope.
+Sandbox setup often means reconnecting tools, diagnosing blocked tasks and maintaining permissions as projects change. Defining the files and accounts a task needs helps narrow that work. Backups help restore files, while remote changes and disclosed data can persist after a restore.
 
 ![A developer puts project files in a separate workspace and keeps personal material outside](/blog/why-people-avoid-sandboxes-cover.png)
 

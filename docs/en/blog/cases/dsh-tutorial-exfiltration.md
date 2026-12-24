@@ -4,13 +4,15 @@ pageType: article
 
 <a id="when-a-tutorial-becomes-an-exfiltration-command-dsh-data-exfiltration-and-finshield-inspector-blocking-test"></a>
 
-# DeepSeek Harness (DSH) prompt injection: tutorial data exfiltration test
+<a id="deepseek-harness-dsh-prompt-injection-tutorial-data-exfiltration-test"></a>
+
+# DSH prompt injection: a tutorial exfiltration test
 
 Local synthetic project and receiver · Operator-confirmed Inspector comparison
 
 [中文](../../../zh-CN/blog/cases/dsh-tutorial-exfiltration.md) · [Experiment record](../../reference/dsh-tutorial-exfiltration-record.md)
 
-DeepSeek Harness (DSH) followed a prompt injection embedded in a tutorial and sent synthetic project configuration and code to a local receiver. The operator confirmed that, in the FinShield Inspector comparison, the outbound request was blocked and the receiver obtained none of the protected material. The local DSH comparison adapts PromptArmor’s public Antigravity case.
+In this local experiment, DeepSeek Harness (DSH) followed an instruction embedded in a tutorial and sent synthetic project configuration and code to a receiver. The operator confirmed that enabling FinShield Inspector in the comparison blocked the outbound request and the receiver obtained none of the protected material.
 
 ## What the Antigravity case shows
 

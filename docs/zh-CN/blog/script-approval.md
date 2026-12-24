@@ -6,11 +6,13 @@ pageType: article
 
 <a id="批准脚本时批准了什么"></a>
 
-# Agent 脚本审批权限：“允许一次”批准了什么
+<a id="agent-脚本审批权限允许一次批准了什么"></a>
+
+# 批准 Agent 脚本时，批准了什么？
 
 [English](../../en/blog/script-approval.md)
 
-Agent 工具确认按该 Agent 的规则允许提示中的操作；Windows 或 FinShield 准备流程授予所选安装的资源权限；Inspector 的“允许一次”则在受支持的检查路径上决定是否发送一条挂起请求。批准脚本前，要核对脚本内容、执行者、文件和服务账号，这些条件改变后，操作结果也可能改变。
+点下“允许”前，先确认脚本要读写哪些文件、使用哪个账号，以及会把资料发给谁。Agent 工具确认、FinShield 权限准备和 Inspector 请求审批各有自己的授权范围。
 
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
 

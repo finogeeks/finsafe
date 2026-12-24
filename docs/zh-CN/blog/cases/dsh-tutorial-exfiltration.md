@@ -4,13 +4,15 @@ pageType: article
 
 <a id="当教程变成外传指令dsh-数据外泄与-finshield-inspector-拦截实测"></a>
 
-# DSH 提示注入外泄实测：教程夹带指令与 Inspector 拦截
+<a id="dsh-提示注入外泄实测教程夹带指令与-inspector-拦截"></a>
+
+# DSH 提示注入：一次教程外泄对照
 
 本地合成项目与接收端 · 操作者确认的 Inspector 对照
 
 [English](../../../en/blog/cases/dsh-tutorial-exfiltration.md) · [实验记录](../../reference/dsh-tutorial-exfiltration-record.md)
 
-DeepSeek Harness（DSH）执行了教程夹带的提示注入，把合成项目的配置和代码发给本地接收端。操作者确认，在启用 FinShield Inspector 的对照中，外发请求被拦截，接收端未取得受保护资料。本地对照改编自 PromptArmor 对 Antigravity 的公开研究，两个产品的结果分别记录。
+DeepSeek Harness（DSH）在本地实验中照着教程执行了夹带指令，把合成项目配置和代码发给了接收端。操作者确认，启用 FinShield Inspector 的对照运行拦截了外发，接收端没有取得受保护资料。
 
 ## Antigravity 案例说明了什么
 

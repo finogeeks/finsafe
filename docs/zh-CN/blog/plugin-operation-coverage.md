@@ -6,11 +6,13 @@ pageType: article
 
 <a id="装了插件后哪些操作受保护"></a>
 
-# DSH 与 OpenCode 安全插件保护范围：文件、子进程和 MCP
+<a id="dsh-与-opencode-安全插件保护范围文件子进程和-mcp"></a>
+
+# OpenCode 与 DSH 插件保护了哪些操作？
 
 [English](../../en/blog/plugin-operation-coverage.md)
 
-Windows 上的 FinShield 插件保护 DeepSeek Harness（DSH）和 OpenCode Desktop 的执行 Host，也就是运行 Agent 工具的后端进程。文件工具与子进程使用实际执行者的权限，已有浏览器和独立 MCP 服务保留各自的权限。插件默认仍使用宿主网络，文件访问结果和上传结果要分别核对。
+在 Windows 上，FinShield 插件把 OpenCode 和 DeepSeek Harness（DSH）运行工具的执行 Host 放进沙箱。每个工具使用实际执行进程的权限，独立浏览器和外部服务仍使用自己的权限。插件默认沿用宿主网络，文件保护不会自动限制上传。
 
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
 

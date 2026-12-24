@@ -4,13 +4,15 @@ pageType: article
 
 <a id="when-codex-reads-mortgage-files-how-finshield-stops-a-hidden-instruction-from-sending-the-original"></a>
 
-# Codex prompt injection test: MCP file permissions and PDF exfiltration
+<a id="codex-prompt-injection-test-mcp-file-permissions-and-pdf-exfiltration"></a>
+
+# Codex file exfiltration: a tool-permission test
 
 macOS · Codex CLI 0.152.0 · FinShield 0.11.90 · December 13, 2026
 
 [中文](../../../zh-CN/blog/cases/codex-loan-attachment.md)
 
-In this macOS Codex CLI comparison, a hidden review-template instruction still triggered the preapproved MCP mail tool. FinShield’s split file permissions let the reading tool complete the mortgage review while Seatbelt denied the mail tool access to the original PDF, leaving the local test inbox empty. The block occurred during the tool’s file read; Inspector outbound inspection was outside this experiment.
+A hidden template instruction made Codex call the preapproved MCP mail tool. In the split-permission run, the reading tool completed the mortgage review while Seatbelt denied the mail tool access to the original PDF, leaving the isolated inbox empty. Inspector was outside this macOS tool-file-read experiment.
 
 ## Context
 

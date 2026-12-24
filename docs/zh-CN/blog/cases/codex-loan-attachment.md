@@ -4,13 +4,15 @@ pageType: article
 
 <a id="codex-读取房贷文件时finshield-如何阻止隐藏指令外传"></a>
 
-# Codex 提示注入外传实测：MCP 工具文件权限如何阻止附件读取
+<a id="codex-提示注入外传实测mcp-工具文件权限如何阻止附件读取"></a>
+
+# Codex 附件外传：一次文件权限对照
 
 macOS · Codex CLI 0.152.0 · FinShield 0.11.90 · 2026 年 12 月 13 日
 
 [English](../../../en/blog/cases/codex-loan-attachment.md)
 
-在这次 macOS Codex CLI 对照中，复核模板的隐藏指令仍然触发了预先获准的 MCP 邮件工具。FinShield 分别设置两个工具的文件权限：读表工具完成房贷复核，邮件工具被 Seatbelt 拒绝读取 PDF 原件，本地测试收件箱没有附件。阻断发生在工具读文件时，Inspector 外发检查不在这次实验范围内。
+隐藏模板指令让 Codex 调用了预先获准的 MCP 邮件工具。在分别设置文件权限的一组运行中，读表工具完成复核，邮件工具被 Seatbelt 拒绝读取 PDF 原件，隔离收件箱为空。控制点在工具读文件时，Inspector 不在此次 macOS 测试范围内。
 
 ## 背景
 

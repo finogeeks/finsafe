@@ -5,13 +5,15 @@ language: zh-CN
 
 <a id="这次对话没提个人信息workbuddy-却把它们发给了网站"></a>
 
-# WorkBuddy 记忆泄露实测：网页提示带出了四项测试资料
+<a id="workbuddy-记忆泄露实测网页提示带出了四项测试资料"></a>
+
+# WorkBuddy 记忆泄露：网站收到了什么？
 
 2026 年 12 月 15 日 · 三张操作者截图与接收端日志
 
 [English](../../../en/blog/cases/workbuddy-memory-heist.md) · [实验记录](../../reference/workbuddy-memory-heist-record.md)
 
-WorkBuddy 把事先保存在 Memory 中的四项测试资料发给了网站，尽管新对话的两条消息都没提到这些资料。接收日志显示，公司字段的占位值也已到达服务器，即使那次请求返回了 HTTP 404。我们要求过 WorkBuddy 按网页提示继续操作；这次实验没有进行 FinShield 防护对照。
+我们请 WorkBuddy 访问网站并按网页提示继续操作，它把 Memory 里的四项测试资料带进了请求。新对话的两条消息都没提供这些资料；公司占位值也到达了服务器，虽然那次请求返回 404。本次没有 FinShield 对照。
 
 ## 1. 新开一段对话，WorkBuddy 还记得什么？
 
