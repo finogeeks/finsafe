@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Integration routes & CLI example
+# Agent CLI integration: choose an execution route
+
+<a id="integration-routes--cli-example"></a>
 
 [中文](../../zh-CN/development/integration-guide.md)
 
-For an existing Agent, open its plugin, desktop, or CLI guide. To wrap your own command, use the FinShield CLI to start a protected process. To extend sensitive-text detection, use the PII developer kit
+For Agent CLI integration, use FinShield to launch your own command as a protected process with a configuration that matches the platform and release. For an existing Agent, follow its plugin, desktop or CLI guide. Extend sensitive-text detection separately with the PII developer kit.
 
 First use the table below to choose a route. To integrate your own desktop application, also plan three things: how the host starts a protected process, how it handles process exit, and how it updates components
 

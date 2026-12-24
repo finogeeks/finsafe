@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Integration overview
+# Agent security integration: FinShield developer guide
+
+<a id="integration-overview"></a>
 
 [中文](../../zh-CN/development/README.md)
 
-This page shows how to put your own application or Agent under FinShield protection. An existing plugin, a CLI launch, a host integration, and a PII extension are four different jobs. Each one has its own platform, version, and support scope
+For Agent security integration with FinShield, choose the route that matches your application: an existing Agent plugin, a CLI launch of your own command, a desktop host integration, or a PII extension for selected request text. Match the Agent form, operating system and versions before you start; check process protection and request inspection separately.
 
 | I want to | Open this page |
 | --- | --- |

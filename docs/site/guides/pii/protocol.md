@@ -2,11 +2,15 @@
 pageType: reference
 ---
 
-# PII protocol
+# Agent PII protocol: text segments, findings and edits
+
+<a id="pii-protocol"></a>
+
+[中文](protocol-zh.md)
 
 <a id="plugin-protocol-v1"></a>
 
-Protocol v1 defines two messages. FinShield sends the text segments selected from the current input. The plugin returns findings and optional replacements by segment ID. FinShield parses OpenAI Chat Completions and Anthropic Messages requests, keeps the mapping to the original fields, and applies the forwarding policy.
+FinShield’s Agent PII protocol v1 sends text segments selected from the current input to a detector over a local named pipe. The detector returns findings and optional whole-segment replacements by segment ID. FinShield parses OpenAI Chat Completions and Anthropic Messages requests, maps segments back to their original fields and applies the forwarding policy.
 
 ~~~mermaid
 flowchart LR

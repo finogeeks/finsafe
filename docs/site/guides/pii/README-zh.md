@@ -2,13 +2,15 @@
 pageType: capability
 ---
 
-# 开发包
+# Agent PII 开发：Windows 检测与脱敏插件
+
+<a id="开发包"></a>
 
 [English](README.md)
 
 <a id="finshield-pii-插件开发包"></a>
 
-要在Windows x64上检测或改写准备发给模型的文本，可把检测逻辑写成普通EXE。FinShield选择当前文本，SDK通过本地命名管道把片段交给回调。插件在AppContainer外运行，返回命中位置和可选的替换文本。是否允许发送由FinShield按策略决定
+在Windows x64上开发Agent PII检测或脱敏插件，可用FinShield PII SDK把检测逻辑写成普通EXE。FinShield选择模型请求中的当前文本，经本地命名管道交给回调。EXE在AppContainer外运行，返回命中位置和可选替换文本；FinShield按策略决定是否转发。
 
 **许可：** FinShield 个人版按其产品条款免费使用。基于本开发包开发的插件，
 如用于商业用途，必须事先取得凡泰极客的书面许可。个人版免费使用不代表

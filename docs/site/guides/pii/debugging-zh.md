@@ -4,11 +4,13 @@ pageType: task
 
 <a id="用本地-html-调试插件"></a>
 
-# 调试指南
+# Agent PII 调试：本机工作台与规则对照
+
+<a id="调试指南"></a>
 
 [English](debugging.md)
 
-在Windows x64上用本地工作台把一段合成文本发给插件EXE，改一次脱敏规则，重新编译并发送相同输入。两次预览应随规则改变。准备stable Rust和MSVC编译工具，可使用自己的编辑器。以下命令都在公开开发包`pii-plugins/`目录运行
+在Windows x64上调试Agent PII插件时，用FinShield本地工作台把合成文本发给检测器EXE，修改脱敏规则，重新编译后再发相同输入，对照命中与替换预览。准备stable Rust和MSVC编译工具，可使用自己的编辑器。以下命令都在公开开发包`pii-plugins/`目录运行。
 
 ## 对外目录包含什么
 

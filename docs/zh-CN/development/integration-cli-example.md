@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Windows CLI接入示例
+# Agent CLI 示例：Windows 文件权限检查
+
+<a id="windows-cli接入示例"></a>
 
 [English](../../en/development/integration-cli-example.md)
 
-这个例子用Windows x64**独立安装**的个人配置，以及CLI `0.11.84`。先启动PowerShell检查文件访问，再换成你自己的程序。其他已安装版本先读总入口`help`
+这个Agent CLI示例使用FinShield在Windows x64**独立安装**上的个人配置，以及CLI `0.11.84`。先启动受保护PowerShell，对照允许和拒绝的文件访问，再换成自己的程序。其他已安装版本先读总入口`help`。
 
 这里用Windows的Effective配置，不用旧的wrapper YAML。先在[接入方式与CLI示例](integration-guide.md)确认这条路适合你
 

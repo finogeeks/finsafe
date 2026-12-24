@@ -4,11 +4,13 @@ pageType: task
 
 <a id="test-and-debug-a-plugin-with-the-local-page"></a>
 
-# Debugging
+# Agent PII debugging: test a detector locally
+
+<a id="debugging"></a>
 
 [中文](debugging-zh.md)
 
-Send synthetic text to a detector EXE through the local workbench, change its masking rule, rebuild and resend the same text. The preview should reflect the change. On Windows x64, install stable Rust and the MSVC build tools. Use any editor and run these commands from the public `pii-plugins/` directory.
+For Agent PII debugging on Windows x64, use FinShield’s local workbench to send synthetic text to a detector EXE, change its masking rule, rebuild and resend the same text. Compare the findings and replacement preview. Install stable Rust and the MSVC build tools, use any editor and run these commands from the public `pii-plugins/` directory.
 
 The directory contains the protocol, SDK, developer host, redaction and findings-only examples, fixtures and verification scripts. Copy it as a unit. [release.json](../release.json) identifies the matching product version and source revision. Cargo uses local paths to the bundled SDK. Starting the workbench requires no private source, separately published SDK crate, prebuilt developer tool, FinSAFE, DSH, WorkBuddy or model account.
 

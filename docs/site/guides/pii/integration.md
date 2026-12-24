@@ -4,11 +4,13 @@ pageType: task
 
 <a id="verify-a-pii-plugin-and-forwarded-content"></a><a id="from-local-code-to-finshield"></a>
 
-# PII integration
+# Agent PII integration: verify received request text
+
+<a id="pii-integration"></a>
 
 [中文](integration-zh.md)
 
-On Windows x64, use a local receiver to check what FinShield actually sends. First send clean text, a user message and a tool result directly. Then send them through the protected session's explicit HTTP proxy and compare the bodies by test ID. No model account is required. These CLI steps follow the [v0.11.84 release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.84). Check the published interface for other versions.
+Check Agent PII integration with FinShield on Windows x64 by comparing direct requests with requests through the protected session’s explicit HTTP proxy. Send synthetic clean text, user messages and tool results to a local receiver and compare bodies by test ID. No model account is required. CLI steps follow the [v0.11.84 release](https://github.com/finogeeks/finsafe/releases/tag/v0.11.84); check the published interface for other versions.
 
 <a id="after-the-debug-walkthrough"></a>
 

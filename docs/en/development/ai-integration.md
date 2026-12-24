@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Integrate with AI
+# AI-assisted integration: guide an AI coding agent
+
+<a id="integrate-with-ai"></a>
 
 [中文](../../zh-CN/development/ai-integration.md)
 
-Tell the AI coding agent the operating system, the product versions, the target application, and the configuration you already have. Ask it to read the matching guides, and then propose the integration steps
+For AI-assisted integration with FinShield, give your AI coding agent the operating system, FinShield and Agent versions, target application and existing configuration. Ask it to read the matching public guides before proposing integration steps.
 
 You can copy the prompt below. Afterward, check the configuration with a real file read or write
 
