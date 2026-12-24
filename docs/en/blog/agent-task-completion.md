@@ -2,15 +2,17 @@
 pageType: article
 ---
 
-# Is the task really complete?
+<a id="is-the-task-really-complete"></a>
+
+# How to verify AI agent task completion
 
 [中文](../../zh-CN/blog/agent-task-completion.md)
 
+<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
 <a id="how-can-you-verify-an-agents-claim-that-a-task-is-complete"></a>
 
-Agree on the deliverable, then inspect it where it should exist. If the task was to produce a report, read the file from this run and check its contents. The Agent can say “done” and the shell can exit with code 0 even if the script only printed a path and last time's report is still there.
-
-<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+To verify AI agent task completion, inspect the agreed deliverable at its actual location and check that its contents came from this run. A “done” message or exit code 0 can coexist with last run's report if a script only printed a path. For files, service updates and queued jobs, compare the Agent's statement and tool return with the target's actual state.
 
 <a id="compare-four-views-of-the-same-task"></a>
 

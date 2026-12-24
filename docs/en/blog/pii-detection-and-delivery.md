@@ -2,15 +2,17 @@
 pageType: article
 ---
 
-# PII detection and delivery
+<a id="pii-detection-and-delivery"></a>
+
+# AI agent PII redaction: did the original text leave?
 
 [中文](../../zh-CN/blog/pii-detection-and-delivery.md)
 
+<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
 <a id="does-a-pii-detection-hit-mean-the-original-value-was-not-sent"></a>
 
-A hit means the detector reported a match in the selected text. The Windows demo’s own `received` events reported the original synthetic ID after a warning and, in a separate trial, after the user selected Allow once. To find out whether an original value left the machine, check the action, the outgoing request and the body the receiver obtained
-
-<p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+To check AI agent PII redaction, compare the original with the actual outgoing field and the receiver's copy. A detector hit reports a match; the Windows demo's own `received` events reported the synthetic original after a warning and, in a separate trial, after Allow once. That local demo used no real Agent or external model, while the external redactor's replacement is predicted from its source.
 
 <a id="a-finding-and-a-delivery-result-answer-different-questions"></a>
 

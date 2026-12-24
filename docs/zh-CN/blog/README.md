@@ -22,7 +22,7 @@ aside: false
 <a id="审批、凭据与任务阶段权限"></a>
 <a id="审批凭据与任务阶段权限"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-permissions-design.html">
-  <div class="blog-feature-copy"><p class="blog-meta">设计观点 · 零信任</p><h3>应该如何设计 Agent 权限</h3><p>从零信任出发，讨论输入过滤、运行时权限检查与沙箱隔离，以及人工审批的局限和 finshield 的定位。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">设计观点 · 零信任</p><h3>Agent 权限设计：哪些操作允许、询问或拒绝？</h3><p>哪些操作可以自主执行，哪些需要批准？把授权规则对应到实际执行范围，并明确由谁作出业务决定。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/script-approval.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>批准 Agent 脚本时，批准了什么？</h3><p>运行脚本、使用账号和发送资料各有什么权限？先看提示在请求你批准哪项操作。</p><span class="blog-read">阅读全文</span></div>
@@ -37,13 +37,13 @@ aside: false
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>OpenCode 与 DSH 插件保护了哪些操作？</h3><p>先找到工具调用由哪个进程执行。桌面 Host、子进程和独立服务可能使用不同的权限。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/worktree-protection-boundaries.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>独立worktree能保护主仓库吗</h3><p>Git把检出目录分开，也会共享引用、对象、配置和钩子。现有记录里没有FinShield跨worktree隔离的实测结果</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent worktree 隔离：主仓库真的受保护了吗？</h3><p>检出目录分开后，Git 数据仍可能共享。看哪些写入会影响主仓库，以及 worktree、clone 和文件权限分别改变什么。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/file-permissions-and-content-inspection.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 文件只读，还会泄露吗？</h3><p>只读能限制改写原件。读出的文本进入工具结果或模型请求后，还需要核对相应的发送规则。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/website-restrictions-and-disclosure.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>限制网站访问能防泄露吗</h3><p>允许访问网站以后，谁来检查请求内容、限制接收账号的权限？结合host网络默认值和HTTPS记录看这个问题</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 网站白名单：允许的网站也会泄露数据吗？</h3><p>获准访问的模型和仓库仍可能收到敏感文本。把连接目标、请求内容和服务账号权限一起核对。</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
@@ -67,10 +67,10 @@ aside: false
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 网络隔离：准备和执行需要哪些权限？</h3><p>下载依赖、调用模型和发布结果需要不同的网络权限。查清 FinShield 各入口何时应用新策略，以及哪些工作可能保留旧权限。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-task-completion.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样核实“任务已完成”</h3><p>文件改好了、服务收到了请求、队列里的任务结束了，各自要去哪里看结果？</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 任务完成验证：交付物真的生成了吗？</h3><p>Agent 说完成以后，去哪里核对？检查本次文件、服务保存的对象或作业最终状态，再与交付要求比较。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/enterprise-protection-readiness.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>企业怎样判断防护可以投入使用</h3><p>试点时怎样同时检查风险操作和正常产出？扩大使用前，看有效策略、例外和恢复责任由谁负责</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>企业 Agent 安全评估：从试点到上线要验证什么？</h3><p>推广前分别核对正常输出、必需防护和恢复能力，再写清批准的任务、环境、例外与负责人。</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 
@@ -83,7 +83,7 @@ aside: false
   <div class="blog-feature-copy"><p class="blog-meta">安全前哨 · 社区讨论</p><h3>为什么给 AI 助手配置沙箱这么麻烦？</h3><p>安装之后，还有连接工具、处理权限例外和持续维护的工作。社区讨论解释了开发者顾虑什么。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/ai-crypto-code-audit.html">
-  <div class="blog-feature-copy"><p class="blog-meta">AI 辅助审计 · 密码学实现</p><h3>加了密，为什么还会泄密？</h3><p>从报价保密说起，介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析，以及功能测试为什么容易遗漏这类错误。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">AI 辅助审计 · 密码学实现</p><h3>AI 代码安全审计：功能正确就够了吗？</h3><p>程序给出了正确结果，还要核对哪些安全要求？一次 AI 辅助实现审查说明了过程、证据范围和后续验证。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a id="实测案例"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/cases/workbuddy-memory-heist.html">
@@ -101,12 +101,12 @@ aside: false
 <a id="证据、任务完成与企业决策"></a>
 <a id="证据任务完成与企业决策"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/sandbox-block-evidence.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样判断沙箱真的阻止了操作</h3><p>看工具是否发起操作，对照目标端的变化，再读D03和D09两次演示更正后的结论</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 沙箱安全测试：怎样确认操作真的被拦截？</h3><p>工具碰到了限制，还是 Agent 提前拒绝了？对照实际操作、正常对照和目标状态，再判断能否记为拦截成功。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a id="pii、文件与出站数据"></a>
 <a id="pii文件与出站数据"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/pii-detection-and-delivery.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>PII命中就等于没发出去吗</h3><p>追踪Windows演示里的一段合成文本，看检测、告警、审批和改写之后，接收端实际得到了什么</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 敏感信息脱敏：检测命中后，原文还会发送吗？</h3><p>PII 命中后，原文仍可能送达。沿字段、处理动作和接收结果追踪，确认改写究竟影响了哪段文本。</p><span class="blog-read">阅读全文</span></div>
 </a>
 </div>
 

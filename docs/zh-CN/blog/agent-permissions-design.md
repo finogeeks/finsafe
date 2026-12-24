@@ -2,9 +2,15 @@
 pageType: article
 ---
 
-# 应该如何设计 Agent 权限
+<a id="应该如何设计-agent-权限"></a>
+
+# Agent 权限设计：哪些操作允许、询问或拒绝？
 
 [English](../../en/blog/agent-permissions-design.md)
+
+<p class="blog-meta">设计观点 · 零信任</p>
+
+Agent 权限设计要先写清操作、涉及的资源和批准范围。运行时按规则决定允许、询问或拒绝，沙箱再限制执行进程能接触的资源。输入过滤帮助识别外部误导，业务系统仍负责自身的操作权限和审批责任。
 
 ## 一、从零信任出发
 

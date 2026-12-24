@@ -4,13 +4,15 @@ pageType: article
 
 <a id="独立-worktree-能保护主仓库吗"></a>
 
-# 独立worktree能保护主仓库吗
+<a id="独立worktree能保护主仓库吗"></a>
+
+# Agent worktree 隔离：主仓库真的受保护了吗？
 
 [English](../../en/blog/worktree-protection-boundaries.md)
 
-把Agent放在单独的Git worktree里，它可以编辑自己的文件、暂存自己的修改。这样做没有改动操作系统权限：在同一身份和生效策略下，能写主工作目录的进程，不会因切换到另一个worktree就失去写权限。两个worktree还共用一部分Git数据，主目录里的文件没变，也要看共享数据有没有变
-
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
+
+Agent worktree 隔离为各检出目录分开文件、HEAD 和暂存区；对象和多数引用仍然共享，仓库配置及 hooks 默认也共享。在相同身份和生效策略下，切换 worktree 不会撤销进程对主工作目录的写权限。既要查检出文件，也要查共享 Git 数据的权限；现有 FinShield 记录还没有跨 worktree 元数据隔离的成对测试。
 
 <a id="第二个工作目录仍属于同一个仓库"></a>
 

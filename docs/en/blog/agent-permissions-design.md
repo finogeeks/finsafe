@@ -2,9 +2,15 @@
 pageType: article
 ---
 
-# How should Agent permissions be designed?
+<a id="how-should-agent-permissions-be-designed"></a>
+
+# AI agent permissions: when to allow, ask or deny
 
 [中文](../../zh-CN/blog/agent-permissions-design.md)
+
+<p class="blog-meta">Design perspective · Zero trust</p>
+
+AI agent permissions should define the action, affected resources and approval scope before execution. Use allow, ask and deny rules for runtime decisions, then enforce resource limits in the sandbox. Input filtering helps handle untrusted content; business systems still own their action permissions.
 
 ## 1. Start with zero trust
 

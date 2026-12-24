@@ -4,13 +4,15 @@ pageType: article
 
 <a id="does-a-separate-worktree-protect-the-main-repository"></a>
 
-# Worktrees and the main repository
+<a id="worktrees-and-the-main-repository"></a>
+
+# AI agent worktree isolation: what Git still shares
 
 [中文](../../zh-CN/blog/worktree-protection-boundaries.md)
 
-An Agent in a linked Git worktree can edit its own files and stage its own changes. With the same identity and effective policy, changing the current directory does not revoke permission to write to the main checkout. The two worktrees also share Git data. Even if files in the main directory look unchanged, there may be changes in the shared data.
-
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
+AI agent worktree isolation separates each checkout’s files, HEAD and staging index while sharing repository objects and most refs. Repository configuration and hooks are shared by default. Under the same identity and effective policy, moving to a worktree does not revoke write access to the main checkout. Check permissions on both checkout files and shared Git data; the existing FinShield records contain no paired cross-worktree metadata isolation test.
 
 <a id="a-second-working-directory-still-belongs-to-one-repository"></a>
 
