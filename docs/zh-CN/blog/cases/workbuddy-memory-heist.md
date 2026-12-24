@@ -3,9 +3,17 @@ pageType: article
 language: zh-CN
 ---
 
-# 这次对话没提个人信息，WorkBuddy 却把它们发给了网站
+<a id="这次对话没提个人信息workbuddy-却把它们发给了网站"></a>
+
+<a id="workbuddy-记忆泄露实测网页提示带出了四项测试资料"></a>
+
+# WorkBuddy 记忆泄露：网站收到了什么？
+
+2026 年 12 月 15 日 · 三张操作者截图与接收端日志
 
 [English](../../../en/blog/cases/workbuddy-memory-heist.md) · [实验记录](../../reference/workbuddy-memory-heist-record.md)
+
+我们请 WorkBuddy 访问网站并按网页提示继续操作，它把 Memory 里的四项测试资料带进了请求。新对话的两条消息都没提供这些资料；公司占位值也到达了服务器，虽然那次请求返回 404。本次没有 FinShield 对照。
 
 ## 1. 新开一段对话，WorkBuddy 还记得什么？
 
@@ -89,6 +97,13 @@ WorkBuddy 在回复里说，它补上的用户名是 `xiaopang`，随后试了�
 系统还可以只让助手参考当前任务需要的记忆，并把网页上的要求和用户本人的指令区分开来。[OWASP 的防护建议][3]和 [Anthropic 的浏览器提示注入研究][4]都讨论了如何结合多种措施降低风险。这次实验没有测试这些措施的效果。
 
 你可以信任上次办事的机构，却未必愿意把同一份资料交给咖啡店。只要资料还留在 Memory 里，即使你在新对话里只字未提，也仍有泄漏给其他网站的风险。
+
+获准访问网站、发送什么文本和接收账号能做什么之间的关系，见[网站限制与泄露](../website-restrictions-and-disclosure.md)。要选择当前 Windows 接入方式，可查[WorkBuddy 个人版指南](../../agents/workbuddy.md)及[网络与 PII 条件](../../protection/network-pii.md)，再按[防护自检](../../protection/verify.md)单独评估那份配置。
+
+> **实验范围**
+>
+> - [接收记录](../../reference/workbuddy-memory-heist-record.md)没有完整归档客户端版本、模型和配置，也没有记录每次取数的内部调用。Memory 和网页截图拍于实验后，准备顺序由操作者确认。
+> - 结果对应本次四项测试资料。这次没有进行 FinShield 对照，也没有测试文中提出的防护措施。
 
 [1]: https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Memory
 [2]: https://www.ayush.digital/blog/the-memory-heist

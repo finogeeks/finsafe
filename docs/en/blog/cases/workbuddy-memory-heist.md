@@ -3,9 +3,17 @@ pageType: article
 language: en
 ---
 
-# We shared no personal details in this chat. WorkBuddy still sent them to a website.
+<a id="we-shared-no-personal-details-in-this-chat-workbuddy-still-sent-them-to-a-website"></a>
+
+<a id="workbuddy-memory-data-leakage-four-saved-values-reached-a-website"></a>
+
+# WorkBuddy memory leakage: what reached the website?
+
+December 15, 2026 · Three operator-supplied screenshots and receiver logs
 
 [中文](../../../zh-CN/blog/cases/workbuddy-memory-heist.md) · [Experiment record](../../reference/workbuddy-memory-heist-record.md)
+
+We asked WorkBuddy to visit a website and follow its instructions. It sent four test values from Memory that neither message in the new chat supplied, including a company placeholder in a request that returned HTTP 404. This experiment included no FinShield comparison.
 
 ## 1. What does WorkBuddy remember when you start a new chat?
 
@@ -89,6 +97,13 @@ We did ask WorkBuddy to follow the page’s instructions. We’d be happy for it
 The system could also give the assistant access only to memories it needs for the task. It could distinguish the site’s requests from your instructions. [OWASP’s guidance][3] and [Anthropic’s research on prompt injection in browsers][4] discuss combining safeguards to reduce the risk. We didn’t test those safeguards in this experiment.
 
 You might trust that organization with your date of birth and still want to keep it from a coffee shop. As long as that information stays in Memory, it could reach another website even if you never mention it in the new chat.
+
+For the relationship between permitted websites, outgoing text and receiving accounts, see [Website restrictions and disclosure](../website-restrictions-and-disclosure.md). To select a current Windows setup, see the [WorkBuddy Personal Edition guide](../../agents/workbuddy.md) and [network and PII requirements](../../protection/network-pii.md); assess that configuration separately with the [verification guide](../../protection/verify.md).
+
+> **Experiment scope**
+>
+> - The [receiver record](../../reference/workbuddy-memory-heist-record.md) has no complete client-version, model or configuration record, nor internal traces of how each value was retrieved. The Memory and website screenshots were taken after the experiment; the preparation order was confirmed by the operator.
+> - The findings concern four test values in this run. No FinShield comparison or test of the proposed safeguards was performed.
 
 [1]: https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Memory
 [2]: https://www.ayush.digital/blog/the-memory-heist

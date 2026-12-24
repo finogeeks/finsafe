@@ -6,11 +6,13 @@ pageType: article
 
 <a id="where-agent-credentials-live"></a>
 
-# AI Agent API key security: files, environment variables and secret custody
+<a id="ai-agent-api-key-security-files-environment-variables-and-secret-custody"></a>
+
+# Where should an AI Agent's API keys live?
 
 [中文](../../zh-CN/blog/agent-credential-custody.md)
 
-An AI Agent API key or service token gives its holder access to the issuing service. Where the integration supports it, keep reusable secrets outside the task's readable state and grant only the service operations it needs. Environment variables and credential stores can supply the original value to a client, so check what that client and its children receive, who controls remote permissions and who can revoke access.
+Where an integration supports it, keep reusable API keys outside the Agent task and grant only the service access it needs. If a client must receive the original key, check how it reaches the process, what its children inherit and which copies remain after the task.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 

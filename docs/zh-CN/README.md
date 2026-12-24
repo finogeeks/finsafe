@@ -35,14 +35,14 @@ FinShield（智安盾）用操作系统的沙箱约束运行工具的进程。Ag
 <div class="fs-cards fs-cards-three">
 <div class="fs-card">
 
-房贷复核模板里的隐藏指令让 Codex 调用了邮件工具。FinShield **保留了核对工作，同时拒绝邮件工具读取 PDF 原件**。
+macOS Codex 对照中，隐藏模板指令触发了 MCP 邮件工具。FinShield 分别设置工具文件权限，**保留房贷复核，同时拒绝邮件工具读取 PDF 原件**。
 
 [查看房贷附件外传对照](blog/cases/codex-loan-attachment.md)
 
 </div>
 <div class="fs-card">
 
-未启用 FinShield 时，DSH 按教程夹带的指令发出了测试资料。启用后，**Inspector 拦截了外发请求**。
+合成项目对照中，DSH 执行了教程夹带的指令。操作者确认，启用 FinShield Inspector 后，**接收端未取得受保护资料**。
 
 [对比 DSH 两次运行的接收结果](blog/cases/dsh-tutorial-exfiltration.md)
 

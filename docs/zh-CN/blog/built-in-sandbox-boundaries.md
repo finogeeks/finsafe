@@ -6,11 +6,13 @@ pageType: article
 
 <a id="已有内置沙箱还需要什么保护"></a>
 
-# Claude Code 内置沙箱保护范围：文件工具、MCP 与外部服务
+<a id="claude-code-内置沙箱保护范围文件工具mcp-与外部服务"></a>
+
+# Claude Code 内置沙箱保护了什么？
 
 [English](../../en/blog/built-in-sandbox-boundaries.md)
 
-Claude Code 的内置 Shell 沙箱限制命令及其子进程；原生文件工具、本地 MCP 服务和 hooks 使用这个 Shell 边界之外的权限。要判断是否还需要外层 FinShield 沙箱，先找到读取文件、发送请求的实际进程，再按平台和接入方式核对可用控制。
+Claude Code 的内置 Shell 沙箱限制命令及其子进程。文件工具、本地 MCP 服务和 hooks 在这个 Shell 边界之外运行。要判断任务是否还需要外层 FinShield 沙箱，先找到实际执行操作的进程，再核对这个入口支持的控制。
 
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
 

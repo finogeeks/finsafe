@@ -6,11 +6,13 @@ pageType: article
 
 <a id="with-a-built-in-sandbox"></a>
 
-# Claude Code sandbox limitations: file tools, MCP and external services
+<a id="claude-code-sandbox-limitations-file-tools-mcp-and-external-services"></a>
+
+# What does the Claude Code sandbox protect?
 
 [中文](../../zh-CN/blog/built-in-sandbox-boundaries.md)
 
-Claude Code's built-in shell sandbox confines shell commands and their children. Native file tools, local MCP servers and hooks use permissions outside that shell boundary. To assess whether an outer FinShield sandbox would help your task, identify the process that reads each file or sends each request, then check the controls supported by that entry.
+Claude Code's built-in shell sandbox limits commands and their child processes. File tools, local MCP servers and hooks run outside that shell boundary. To decide whether your task needs an outer FinShield sandbox, identify which process performs each operation and check the controls available for that entry.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 

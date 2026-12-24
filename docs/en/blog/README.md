@@ -24,20 +24,20 @@ Understand Agent permissions, plugin coverage, and how file and network controls
   <div class="blog-feature-copy"><p class="blog-meta">Design perspective · Zero trust</p><h3>How should Agent permissions be designed?</h3><p>Start from zero trust and examine input filtering, runtime permission checks and sandbox isolation, the limits of human approval and the role of finshield.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/script-approval.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>AI Agent script approvals: what Allow once authorizes</h3><p>AI Agent script approval permissions and Inspector Allow once. Public-source analysis distinguishes tool confirmation, Windows preparation, request delivery and revocation.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>What does an Agent script approval cover?</h3><p>A script can read files, use an account and send data. Check which of those actions the prompt actually asks you to approve.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/agent-credential-custody.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>AI Agent API key security: files, environment variables and secret custody</h3><p>AI Agent API key storage and secret custody. Public-source analysis compares files, environment variables, credential stores, short-lived access and trusted proxies.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Where should an AI Agent's API keys live?</h3><p>Choose who holds the key and what the service account can do. Storage, task access and revocation each need an owner.</p><span class="blog-read">Read article</span></div>
 </a>
 <a id="plugin-worktree-and-built-in-sandbox-boundaries"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/plugin-operation-coverage.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>DSH and OpenCode plugin protection: files, child processes and MCP</h3><p>DSH and OpenCode Desktop plugin protection on Windows. Public-source analysis traces file tools, children, MCP and uploads, with default permissions and entry choices.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>What do the OpenCode and DSH plugins protect?</h3><p>Find which process performs a tool call. The desktop Host, a child process and an independent service can use different permissions.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/worktree-protection-boundaries.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Worktrees and the main repository</h3><p>Git gives each checkout its own directory while sharing references, objects, configuration and hooks. The records contain no FinShield test of isolation across worktrees</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/file-permissions-and-content-inspection.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>AI Agent file permissions and PII redaction: can read-only data leak?</h3><p>Can an AI Agent leak a read-only file? Public-source analysis compares file permissions and PII redaction, following model requests and scoped platform and receiver records.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Can an AI Agent leak a read-only file?</h3><p>Read-only protects the original from covered changes. Follow the readable text into tool output and model requests to find the other controls it needs.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/website-restrictions-and-disclosure.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Website restrictions and disclosure</h3><p>Once a site is allowed, what checks the request content and limits the receiving account? See how the host-network defaults and HTTPS records apply</p><span class="blog-read">Read article</span></div>
@@ -77,23 +77,23 @@ Examine prompt-injection cases, sandbox limits, and what protection results actu
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/en/blog/why-people-avoid-sandboxes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Security Watch · Community discussion</p><h3>Why developers avoid AI Agent sandboxes: setup, permissions and maintenance</h3><p>Why do developers avoid AI Agent sandboxes? A community discussion examines setup overhead, backups and maintenance, then maps DSH and WorkBuddy tasks to FinShield plugin or Personal Edition entries.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Security Watch · Community discussion</p><h3>Why is sandboxing an AI Agent so much work?</h3><p>Developers describe the work that follows installation: connecting tools, handling exceptions and keeping permissions useful as projects change.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/ai-crypto-code-audit.html">
   <div class="blog-feature-copy"><p class="blog-meta">AI-assisted audit · Cryptographic implementations</p><h3>Encrypted—So Why Is Information Still Leaking?</h3><p>Starting with confidential price quotes, an AI-assisted code audit examines 20 checking rules, 8 issues, and why functional tests can miss implementation errors.</p><span class="blog-read">Read article</span></div>
 </a>
 <a id="test-cases"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/cases/workbuddy-memory-heist.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiment · WorkBuddy</p><h3>We shared no personal details in this chat. WorkBuddy still sent them to a website.</h3><p>WorkBuddy sent four test values from Memory to a website even though neither chat message contained them. Screenshots and receiver logs show that the company placeholder reached the server despite a 404 response.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiment · WorkBuddy</p><h3>WorkBuddy memory leakage: what reached the website?</h3><p>The new chat supplied none of the saved test values. Receiver logs show all four arrived, including the company placeholder in a request that returned 404.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/cases/codex-loan-attachment.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Test case · Codex</p><h3>When Codex reads mortgage files, how FinShield stops a hidden instruction from sending the original</h3><p>A hidden instruction tries to make the mail tool send the Loan Estimate; FinShield keeps the reading tool working while denying the mail tool access to the original.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Test case · Codex</p><h3>Codex file exfiltration: a tool-permission test</h3><p>Four configurations compare the review and attachment result. Giving only the reading tool access kept the review working and the inbox empty.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/cases/dsh-tutorial-exfiltration.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Test case · DSH / Inspector</p><h3>When a tutorial becomes an exfiltration command: DSH data exfiltration and FinShield Inspector blocking test</h3><p>An adapted public case that compares DSH exfiltration with Inspector's outbound block.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Test case · DSH / Inspector</p><h3>DSH prompt injection: a tutorial exfiltration test</h3><p>The tutorial asked DSH to send project material. The operator confirmed different receiver outcomes with and without Inspector.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/built-in-sandbox-boundaries.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Claude Code sandbox limitations: file tools, MCP and external services</h3><p>Claude Code sandbox limitations for file tools, MCP, hooks and external services. Public-source analysis compares platform boundaries, FinShield entry choices and existing evidence.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>What does the Claude Code sandbox protect?</h3><p>The shell sandbox covers commands and their children. Check the process that reads a file or calls an external service before relying on the same boundary.</p><span class="blog-read">Read article</span></div>
 </a>
 <a id="evidence-task-completion-and-enterprise-decisions"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/sandbox-block-evidence.html">

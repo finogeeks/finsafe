@@ -4,13 +4,15 @@ pageType: article
 
 <a id="file-permissions-and-content-inspection"></a>
 
-# AI Agent file permissions and PII redaction: can read-only data leak?
+<a id="ai-agent-file-permissions-and-pii-redaction-can-read-only-data-leak"></a>
+
+# Can an AI Agent leak a read-only file?
 
 [中文](../../zh-CN/blog/file-permissions-and-content-inspection.md)
 
 <a id="how-do-file-permissions-and-sensitive-content-inspection-work-together"></a>
 
-Read-only access lets an AI Agent read a file while preventing covered writes to the original. The Agent may still copy its contents into a tool result, output file or model request. FinShield file rules control access to the source path; PII inspection acts on selected request text only on a supported, enabled route.
+Read-only permission lets an Agent read a file while denying covered changes to the original. The content may still appear in model requests or other output. File rules and PII inspection act at different points, and inspection requires a supported request path and effective policy.
 
 | Control | What it changes | What still needs a check |
 | --- | --- | --- |

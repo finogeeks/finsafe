@@ -6,11 +6,13 @@ pageType: article
 
 <a id="what-a-script-approval-covers"></a>
 
-# AI Agent script approvals: what Allow once authorizes
+<a id="ai-agent-script-approvals-what-allow-once-authorizes"></a>
+
+# What does an Agent script approval cover?
 
 [中文](../../zh-CN/blog/script-approval.md)
 
-An AI Agent tool approval permits the action shown under that Agent's rules. Windows or FinShield preparation grants resource permissions for a selected installation, while Inspector's Allow once decides whether to send one pending request on a supported inspection path. Before approving a script, check its contents, executor, files and service account: changing any of them can change the operation's effects.
+Before approving a script, check which files it can change, which account it uses and where it sends data. Agent tool approval, FinShield permission preparation and Inspector request approval each apply to a different decision.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
