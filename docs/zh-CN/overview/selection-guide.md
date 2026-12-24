@@ -2,13 +2,15 @@
 pageType: capability
 ---
 
-# FinShield、内置沙箱、Docker 和模型网关，该用哪一个？
+<a id="finshield内置沙箱docker-和模型网关该用哪一个"></a>
+
+# Agent 沙箱选型：先看工具在哪里执行
 
 本页介绍 Windows x64 上的 FinShield 0.11.87，以及 macOS（Apple Silicon）和 Linux（x86_64）上的命令行版本 0.11.48。
 
 [English](../../en/overview/selection-guide.md) · [文档目录](../README.md)
 
-这几种工具管的事情不同，怎么选要看 Agent 在哪里运行、你想限制哪些操作。如果要限制 Agent 的执行进程能用这台电脑上的哪些文件和资源，可以用 FinShield。
+Agent 沙箱选型先看工具在哪里执行，以及任务要限制哪些操作。需要使用本机已有文件和工具时，可从受支持的入口用 FinShield 约束执行进程；放进容器的作业由容器隔离，Agent 内置沙箱则按自身文档确认覆盖路径。模型网关只处理经过它的模型请求，在线服务的账号权限仍要在服务端配置。
 
 ## 每种工具管什么
 

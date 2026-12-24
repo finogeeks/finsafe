@@ -4,11 +4,15 @@ pageType: capability
 
 <a id="enterprise-solutions"></a>
 
-# Solutions & pilots
+<a id="solutions--pilots"></a>
+
+# Enterprise AI agent security: plan a FinShield pilot
 
 [中文](../../zh-CN/enterprise/README.md)
 
-Choose one job your team needs an Agent to do. For a code review, the deliverable might be review comments on a particular revision, with the source left intact. Name the tools and data the Agent can use, the effects it must prevent and the person who will judge the result. Make a separate plan for each operating system and entry point. Personal CLI, desktop plugins and managed services can execute the same task differently.
+Plan enterprise AI agent security around a task your team needs to complete, the resources it may use and the effects it must prevent. For a FinShield pilot, agree on the Agent, operating system, execution entry and acceptance evidence before confirming delivery, licensing and support.
+
+For a code review, the deliverable might be review comments on a particular revision, with the source left intact. Name the person who will judge the result. Personal CLI, desktop plugins and managed services can execute the same task differently, so evaluate each platform and entry separately.
 
 <a id="needs-to-discuss"></a>
 

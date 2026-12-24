@@ -11,11 +11,13 @@ next: false
 
 <p class="fs-eyebrow">FINSHIELD 个人版</p>
 
-# 下载 FinShield 个人版
+<a id="下载-finshield-个人版"></a>
+
+# Agent 沙箱下载：FinShield 个人版
 
 Windows x64 桌面客户端；macOS 与 Linux 命令行工具。
 
-FinShield 个人版按产品条款免费使用。选择你的系统和处理器，获取最新正式版。
+FinShield 个人版按产品条款免费使用。按系统和处理器选择最新正式版，在本机的操作系统沙箱中运行支持接入的 Agent 工具。需要 Agent 插件时，查看[对应的安装指南](#agent-插件)。
 
 [English](../../en/getting-started/download.md) · [发行记录](https://github.com/finogeeks/finsafe/releases)
 

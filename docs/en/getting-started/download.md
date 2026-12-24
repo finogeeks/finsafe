@@ -11,11 +11,13 @@ next: false
 
 <p class="fs-eyebrow">FINSHIELD PERSONAL EDITION</p>
 
-# Download FinShield Personal Edition
+<a id="download-finshield-personal-edition"></a>
+
+# AI agent sandbox download: FinShield Personal Edition
 
 Windows x64 desktop client; macOS and Linux command-line tools.
 
-FinShield Personal Edition is free to use under its product terms. Choose your system and processor to get the latest stable release.
+FinShield Personal Edition is free to use under its product terms. Choose your system and processor to get the latest stable release for sandboxing supported Agent tools on your computer. If you want an Agent plugin, use its [installation guide below](#agent-plugins).
 
 [中文](../../zh-CN/getting-started/download.md) · [Release history](https://github.com/finogeeks/finsafe/releases)
 

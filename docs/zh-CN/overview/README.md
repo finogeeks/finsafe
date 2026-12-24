@@ -2,15 +2,15 @@
 pageType: capability
 ---
 
-# 为什么用FinShield智安盾
+<a id="为什么用finshield智安盾"></a>
+
+# Agent 运行时安全：FinShield 能限制哪些操作？
 
 [English](../../en/overview/README.md) · [文档目录](../README.md)
 
+FinShield（智安盾）通过操作系统沙箱和你选定的策略，限制运行受支持 Agent 工具的进程。Windows、macOS 和 Linux 的控制能力不同；未通过 FinShield 启动的应用和远端服务，要各自设置权限与控制。
+
 **零信任 · 零侵入 · 低延迟**
-
-为现有智能体接入操作系统级沙箱防护。
-
-Agent干活要读写文件、跑命令、调模型。不加限制的话，任务用不着的东西它也碰得到。FinShield用操作系统自带的沙箱给Agent划一个范围：范围内照常干活，越界的操作由系统直接拒绝
 
 ## 不加限制，Agent能做什么
 
@@ -30,7 +30,7 @@ FinShield从受支持的入口启动Agent的执行进程，把它放进操作系
 - 网络：断网，或只放行你指定的目标
 - 敏感文本：消息发给模型之前先检查内容
 
-每个系统能管到哪一步不一样，见下面的[各平台对照表](#finshield-控制哪些操作)
+具体控制取决于平台、入口和生效策略。公开的 DSH、OpenCode Windows 插件默认使用 host 网络，目标过滤和 PII 检查没有开启。使用前先查[各平台对照表](#finshield-控制哪些操作)。
 
 ## 零信任、零侵入与低延迟
 

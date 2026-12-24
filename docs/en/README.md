@@ -10,11 +10,13 @@ next: false
 <div class="fs-hero">
 <div class="fs-hero-copy">
 
-# Zero trust. Zero rewrites. Low latency.
+<a id="zero-trust-zero-rewrites-low-latency"></a>
 
-Drop-in, OS-enforced sandboxing for your existing AI agents.
+# AI agent sandbox for your own computer
 
-FinShield uses the operating system’s sandbox to restrict the process that runs your tools. The policy you choose determines which files it can read, where it can write, which commands it can run and what network access it has. Choose your platform to install FinShield.
+FinShield adds operating-system sandboxing to the local processes that run supported Agent tools. A plugin, desktop entry or CLI starts them with the selected policy for files, processes and network access. Controls depend on the platform and integration; applications launched outside FinShield and remote services need their own protection.
+
+**Zero trust. Zero rewrites. Low latency.**
 
 <div class="fs-actions">
 

@@ -2,13 +2,15 @@
 pageType: capability
 ---
 
-# FinShield, a built-in sandbox, Docker or a model gateway: which do you need?
+<a id="finshield-a-built-in-sandbox-docker-or-a-model-gateway-which-do-you-need"></a>
+
+# AI agent sandbox comparison: choose by execution path
 
 Describes FinShield 0.11.87 on Windows x64, and command-line version 0.11.48 on macOS (Apple Silicon) and Linux (x86_64).
 
 [中文](../../zh-CN/overview/selection-guide.md) · [Documentation](../README.md)
 
-These tools control different things, so choose based on where your Agent runs and what you need to limit. FinShield limits which files and resources the Agent's execution processes can use on that computer.
+Start an AI agent sandbox comparison with the task’s execution path and the operations you need to limit. Use FinShield for supported processes that need existing local tools and files, or a container for work packaged to run inside it; check the documented coverage of any built-in sandbox. A model gateway handles routed model requests, while online services still enforce their own account permissions.
 
 ## What each tool controls
 
