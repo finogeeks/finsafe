@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 在macOS或Linux检查网络开关
+<a id="在macos或linux检查网络开关"></a>
+
+# Agent 断网测试：macOS 与 Linux 对照
 
 [English](../../en/protection/network-check-unix.md)
 
-用一个自己的本机接收端做对照：`network: host`时请求能到，`network: none`时请求到不了
+用 FinShield 的 macOS 或 Linux 个人 CLI 和自有接收端做 Agent 断网测试：`network: host` 时请求到达，`network: none` 时请求不应到达。这里检查 CLI 的网络模式；Agent 实际请求路径要另行核对。
 
 这条检查只看网络能不能到达，不看HTTPS、PII，也不按目标过滤。它不需要模型、凭据或敏感数据。网站限制和请求规则见[网站与请求规则](network-rules.md)
 

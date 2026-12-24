@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Runtime and resource limits
+<a id="runtime-and-resource-limits"></a>
+
+# Agent resource limits: time, memory and CPU
 
 [中文](../../zh-CN/protection/resource-limits.md)
 
-Set a time limit, memory, process count and CPU quota for a protected task. The first table shows which of them each system enforces
+Set supported time, memory, process-count and CPU limits for a protected local task in FinShield. Check which controls your platform and entry actually enforce before relying on a quota.
 
 These limits apply to protected local execution. They do not cap model tokens, external API calls or charges. The Agent integration decides which processes enter that boundary
 

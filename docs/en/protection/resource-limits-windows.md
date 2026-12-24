@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Check resource limits on Windows
+<a id="check-resource-limits-on-windows"></a>
+
+# Windows agent limits: check time and resources
 
 [中文](../../zh-CN/protection/resource-limits-windows.md)
 
-Use a temporary copy to check the time limit, memory and process count on installed 0.11.84
+Check time, memory and process-count limits in a temporary copy of the FinShield Windows configuration. This procedure uses installed standalone 0.11.84 and a local program; CPU quotas were not enforced in that record, and Agent tool coverage needs separate checks.
 
 ## Before you start
 

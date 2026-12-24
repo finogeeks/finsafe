@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 在Windows上检查资源限制
+<a id="在windows上检查资源限制"></a>
+
+# Windows Agent 限制：核对时限与资源
 
 [English](../../en/protection/resource-limits-windows.md)
 
-用临时副本，在已安装的0.11.84上检查时限、内存和进程数
+在 FinShield Windows 配置的临时副本中检查时限、内存和进程数。这项 Windows Agent 限制检查使用已安装的独立版 0.11.84 和本机程序；该记录中的 CPU 配额未执行，Agent 工具覆盖范围需另行核对。
 
 ## 开始前
 

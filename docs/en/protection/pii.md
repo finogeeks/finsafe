@@ -2,13 +2,13 @@
 pageType: capability
 ---
 
-# Sensitive text (PII)
+<a id="sensitive-text-pii"></a>
+
+# Agent PII detection: findings and actions
 
 [中文](../../zh-CN/protection/pii.md)
 
-PII is personally identifiable information. Learn which text the check reads, what happens after a hit, and how to confirm the original text was not sent
-
-An ordinary message goes out as usual. A message with a resident ID number is stopped this time when the action is block. Try it on this computer first, then turn the content check on for your own Agent
+FinShield checks selected current text from an intercepted model request for personally identifiable information (PII). A finding triggers the configured warning, block or approval action; redaction needs a valid permitted rewrite. If the check fails or the request misses this path, the original can still be sent.
 
 ## Try it on this computer
 
