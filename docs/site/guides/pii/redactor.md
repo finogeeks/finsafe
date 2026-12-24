@@ -4,11 +4,13 @@ pageType: task
 
 <a id="resident-id-masking-plugin-for-finsafe"></a>
 
-# Redactor example
+# Agent redaction plugin: resident-ID masking example
+
+<a id="redactor-example"></a>
 
 [中文](README-zh.md)
 
-The Windows personal installer includes the plugin host. Obtain the sample EXE, SDK and workbench separately and use a FinSAFE build that supports external PII plugins. Set the sample as the first detector. In a synthetic test, the current text should reach the receiver with `11010119900101123X` masked as `110XXX123X`. The example checks an 18-character format without validating the date or checksum.
+The Windows FinShield Personal Edition installer includes the host for this Agent redaction plugin example. Obtain the sample EXE, SDK and workbench separately and use a FinSAFE build that supports external PII plugins. Set the sample as the first detector. In a synthetic test, the current text should reach the receiver with `11010119900101123X` masked as `110XXX123X`. The example checks an 18-character format without validating the date or checksum.
 
 <a id="build-and-distribute"></a>
 

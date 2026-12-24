@@ -2,11 +2,13 @@
 pageType: reference
 ---
 
-# PII接收端与测试样例
+# Agent 请求测试：PII 发送端与接收端
+
+<a id="pii接收端与测试样例"></a>
 
 [English](../../en/development/pii-test-fixtures.md)
 
-按[产品接入](../../../pii-plugins/docs/integration-zh.md)验证实际送达时，在同一个新测试目录保存下面两个文件。它们只依赖Python 3标准库，使用合成数据，将请求和客户端结果写入选定目录，不更改代理、证书或授权。接收端监听`127.0.0.1`。响应只确认收到请求，不提供模型或完成Agent任务
+按[产品接入](../../../pii-plugins/docs/integration-zh.md)测试Agent请求的实际送达时，把下面两个Python文件保存到同一个新测试目录。它们只依赖Python 3标准库，用合成数据将请求和客户端结果写入选定目录，不更改代理、证书或授权。接收端监听`127.0.0.1`；响应只确认收到请求，不提供模型或完成Agent任务。
 
 ## 接收端文件 {#receiver}
 

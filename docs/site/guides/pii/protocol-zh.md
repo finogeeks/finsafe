@@ -2,13 +2,15 @@
 pageType: reference
 ---
 
-# 插件协议
+# Agent PII 协议：文本片段、命中与改写
+
+<a id="插件协议"></a>
 
 [English](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/protocol.md)
 
 <a id="插件协议-v1"></a>
 
-协议v1定义两条消息：FinShield把当前输入的文本片段交给插件；插件按片段ID返回命中和可选改写。FinShield负责解析OpenAI Chat Completions与Anthropic Messages请求，保留每个片段对应的原始字段，并按策略决定是否转发
+FinShield的Agent PII协议v1通过本地命名管道把当前输入的文本片段交给检测器；检测器按片段ID返回命中和可选的整段替换文本。FinShield负责解析OpenAI Chat Completions与Anthropic Messages请求，保留片段与原始字段的对应关系，并按策略决定是否转发。
 
 ~~~mermaid
 flowchart LR

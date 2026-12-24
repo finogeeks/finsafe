@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 接入方式与CLI示例
+# Agent CLI 集成：选择执行入口与进程范围
+
+<a id="接入方式与cli示例"></a>
 
 [English](../../en/development/integration-guide.md)
 
-已有的Agent，打开它的插件、桌面或CLI指南。要包住自己的命令，用FinShield CLI启动受保护进程。要扩展敏感信息检测，用PII开发包
+用FinShield CLI接入自有命令时，选择与平台、版本匹配的配置，再启动受保护进程。已有Agent先按它的插件、桌面或CLI指南接入；扩展敏感文本检测则使用PII开发包。
 
 先用下面的表选入口。要接入自己的桌面应用，还要安排好三件事：宿主怎样启动受保护进程、怎样处理进程退出、怎样更新组件
 

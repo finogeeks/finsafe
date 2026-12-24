@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Windows CLI integration example
+# Agent CLI example on Windows: verify file access
+
+<a id="windows-cli-integration-example"></a>
 
 [中文](../../zh-CN/development/integration-cli-example.md)
 
-This example uses the personal configuration of a **standalone Windows x64 install** and CLI `0.11.84`. Start PowerShell, check file access, then replace PowerShell with your own program. For another installed version, read the top-level `help` first
+This Agent CLI example uses FinShield’s personal configuration on a **standalone Windows x64 install** with CLI `0.11.84`. Start protected PowerShell, compare allowed and denied file access, then replace PowerShell with your own program. For another installed version, read the top-level `help` first.
 
 Use the Windows Effective configuration, not the old wrapper YAML. Confirm this route in [Integration routes & CLI example](integration-guide.md) first
 

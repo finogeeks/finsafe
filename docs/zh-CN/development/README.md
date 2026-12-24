@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# 集成概览
+# Agent 安全接入：FinShield 开发指南
+
+<a id="集成概览"></a>
 
 [English](../../en/development/README.md)
 
-这里说明怎样把你自己的应用或Agent放到FinShield的保护里。已有插件、从CLI启动程序、开发宿主接入、扩展PII，是四件不同的事，平台、版本和支持范围也各自不同
+接入FinShield时，先区分四种任务：使用已有Agent插件、通过CLI启动自有命令、适配桌面宿主，或扩展请求文本的PII检测。按Agent形态、操作系统和版本选择入口，再分别核对进程是否受保护、请求是否经过检查。
 
 | 我想做的事 | 打开这一页 |
 | --- | --- |

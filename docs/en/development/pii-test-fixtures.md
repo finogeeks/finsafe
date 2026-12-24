@@ -2,11 +2,13 @@
 pageType: reference
 ---
 
-# PII receiver and test fixtures
+# Agent request testing: PII sender and receiver
+
+<a id="pii-receiver-and-test-fixtures"></a>
 
 [中文](../../zh-CN/development/pii-test-fixtures.md)
 
-To check actual delivery with [PII integration](../../../pii-plugins/docs/integration.md), save both files below in a new test directory. They use the Python 3 standard library and write synthetic requests and client results to the chosen directories. They leave proxy, certificate and authorization settings unchanged. The receiver listens on `127.0.0.1`. Its stub response acknowledges receipt without providing a model or completing an Agent task.
+To test actual delivery of Agent requests with [PII integration](../../../pii-plugins/docs/integration.md), save both Python files below in a new test directory. They use only the Python 3 standard library and write synthetic requests and client results to chosen directories without changing proxy, certificate or authorization settings. The receiver listens on `127.0.0.1`; its stub response acknowledges receipt without providing a model or completing an Agent task.
 
 ## Receiver file {#receiver}
 

@@ -2,13 +2,15 @@
 pageType: capability
 ---
 
-# PII developer kit
+# Agent PII SDK for Windows: FinShield developer kit
+
+<a id="pii-developer-kit"></a>
 
 [中文](README-zh.md)
 
 <a id="finshield-pii-plugin-developer-kit"></a>
 
-To detect or rewrite text headed to a model on Windows x64, implement your detector as an ordinary EXE. FinShield selects the current text. The SDK passes the segments to your callback through a local named pipe. The EXE runs outside AppContainer and returns findings and optional replacements. FinShield applies the forwarding policy.
+Use the Windows x64 FinShield PII SDK to build an Agent PII detector as an ordinary EXE. FinShield selects current text from a model request and passes it through a local named pipe to your callback. The EXE runs outside AppContainer and returns findings and optional replacements; FinShield controls forwarding under policy.
 
 **License:** FinShield Personal Edition is free to use under its product terms.
 Commercial use of plugins developed with this kit requires prior written

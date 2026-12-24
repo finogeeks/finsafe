@@ -4,11 +4,13 @@ pageType: task
 
 <a id="验证-pii-插件与实际转发内容"></a><a id="从本地代码到-finshield"></a>
 
-# 产品接入
+# Agent PII 接入：核对实际收到的请求文本
+
+<a id="产品接入"></a>
 
 [English](integration.md)
 
-在Windows x64上用本机接收端核对FinShield实际发送的文本。先直连发送干净文本、用户消息和工具结果，再从受保护会话经显式HTTP代理发送相同样例，按测试ID比对正文。无需模型账号。以下CLI步骤依据[v0.11.84发布](https://github.com/finogeeks/finsafe/releases/tag/v0.11.84)，其他版本先核对其公开接口
+在Windows x64上检查FinShield的Agent PII接入时，先把干净文本、用户消息和工具结果直连发给本机接收端，再从受保护会话经显式HTTP代理发送相同合成样例，按测试ID比对实收正文。无需模型账号。以下CLI步骤依据[v0.11.84发布](https://github.com/finogeeks/finsafe/releases/tag/v0.11.84)，其他版本先核对其公开接口。
 
 <a id="完成调试演练后"></a>
 
