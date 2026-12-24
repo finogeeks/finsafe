@@ -5,16 +5,31 @@ pageType: reference
 <a id="在-dsh-desktop-安装和使用-finshield"></a>
 <a id="dsh-桌面版windows"></a>
 <a id="dsh桌面版"></a>
+<a id="dsh桌面版防护"></a>
 
-# DSH桌面版：默认保护了什么
+# DeepSeek Harness（DSH）沙箱防护：FinShield 安全插件
 
-Windows 和 Mac 共用同一个 FinShield 插件，支持搭载 Apple 或 Intel 芯片的 Mac。
+FinShield 是 DeepSeek Harness（DSH）Desktop 的本地沙箱安全插件，通过操作系统权限限制执行任务的 Host、工具及其子进程能访问的文件与系统资源。它适合需要限制 DSH 读取凭据、改写文件或访问其他系统资源的本机任务。
+
+适用于 Windows 和 macOS 上的 DSH Desktop；两端共用同一个插件包，Mac 支持 Apple 和 Intel 芯片。DSH 与 Node 版本要求见[当前插件元数据](https://registry.npmjs.org/@finogeeks2026/finshield-dsh/latest)，其他接入方式见[兼容性说明](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/agents/compatibility.md)。
 
 [English](README.md)
 
 <span id="finshield保护你的隐私系统和数据"></span>
 
-FinShield通过操作系统限制执行Agent任务的进程能访问哪些资源，不影响DSH正常工作。以下列出随插件提供的默认资源权限；使用自定义策略时，以实际生效的规则为准。
+## 先确认你需要哪种防护
+
+DSH 的[原生沙箱服务](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/sandbox/README.zh.md)提供 `read-only`、`workspace-write` 等逐次命令文件访问策略，效果取决于所用执行器、后端与配置。这里介绍 FinShield 插件对执行 Host、工具进程和系统资源的权限限制，适合需要在本机核对敏感路径、剪贴板或进程访问范围的用户。
+
+FinShield 在本机执行资源访问限制，不提供云端容器或代码漏洞扫描。Windows 使用 AppContainer，macOS 使用 Seatbelt；下文列出随插件提供的默认资源权限，使用自定义策略时，以实际生效的规则为准。
+
+> **限制**
+>
+> - 可写目录中的文件仍可被修改或删除。Windows 默认根规则为 `read_write`，不能把工作区外的所有文件都当成只读。
+> - 桌面窗口所在的 Main、已经运行的外部应用、独立 MCP 服务与远端 API 各有自己的权限；Host 受保护不代表这些入口一并受限。
+> - 插件默认沿用宿主网络，暂不提供网站白名单或 PII 脱敏。需要限制网站和模型接口时，使用[FinShield 个人版](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/getting-started/download.md)。
+>
+> 配置核对、Windows 测评与安装验收范围见[DSH 集成记录](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/reference/dsh-integration-records.md)。
 
 <a id="安装前确认"></a>
 <a id="开始前"></a>
@@ -31,6 +46,8 @@ FinShield通过操作系统限制执行Agent任务的进程能访问哪些资源
 3. 打开**插件→已安装→FinShield**，确认当前会话显示**已受保护**。
 
 如果仍安装着旧包`@finogeeks2026/finshield`，先在DSH中移除旧包，再安装新包；不要同时启用两者。详细安装状态与更新排障见[Windows运行参考](OPERATIONS-zh.md)。
+
+先用自己的临时文件检查一次：让 DSH 在可写工作区创建 `allowed.txt`，写入 `finshield-check-allowed` 后读回，再自己打开文件核对内容。这只检查允许的操作；要核对拒绝规则，按[防护验证指南](https://github.com/finogeeks/finsafe/blob/main/docs/zh-CN/protection/verify.md#验证授权范围)检查只读或禁止目录中的测试文件，不使用真实凭据。
 
 ## 保护哪些进程
 

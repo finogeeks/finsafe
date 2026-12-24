@@ -3,7 +3,7 @@
     {
       "source": "docs/site/guides/dsh/README.md",
       "destination": "en/agents/dsh.md",
-      "title": "DSH Desktop protection",
+      "title": "DeepSeek Harness (DSH) sandbox: FinShield security plugin",
       "linkSource": "integrations/dsh/windows/README.md"
     },
     {
@@ -34,7 +34,7 @@
     {
       "source": "docs/site/guides/dsh/README-zh.md",
       "destination": "zh-CN/agents/dsh.md",
-      "title": "DSH桌面版防护",
+      "title": "DeepSeek Harness（DSH）沙箱防护：FinShield 安全插件",
       "linkSource": "integrations/dsh/windows/README-zh.md"
     },
     {

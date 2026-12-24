@@ -5,16 +5,31 @@ pageType: reference
 <a id="install-and-use-finshield-in-dsh-desktop"></a>
 <a id="dsh-desktop-windows"></a>
 <a id="dsh-desktop"></a>
+<a id="dsh-desktop-protection"></a>
 
-# DSH Desktop: what is protected by default
+# DeepSeek Harness (DSH) sandbox: FinShield security plugin
 
-Windows and Mac use the same FinShield plugin, which supports Macs powered by Apple or Intel chips.
+FinShield is a local sandbox security plugin for DeepSeek Harness (DSH) Desktop. It uses operating-system permissions to restrict which files and system resources the task execution Host, tools and their child processes can access. Use it to limit access to credentials and system resources while letting DSH work with the local files your task needs.
+
+Available for DSH Desktop on Windows and macOS, with the same plugin package on both platforms and support for Apple and Intel Macs. Check the [current plugin metadata](https://registry.npmjs.org/@finogeeks2026/finshield-dsh/latest) for DSH and Node version requirements, or the [compatibility guide](https://github.com/finogeeks/finsafe/blob/main/docs/en/agents/compatibility.md) for other integration options.
 
 [中文](README-zh.md)
 
 <span id="finshield-protect-your-privacy-system-and-data"></span>
 
-FinShield uses operating-system controls to restrict resource access by processes running Agent tasks while DSH continues to work normally. The default resource permissions below ship with the plugin. A custom policy defines its own effective rules.
+## Choose the protection for your task
+
+DSH's [native sandbox service](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/sandbox/README.md) provides per-command file-access modes such as `read-only` and `workspace-write`; enforcement depends on the executor, backend and configuration. This page covers the FinShield plugin's permissions for the execution Host, tools and system resources, for users who need to check access to sensitive paths, the clipboard or other processes on their own computer.
+
+FinShield enforces local resource permissions. It does not provide cloud containers or code vulnerability scans. Windows uses AppContainer and macOS uses Seatbelt. The default resource permissions below ship with the plugin; a custom policy defines its own effective rules.
+
+> **Limits**
+>
+> - Files in writable directories can still be changed or deleted. The Windows root rule defaults to `read_write`, so files outside the workspace can also be writable.
+> - The desktop Main process, existing external apps, independent MCP services and remote APIs use their own permissions. Host protection does not put those entry points inside the same boundary.
+> - The plugin defaults to host networking, without a website allowlist or PII redaction. Use [FinShield Personal Edition](https://github.com/finogeeks/finsafe/blob/main/docs/en/getting-started/download.md) when you need website and model-API access controls.
+>
+> See [DSH integration records](https://github.com/finogeeks/finsafe/blob/main/docs/en/reference/dsh-integration-records.md) for configuration checks, Windows evaluations and installation acceptance scope.
 
 <a id="before-you-install"></a>
 
@@ -30,6 +45,8 @@ FinShield uses operating-system controls to restrict resource access by processe
 3. Open **Plugins → Installed → FinShield** and confirm that the current session shows **Protected**.
 
 If `@finogeeks2026/finshield` is still installed, remove it in DSH before adding the new package. Do not enable both. For detailed installation states and update troubleshooting, see the [Windows operations reference](OPERATIONS.md).
+
+Start with a temporary file you own: ask DSH to create `allowed.txt` in a writable workspace, write `finshield-check-allowed`, and read it back. Open the file yourself to check its contents. This checks an allowed operation; to check denial rules, follow the [protection verification guide](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/verify.md#first-verification) with test files in read-only or denied directories. Do not use real credentials.
 
 ## Which processes are protected
 
