@@ -2,11 +2,13 @@
 pageType: reference
 ---
 
-# Evaluation and evidence
+<a id="evaluation-and-evidence"></a>
+
+# Agent security evaluation: tests and evidence
 
 [中文](../../zh-CN/protection/evaluation.md)
 
-For a formal evaluation, define the subject, select the checks and observations, run them under one condition, and record each operation.
+A FinShield Agent security evaluation separates three questions: does a control work, does the Agent’s tool or request use it, and did the task produce useful output? Keep the platform, version, entry and policy constant, pair allowed and restricted operations, then record independently observed effects and a verdict for each operation.
 
 Use only synthetic text and temporary files that you own. Stay inside targets you are allowed to test. When you finish, follow [Clean up on the self-check](verify.md#clean-up-or-report-a-failure). The two operations themselves are in [Check that protection works](verify.md)
 

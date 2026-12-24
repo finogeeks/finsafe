@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 在Windows采集一次记录
+<a id="在windows采集一次记录"></a>
+
+# Windows Agent 日志：采集一次 CLI 记录
 
 [English](../../en/protection/records-collect-windows.md)
 
-用你自己的临时文件，采集一次`run --json`的原始输出。命令来自已有的日期记录。换了路径或版本以后，结果要自己核对
+排查 Windows Agent 日志时，先用自有临时文件采集 FinShield 个人 CLI 一次 `run --json` 的原始输出。命令来自已安装 0.11.84 的记录；路径或版本变化后要重新核对。这里采集 CLI 负载，Agent 实际工具路径要另查。
 
 ## 开始之前
 

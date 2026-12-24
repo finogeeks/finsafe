@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 在macOS或Linux采集一次记录
+<a id="在macos或linux采集一次记录"></a>
+
+# Agent CLI 日志：macOS 与 Linux 记录采集
 
 [English](../../en/protection/records-collect-unix.md)
 
-用你自己的临时文件，采集一次`run --json`的原始输出。命令来自已有的日期记录。换了路径或版本以后，结果要自己核对
+用自有临时文件采集 FinShield macOS 或 Linux 个人 CLI 一次 `run --json` 的原始输出，保留完整输出和 stderr，再把分类结果与实际文件结果对照。命令来自已有日期记录，路径或版本变化后要重新核对；Agent 工具覆盖需另查。
 
 ## 开始之前
 

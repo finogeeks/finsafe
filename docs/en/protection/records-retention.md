@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Retention and sharing of records
+<a id="retention-and-sharing-of-records"></a>
+
+# Agent log retention: removal and redacted sharing
 
 [中文](../../zh-CN/protection/records-retention.md)
 
-This page tells you where records remain, how to remove them, and how to redact material before you share it. For the records of each entry and how to read them, see [Records and diagnostics](records.md)
+FinShield Agent log retention depends on the entry and enabled sources; there is no universal retention period or diagnostic exporter. Redacted delivery can leave an original locally, and plugin removal can leave records behind. Keep a redacted copy for support; see [Records and diagnostics](records.md) for each entry and how to read its records.
 
 ## Retention and removal
 

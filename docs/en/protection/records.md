@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Records and diagnostics
+<a id="records-and-diagnostics"></a>
+
+# AI agent logs: FinShield records and diagnostics
 
 [中文](../../zh-CN/protection/records.md)
 
-A record contains only events reported by sources that are already enabled. It is not a complete history of every Agent operation. An empty list only means that this query returned no events
+FinShield AI agent logs contain only events from sources already enabled. They are not a complete history of every Agent action; an empty list means this query returned no events.
 
 When you investigate, first keep the program's original result and read the original error, the version and the matching operation together. A refusal by the model, a denial of access by the operating system, a denial that policy classification produced, and a failed log read are four different cases
 

@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Parallel tasks and Git worktrees
+<a id="parallel-tasks-and-git-worktrees"></a>
+
+# Parallel agent tasks: shared resources and worktrees
 
 [中文](../../zh-CN/protection/lifecycle-parallel.md)
 
-Before two tasks run at the same time, decide what they share. Separate working directories do not mean separate sandbox identities. A Git worktree also shares objects, refs and configuration with the main repository
+Before running parallel Agent tasks with FinShield, check shared files, authorization, state, ports and services. Separate working directories do not create separate sandbox identities; Git worktrees also share objects, refs and configuration. Verify isolation for the particular resource before relying on it.
 
 ## Parallel tasks need a clear boundary {#parallel-work-needs-explicit-boundaries}
 

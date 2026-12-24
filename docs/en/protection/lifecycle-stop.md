@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# End a task and check its child processes
+<a id="end-a-task-and-check-its-child-processes"></a>
+
+# Stop agent tasks: check exit and child processes
 
 [中文](../../zh-CN/protection/lifecycle-stop.md)
 
-This page covers three things: how each entry exits normally, how a timeout differs from an interruption, and how to confirm afterwards that child processes stopped. For the difference between stop, disable, revoke and uninstall, see [Stop, update and uninstall](lifecycle.md#stop-disable-revoke-delete-and-uninstall)
+To stop agent tasks in FinShield, use the entry’s normal exit and check parent and child processes. A timeout, interruption or client disconnect can leave different results. For stop, disable, revoke and uninstall, see [Stop, update and uninstall](lifecycle.md#stop-disable-revoke-delete-and-uninstall)
 
 ## How each entry starts and exits {#choose-the-execution-entry}
 

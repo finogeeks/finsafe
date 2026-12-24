@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Stop, update and uninstall
+<a id="stop-update-and-uninstall"></a>
+
+# Uninstall an Agent plugin: FinShield cleanup
 
 [中文](../../zh-CN/protection/lifecycle.md)
 
-Stopping a task, disabling an integration, revoking authorization, deleting a session and uninstalling are five different actions. Before you act, identify the process for this run, the files it left, and the authorization that is still in effect
+Uninstall an Agent plugin through its host’s supported removal flow. For FinShield’s Windows DSH and OpenCode integrations, plugin removal leaves native components, configuration and authorization. Stopping work, revoking access and cleaning files need separate checks.
 
 A new chat may connect to the process that was already running. A directory that remains only shows that the files remain. The state in process memory cannot be restored
 
