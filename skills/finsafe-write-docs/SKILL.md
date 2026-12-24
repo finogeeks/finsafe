@@ -131,6 +131,25 @@ the reader should see next. Show the expected output under each command that
 prints something. Do not make the reader reconstruct a missing step from
 screenshots, raw commands, or vague phrases such as “configure as needed.”
 
+## Review every article for SEO and GEO
+
+Use [seo-geo-review](../seo-geo-review/SKILL.md) every time you write, revise,
+or translate a public article, including drafts and minor edits in English or
+Simplified Chinese. This is a required part of writing an article even when
+the requester does not mention search discovery.
+
+After checking the factual draft and before Humanizer review, complete the
+skill's five review checks. Confirm target non-branded queries, run its page
+inspector, audit the five reader sub-questions, verify proposed edits against
+the evidence, and define the measurement plan. Identify unavailable SERP,
+Search Console, or index data explicitly and complete the remaining checks.
+
+Record all six sections of the skill's required output in the PR or handoff.
+Keep review records out of the article. Preserve effective wording when the
+review finds no useful changes, and record that result. If later edits change
+the title, opening, headings, answers, or scope, recheck the affected findings
+before marking the article complete.
+
 ## Review language with Humanizer
 
 Use [humanizer](../humanizer/SKILL.md) on every new or revised public page,
@@ -213,18 +232,21 @@ step needed.
 
 A page is done when all of these are true:
 
-1. Humanizer review and the subsequent comparison of technical meaning are
+1. For an article, SEO/GEO review is complete for the current text, with all
+   six required output sections and any missing inputs recorded in the PR or
+   handoff.
+2. Humanizer review and the subsequent comparison of technical meaning are
    complete, with the scope and result recorded in the PR.
-2. `npm ci` and `npm run check` pass in `docs/site/`, including the limits for
+3. `npm ci` and `npm run check` pass in `docs/site/`, including the limits for
    the page type.
-3. A person has passed the reader test, and the pull request records it.
+4. A person has passed the reader test, and the pull request records it.
    - **Quickstart or task guide:** a person who has not done this task follows
      the page on their own machine with no help. Record the person's role, the
      time taken, and each place where they stopped or asked a question. Correct
      those places. Repeat the test if the person could not finish.
    - **Other types:** a person reads the page once and states the answer to
      the reader's question. Record whether the answer was correct.
-4. The English and Simplified Chinese pages are updated together.
+5. The English and Simplified Chinese pages are updated together.
 
 Open the pull request as ready for review unless the requester asks for a draft.
 

@@ -13,6 +13,12 @@ in the private upstream repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
   original language; identify translations.
 - Use plain language and stable product terms. Apply ASD-STE100 principles
   where useful; clarity takes priority over rigid wording rules.
+- Use [seo-geo-review](skills/seo-geo-review/SKILL.md) every time you write,
+  revise, or translate a public article in English or Simplified Chinese,
+  including drafts and minor edits. This review is mandatory even when the
+  requester does not mention SEO or GEO. Complete it after checking facts and
+  before Humanizer review. Record its required output and any missing inputs
+  in the PR or handoff before marking the article complete.
 - Use [Humanizer](skills/humanizer/SKILL.md) before completing any new or revised
   public-facing prose in English or Simplified Chinese. This includes website
   copy, guides, READMEs, release notes, contribution and Agent instructions,
