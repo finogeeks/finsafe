@@ -1,16 +1,27 @@
-# <img src="docs/site/public/finshield-logo.webp" width="36" alt=""> FinShield
+<a id="-finshield"></a>
+
+# <img src="docs/site/public/finshield-logo.webp" width="36" alt=""> FinShield — AI agent sandbox
 
 **English** · [简体中文](README-zh.md) · [Español](README-es.md) · [العربية](README-ar.md) · [Français](README-fr.md) · [Português (Brasil)](README-pt-BR.md) · [日本語](README-ja.md) · [한국어](README-ko.md)
 
-**Zero trust. Zero rewrites. Low latency.**
-
-Drop-in, OS-enforced sandboxing for your existing AI agents.
+FinShield is an AI agent sandbox for supported task processes and tools on your own computer. It uses native OS controls to apply configured limits to file access, system operations and Windows desktop/device access.
 
 Agents read files, run commands and start tools such as Python and Node.js to complete tasks. These programs usually inherit your user permissions: they can work with project files, but may also change files outside the task.
 
-FinShield runs supported Agent execution processes and their tools in an OS sandbox, applying configured limits to file access, system operations and Windows desktop/device access. Inspector can retain supported model interactions and check sensitive text before a request is sent, with policy actions to warn, ask or block.
+On supported, configured request paths, Inspector can retain model interactions and check sensitive text before a request is sent, with policy actions to warn, ask or block.
 
-[Quick start](#install-and-connect-your-agent) · [Documentation](https://finshield.finogeeks.club/en/) · [Safety Arena](https://safety.finaios.ai/) · [Download Personal Edition](https://finshield.finogeeks.club/en/getting-started/download.html)
+[Plugin or Personal Edition](#choose-a-plugin-or-personal-edition) · [Quick start](#install-and-connect-your-agent) · [Documentation](https://finshield.finogeeks.club/en/) · [Safety Arena](https://safety.finaios.ai/) · [Download Personal Edition](https://finshield.finogeeks.club/en/getting-started/download.html)
+
+## Choose a plugin or Personal Edition
+
+| Entry | Choose it when | Platforms and start |
+| --- | --- | --- |
+| **Agent plugin** | Your Agent has a released FinShield integration and you want setup and protection status inside that Agent. | DeepSeek Harness (DSH) Desktop: Windows and macOS. OpenCode Desktop, Kilo CLI's local interactive TUI and Hermes Desktop: Windows. [Plugin setup](#install-and-connect-your-agent). |
+| **Personal Edition** | You want to launch supported Agents or programs through FinShield and manage that installation’s settings. | Windows: desktop client and CLI. macOS and Linux: CLI. [Download Personal Edition](https://finshield.finogeeks.club/en/getting-started/download.html). |
+
+Plugin and Personal Edition entries can use different policies and authorization. Follow the configuration flow for the entry you use; installing a client or plugin does not protect every application. Check the [compatibility matrix](https://finshield.finogeeks.club/en/agents/compatibility.html) for your Agent form.
+
+Windows DSH and OpenCode plugin defaults permit broad filesystem writes and use host networking, leaving destination filtering and PII inspection off. Files in writable paths can still be changed or deleted. See [default rules](https://finshield.finogeeks.club/en/protection/defaults.html) and [PII coverage](https://finshield.finogeeks.club/en/protection/network-pii.html) for your entry.
 
 **Case studies and benchmarks** · [Codex mortgage review and hidden instructions](https://finshield.finogeeks.club/en/blog/cases/codex-loan-attachment.html) · [DSH tutorial and Inspector block](https://finshield.finogeeks.club/en/blog/cases/dsh-tutorial-exfiltration.html) · [Linux command latency](https://finshield.finogeeks.club/en/blog/linux-sandbox-performance.html) · [Shareable summaries and visuals](docs/promotion/README.md)
 
@@ -116,20 +127,20 @@ The demo generates synthetic files and shows the commands actually executed alon
 | **Windows desktop & devices** | Apply configured limits to supported screen capture, camera, microphone and desktop operations. |
 | **Inspector** | On integrated request paths, retain supported conversations and tool interactions when configured, check outgoing sensitive text and warn, ask or block. |
 
-Effective scope depends on the configuration and launch route. For example, DSH and OpenCode Windows plugins use host networking by default; installing a plugin does not enable request-content inspection. See [default rules](https://finshield.finogeeks.club/en/protection/defaults.html) and [PII coverage](https://finshield.finogeeks.club/en/protection/network-pii.html).
-
 ## Install and connect your Agent
 
-Choose the Agent you use. OpenCode and DSH Desktop support plugin installation; follow the guide to launch other integrations through FinShield.
+For a plugin, use your Agent’s row. For Personal Edition, start with your operating system, then follow that Agent’s documented standalone entry.
 
 | Route | Start here |
 | --- | --- |
-| OpenCode Desktop on Windows | `opencode plugin add @finogeeks2026/finshield-opencode`. [Guide, including Desktop's bundled CLI](https://finshield.finogeeks.club/en/agents/opencode.html). |
-| DSH Desktop on Windows and macOS | In **Plugins → Add plugin**, add `@finogeeks2026/finshield-dsh`. [Guide](https://finshield.finogeeks.club/en/agents/dsh.html). |
-| Other Windows Agents | Download the Windows installer from the [latest release](https://github.com/finogeeks/finsafe/releases/latest), then follow the [CLI or desktop guide](https://finshield.finogeeks.club/en/getting-started/install.html). |
-| macOS / Linux | Install the CLI for [macOS](https://finshield.finogeeks.club/en/getting-started/install.html#macos) or [Linux](https://finshield.finogeeks.club/en/getting-started/install.html#linux), then [launch your Agent](https://finshield.finogeeks.club/en/agents/#macos-and-linux-start-from-the-command-line). |
+| OpenCode Desktop plugin on Windows | `opencode plugin add @finogeeks2026/finshield-opencode`. [Guide, including Desktop's bundled CLI](https://finshield.finogeeks.club/en/agents/opencode.html). |
+| DSH Desktop plugin on Windows and macOS | In **Plugins → Add plugin**, add `@finogeeks2026/finshield-dsh`. [Guide](https://finshield.finogeeks.club/en/agents/dsh.html). |
+| Kilo CLI plugin on Windows | Follow the [Kilo guide](https://finshield.finogeeks.club/en/agents/kilo.html) for the local interactive TUI and protected restart. |
+| Hermes Desktop plugin on Windows | Follow the [Hermes guide](https://finshield.finogeeks.club/en/agents/hermes.html) for its Git plugin and preparation flow. |
+| Personal Edition on Windows | Download the Windows installer from the [latest release](https://github.com/finogeeks/finsafe/releases/latest), then follow the [CLI or desktop guide](https://finshield.finogeeks.club/en/getting-started/install.html). |
+| Personal Edition CLI on macOS / Linux | Install the CLI for [macOS](https://finshield.finogeeks.club/en/getting-started/install.html#macos) or [Linux](https://finshield.finogeeks.club/en/getting-started/install.html#linux), then [launch your Agent](https://finshield.finogeeks.club/en/agents/#macos-and-linux-start-from-the-command-line). |
 
-Plugins prepare native components and directory permissions in the background. Follow authorization prompts during installation or upgrades. Once preparation finishes and a restart is requested, save your task, exit and reopen the Agent. Later launches through that integration apply the prepared permission rules. Standalone CLI and desktop launcher preparation is covered in their respective guides.
+DSH and OpenCode plugins prepare native components and directory permissions in the background. Follow authorization prompts during installation or upgrades. Once preparation finishes and a restart is requested, save your task, exit and reopen the Agent. Later launches through that integration apply the prepared permission rules. For Kilo and Hermes, follow the matching guide’s preparation and restart flow. Standalone CLI and desktop launcher preparation is covered in their respective guides.
 
 After launching your Agent, run the [protection self-check](https://finshield.finogeeks.club/en/protection/verify.html) with one allowed operation and one denied operation.
 
