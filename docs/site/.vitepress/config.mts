@@ -17,11 +17,11 @@ function sections(language: 'en' | 'zh-CN') {
       activeMatch: `^${prefix}(?:$|overview/(?:$|selection-guide$)|enterprise/|resources/)`,
       items: [
         group('The product', '了解产品', [
-          item('Why use FinShield', '为什么用FinShield', 'overview/'),
-          item('Compare with built-in sandboxes, Docker and model gateways', '和内置沙箱、Docker、模型网关怎么选', 'overview/selection-guide'),
+          item('Agent runtime security', 'Agent 运行时安全', 'overview/'),
+          item('Choose an Agent sandbox', 'Agent 沙箱选型', 'overview/selection-guide'),
         ]),
         group('Enterprise', '企业方案', [
-          item('Solutions & pilots', '方案介绍与试点', 'enterprise/'),
+          item('Enterprise Agent security', '企业 Agent 安全方案', 'enterprise/'),
           item('Pilot acceptance worksheet', '试点验收表', 'enterprise/acceptance'),
           item('Authorization & policy governance', '授权与策略治理', 'enterprise/governance'),
           item('Contact us', '联系我们', `enterprise/#${zh ? '联系我们' : 'contact-us'}`),
