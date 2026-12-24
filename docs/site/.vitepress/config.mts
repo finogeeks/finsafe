@@ -51,6 +51,7 @@ function sections(language: 'en' | 'zh-CN') {
             item('DSH plugin reference', 'DSH插件安装与权限', 'agents/dsh-plugin'),
             item('DSH operations (Windows)', 'DSH运行说明（Windows）', 'agents/dsh-operations'),
             item('OpenCode Desktop', 'OpenCode Desktop', 'agents/opencode'),
+            item('OpenCode plugin setup', 'OpenCode插件安装', 'agents/opencode-plugin'),
             item('Hermes Desktop', 'Hermes Desktop', 'agents/hermes'),
             item('Kilo CLI', 'Kilo CLI', 'agents/kilo'),
             item('DeerFlow', 'DeerFlow', 'agents/deerflow'),

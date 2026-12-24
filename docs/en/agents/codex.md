@@ -2,18 +2,26 @@
 pageType: task
 ---
 
-# Connect Codex CLI (Windows)
+<a id="connect-codex-cli-windows"></a>
+
+# Codex CLI sandbox on Windows with FinShield
 
 [中文](../../zh-CN/agents/codex.md)
 
-No plugin. FinShield starts the Codex `app-server`. Your ordinary terminal connects to that server
+FinShield Personal Edition runs the Codex CLI `app-server` in a Windows sandbox, using the prepared policy to limit its file and system access. Your ordinary terminal connects to that server; no Codex plugin is required.
 
 | Item | Scope |
 | --- | --- |
 | System | Windows x64 |
 | Agent | Codex CLI. It must support `app-server --listen` and TUI `--remote`. The version in the record of this route is `0.166.0` |
-| FinShield | The version in the record of this route is `0.10.9`. After an upgrade, do the check again. Versions: [Compatibility](compatibility.md) |
+| FinShield | Personal Edition standalone install. The version in the record of this route is `0.10.9`. After an upgrade, do the check again. Versions: [Compatibility](compatibility.md) |
 | Not covered | Desktop app, IDE extension, macOS, Linux |
+
+## Choose the Codex execution boundary
+
+Codex has its own [sandbox and approval controls](https://learn.chatgpt.com/docs/sandboxing). This guide uses the Windows Personal Edition process boundary for the app-server, with Codex approvals retained as shown below. For macOS or Linux CLI entries, check [platform compatibility](compatibility.md).
+
+For read-only source files and writable outputs, set those paths in [Personal Edition configuration](../protection/configuration-windows.md), complete preparation, and start a new server. Existing desktop, IDE and independent service processes keep their own permissions.
 
 ## Before you start
 

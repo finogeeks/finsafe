@@ -2,18 +2,28 @@
 pageType: task
 ---
 
-# Connect WorkBuddy (Windows)
+<a id="connect-workbuddy-windows"></a>
+
+# Tencent WorkBuddy file protection on Windows with FinShield
 
 [中文](../../zh-CN/agents/workbuddy.md)
 
-Start it from the desktop entry. WorkBuddy keeps its own account, models and task UI. FinShield limits the execution path with the authorization and configuration you select
+Launch Tencent WorkBuddy through FinShield Personal Edition to apply the selected Windows file and system-resource permissions to its protected execution. Keep WorkBuddy's account, models and task interface; this route uses the FinShield desktop entry, not a WorkBuddy plugin.
 
 | Item | Scope |
 | --- | --- |
 | System | Windows x64 |
 | Agent | WorkBuddy desktop. Version and form: [Compatibility](compatibility.md) |
-| FinShield | Windows desktop entry. No WorkBuddy plugin |
+| FinShield | Personal Edition Windows desktop entry. No WorkBuddy plugin |
 | Not covered | A window opened from WorkBuddy's own shortcut |
+
+## Choose the protected WorkBuddy entry
+
+Use the Windows [Personal Edition client](../getting-started/download.md) and the launch procedure below. WorkBuddy's own permission settings still apply to its tasks. Opening its ordinary shortcut is a separate launch and does not select the FinShield entry.
+
+For document processing, configure source folders as read-only and an output folder as writable in [Personal Edition settings](../protection/configuration-windows.md). Writable files can still be changed or deleted. Test the selected paths before using original documents.
+
+File permissions and model-request handling are separate controls. Check [network and PII requirements](../protection/network-pii.md) before relying on destination or content rules. Remote connectors and already-running external services retain their own permissions.
 
 ## Before you start
 

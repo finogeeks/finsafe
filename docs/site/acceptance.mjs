@@ -369,6 +369,19 @@ for (const locale of locales) {
     'Page descriptions, social metadata and JSON-LD must be in client page data')
   }
   const dshOverview = await read(`${locale}/agents/dsh.html`)
+  const openCodeOverview = await read(`${locale}/agents/opencode.html`)
+  const openCodePlugin = await read(`${locale}/agents/opencode-plugin.html`)
+  for (const anchor of ['opencode-desktop', locale === 'en' ? 'install-without-the-cli' : '不使用-cli-安装',
+    locale === 'en' ? 'troubleshooting' : '故障排查']) {
+    assert.ok(openCodeOverview.includes(`id="${anchor}"`), `Keep existing OpenCode overview deep links: ${locale}/${anchor}`)
+    assert.ok(openCodePlugin.includes(`id="${anchor}"`), `Retain the complete OpenCode plugin guide: ${locale}/${anchor}`)
+  }
+  assert.ok(openCodeOverview.includes('href="#personal-edition"') && openCodeOverview.includes('id="personal-edition"'),
+    'Offer the separate Personal Edition entry on the OpenCode overview')
+  assert.ok(openCodeOverview.includes(`/${locale}/agents/opencode-plugin.html`) && openCodePlugin.includes(`/${locale}/agents/opencode.html`),
+    'Link the OpenCode overview and plugin procedure in both directions')
+  assert.ok(openCodePlugin.includes('opencode-cli.exe') && openCodePlugin.includes('opencode.json'),
+    'Preserve both bundled-CLI and configuration-file installation paths')
   const dshPlugin = await read(`${locale}/agents/dsh-plugin.html`)
   const dshReferenceAnchors = [...dshOverview.matchAll(/href="([^"]+)"/g)]
     .map(([, href]) => new URL(href, 'https://finshield.finogeeks.club'))

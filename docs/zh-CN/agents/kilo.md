@@ -4,17 +4,29 @@ pageType: task
 
 <a id="kilo-cli"></a>
 
-# 接入 Kilo CLI（Windows）
+<a id="接入-kilo-cliwindows"></a>
+
+# Kilo CLI 文件权限与沙箱防护：Windows 安全插件
 
 适用于 Windows x64 上 Kilo CLI 的本地交互 TUI。
 
 [English](../../en/agents/kilo.md)
 
-FinShield 使用 Windows AppContainer，按所选配置约束受保护 Kilo 会话对文件和系统功能的访问。Agent、账号和项目照常使用，仍用平时的 `kilo` 命令启动。
+FinShield 安全插件通过 Windows AppContainer，按所选策略限制 Kilo Code CLI 本地交互 TUI 进程的文件与系统访问。账号和项目照常使用，仍用平时的 `kilo` 命令启动。
 
 安装插件，完成 Windows 授权，再确认当前进程已受保护。插件会准备所需的原生组件，无需先安装独立的 FinShield 客户端。
 
 [FinShield 官网](../README.md) · [下载个人版](../getting-started/download.md) · [npm 插件包](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo)
+
+## 先确认你的 Kilo 使用方式
+
+| 使用方式 | FinShield 入口 |
+| --- | --- |
+| Windows x64 本地交互 Kilo CLI | 安装下文插件，由它准备原生组件，无需先装独立个人版客户端 |
+| Kilo Desktop、IDE、无头或远程会话 | 另查[兼容范围](compatibility.md)，本页的 TUI 步骤不覆盖这些形态 |
+| 其他 Agent 或独立桌面客户端 | 使用[个人版](../getting-started/download.md)及对应 Agent 的接入说明 |
+
+Kilo 的[工具权限规则](https://kilo.ai/docs/code-with-ai/platforms/cli)决定允许、询问或拒绝工具操作；FinShield 为受保护进程执行所选系统资源规则。为这个入口设置只读资料与可写任务目录，再分别验证允许和拒绝。模型请求是否经过内容检查，另查[网络与 PII 范围](../protection/network-pii.md)。
 
 ## 开始前
 

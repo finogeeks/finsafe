@@ -3,11 +3,29 @@ pageType: task
 outline: false
 ---
 
-# DeerFlow 接入 FinShield
+<a id="deerflow-接入-finshield"></a>
+
+# DeerFlow 本地沙箱与文件隔离：接入 FinShield
+
+通过 `finshield-deerflow` Python provider，让 DeerFlow 的文件与命令操作在本机 FinShield 个人版运行时中执行。DeerFlow 负责 Agent 任务，适配器连接沙箱接口，具体能访问哪些本地资源由所选 FinShield 策略决定。
 
 FinShield ≥ 0.12.9 · Python ≥ 3.12 · DeerFlow ≥ 2.3.0-dev
 
 [English](https://github.com/finogeeks/finsafe/blob/main/integrations/deerflow/README.md)
+
+## 先选本地沙箱和平台入口
+
+DeerFlow 在[沙箱配置](https://github.com/bytedance/deer-flow/blob/main/config.example.yaml)中选择执行 provider。本页使用 `FinShieldSandboxProvider` 与本地运行时，和 Docker、云端沙箱是不同部署方式；Python 适配器与 FinShield 都要安装，再使用下方对应平台的配置。
+
+| 平台 | 本地 FinShield 入口 | 记录与下一步 |
+| --- | --- | --- |
+| Windows x64 | 个人版独立安装及准备好的策略 | 已有真实模型 CLI 文件与产物记录；使用 Windows 页签 |
+| macOS，Apple 或 Intel | 个人版 CLI 与本地 wrapper 策略 | Apple 芯片上已有真实模型 CLI 结果；教程包含两种处理器的安装路径 |
+| Linux x86_64 | 个人版 CLI，以及主机需要的沙箱支持 | 已有 fixture/组件检查；真实模型的新用户 CLI 完整流程仍待补验 |
+
+按策略把 DeerFlow 源码、Python 和配置保留为只读，把任务输出放到独立的可写数据目录。可写产物仍可修改或删除。`network: host` 不提供网站白名单，也不能用来判断请求已经做了 PII 检查。平台条件和结果见[配置与验证记录](https://finshield.finogeeks.club/zh-CN/reference/deerflow-integration-records.html)。
+
+下方原有步骤用真实文件与产物核对结果：计算 5050、保存报告和 CSV，再读取检查。这个文件结果不代替网络、外部服务或交互 TUI 的单独验证。
 
 <GuidePlatforms>
 
