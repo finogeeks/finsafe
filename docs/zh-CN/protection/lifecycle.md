@@ -56,7 +56,7 @@ DSH插件的更新、停用和移除见[插件指南](https://finshield.finogeek
 
 安装Windows新版EXE时，按向导处理正在运行的应用，再检查授权范围和启动状态。卸载在Windows“设置 → 应用 → 已安装的应用”里，条目名字是FinShield，旧版本是FinSafe
 
-各发行版的更新检查与使用统计行为见[发行记录](../reference/changelog.md)。安装包从GitHub或CDN下载。
+各发行版的更新检查与使用统计行为见[发行记录](https://github.com/finogeeks/finsafe/releases)。安装包从GitHub或CDN下载。
 
 更新macOS或Linux上通过归档安装的CLI时，先结束受保护的任务，再用同一版本的整套发行文件替换原目录。移除命令行程序，和清理配置、模型、证书、记录，是不同的操作。要清理这些数据时，按这一版的说明做，不要直接删掉还在使用的文件
 

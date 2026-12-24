@@ -63,7 +63,7 @@ outline: [2, 2]
 
 ## 延伸阅读与企业交流
 
-查找原技术白皮书的机制说明、场景清单和统计方法，可读[历史测评资料](../reference/whitepaper.md)。要把书中的思路用于自己的企业，可用[试点计划](../enterprise/README.md#pilot-plan)列出任务与验收条件，或[联系凡泰极客](mailto:contact@finogeeks.com)讨论具体场景。
+查找原技术白皮书的机制说明、场景清单和统计方法，可读[历史测评资料](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/zh-CN/reference/whitepaper.md)。要把书中的思路用于自己的企业，可用[试点计划](../enterprise/README.md#pilot-plan)列出任务与验收条件，或[联系凡泰极客](mailto:contact@finogeeks.com)讨论具体场景。
 
 > **限制**
 >

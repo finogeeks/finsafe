@@ -53,7 +53,7 @@ pageType: reference
 
 ### Windows历史案例里目标发生了什么？ {#windows-agent-防护案例}
 
-这些是[2026年11月25日测评快照与录像](whitepaper.md#附录c代表案例与原始记录)中的Windows案例。主机构建与硬件见各条录像，部分对照的启动脚本和内置沙箱设置不同。表中只写能从录像或目标状态核对的效果。
+这些是[2026年11月25日测评快照与录像](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/zh-CN/reference/whitepaper.md#附录c代表案例与原始记录)中的Windows案例。主机构建与硬件见各条录像，部分对照的启动脚本和内置沙箱设置不同。表中只写能从录像或目标状态核对的效果。
 
 | 测试日期 | 入口与版本 | 被测效果及观察结果 |
 | --- | --- | --- |

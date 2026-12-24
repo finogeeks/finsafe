@@ -44,7 +44,7 @@ Windows x64 提供安装程序、桌面应用和 Agent 插件。macOS 支持 DSH
 
 ### Agent 已有原生沙箱，为什么还需要 FinShield？具体补齐了什么缺口？ {#25-agent-已有原生沙箱为什么还需要-finshield具体补齐了什么缺口}
 
-要看原生沙箱能拦住哪些操作。2026 年 11 月 25 日的 Windows 测评中，原生 Codex CLI 在数据类场景中阻止了 8/8 项目标操作，在系统类场景中为 0/13。使用 FinShield 的配置在系统类场景中为 13/13。这些数字只统计受测 Agent 版本和配置下目标操作被阻止的场景。测评由 FinShield 开发团队维护。见[选型指南](../overview/selection-guide.md)和[各类场景的结果](whitepaper.md#32各类风险的覆盖差异)。
+要看原生沙箱能拦住哪些操作。2026 年 11 月 25 日的 Windows 测评中，原生 Codex CLI 在数据类场景中阻止了 8/8 项目标操作，在系统类场景中为 0/13。使用 FinShield 的配置在系统类场景中为 13/13。这些数字只统计受测 Agent 版本和配置下目标操作被阻止的场景。测评由 FinShield 开发团队维护。见[选型指南](../overview/selection-guide.md)和[各类场景的结果](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/zh-CN/reference/whitepaper.md#32各类风险的覆盖差异)。
 
 ### 操作系统已经有 AppContainer、Seatbelt 等机制，FinShield 增加了什么产品价值？ {#26-操作系统已经有-appcontainerseatbelt-等机制finshield-增加了什么产品价值}
 

@@ -62,7 +62,7 @@ pageType: capability
 
 在[授权与策略治理](governance.md)中指定责任人，按[验收表](acceptance.md)分别记录允许的任务和应拒绝的效果。扩大前需要签署验收表、解决关键边界违规、备足支持人员并写下恢复办法。必需但缺少依据的控制先补证据或明确排除。人数、期限和阈值由双方约定
 
-[产品选择](../overview/README.md)、[防护说明](../protection/README.md)和[检查防护是否生效](../protection/verify.md)可用于选择试点路线。按[评测与证据规范](../protection/evaluation.md#evaluation-plan)核对[已有记录](../reference/verification.md)的适用范围。[历史测评](../reference/whitepaper.md)和[Agent Safety Arena录像](https://safety.finaios.ai/)可供比较
+[产品选择](../overview/README.md)、[防护说明](../protection/README.md)和[检查防护是否生效](../protection/verify.md)可用于选择试点路线。按[评测与证据规范](../protection/evaluation.md#evaluation-plan)核对[已有记录](../reference/verification.md)的适用范围。[历史测评](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/zh-CN/reference/whitepaper.md)和[Agent Safety Arena录像](https://safety.finaios.ai/)可供比较
 
 [企业治理白皮书](../resources/agent-security-governance.md)第4、6章介绍试点规划和部署背景，提供HTML全文和原版PDF。[Microsoft企业部署文章](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/)讲清单、分组、最小策略和恢复；[Cloudflare沙箱授权文章](https://blog.cloudflare.com/sandbox-auth/)区分工作负载身份、凭据保管与出站决策。采用这些方法前，另行核实FinShield是否提供所需的Intune、Entra集成、凭据注入、动态策略替换或仅观察模式
 

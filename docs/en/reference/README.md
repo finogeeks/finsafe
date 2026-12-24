@@ -16,14 +16,14 @@ FinShield’s Agent security resources link setup and configuration references t
 | --- | --- |
 | New to AI, Agents or sandboxes? | [Background questions](background-questions.md) explains the concepts. [Common questions](faq.md) covers FinShield itself |
 | Which public source answers a question? | [Collection & public sources](collection.md) maps 50 questions to the pages that own the answers and the original sources. [Blog reading paths](../blog/README.md#reading-paths) connects articles to guides and records |
-| Which version do I need? | Get installers from [releases](https://github.com/finogeeks/finsafe/releases/latest). Check the Agent and entry in the [compatibility matrix](../agents/compatibility.md). Look up older changes in [release history](changelog.md) |
+| Which version do I need? | Get installers from [releases](https://github.com/finogeeks/finsafe/releases/latest). Check the Agent and entry in the [compatibility matrix](../agents/compatibility.md). Look up older changes in [release history](https://github.com/finogeeks/finsafe/releases) |
 | Where do I report a problem? | See [installation troubleshooting](../getting-started/troubleshoot.md#get-help), [Codex](../agents/codex.md#troubleshooting) or [Claude](../agents/claude.md#troubleshooting). Report the version and redacted observations through [public intake](https://github.com/finogeeks/finsafe/issues/new/choose). Use support for sensitive reports |
 
 <a id="enterprise-governance-whitepaper"></a>
 
 ## Governance and technical whitepapers
 
-The [enterprise information security governance whitepaper](../resources/agent-security-governance.md) is for teams planning pilots and evaluations. The November 2026 edition includes PDF previews, downloads and full HTML text in English and Chinese. For historical mechanisms, evaluation methods and cases, read the [technical archive](whitepaper.md).
+The [enterprise information security governance whitepaper](../resources/agent-security-governance.md) is for teams planning pilots and evaluations. The November 2026 edition includes PDF previews, downloads and full HTML text in English and Chinese. For historical mechanisms, evaluation methods and cases, read the [technical archive](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/en/reference/whitepaper.md).
 
 <a id="advanced-configuration-and-cli"></a>
 
@@ -49,4 +49,4 @@ If an operation fails or a log is missing, [Records and diagnostics](../protecti
 
 Choose a language at the [language index](https://finshield.finogeeks.club/llms.txt), then open the [English topic index](https://finshield.finogeeks.club/en/llms.txt) for Markdown. Tools can select a page by route from the [machine catalog](https://finshield.finogeeks.club/docs.json). For AI-assisted integration, see the [integration task example](../development/ai-integration.md) and [developer topic index](https://finshield.finogeeks.club/en/development/llms.txt).
 
-The [full text bundle](https://finshield.finogeeks.club/en/llms-full.txt) contains current documentation and links separately to historical snapshots. The exports and website use the same sources. Search indexing and model citations depend on the service.
+The [full text bundle](https://finshield.finogeeks.club/en/llms-full.txt) contains current documentation and links to original sources. The exports and website use the same sources. Search indexing and model citations depend on the service.

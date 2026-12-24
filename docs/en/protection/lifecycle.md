@@ -56,7 +56,7 @@ Before you stop a task or remove a component, read [How each entry starts and ex
 
 When you install a new Windows EXE, follow the wizard for applications that are running, then check the authorization scope and the startup state. Uninstall from Windows Settings → Apps → Installed apps. The entry name is FinShield. Older versions use the name FinSafe
 
-Release-specific update checks and usage-statistics behavior are documented in the [release history](../reference/changelog.md). Installers download from GitHub or from a CDN.
+Release-specific update checks and usage-statistics behavior are documented in the [release history](https://github.com/finogeeks/finsafe/releases). Installers download from GitHub or from a CDN.
 
 For an archive-installed CLI on macOS or Linux, end protected tasks before you replace the old directory with the full set of files from the same version. Removing the command-line program is a different operation from cleaning configuration, models, certificates and records. When you clean that data, follow the instructions for this version. Do not directly delete files that are still in use
 

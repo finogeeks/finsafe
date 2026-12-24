@@ -209,4 +209,4 @@ After launching your Agent, run the [protection self-check](protection/verify.md
 | How to add rules for sensitive information | [PII developer kit](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README.md) |
 | What to do when there is a problem | [Common questions](reference/faq.md), [installation troubleshooting](getting-started/troubleshoot.md#troubleshoot), [get help](getting-started/troubleshoot.md#get-help) |
 
-[Release history](https://github.com/finogeeks/finsafe/blob/main/CHANGELOG.md) · [Report a problem](https://github.com/finogeeks/finsafe/issues/new/choose) · [Enterprise contact](mailto:contact@finogeeks.com)
+[Release history](https://github.com/finogeeks/finsafe/releases) · [Report a problem](https://github.com/finogeeks/finsafe/issues/new/choose) · [Enterprise contact](mailto:contact@finogeeks.com)

@@ -140,6 +140,6 @@ flowchart TD
 | 平台图解 | Windows | [Windows 产品图解](../overview/windows.html) |
 | 平台图解 | macOS 和 Linux | [Linux 与 macOS 产品图解](../overview/linux-macos.html) |
 | 产品图解 | 全部平台 | [FinShield 产品图解](../overview/finshield.html) |
-| 历史测评 | Windows | [产品机制与测评资料](../reference/whitepaper.md) |
+| 历史测评 | Windows | [产品机制与测评资料](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/zh-CN/reference/whitepaper.md) |
 | PII 扩展协议 | Windows | [插件协议](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/protocol.md) |
 | PII 扩展验证 | Windows | [插件集成](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/integration.md) |

@@ -98,20 +98,6 @@
       "pageType": "record"
     },
     {
-      "source": "integrations/dsh/windows/bin/README.md",
-      "destination": "en/reference/dsh-native-components.md",
-      "title": "DSH native component update compatibility",
-      "pageType": "record"
-    },
-    {
-      "source": "docs/site/translations/dsh/bin/README-zh.md",
-      "destination": "zh-CN/reference/dsh-native-components.md",
-      "title": "DSH 原生组件更新兼容性",
-      "translationOf": "integrations/dsh/windows/bin/README.md",
-      "linkSource": "integrations/dsh/windows/bin/README-zh.md",
-      "pageType": "record"
-    },
-    {
       "source": "integrations/deerflow/README.md",
       "destination": "en/agents/deerflow.md",
       "pageType": "task"
@@ -191,21 +177,8 @@
       "translationOf": "pii-plugins/docs/integration.md",
       "linkSource": "pii-plugins/docs/integration-zh.md",
       "pageType": "task"
-    },
-    {
-      "source": "CONTRIBUTING.md",
-      "destination": "en/reference/contributing.md",
-      "pageType": "reference"
-    },
-    {
-      "source": "CONTRIBUTING-zh.md",
-      "destination": "zh-CN/reference/contributing.md",
-      "pageType": "reference"
     }
   ],
-  "aliases": {
-    "CHANGELOG.md": "reference/changelog.md"
-  },
   "unpublishedReferences": [
     "docs/site/README.md",
     "docs/site/README-zh.md",

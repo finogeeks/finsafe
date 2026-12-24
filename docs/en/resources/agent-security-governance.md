@@ -63,7 +63,7 @@ If your phone or browser does not show the preview, use the direct open or downl
 
 ## Further reading and enterprise enquiries
 
-Use the [historical evaluation archive](../reference/whitepaper.md) for the former technical whitepaper's mechanism descriptions, scenario lists and counting methods. To apply the planning method in your organization, use the [pilot plan](../enterprise/README.md#pilot-plan) to define tasks and acceptance conditions, or [contact Finogeeks](mailto:contact@finogeeks.com) to discuss a specific use case.
+Use the [historical evaluation archive](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/en/reference/whitepaper.md) for the former technical whitepaper's mechanism descriptions, scenario lists and counting methods. To apply the planning method in your organization, use the [pilot plan](../enterprise/README.md#pilot-plan) to define tasks and acceptance conditions, or [contact Finogeeks](mailto:contact@finogeeks.com) to discuss a specific use case.
 
 > **Limits**
 >

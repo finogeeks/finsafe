@@ -51,6 +51,23 @@ const pagesWithoutSidebar = (page) => ['index', 'getting-started/download'].incl
 assert.equal((await read('CNAME')).trim(), 'finshield.finogeeks.club')
 assert.equal(await read('googlea9662cdfe1496029.html'), 'google-site-verification: googlea9662cdfe1496029.html')
 assert.ok(!(await read('sitemap.xml')).includes('googlea9662cdfe1496029.html'))
+const retiredReferences = ['history', 'whitepaper', 'changelog', 'contributing', 'dsh-native-components']
+for (const locale of locales) {
+  const discovery = [await read('sitemap.xml'), await read('sitemap.txt'),
+    await read(`${locale}/llms.txt`), await read(`${locale}/llms-full.txt`)]
+  for (const slug of retiredReferences) {
+    const route = `${locale}/reference/${slug}.html`
+    assert.ok(!(await exists(route)), `Retired site page must not be published: ${route}`)
+    assert.ok(!(await exists(route.replace(/\.html$/, '.md'))), `Retired Markdown export must be absent: ${route}`)
+    assert.ok(!metadata[route] && !catalog.pages.some((page) => page.route === route),
+      `Retired page must be absent from metadata and AI catalogs: ${route}`)
+    const url = `${catalog.site}/${route}`
+    for (const text of discovery) {
+      assert.ok(!text.includes(url) && !text.includes(url.replace(/\.html$/, '.md')),
+        `Discovery resources must not advertise the retired site URL: ${route}`)
+    }
+  }
+}
 for (const locale of locales) {
   const home = await read(locale + '/index.html')
   const topNavigation = /<nav\b(?=[^>]*\bclass="[^"]*VPNavBarMenu\b)[^>]*>([\s\S]*?)<\/nav>/.exec(home)?.[1] ?? ''
@@ -89,6 +106,10 @@ for (const locale of locales) {
       `Each page has a sidebar entry in its section: ${route}`)
   }
   const [, guidesMenu, blogMenu, technicalMenu] = sections.map((section) => menus.get(section))
+  assert.ok(technicalMenu.some((item) => item.href === 'https://github.com/finogeeks/finsafe/releases'),
+    'Release discovery opens GitHub Releases')
+  assert.ok(technicalMenu.some((item) => item.href === `https://github.com/finogeeks/finsafe/blob/main/CONTRIBUTING${locale === 'zh-CN' ? '-zh' : ''}.md`),
+    'Contribution discovery opens the same-language repository guide')
   const questions = guidesMenu.find((item) => item.href === `/${locale}/reference/faq.html`)
   assert.equal(questions?.text, locale === 'zh-CN' ? '常见问题' : 'Common questions')
   const landing = await read(`${locale}/resources/agent-security-governance.html`)

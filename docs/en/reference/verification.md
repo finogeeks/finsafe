@@ -53,7 +53,7 @@ The [Windows report](windows-verification-2026-12-03.md) lists installed-file ha
 
 ### What happened to the targets in the older Windows cases? {#windows-agent-protection-examples}
 
-These Windows cases come from the [November 25, 2026 evaluation snapshot and recordings](whitepaper.md#appendix-c-representative-records). See each recording for the host build and hardware. Some trials used different launch scripts or built-in sandbox settings. The table describes the effects visible in the recordings or checked at the target.
+These Windows cases come from the [November 25, 2026 evaluation snapshot and recordings](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/en/reference/whitepaper.md#appendix-c-representative-records). See each recording for the host build and hardware. Some trials used different launch scripts or built-in sandbox settings. The table describes the effects visible in the recordings or checked at the target.
 
 | Test date | Entry and versions | Tested effect and observed result |
 | --- | --- | --- |

@@ -7,23 +7,29 @@ import { prepareContent, rewriteLinks } from './prepare.mjs'
 import { pageHead, siteUrl, configurePublicLinks, publicLink } from './.vitepress/site.mjs'
 import { createMarkdownRenderer } from 'vitepress'
 
-test('the former technical whitepaper retains its URL without entering current AI instructions', async () => {
+test('retired archive citations retain their pinned source and fragment without creating site pages', async () => {
   const root = await mkdtemp(join(tmpdir(), 'finshield-paper-archive-'))
+  const commit = 'f7f9c4194cf0188d8b9e9990551a04f124a62ee1'
+  const source = (locale) => `https://github.com/finogeeks/finsafe/blob/${commit}/docs/${locale}/reference/whitepaper.md#evidence`
+  const releases = 'https://github.com/finogeeks/finsafe/releases'
   try {
     for (const locale of ['en', 'zh-CN']) {
-      await mkdir(join(root, 'docs', locale, 'reference'), { recursive: true })
-      await writeFile(join(root, 'docs', locale, 'README.md'), '# Documentation\n')
-      await writeFile(join(root, 'docs', locale, 'reference/whitepaper.md'), '# Evaluation archive\nARCHIVED_BODY_ONLY\n')
+      await mkdir(join(root, 'docs', locale), { recursive: true })
+      await writeFile(join(root, 'docs', locale, 'README.md'),
+        `# Documentation\n\n[Archived evidence](${source(locale)})\n[Releases](${releases})\n`)
     }
     const output = join(root, 'out')
     await prepareContent(join(root, 'docs'), output)
     const catalog = JSON.parse(await readFile(join(output, 'public/docs.json'), 'utf8'))
     for (const locale of ['en', 'zh-CN']) {
-      assert.equal(catalog.pages.find((page) => page.route === `${locale}/reference/whitepaper.html`).kind, 'historical-reference')
-      assert.ok((await readFile(join(output, `public/${locale}/reference/whitepaper.md`), 'utf8')).includes('ARCHIVED_BODY_ONLY'))
+      assert.ok(!catalog.pages.some((page) => page.route === `${locale}/reference/whitepaper.html`))
+      await assert.rejects(readFile(join(output, `public/${locale}/reference/whitepaper.md`), 'utf8'), { code: 'ENOENT' })
+      const markdown = await readFile(join(output, `public/${locale}/index.md`), 'utf8')
+      assert.ok(markdown.includes(source(locale)), 'The immutable revision and fragment remain external')
       const bundle = await readFile(join(output, `public/${locale}/llms-full.txt`), 'utf8')
-      assert.ok(bundle.includes(`${locale}/reference/whitepaper.html`))
-      assert.ok(!bundle.includes('ARCHIVED_BODY_ONLY'), 'Superseded technical claims must stay out of current instruction bodies')
+      assert.ok(bundle.includes(source(locale)), 'Current guides retain their original evidence citations')
+      assert.ok(bundle.includes(releases))
+      assert.ok(!bundle.includes(`https://finshield.finogeeks.club/${locale}/reference/whitepaper.html`))
     }
   } finally { await rm(root, { recursive: true, force: true }) }
 })

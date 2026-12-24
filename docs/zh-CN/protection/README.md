@@ -39,7 +39,7 @@ DSH和OpenCode的公开Windows插件，网络默认是`network.mode: host`。界
 | Agent结束别的进程或改系统设置 | 受保护进程受Windows权限边界约束 | 一次测评通过，只说明那一次操作。别的系统操作要各自检查 |
 | Agent访问网站，或向模型发文字 | 默认用宿主网络 | 默认没有FinShield网站黑名单，这份配置也没打开PII检查 |
 
-这些场景的测试条件和结果，见[产品机制与测评资料（历史）](../reference/whitepaper.md)。场景通过了几个，不是PII检测率
+这些场景的测试条件和结果，见[产品机制与测评资料（历史）](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/zh-CN/reference/whitepaper.md)。场景通过了几个，不是PII检测率
 
 其他接法的默认值
 
