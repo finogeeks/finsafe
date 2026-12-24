@@ -4,9 +4,11 @@ aside: false
 pageClass: fs-architecture-page
 ---
 
-# Security mechanisms and architecture
+# Agent sandbox architecture: FinShield security mechanisms
 
-FinShield uses the operating system’s sandbox to enforce policy on Windows x64 (0.11.87) and through the macOS arm64 and Linux x86_64 CLI (0.11.48). The table identifies the mechanism on each platform, and the diagrams show where its authority ends.
+<a id="security-mechanisms-and-architecture"></a>
+
+FinShield enforces local process permissions through operating-system mechanisms. Its Agent sandbox architecture separates protected execution, network controls and request inspection. The diagrams cover Windows x64 (0.11.87) and the macOS arm64 and Linux x86_64 CLI (0.11.48), showing which processes, data and services remain outside each boundary.
 
 [中文](../../zh-CN/architecture/README.md) · [Documentation](../README.md)
 

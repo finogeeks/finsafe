@@ -2,11 +2,13 @@
 pageType: reference
 ---
 
-# CLI与配置参考
+# Agent 沙箱命令：FinShield CLI 与配置参考
+
+<a id="cli与配置参考"></a>
 
 [English](../../en/reference/cli-configuration.md)
 
-这里可以查Windows个人版的配置命令、已公开的Job和UI启动参数，以及PII配置入口。修改规则的步骤见[在Windows独立安装上改一条规则](../protection/configuration-windows.md)。配置保存后怎样生效，见[修改设置并生效](../protection/configuration.md)
+Agent沙箱命令要匹配FinShield的版本和安装实例。这里列出Windows个人版的配置与准备命令、已公开的Job/UI启动选项及PII配置入口。修改规则的步骤见[在Windows独立安装上改一条规则](../protection/configuration-windows.md)。配置保存后怎样生效，见[修改设置并生效](../protection/configuration.md)。
 
 Linux和macOS的策略与运行要求见[平台条件](../overview/linux-macos.md)和[安装FinShield](../getting-started/install.md)。各Agent的接入见[兼容范围](../agents/compatibility.md)
 

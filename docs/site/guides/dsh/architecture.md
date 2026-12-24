@@ -6,11 +6,13 @@ pageType: capability
 
 <a id="how-finshield-protects-dsh-desktop"></a>
 
-# DSH Desktop
+# DSH Agent isolation: Windows Desktop architecture
+
+<a id="dsh-desktop"></a>
 
 [中文](DESIGN-zh.md)
 
-On Windows, DSH Main runs the desktop window. A separate Host runs the Agent and its tools. On a protected start, FinShield places the Host and tool processes in AppContainer. Main and the updater that coordinates installation and authorization stay outside.
+FinShield places the DeepSeek Harness (DSH) Desktop Agent Host and tools in Windows AppContainer on a protected start. Main runs the desktop window outside the sandbox; the updater handles installation and authorization outside it.
 
 This integration supports DSH Desktop `>=0.2.1-rc.5 <0.3.0` on Windows x64. To install the plugin and check current Host protection, see the [DSH Desktop guide](https://finshield.finogeeks.club/en/agents/dsh.html).
 

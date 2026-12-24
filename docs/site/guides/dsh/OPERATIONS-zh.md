@@ -5,9 +5,11 @@ pageType: reference
 <a id="finshield-dsh-windows插件运行与开发参考"></a>
 <a id="dsh运行说明"></a>
 
-# DSH运行说明（Windows）
+# DSH Agent 运维：Windows 安装、升级与移除
 
-Windows运行参考。安装入口和Windows、macOS默认防护见[DSH桌面版指南](README-zh.md)。
+<a id="dsh运行说明windows"></a>
+
+在Windows上运维DSH Agent时，先分清FinShield组件的安装与授权进度、当前Host是否受保护，再按状态处理重启、升级或移除。Windows和macOS的安装入口与默认防护见[DSH桌面版指南](README-zh.md)。
 
 [English](OPERATIONS.md)
 

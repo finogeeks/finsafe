@@ -7,11 +7,13 @@ pageType: capability
 
 <a id="dsh-desktop-的保护流程与组件"></a>
 
-# DSH Desktop
+# DSH Agent 隔离：Windows 桌面防护架构
+
+<a id="dsh-desktop"></a>
 
 [English](DESIGN.md)
 
-在Windows上，DSH的桌面窗口由Main进程运行，Agent和工具由另一个进程（Host）执行。受保护启动时，FinShield把Host和工具进程放进AppContainer。Main和负责安装、授权的更新器仍在沙箱外
+在Windows上，FinShield把DeepSeek Harness（DSH）Desktop的Agent执行Host和工具进程放入AppContainer，前提是已经按保护流程启动。Main负责桌面窗口，安装与授权由更新器协调，两者都在沙箱外运行。
 
 适用于Windows x64上的DSH Desktop `>=0.2.1-rc.5 <0.3.0`。安装插件和查看当前Host的保护状态，见[DSH桌面版](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)
 

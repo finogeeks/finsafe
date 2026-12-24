@@ -2,13 +2,15 @@
 pageType: reference
 ---
 
-# 背景问答
+# AI 安全基础：Agent 权限与沙箱边界
+
+<a id="背景问答"></a>
 
 [English](../../en/reference/background-questions.md)
 
 <a id="背景问答ai-安全agent-安全与沙箱"></a>
 
-模型为什么会犯错？接上工具后，谁能阻止它改错文件？按问题查三个层次：模型判断、Agent执行任务时的授权，以及沙箱真正限制的资源。FinShield的安装和产品问题见[常见问题](faq.md)
+AI安全需要核对模型输出和误用可能造成的伤害；接入工具后，还要核对Agent行动的授权与资源权限。沙箱限制进程能访问的资源，回答是否正确、业务操作是否符合意图仍需另外判断。按下面的问答区分这些层次；FinShield安装与产品问题见[常见问题](faq.md)。
 
 ## AI safety
 

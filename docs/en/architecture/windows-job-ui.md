@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Windows desktop interaction and Job UI
+# Agent clipboard restrictions: Windows Job UI controls
+
+<a id="windows-desktop-interaction-and-job-ui"></a>
 
 [中文](../../zh-CN/architecture/windows-job-ui.md)
 
-An Agent in Windows AppContainer can have permission to write a report while being unable to read the clipboard or change mouse settings. File rules govern the report. Job UI restricts desktop interactions. These settings apply to `run` and `self-confine` entries with grouped UI options. Check your installed version's command help.
+FinShield uses Windows Job UI to control Agent clipboard reads and writes separately from file permissions. An Agent in AppContainer can be allowed to write a report while being unable to read the clipboard or change mouse settings. These settings apply to `run` and `self-confine` entries with grouped UI options; check your installed version’s command help.
 
 <a id="how-job-objects-relate-to-ui-restrictions"></a>
 

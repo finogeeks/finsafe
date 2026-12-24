@@ -5,9 +5,11 @@ pageType: reference
 <a id="finshield-for-dsh-desktop-operation-and-development"></a>
 <a id="dsh-operations"></a>
 
-# DSH operations for Windows
+# DSH Agent operations: Windows install, update and removal
 
-Windows operations reference. See the [DSH Desktop guide](README.md) for installation and default protection on Windows and macOS.
+<a id="dsh-operations-for-windows"></a>
+
+For DSH Agent operations on Windows, check FinShield’s preparation state and the current Host separately before restarting, updating or removing the plugin. For installation and default protection on Windows and macOS, see the [DSH Desktop guide](README.md).
 
 [中文](OPERATIONS-zh.md)
 
