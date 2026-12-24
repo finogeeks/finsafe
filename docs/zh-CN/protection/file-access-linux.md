@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 在Linux上检查文件权限
+<a id="在linux上检查文件权限"></a>
+
+# Linux Agent 文件权限：核对 Landlock 与路径规则
 
 [English](../../en/protection/file-access-linux.md)
 
-检查可写目录、只读参考目录，以及未声明的敏感路径
+检查 Linux Agent 文件权限，先匹配 FinShield CLI、helper 与主机条件。对照可写、只读路径，再检查未声明的合成敏感文件是否仍可读；没有 Landlock 时，读取可能成功。这里是 CLI 的 Shell 检查；Docker 实测、原生主机与完整 Agent 任务需分别验证。
 
 ## 开始前
 

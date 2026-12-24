@@ -6,11 +6,13 @@ pageType: capability
 <a id="finshield-在-macos-和-linux-上的防护"></a>
 <span id="智安盾linuxmacos产品提要"></span>
 
-# Linux与macOS
+<a id="linux与macos"></a>
+
+# macOS Agent 沙箱：FinShield 入口与 Linux 平台差异
 
 [English](../../en/overview/linux-macos.md)
 
-macOS上的DSH Desktop可用[FinShield插件](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)接入。其他macOS Agent和x86_64 GNU/Linux使用CLI启动受保护的命令。macOS用Seatbelt控制访问，Linux的文件和资源限制还取决于主机内核与授权。选择策略前先检查本机支持哪些机制
+FinShield 在 macOS 上通过 Seatbelt 约束启动的 Agent 命令，DSH Desktop 也可用[FinShield插件](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)接入。其他 macOS Agent 与 x86_64 GNU/Linux 通过 CLI 启动；Linux 的文件读取和资源限制取决于主机内核及授权。选择策略前先核对主机条件。
 
 <a id="选择-cli-与-agent-入口"></a>
 

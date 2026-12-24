@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Change one rule on a Windows standalone install
+<a id="change-one-rule-on-a-windows-standalone-install"></a>
+
+# Windows AI agent sandbox configuration: change a FinShield rule
 
 [中文](../../zh-CN/protection/configuration-windows.md)
 
-Find this install's Candidate and Effective. Add writable, read-only, and deny rules for your own test directory. Finish preparation, then read the `result` of `prepare check`
+Configure FinShield Personal Edition through this Windows installation’s Candidate and generated Effective. Prepare its permissions, inspect `result` from `prepare check`, then test actual file access.
 
 The commands were checked against CLI **0.11.84** help. [Change and apply settings](configuration.md) explains how a saved setting becomes active
 

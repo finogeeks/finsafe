@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 在Windows上检查文件权限
+<a id="在windows上检查文件权限"></a>
+
+# Windows Agent 文件权限：检查可写、只读与禁止路径
 
 [English](../../en/protection/file-access-windows.md)
 
-检查三条已经准备好的路径：可写、只读、禁止
+在已准备的可写、只读和禁止路径上，用自有临时文件检查 Windows Agent 文件权限。使用同一份 FinShield 安装的程序与已授权 Effective，对照受保护工具的返回和主机上的实际文件。 这里先检查 CLI 的 Shell 路径，Agent 工具的覆盖范围需另行核对。
 
 ## 开始前
 

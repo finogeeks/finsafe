@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Check file permissions on Linux
+<a id="check-file-permissions-on-linux"></a>
+
+# Linux AI agent file permissions: check mounts and omitted reads
 
 [中文](../../zh-CN/protection/file-access-linux.md)
 
-Check a writable directory, a read-only reference and an omitted sensitive path
+Check Linux AI agent file permissions with the matching FinShield CLI, helpers and host capabilities. Compare writable and read-only paths, then test whether an omitted synthetic sensitive file is still readable; without Landlock it can be. These are shell checks; keep Docker results separate from native-host and complete-Agent acceptance.
 
 ## Before you start
 

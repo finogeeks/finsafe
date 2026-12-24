@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# 修改设置并生效
+<a id="修改设置并生效"></a>
+
+# Agent 沙箱配置生效：从保存到新进程
 
 [English](../../en/protection/configuration.md)
 
-保存设置，只是把你想要的设置存了下来。要让Agent用上新设置，先完成对应入口的生效步骤，再重新启动执行工具的进程。最后用一次真实操作确认
+Agent 沙箱配置生效，需要完成所选 FinShield 入口的准备或策略选择步骤，再重新启动执行工具的进程。保存文件不会更新旧进程；用一次真实操作确认新规则。
 
 DSH插件、OpenCode插件、Windows PII示例、macOS和Linux的CLI各有各的配置，不能互相替代
 

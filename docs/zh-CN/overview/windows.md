@@ -6,11 +6,15 @@ pageType: capability
 <a id="finshield-在-windows-上的防护"></a>
 <span id="智安盾windows产品提要"></span>
 
-# Windows：接入与防护
+<a id="windows接入与防护"></a>
+
+# Windows Agent 沙箱：FinShield 接入与防护
 
 [English](../../en/overview/windows.md)
 
-在Windows上，FinShield把执行命令和工具的进程放进AppContainer。先找到你的Agent用哪个进程工作，再看这个进程能修改哪些文件、操作哪些窗口、连到哪些服务。下面的插件默认值来自DSH和OpenCode Windows x64的0.11.85随包配置
+FinShield 在 Windows 上用 AppContainer 约束受支持的 Agent 执行进程。按 Agent 形态选择实际工作的 Host 或 CLI 入口，再核对有效的文件、桌面和网络权限。范围外的应用和服务仍按各自的权限运行。
+
+下面的插件默认值来自DSH和OpenCode Windows x64的0.11.85随包配置
 
 <a id="先选择应用入口"></a>
 <a id="选择-windows-接入方式"></a>

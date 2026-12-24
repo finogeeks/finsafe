@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Change and apply settings
+<a id="change-and-apply-settings"></a>
+
+# Apply AI agent sandbox policy changes in FinShield
 
 [中文](../../zh-CN/protection/configuration.md)
 
-A save only stores the setting you want. For the Agent to use it, complete your entry's activation steps and restart the process that runs the tools. Confirm with one real operation
+To apply AI agent sandbox policy changes in FinShield, complete your entry’s activation workflow and restart the execution process. Confirm the new rule with a real operation.
 
 The DSH plugin, the OpenCode plugin, the Windows PII example, and the macOS and Linux CLI each have their own configuration, and one does not replace another
 

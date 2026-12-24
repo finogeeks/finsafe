@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# 在Windows独立安装上改一条规则
+<a id="在windows独立安装上改一条规则"></a>
+
+# Windows Agent 沙箱配置：修改个人版路径规则
 
 [English](../../en/protection/configuration-windows.md)
 
-找到这份安装的Candidate和Effective，给自己的测试目录加上可写、只读和拒绝，完成准备，再看`prepare check`的`result`
+在 Windows 上配置 FinShield 个人版时，先选中本次安装的 Candidate 与生成的 Effective。给自有测试目录设置规则，完成准备，再看 `prepare check` 的 `result`，并核对实际文件权限。
 
 命令按CLI **0.11.84**的帮助核对。设置怎样从保存变成正在使用，见[修改设置并生效](configuration.md)
 

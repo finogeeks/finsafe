@@ -6,11 +6,15 @@ pageType: capability
 <a id="finshield-on-windows"></a>
 <span id="finshield-windows-product-introduction"></span>
 
-# Windows: integration and controls
+<a id="windows-integration-and-controls"></a>
+
+# Windows AI agent sandbox: FinShield execution and controls
 
 [中文](../../zh-CN/overview/windows.md)
 
-On Windows, FinShield places the process that runs commands and tools in AppContainer. Identify that process first. Its settings determine which files it can change, which windows it can interact with and which services it can reach. The plugin defaults below apply to the bundled DSH and OpenCode Windows x64 configurations in 0.11.85.
+FinShield provides a Windows AI agent sandbox for supported local execution processes using AppContainer. Choose the Agent’s actual execution Host or CLI entry, then check its effective file, desktop and network permissions. Applications and services launched separately retain their own controls.
+
+The plugin defaults below apply to the bundled DSH and OpenCode Windows x64 configurations in 0.11.85.
 
 <a id="choose-an-application-entry-point"></a>
 <a id="choose-a-windows-entry"></a>
