@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# 接入你的Agent
+<a id="接入你的agent"></a>
+
+# Agent 沙箱接入：按平台选择插件、桌面或 CLI
 
 [English](../../en/agents/README.md)
 
-Agent照常安装和使用，通过插件或FinShield入口启动受保护的执行进程。
+接入 FinShield 沙箱时，先按操作系统和 Agent 形态选择插件、桌面入口或 CLI，在策略下启动受支持的执行进程。确认实际运行工具的进程；从其他入口打开的应用和独立服务仍按各自的权限运行。
 
 ## 三种接法
 
@@ -39,7 +41,7 @@ DSH的插件要装在Desktop配置里，`web`配置是另一个安装目标。
 | Codex CLI | Windows | 命令行 | [接入指南](codex.md) |
 | Claude Code CLI | Windows | 命令行 | [接入指南](claude.md) |
 | Kilo CLI | Windows | 插件 | [接入指南](kilo.md#kilo-cli) |
-| DeerFlow | Windows、macOS、Linux | Python 提供程序（尚未发布到 PyPI） | [包与配置](https://finshield.finogeeks.club/zh-CN/agents/deerflow.html) |
+| DeerFlow | Windows、macOS、Linux | Python 提供程序（已发布到 PyPI） | [包与配置](https://finshield.finogeeks.club/zh-CN/agents/deerflow.html) |
 | Codex CLI | macOS | 命令行 | [安装](../getting-started/install.md#macos)、[启动步骤](#macos和linux用命令行启动) |
 | Hermes CLI | macOS | 命令行，或`finsafe hermes` | [启动步骤](#macos和linux用命令行启动)、[macOS记录](../reference/macos-verification-2026-12-03.md) |
 | Claude Code CLI | macOS | 命令行 | [启动步骤](#macos和linux用命令行启动)、[macOS记录](../reference/macos-verification-2026-12-03.md) |

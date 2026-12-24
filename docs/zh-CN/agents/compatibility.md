@@ -2,13 +2,13 @@
 pageType: capability
 ---
 
-# 兼容范围
+<a id="兼容范围"></a>
+
+# Agent 沙箱兼容列表：按系统和 Agent 形态查入口
 
 [English](../../en/agents/compatibility.md)
 
-你的Agent有已发布的插件，就用插件。没有插件，用`finsafe`命令行接
-
-FinShield能在Windows、macOS和Linux上用。每个Agent的形态、接法和版本各不相同，在下面的表里找你的那一行
+这份 Agent 沙箱兼容列表按操作系统和 Agent 形态列出 FinShield 接入入口。已发布插件、命令行接入和策略示例的要求各不相同；查看对应记录，区分启动、组件检查与完整 Agent 任务的结果。
 
 ## 表里的词
 
@@ -23,7 +23,7 @@ FinShield能在Windows、macOS和Linux上用。每个Agent的形态、接法和�
 ## DeerFlow Python 提供程序
 
 DeerFlow 通过外部 Python 提供程序接入 Windows、macOS 和 Linux。
-FinShield 发布稳定版时会自动同步源码。Python 包尚未发布到 PyPI。
+FinShield 发布稳定版时会自动同步源码。提供程序已发布到 PyPI；已测平台和剩余范围以发布记录为准。
 见[包与配置](https://finshield.finogeeks.club/zh-CN/agents/deerflow.html)及[发布记录](../reference/deerflow-integration-records.md)。
 
 ## Windows

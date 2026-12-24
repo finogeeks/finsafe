@@ -2,13 +2,15 @@
 pageType: task
 ---
 
-# 首次使用排错
+<a id="首次使用排错"></a>
+
+# Agent 沙箱故障排查：从实际报错定位问题
 
 [English](../../en/getting-started/troubleshoot.md)
 
 <a id="troubleshoot"></a>
 
-在下面找到你看到的现象，按步骤做。没解决，就去[获取帮助](#获取帮助)
+做 FinShield 的 Agent 沙箱故障排查，先定位安装、授权、Agent 登录、工具或网络中的失败环节。按对应现象检查；仍未解决时，保留原始错误并[获取帮助](#获取帮助)。
 
 1. [命令找不到、版本不对或起不来](#command)
 2. [授权反复弹出，或保存后没变化](#authorization)

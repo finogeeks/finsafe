@@ -2,13 +2,15 @@
 pageType: task
 ---
 
-# Troubleshoot first use
+<a id="troubleshoot-first-use"></a>
+
+# AI agent sandbox troubleshooting: find the failing step
 
 [中文](../../zh-CN/getting-started/troubleshoot.md)
 
 <a id="troubleshoot"></a>
 
-Find what you see in the list and follow the steps. If the steps do not help, go to [Get help](#get-help)
+Find the failing step in FinShield: installation, authorization, Agent login, tools or network access. Follow its checks and [get help](#get-help) if the problem remains.
 
 1. [Command not found, wrong version, or no start](#command)
 2. [Repeated authorization prompt, or a saved setting has no effect](#authorization)

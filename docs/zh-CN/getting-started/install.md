@@ -2,13 +2,17 @@
 pageType: task
 ---
 
-# 安装FinShield
+<a id="安装finshield"></a>
+
+# Agent 沙箱安装：FinShield 个人版
 
 [English](../../en/getting-started/install.md)
 
+安装 FinShield 个人版，为本机受支持的 Agent 工具接入沙箱。先按系统和处理器选择安装包，装好后核对版本与主机条件，再检查防护是否生效。
+
 DSH Desktop 请先比较[插件与 Windows 个人版入口](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)。只接入 Kilo CLI？先看 [Kilo 插件指南](../agents/kilo.md)，无需预装独立客户端。下载其他个人版安装包，请到[下载页](download.md)。
 
-装好FinShield，核对版本，再打开[先看效果](demos.md)，把四个基本功能跑一遍
+安装后，打开[功能演示](demos.md)，按对应平台和策略检查实际结果。
 
 | 系统 | 下载 | 装好后有什么 |
 | --- | --- | --- |

@@ -2,13 +2,15 @@
 pageType: capability
 ---
 
-# FinShield防护什么
+<a id="finshield防护什么"></a>
+
+# Agent 沙箱防护范围：文件、桌面、网络与资源
 
 [English](../../en/protection/README.md)
 
-FinShield管的是受保护的Agent进程：它能读哪些文件、能改哪些文件，能做哪些系统、桌面和网络操作。你平时怎么用Agent，还怎么用
+FinShield 的 Agent 沙箱防护范围是从受支持入口启动的本机执行进程。文件、桌面、网络和资源控制取决于平台、入口与有效策略；下面分别列出可配置的能力和插件默认打开的防护。
 
-电脑上的其他程序不会自动受保护。FinShield不备份文件，也不能撤销已经做了的修改
+范围外的应用要各自设置防护。FinShield 不备份文件，也不能撤销已经发生的修改。
 
 ## 防四类风险
 

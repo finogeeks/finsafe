@@ -2,13 +2,15 @@
 pageType: capability
 ---
 
-# What FinShield protects
+<a id="what-finshield-protects"></a>
+
+# AI agent sandbox controls: what FinShield protects
 
 [中文](../../zh-CN/protection/README.md)
 
-FinShield controls the protected Agent process: which files it can read and change, and which system, desktop and network operations it can do. Your normal work with the Agent stays the same
+FinShield applies AI agent sandbox controls to supported local execution processes. File, desktop, network and resource controls depend on the platform, launch entry and effective policy; the tables below distinguish available controls from plugin defaults.
 
-Other programs on the computer are not protected automatically. FinShield does not back up files, and it cannot undo a change
+Applications outside that entry need their own controls. FinShield does not back up files or undo changes.
 
 ## Four kinds of risk
 

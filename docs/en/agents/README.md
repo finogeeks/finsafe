@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Connect your Agent
+<a id="connect-your-agent"></a>
+
+# AI agent sandbox integrations: choose a FinShield entry
 
 [中文](../../zh-CN/agents/README.md)
 
-Install and use your Agent as usual. Use a plugin or a FinShield launch entry to protect its execution process.
+Connect your Agent to FinShield with a plugin, desktop entry or CLI that starts supported execution processes under your policy. Choose by operating system and Agent form, then check the tools that actually run. An Agent opened outside that entry and independent services keep their own permissions.
 
 ## Three ways to connect
 
@@ -39,7 +41,7 @@ The desktop version, the IDE extension and the command-line version of one Agent
 | Codex CLI | Windows | Command line | [Guide](codex.md) |
 | Claude Code CLI | Windows | Command line | [Guide](claude.md) |
 | Kilo CLI | Windows | Plugin | [Guide](kilo.md#kilo-cli) |
-| DeerFlow | Windows, macOS, Linux | Python provider (PyPI release pending) | [Package and configuration](https://finshield.finogeeks.club/en/agents/deerflow.html) |
+| DeerFlow | Windows, macOS, Linux | Python provider (published on PyPI) | [Package and configuration](https://finshield.finogeeks.club/en/agents/deerflow.html) |
 | Codex CLI | macOS | Command line | [Install](../getting-started/install.md#macos), [steps](#macos-and-linux-start-from-the-command-line) |
 | Hermes CLI | macOS | Command line, or `finsafe hermes` | [Steps](#macos-and-linux-start-from-the-command-line), [macOS record](../reference/macos-verification-2026-12-03.md) |
 | Claude Code CLI | macOS | Command line | [Steps](#macos-and-linux-start-from-the-command-line), [macOS record](../reference/macos-verification-2026-12-03.md) |

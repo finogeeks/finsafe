@@ -2,13 +2,17 @@
 pageType: task
 ---
 
-# Install FinShield
+<a id="install-finshield"></a>
+
+# AI agent sandbox installation: FinShield Personal Edition
 
 [中文](../../zh-CN/getting-started/install.md)
 
+Install FinShield Personal Edition on your computer to sandbox supported Agent tools. Choose the package for your system and processor, then check the version and host requirements before trying a protection check.
+
 For DSH Desktop, compare the [plugin and Windows Personal Edition entries](https://finshield.finogeeks.club/en/agents/dsh.html). For Kilo CLI, start with the [Kilo plugin guide](../agents/kilo.md); no standalone client is required first. For other personal-edition packages, use the [download page](download.md).
 
-Install FinShield, check the version, then open [See the results](demos.md) and run the four basic functions
+After installation, open [the demonstrations](demos.md) for the checks that match your platform and policy.
 
 | System | Download | You get |
 | --- | --- | --- |
