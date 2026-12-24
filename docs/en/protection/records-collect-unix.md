@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Collect a macOS or Linux record
+<a id="collect-a-macos-or-linux-record"></a>
+
+# Agent CLI logs: capture records on macOS and Linux
 
 [中文](../../zh-CN/protection/records-collect-unix.md)
 
-Use your own temporary file and collect the original output of one `run --json` run. The commands come from existing dated records. After you change a path or a version, check the result yourself
+Collect one FinShield personal-CLI `run --json` result on macOS or Linux with a temporary file you own. Keep complete output and stderr, then compare classification with the actual file result. The commands come from dated records; check results for your paths and version. Agent tool coverage needs a separate check.
 
 ## Before you start
 

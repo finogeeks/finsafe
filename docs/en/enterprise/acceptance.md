@@ -4,11 +4,13 @@ pageType: capability
 
 <a id="enterprise-pilot-acceptance-worksheet"></a>
 
-# Pilot acceptance worksheet
+<a id="pilot-acceptance-worksheet"></a>
+
+# Agent pilot acceptance: evidence and sign-off
 
 [中文](../../zh-CN/enterprise/acceptance.md)
 
-To accept a pilot task, check both the business output and the required boundary. For a report generated from read-only material, the business owner reviews the report while the security owner checks the source files and where the report was written. If the only evidence for a critical boundary is a prompt, mark the result pending and hold rollout.
+FinShield Agent pilot acceptance checks both useful business output and the required protection boundary. For a report generated from read-only material, the business owner reviews the report while the security owner checks the source files and where the report was written. If the only evidence for a critical boundary is a prompt, mark the result pending and hold rollout.
 
 Before signing off, [check that this run produced the requested output](../blog/agent-task-completion.md). Then [decide which tasks and environments the evidence supports](../blog/enterprise-protection-readiness.md).
 

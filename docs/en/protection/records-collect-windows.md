@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Collect a Windows record
+<a id="collect-a-windows-record"></a>
+
+# Windows AI agent logs: capture one FinShield run
 
 [中文](../../zh-CN/protection/records-collect-windows.md)
 
-Use your own temporary file and collect the original output of one `run --json` run. The commands come from existing dated records. After you change a path or a version, check the result yourself
+When investigating Windows AI agent logs, start with one FinShield personal-CLI `run --json` capture using a temporary file you own. The commands come from the installed 0.11.84 record; check results for your paths and version. This is a CLI workload record, not a complete Agent audit.
 
 ## Before you start
 

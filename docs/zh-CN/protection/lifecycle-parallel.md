@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# 并行任务与Git worktree
+<a id="并行任务与git-worktree"></a>
+
+# Agent 并行任务：共享资源与 worktree
 
 [English](../../en/protection/lifecycle-parallel.md)
 
-两个任务同时跑之前，先确定它们共用什么。工作目录分开了，沙箱身份并没有分开。Git worktree还和主仓库共用对象、引用和配置
+运行 FinShield 保护的 Agent 并行任务前，先核对共享文件、授权、状态、端口与服务。工作目录分开不会产生独立的沙箱身份；Git worktree 仍共用对象、引用和配置。需要依赖任务隔离时，先用可丢弃的数据核对具体资源。
 
 ## 并行任务需要明确边界 {#并行任务需要明确边界}
 

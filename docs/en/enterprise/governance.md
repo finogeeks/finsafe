@@ -4,11 +4,13 @@ pageType: capability
 
 <a id="authorization-and-policy-governance"></a>
 
-# Authorization & policy governance
+<a id="authorization--policy-governance"></a>
+
+# Agent policy governance: owners and lifecycle
 
 [中文](../../zh-CN/enterprise/governance.md)
 
-Before the pilot, ask the business owner to approve the task and data scope. Have the integration owner identify the process and account that will execute it, and the policy owner confirm which configuration that entry actually uses. A remote service has its own credential issuer. Agree who can pause rollout, stop local work or revoke service access, and name the recovery lead and their backup.
+Agent policy governance for a FinShield pilot starts with named owners: the business owner approves tasks and data, the integration owner identifies the executing process and account, and the policy owner confirms the configuration in use. Keep the remote credential issuer separate. Name who can pause rollout, stop local work or revoke access, plus the recovery lead and backup.
 
 ## Establish the delivered scope first
 
