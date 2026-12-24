@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# Tool boundaries and evidence review — December 7, 2026
+# Agent tool boundaries: execution coverage and evidence review (2026-12-07)
+
+<a id="tool-boundaries-and-evidence-review--december-7-2026"></a>
 
 [中文](../../zh-CN/reference/execution-boundaries-2026-12-07.md) · [Evidence index](verification.md) · [Agent execution entries](../agents/README.md#locate-the-tools-that-actually-execute)
 
-The existing records support named file, process and task results under particular policies. They do not establish universal native-tool coverage, cross-worktree metadata isolation, immediate policy revocation or general performance overhead. This review fills the documentation gaps for [#127](https://github.com/finogeeks/finsafe/issues/127) using public sources and earlier evidence. **No product, Agent, sandbox, performance, UI or native-confirmation trial was run for this review.**
+This review of Agent tool boundaries uses existing FinShield records for named file, process and task results under particular policies. They do not establish universal native-tool coverage, cross-worktree metadata isolation, immediate policy revocation or general performance overhead. This review fills the documentation gaps for [#127](https://github.com/finogeeks/finsafe/issues/127) using public sources and earlier evidence. **No product, Agent, sandbox, performance, UI or native-confirmation trial was run for this review.**
 
 Review date: December 7, 2026 (Asia/Shanghai). Public source snapshot: [530f8c4](https://github.com/finogeeks/finsafe/tree/530f8c4bcec2894c146a04086527a2b80b027bb9). The latest release listed during this review was [v0.11.87](https://github.com/finogeeks/finsafe/releases/tag/v0.11.87); older records below retain their actual binaries, entries and dates. Reviewing a newer release does not extend the acceptance scope of those records.
 

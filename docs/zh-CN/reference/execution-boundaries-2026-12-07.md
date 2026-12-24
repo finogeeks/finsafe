@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# 工具执行边界与证据审阅 — 2026 年 12 月 7 日
+# Agent 工具边界：执行覆盖与证据审阅（2026-12-07）
+
+<a id="工具执行边界与证据审阅--2026-年-12-月-7-日"></a>
 
 [English](../../en/reference/execution-boundaries-2026-12-07.md) · [证据索引](verification.md) · [Agent 执行入口](../agents/README.md#找到实际执行工具的进程)
 
-已有记录支持特定策略下指定的文件、进程和任务结果。它们不足以证明所有原生工具都受保护、跨 worktree 元数据已隔离、策略能即时撤权，也不能给出通用的性能开销结论。本次使用公开来源与已有证据补齐 [#127](https://github.com/finogeeks/finsafe/issues/127) 的文档缺口。**本次审阅没有运行产品、Agent、沙箱、性能、界面或原生确认框测试。**
+这份Agent工具边界审阅使用FinShield已有记录，核对特定策略下指定的文件、进程和任务结果。它们不足以证明所有原生工具都受保护、跨 worktree 元数据已隔离、策略能即时撤权，也不能给出通用的性能开销结论。本次使用公开来源与已有证据补齐 [#127](https://github.com/finogeeks/finsafe/issues/127) 的文档缺口。**本次审阅没有运行产品、Agent、沙箱、性能、界面或原生确认框测试。**
 
 审阅日期：2026 年 12 月 7 日（Asia/Shanghai）。公开源码快照：[530f8c4](https://github.com/finogeeks/finsafe/tree/530f8c4bcec2894c146a04086527a2b80b027bb9)。本次发布清单中的最新版本为 [v0.11.87](https://github.com/finogeeks/finsafe/releases/tag/v0.11.87)；下列旧记录保留实际二进制、入口和日期，审阅新版不会扩大旧结果的验收范围。
 

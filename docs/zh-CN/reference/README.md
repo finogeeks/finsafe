@@ -2,13 +2,15 @@
 pageType: reference
 ---
 
-# 参考资料
+# Agent 安全资料：FinShield 参考与记录
+
+<a id="参考资料"></a>
 
 [English](../../en/reference/README.md)
 
 <a id="参考资料与支持"></a>
 
-查本机支持的命令，先运行`finsafe help`；核对一项防护结果，先选与你的版本、平台和启动入口相同的记录
+FinShield的Agent安全资料把安装与配置参考、白皮书和带日期验证记录连在一起。查本机支持的命令，先运行`finsafe help`；核对一项防护结果，先选与你的版本、平台和启动入口相同的记录
 
 | 想查什么 | 从哪里开始 |
 | --- | --- |

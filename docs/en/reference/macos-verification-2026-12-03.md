@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# macOS Agent, privacy-guard and performance verification — December 3, 2026
+# macOS AI sandbox tests: Codex task, TLS failure and timings (2026-12-03)
+
+<a id="macos-agent-privacy-guard-and-performance-verification--december-3-2026"></a>
 
 [中文](../../zh-CN/reference/macos-verification-2026-12-03.md) · [Evidence index](verification.md) · [Self-check guide](../protection/verify.md)
 
-On this Mac, an already authenticated Codex CLI completed an allowed read, model call and workspace write through FinShield `run` with an explicit host-network wrapper policy. The same Agent, under that policy, read a read-only fixture, failed to overwrite or delete it, failed to read undeclared deny and synthetic-credential files, failed to write outside the workspace, and posted to an owned loopback receiver. The advertised `finsafe codex` privacy-guard entry did not complete a model request: Codex rejected the intercepting TLS certificate. A defined 1 MiB startup/file workload was measured on the same host.
+In these macOS AI sandbox tests, an already authenticated Codex CLI completed an allowed read, model call and workspace write through FinShield `run` with an explicit host-network wrapper policy. The same Agent, under that policy, read a read-only fixture, failed to overwrite or delete it, failed to read undeclared deny and synthetic-credential files, failed to write outside the workspace, and posted to an owned loopback receiver. The advertised `finsafe codex` privacy-guard entry did not complete a model request: Codex rejected the intercepting TLS certificate. A defined 1 MiB startup/file workload was measured on the same host.
 
 This record reuses the personal-CLI component observations already reported in [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261). Those CLI results are not a complete-Agent task. Hermes remained unauthenticated (`Invalid refresh token` / Nous Portal). Claude Code was not logged in. No token was requested or published.
 

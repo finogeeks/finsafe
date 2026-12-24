@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# Windows file, Agent and Inspector verification — December 3, 2026
+# Windows AI sandbox tests: files, Codex attempt and Inspector (2026-12-03)
+
+<a id="windows-file-agent-and-inspector-verification--december-3-2026"></a>
 
 [中文](../../zh-CN/reference/windows-verification-2026-12-03.md) · [Evidence index](verification.md) · [Self-check guide](../protection/verify.md)
 
-The installed Windows 0.11.84 configuration allowed writes to a test workspace, allowed reads of a read-only fixture, rejected its modification/deletion, and rejected reading a fixture under an already prepared deny rule. The separate 0.11.85 Inspector demo forwarded ordinary text, blocked its synthetic resident-ID preset in Block mode and forwarded the original in Warn mode. A protected Codex task failed at authentication before file-tool execution; it is not a successful Agent acceptance result.
+The Windows AI sandbox tests used an installed FinShield 0.11.84 configuration that allowed writes to a test workspace, allowed reads of a read-only fixture, rejected its modification/deletion, and rejected reading a fixture under an already prepared deny rule. The separate 0.11.85 Inspector demo forwarded ordinary text, blocked its synthetic resident-ID preset in Block mode and forwarded the original in Warn mode. A protected Codex task failed at authentication before file-tool execution; it is not a successful Agent acceptance result.
 
 ## Environment and artifacts
 

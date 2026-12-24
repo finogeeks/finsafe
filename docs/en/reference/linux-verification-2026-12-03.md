@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# Linux personal-CLI verification — December 3, 2026
+# Linux AI sandbox tests: Docker CLI results and limits (2026-12-03)
+
+<a id="linux-personal-cli-verification--december-3-2026"></a>
 
 [中文](../../zh-CN/reference/linux-verification-2026-12-03.md) · [Evidence index](verification.md) · [Self-check guide](../protection/verify.md)
 
-Linux personal-CLI `run` was measured in privileged Docker Desktop on a Mac, not on a native Linux server with Landlock. Bind-mount file writes outside the workspace were denied. Reads of an undeclared directory and of a custom synthetic credential file **succeeded**. `self-confine` failed closed because Landlock was only partially enforced. No authenticated Linux Agent CLI was present. A defined 1 MiB startup/file workload was measured on this guest. These numbers include linux/amd64 emulation on Apple Silicon and must not be quoted as native x86_64 overhead.
+Linux AI sandbox tests measured the FinShield personal-CLI `run` in privileged Docker Desktop on a Mac, not on a native Linux server with Landlock. Bind-mount file writes outside the workspace were denied. Reads of an undeclared directory and of a custom synthetic credential file **succeeded**. `self-confine` failed closed because Landlock was only partially enforced. No authenticated Linux Agent CLI was present. A defined 1 MiB startup/file workload was measured on this guest. These numbers include linux/amd64 emulation on Apple Silicon and must not be quoted as native x86_64 overhead.
 
 A Lima Ubuntu 24.04 aarch64 VM (`finsafe-ll`) was started to obtain a real kernel; its cloud image download did not finish in this session. Docker Desktop linuxkit therefore remains the executed Linux environment. It does not replace a Landlock-capable host for path-mode claims.
 

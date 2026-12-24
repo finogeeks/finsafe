@@ -2,13 +2,15 @@
 pageType: reference
 ---
 
-# Verification evidence
+# Agent security evidence: verification records and performance index
+
+<a id="verification-evidence"></a>
 
 [中文](../../zh-CN/reference/verification.md) · [Run your own self-check](../protection/verify.md) · [Reference](README.md)
 
 <span id="protection-verification-and-performance-evidence"></span>
 
-To check a file rule, Agent task, PII delivery or shell result, find its entry in the [claim-to-record table](#claim-record-map) and open the dated report. For runtime cost, see the [1 MiB workload timings](#performance-report-inventory). To check whether the results cover your deployment, compare the platform, version and process in the [missing runs](#missing-verification-runs).
+Use Agent security evidence for FinShield to match a claimed result to the record for its platform, version and process. To check a file rule, Agent task, PII delivery or shell result, find its entry in the [claim-to-record table](#claim-record-map) and open the dated report. For runtime cost, see the [1 MiB workload timings](#performance-report-inventory). To check whether the results cover your deployment, compare the platform, version and process in the [missing runs](#missing-verification-runs).
 
 ## Which kind of evidence answers my question? {#read-the-evidence-by-scope}
 

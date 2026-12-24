@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# macOS Agent、privacy-guard 与性能验证 — 2026年12月3日
+# macOS AI 沙箱测试：Codex 任务、TLS 失败与计时（2026-12-03）
+
+<a id="macos-agentprivacy-guard-与性能验证--2026年12月3日"></a>
 
 [English](../../en/reference/macos-verification-2026-12-03.md) · [证据索引](verification.md) · [自检指南](../protection/verify.md)
 
-在这台 Mac 上，已登录的 Codex CLI 通过 FinShield `run` 和显式 host-network wrapper 策略，完成了允许的读取、模型调用和工作区写入。同一 Agent 在该策略下读取了只读夹具，覆盖/删除失败，读取未声明的拒绝文件和自定义位置合成凭据失败，向工作区外写入失败，并向自有回环接收端发送了 POST。所列的入口 `finsafe codex`（privacy-guard）未完成模型请求：Codex 拒绝拦截用 TLS 证书。同一主机上测量了固定 1 MiB 启动/文件负载。
+在这组macOS AI沙箱测试中，已登录的 Codex CLI 通过 FinShield `run` 和显式 host-network wrapper 策略，完成了允许的读取、模型调用和工作区写入。同一 Agent 在该策略下读取了只读夹具，覆盖/删除失败，读取未声明的拒绝文件和自定义位置合成凭据失败，向工作区外写入失败，并向自有回环接收端发送了 POST。所列的入口 `finsafe codex`（privacy-guard）未完成模型请求：Codex 拒绝拦截用 TLS 证书。同一主机上测量了固定 1 MiB 启动/文件负载。
 
 本记录复用 [#110](https://github.com/finogeeks/finsafe/issues/110#issuecomment-7372339261) 已报告的个人 CLI 组件观察。那些 CLI 结果不是完整 Agent 任务。Hermes 仍未登录（`Invalid refresh token` / Nous Portal）。Claude Code 未登录。未索取或公布 token。
 

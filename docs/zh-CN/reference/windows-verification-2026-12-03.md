@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# Windows 文件、Agent 与 Inspector 验证记录：2026 年 12 月 3 日
+# Windows AI 沙箱测试：文件、Codex 尝试与 Inspector（2026-12-03）
+
+<a id="windows-文件agent-与-inspector-验证记录2026-年-12-月-3-日"></a>
 
 [English](../../en/reference/windows-verification-2026-12-03.md) · [证据索引](verification.md) · [自检指南](../protection/verify.md)
 
-本机安装的 Windows 0.11.84 配置允许测试工作区写入和只读文件读取，拒绝修改／删除只读文件，也拒绝读取已有授权拒绝规则覆盖的测试文件。独立的 0.11.85 Inspector 演示放行普通文本，在 Block 模式阻止合成身份证号预设，在 Warn 模式转发原文。受保护 Codex 任务在文件工具执行前因鉴权失败而结束，不能算作 Agent 验收通过。
+这组Windows AI沙箱测试中，本机安装的FinShield Windows 0.11.84配置允许测试工作区写入和只读文件读取，拒绝修改／删除只读文件，也拒绝读取已有授权拒绝规则覆盖的测试文件。独立的 0.11.85 Inspector 演示放行普通文本，在 Block 模式阻止合成身份证号预设，在 Warn 模式转发原文。受保护 Codex 任务在文件工具执行前因鉴权失败而结束，不能算作 Agent 验收通过。
 
 ## 环境与产物
 

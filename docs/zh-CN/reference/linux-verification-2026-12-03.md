@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# Linux 个人 CLI 验证 — 2026年12月3日
+# Linux AI 沙箱测试：Docker CLI 结果与限制（2026-12-03）
+
+<a id="linux-个人-cli-验证--2026年12月3日"></a>
 
 [English](../../en/reference/linux-verification-2026-12-03.md) · [证据索引](verification.md) · [自检指南](../protection/verify.md)
 
-Linux 个人 CLI `run` 在 Mac 上的 privileged Docker Desktop 中测量，不是带 Landlock 的原生 Linux 服务器。工作区外的绑定挂载写入被拒绝。未声明目录和自定义位置合成凭据的**读取成功**。`self-confine` 因 Landlock 只部分生效而 fail-closed。客户机中没有已登录的 Linux Agent CLI。同一客户机上测量了固定 1 MiB 启动/文件负载。这些数字含 Apple Silicon 上的 linux/amd64 模拟，不能当作原生 x86_64 开销引用。
+这组Linux AI沙箱测试在Mac上的privileged Docker Desktop中测量FinShield个人CLI `run`，不是带Landlock的原生Linux服务器。工作区外的绑定挂载写入被拒绝。未声明目录和自定义位置合成凭据的**读取成功**。`self-confine` 因 Landlock 只部分生效而 fail-closed。客户机中没有已登录的 Linux Agent CLI。同一客户机上测量了固定 1 MiB 启动/文件负载。这些数字含 Apple Silicon 上的 linux/amd64 模拟，不能当作原生 x86_64 开销引用。
 
 为获得真实内核，曾启动 Lima Ubuntu 24.04 aarch64 虚拟机（`finsafe-ll`）；本会话内云镜像下载未完成。因此实际执行环境仍是 Docker Desktop linuxkit。它不能替代有 Landlock 的主机来声称 path 模式通过。
 
