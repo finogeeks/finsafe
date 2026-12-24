@@ -4,13 +4,17 @@ pageType: article
 
 <a id="what-do-you-approve-when-you-approve-a-script"></a>
 
-# What a script approval covers
+<a id="what-a-script-approval-covers"></a>
+
+# AI Agent script approvals: what Allow once authorizes
 
 [中文](../../zh-CN/blog/script-approval.md)
 
-Before you select Allow, check who will do what. Running a reporting script, sending the report to a recipient and changing production data at that service are three distinct operations. A script can keep the same name while a change of file, account or destination changes its effects.
+An AI Agent tool approval permits the action shown under that Agent's rules. Windows or FinShield preparation grants resource permissions for a selected installation, while Inspector's Allow once decides whether to send one pending request on a supported inspection path. Before approving a script, check its contents, executor, files and service account: changing any of them can change the operation's effects.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
+For [Codex CLI](../agents/codex.md) or [Claude Code CLI](../agents/claude.md), follow the Personal Edition guide for that Windows entry and retain the Agent approvals it specifies. For [DSH](/en/agents/dsh.html) or [OpenCode](/en/agents/opencode.html), first choose the plugin or Personal Edition. Then use [verification](../protection/verify.md) to compare the actual executor, permitted file operations and any receiving-side effect.
 
 <a id="four-decisions-can-surround-one-script"></a>
 

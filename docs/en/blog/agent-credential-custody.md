@@ -4,13 +4,17 @@ pageType: article
 
 <a id="where-should-agent-credentials-live"></a>
 
-# Where Agent credentials live
+<a id="where-agent-credentials-live"></a>
+
+# AI Agent API key security: files, environment variables and secret custody
 
 [中文](../../zh-CN/blog/agent-credential-custody.md)
 
-When the integration permits it, give a named custodian responsibility for reusable credentials and keep them outside the Agent task’s readable state. Grant only the service access the task needs, and end it when it expires. If the client needs the original token, its code and children that inherit the token may use or copy it. Changing file permissions afterward cannot recall the value.
+An AI Agent API key or service token gives its holder access to the issuing service. Where the integration supports it, keep reusable secrets outside the task's readable state and grant only the service operations it needs. Environment variables and credential stores can supply the original value to a client, so check what that client and its children receive, who controls remote permissions and who can revoke access.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
+For local FinShield file rules, select the [DSH](/en/agents/dsh.html) or [OpenCode](/en/agents/opencode.html) plugin or Personal Edition entry, then use the matching [file configuration](../protection/file-access.md). Check copied keys and inherited environment variables separately. The [network and credential guide](../protection/network-pii.md#credentials-and-service-side-authorization) explains why a permitted destination does not scope a service token.
 
 <a id="choose-who-may-read-a-credential-and-who-may-use-it"></a>
 

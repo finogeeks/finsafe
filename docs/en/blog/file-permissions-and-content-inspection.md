@@ -2,15 +2,25 @@
 pageType: article
 ---
 
-# File permissions and content inspection
+<a id="file-permissions-and-content-inspection"></a>
+
+# AI Agent file permissions and PII redaction: can read-only data leak?
 
 [中文](../../zh-CN/blog/file-permissions-and-content-inspection.md)
 
 <a id="how-do-file-permissions-and-sensitive-content-inspection-work-together"></a>
 
-An Agent can read a read-only file. The file restriction prevents the covered operation from overwriting the original. If the output directory is writable, the Agent can save its summary there. If the summary or tool output contains a sensitive value, sending that value to a model is a separate operation. Check the request path and what content inspection does with the selected fields
+Read-only access lets an AI Agent read a file while preventing covered writes to the original. The Agent may still copy its contents into a tool result, output file or model request. FinShield file rules control access to the source path; PII inspection acts on selected request text only on a supported, enabled route.
+
+| Control | What it changes | What still needs a check |
+| --- | --- | --- |
+| Read-only source | Permits reading and rejects covered changes to the original | Copies, output files and outgoing text |
+| Denied source read | Rejects the covered process's read of that path | Other copies, pasted input and independent services |
+| PII inspection | Applies policy to selected text on a supported request path | Parser coverage, effective policy, local originals and receiver evidence |
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
+Choose the actual entry before configuring these controls: [DSH](/en/agents/dsh.html) and [OpenCode](/en/agents/opencode.html) compare their plugins and Personal Edition; [Codex CLI](../agents/codex.md) and [WorkBuddy](../agents/workbuddy.md) describe their Personal Edition routes. Follow [file verification](../protection/verify.md) with temporary inputs and outputs, and verify the [receiving side](../protection/pii.md) separately for content checks.
 
 <a id="the-same-value-can-enter-through-different-routes"></a>
 

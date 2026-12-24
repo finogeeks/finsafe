@@ -90,7 +90,7 @@ pageType: reference
 
 权限设计总论[应该如何设计 Agent 权限](../blog/agent-permissions-design.md)借鉴 NIST 的零信任原则和 Thomas LJ 的三层防护框架，讨论审批弊端与 finshield 的定位。数据库权限表是策略示例，两张流程图说明概念关系。
 
-安全前哨文章[为什么大家不喜欢用沙箱？](../blog/why-people-avoid-sandboxes.md)从 Reddit 讨论梳理配置、维护、备份和内置沙箱的局限，再谈 DSH、WorkBuddy 与 FinShield，并链接原始回复和 Safety Arena 的 DSH 得分页。
+安全前哨文章[AI 编程助手需要沙箱吗？配置成本与权限边界](../blog/why-people-avoid-sandboxes.md)从 Reddit 讨论梳理配置、维护、备份和内置沙箱的局限，再谈 DSH、WorkBuddy 与 FinShield，并链接原始回复和 Safety Arena 的 DSH 得分页。
 
 安全前哨文章[加了密，为什么还会泄密？](../blog/ai-crypto-code-audit.md)介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析和业务调用核查。实际利用条件与影响仍需继续核对。 [实验记录选录](ai-crypto-audit-record.md)列出了材料、过程和结果清单。
 

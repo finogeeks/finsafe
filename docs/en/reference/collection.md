@@ -90,7 +90,7 @@ Additional performance article: [FinSAFE on Linux](../blog/linux-sandbox-perform
 
 The article [How should Agent permissions be designed?](../blog/agent-permissions-design.md) draws on NIST zero-trust principles and Thomas LJ’s three-layer framework to discuss approval limits and the role of finshield. The database table is a policy example and the two diagrams show conceptual relationships.
 
-The Security Watch article [Why don't people like using sandboxes?](../blog/why-people-avoid-sandboxes.md) follows a Reddit discussion about setup, maintenance, backups and built-in sandbox limits, then considers DSH, WorkBuddy and FinShield. It links to the original replies and Safety Arena's DSH score page.
+The Security Watch article [Why developers avoid AI Agent sandboxes: setup, permissions and maintenance](../blog/why-people-avoid-sandboxes.md) follows a Reddit discussion about setup, maintenance, backups and built-in sandbox limits, then considers DSH, WorkBuddy and FinShield. It links to the original replies and Safety Arena's DSH score page.
 
 The Security Watch article [Encrypted—So Why Is Information Still Leaking?](../blog/ai-crypto-code-audit.md) describes an AI-assisted audit of cryptographic code: 20 checking rules, analyses of 8 issues, and application call-path checks. Actual exploitation conditions and impact still need further checking. The [selected experiment records](ai-crypto-audit-record.md) list the materials, process, and results.
 

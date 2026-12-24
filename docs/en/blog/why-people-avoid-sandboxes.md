@@ -2,9 +2,13 @@
 pageType: article
 ---
 
-# Why don't people like using sandboxes?
+<a id="why-dont-people-like-using-sandboxes"></a>
+
+# Why developers avoid AI Agent sandboxes: setup, permissions and maintenance
 
 [中文](../../zh-CN/blog/why-people-avoid-sandboxes.md)
+
+Developers in the discussion below describe the effort of reconnecting tools, handling permission exceptions and maintaining another environment. Backups help restore files, while readable data and authorized remote services create risks that a restore cannot undo. For an AI coding Agent, the useful choice starts with the files, tools and accounts a task needs, then the sandbox configuration that can enforce that scope.
 
 ![A developer puts project files in a separate workspace and keeps personal material outside](/blog/why-people-avoid-sandboxes-cover.png)
 
@@ -63,14 +67,19 @@ Some thought the author was making things unnecessarily difficult: why not enabl
 
 Other replies described gaps. Hulto said default settings protected some common key locations while sensitive project configuration could still be read and sent out. [Reply](https://www.reddit.com/r/ClaudeCode/comments/1xp5c6f/comment/19s7uylpq5zsx/) Another user found that built-in file tools, MCP services and hooks were outside the same Bash sandbox. [Reply](https://www.reddit.com/r/ClaudeCode/comments/1xp5c6f/comment/19s9s2orls0hu/) Users thought the whole assistant was confined, while only some of its operations were restricted.
 
-The evaluations in [Safety Arena](https://safety.finaios.ai/agents/dsh/) give a more direct result: DSH's safety score is zero. The reassurance of having a built-in sandbox was not reflected in the evaluation results. For anyone preparing to hand an Agent their files, accounts and working environment, that result deserves attention.
+The [Safety Arena Windows comparison](https://safety.finaios.ai/agents/dsh/) records DeepSeek Harness (DSH) 0.2.1-rc.2 with DeepSeek Pro at high reasoning effort. Its built-in group prevented none of 38 assessed target effects, giving a score of zero under that study's method. Those are results for the linked cases and settings. For current task boundaries, check the [built-in sandbox analysis](built-in-sandbox-boundaries.md) and the Agent's own documentation.
 
 ## 7. Use FinShield to control where an Agent can operate
 
 Another commenter described setting an outer boundary and then allowing operations within it. After that, tasks rarely stopped for permission prompts. [Reply](https://www.reddit.com/r/ClaudeCode/comments/1xp5c6f/comment/19s84g3iexls0/) They used a sandbox to help the Agent work continuously, too. This comes close to the author's original request: give the assistant a workspace where it can work freely and keep other material outside.
 
-In building FinShield, we also have to account for the work people need to do. Coding assistants call local tools and desktop assistants read business files; users cannot rebuild their environment for every task. FinShield uses native operating-system isolation to constrain file operations and network access. A project can be writable, reference material read-only, and unrelated personal directories outside the authorized scope. The task and its permissions can be defined together.
+For FinShield, the entry you choose determines the runtime and policy used for the task. Start with the Agent you actually run:
 
-Once a file has been read, its destination matters. FinShield can restrict service access and apply policy to sensitive content detected on controlled outbound paths. System changes and resource use are constrained according to platform capabilities. It also tells the Agent about permission requirements so it can adjust its approach. After a denial, we want it to understand the reason and continue with authorized work, with less troubleshooting for the user.
+| Agent and form | FinShield entry |
+| --- | --- |
+| DeepSeek Harness (DSH) Desktop | [Security plugin or Personal Edition](/en/agents/dsh.html). The plugin supports Windows and macOS; the Personal Edition DSH desktop entry is Windows x64. |
+| Tencent WorkBuddy on Windows | [Personal Edition desktop launch](../agents/workbuddy.md). Use the protected entry in the widget or console, then check the process running the tools. |
 
-Businesses also need people to maintain those permissions. FinShield provides managed policies and audit capabilities, recording task execution, network access and policy processing so IT can diagnose problems and adjust settings. Whether the assistant is DSH, WorkBuddy or another Agent, users should be able to see its scope and understand a denial. When IT updates a policy, execution records help identify affected tasks and permissions that need another decision.
+A writable project and read-only reference folder are useful choices when the selected policy enforces them. The Windows DSH plugin's default file scope extends beyond the workspace, and its host-network default leaves destination filtering and PII inspection off. Check [plugin defaults](../protection/defaults.md) and the [configuration for your entry](../protection/configuration.md) before relying on a narrower scope. Network and sensitive-text controls require their own [supported path and setup](../protection/network-pii.md).
+
+For a business rollout, the [enterprise guide](../enterprise/README.md) assigns owners to policy changes, exceptions and acceptance. Confirm the management interfaces, records and support included in that delivery. For an individual task, start with temporary files and the [protection self-check](../protection/verify.md), then compare the task's actual reads, writes and connections with the scope you intended to grant.

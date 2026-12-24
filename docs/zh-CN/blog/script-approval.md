@@ -4,13 +4,17 @@ pageType: article
 
 <a id="批准一个脚本时究竟批准了什么"></a>
 
-# 批准脚本时批准了什么
+<a id="批准脚本时批准了什么"></a>
+
+# Agent 脚本审批权限：“允许一次”批准了什么
 
 [English](../../en/blog/script-approval.md)
 
-点下“允许”前，先看提示让谁做什么。运行一个生成报告的脚本、把报告发给接收方、让接收方修改生产数据，是三项不同的操作。脚本名相同，用的文件、账号或目标变了，结果也可能变
+Agent 工具确认按该 Agent 的规则允许提示中的操作；Windows 或 FinShield 准备流程授予所选安装的资源权限；Inspector 的“允许一次”则在受支持的检查路径上决定是否发送一条挂起请求。批准脚本前，要核对脚本内容、执行者、文件和服务账号，这些条件改变后，操作结果也可能改变。
 
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
+
+使用[Codex CLI](../agents/codex.md)或[Claude Code CLI](../agents/claude.md)时，按对应 Windows 个人版指南接入，保留指南指定的 Agent 审批设置。使用[DSH](/zh-CN/agents/dsh.html)或[OpenCode](/zh-CN/agents/opencode.html)时，先选定插件或个人版，再通过[防护自检](../protection/verify.md)核对实际执行者、文件操作与涉及的接收端结果。
 
 <a id="一个脚本周围可能有四种决定"></a>
 
