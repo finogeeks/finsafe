@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -49,3 +50,40 @@ jobs:
       - name: Deploy documentation
         id: deployment
         uses: actions/deploy-pages@v4
+  notify-search:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Restore last acknowledged search update
+        uses: actions/cache/restore@v6
+        with:
+          path: docs/site/.search-indexnow/acknowledged.json
+          key: indexnow-v1-main-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-main-
+      - name: Prepare the deployed revision's search inventory
+        run: node docs/site/prepare.mjs
+      - name: Notify IndexNow after deployment
+        run: node docs/site/indexnow.mjs --submit
+      - name: Save acknowledged search update
+        uses: actions/cache/save@v6
+        with:
+          path: docs/site/.search-indexnow/acknowledged.json
+          key: indexnow-v1-main-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Retain submission URLs and receipts
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: indexnow-attempt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: docs/site/.search-indexnow/attempt/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
