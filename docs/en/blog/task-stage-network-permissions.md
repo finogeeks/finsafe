@@ -4,13 +4,15 @@ pageType: article
 
 <a id="do-dependency-setup-and-task-execution-need-the-same-network-permissions"></a>
 
-# Network permissions by task stage
+<a id="network-permissions-by-task-stage"></a>
+
+# AI agent network isolation by task stage
 
 [中文](../../zh-CN/blog/task-stage-network-permissions.md)
 
-Downloading dependencies requires access to package sources. Once the dependencies are available, a local task may be able to run offline. A task that calls a model or business API still needs that service. List the destinations, operations and credentials each stage needs, then identify which process or request will first use the new policy.
-
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
+AI agent network isolation starts with deciding which destinations, operations and credentials each stage needs. Downloading dependencies requires access to package sources; execution needs model, MCP or business APIs when the task uses them, while some local tasks can run offline. In FinShield, the selected entry determines when a narrower policy takes effect: check the next process or request and any work still using the old permissions.
 
 <a id="separate-needs-before-choosing-a-policy"></a>
 

@@ -4,7 +4,9 @@ pageType: article
 
 <a id="appcontainer-中的-agent-工具链兼容性实测"></a>
 
-# AppContainer里的Agent工具链
+<a id="appcontainer里的agent工具链"></a>
+
+# Agent 沙箱兼容性：AppContainer 里的工具能跑完吗？
 
 [English](../../en/blog/appcontainer-child-processes.md)
 
@@ -12,9 +14,9 @@ pageType: article
 
 <a id="1-为什么要测试子进程和通信"></a>
 
-Agent在制作演示文稿时，可能先用Python生成图表，再启动转换程序并读取输出。能打开Python只是第一步：子进程能收到输入、交回结果并正常退出，工具才算完成工作
+判断 Agent 沙箱兼容性，要看整次工具调用能否完成。制作演示文稿时，Agent 可能先用 Python 生成图表，再启动转换程序并读取输出；子进程要收到输入、交回结果并正常退出。在这组 Windows AppContainer 实验里，调用可能停在 NUL 访问、命名管道、盘符信息检查或事件循环初始化。
 
-四组实验用了同一批子进程调用。使用既有shared身份和host网络的FinShield 0.11.72完成了29项Python和Node.js基础案例，以及6个实际Agent执行入口。实验只运行了这些工具，没有制作完整的演示文稿
+四组实验用了同一批子进程调用。使用既有 shared 身份和 host 网络的 FinShield 0.11.72 完成了 29 项 Python 和 Node.js 基础案例，以及 6 个实际 Agent 执行入口。六个入口都没有调用模型，实验只运行了这些工具，没有制作完整的演示文稿。
 
 <a id="2-实验条件与结果概览"></a>
 

@@ -2,15 +2,17 @@
 pageType: article
 ---
 
-# Putting low latency to the test: FinSAFE on Linux
+<a id="putting-low-latency-to-the-test-finsafe-on-linux"></a>
+
+# AI agent sandbox overhead: a Linux command benchmark
 
 [中文](../../zh-CN/blog/linux-sandbox-performance.md) · [Technical blog](README.md)
 
 <p class="blog-meta">Performance test · Linux · Report dated 2026-12-08</p>
 
-**Zero trust. Zero rewrites. Low latency.** That is how we position FinSAFE. We tested low latency by executing commands in a Linux sandbox.
+An AI agent that launches a new sandbox for each command must wait for startup, execution and cleanup. We measured that command path on Linux with direct execution, FinSAFE and Docker in the same environment at 100, 500 and 1,000 concurrent calls. The results describe command-call overhead under those loads; complete Agent tasks and model inference were outside the benchmark.
 
-We compared direct execution, FinSAFE and Docker in the same environment at 100, 500 and 1,000 concurrent command calls. For file operations at 1,000 concurrent calls, FinSAFE's median command duration was **4.34 seconds**, compared with **23.11 seconds** for Docker: a reduction of **81.2%**. CPU time and peak memory increase for the same workload were also **48.2%** and **88.7%** lower, respectively.
+For file operations at 1,000 concurrent calls, FinSAFE's median command duration was **4.34 seconds**, compared with **23.11 seconds** for Docker: a reduction of **81.2%**. CPU time and peak memory increase for the same workload were also **48.2%** and **88.7%** lower, respectively.
 
 ## What we measured
 
@@ -63,9 +65,11 @@ We also measured CPU and memory. For file operations at 1,000 concurrent calls:
 
 CPU seconds represent cumulative processor time for the batch. Memory is the peak increase above usage before the run. For this workload, shorter command waits coincided with lower CPU time and memory use.
 
-## What low latency means in this test
+<a id="what-low-latency-means-in-this-test"></a>
 
-The measurements give low latency a concrete reference: **for these Linux CLI calls, with a new execution environment for every command, FinSAFE returned results sooner than the tested Docker invocation at all three concurrency levels and for both workloads.** File-operation median durations were 74.7%–81.3% lower, extending the benefit to commands that perform actual work.
+## What the comparison covers
+
+**For these Linux CLI calls, with a new execution environment for every command, FinSAFE returned results sooner than the tested Docker invocation at all three concurrency levels and for both workloads.** File-operation median durations were 74.7%–81.3% lower, extending the benefit to commands that perform actual work.
 
 In this test, FinSAFE uses programs and dependencies already on the host, while Docker creates, runs and removes a new container. The measurements include the costs of each complete execution path. We did not attribute those costs to individual isolation mechanisms or compare execution inside reused, resident containers. The isolation configurations are listed below; performance measurements alone do not establish equivalent security.
 
