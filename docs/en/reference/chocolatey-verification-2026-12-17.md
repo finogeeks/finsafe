@@ -2,13 +2,15 @@
 pageType: record
 ---
 
-# Chocolatey installation verification
+# AI sandbox installation: Chocolatey install and uninstall verification
+
+<a id="chocolatey-installation-verification"></a>
 
 FinShield 0.12.3 on Windows x64; recorded December 17, 2026.
 
 [简体中文](../../zh-CN/reference/chocolatey-verification-2026-12-17.md)
 
-The approved `finshield` package installed from the public Chocolatey feed and uninstalled successfully on a clean, disposable GitHub-hosted Windows runner. This is the post-approval verification requested in [#217](https://github.com/finogeeks/finsafe/issues/217).
+These AI sandbox installation results cover the approved `finshield` package’s successful install from the public Chocolatey feed and uninstall on a clean, disposable GitHub-hosted Windows runner. This is the post-approval verification requested in [#217](https://github.com/finogeeks/finsafe/issues/217). Protection activation, desktop preparation and reboot behavior were outside the run.
 
 ## Approval and earlier evidence
 

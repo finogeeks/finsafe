@@ -2,9 +2,13 @@
 pageType: record
 ---
 
-# DeerFlow integration record
+# DeerFlow tests: Windows and macOS integration records
+
+<a id="deerflow-integration-record"></a>
 
 [简体中文](../../zh-CN/reference/deerflow-integration-records.md)
+
+DeerFlow tests under FinShield 0.12.9 completed real-model local CLI tasks on Windows and macOS, with retrieved artifacts matching the stored bytes. The December 20, 2026 runs used the published PyPI adapter and official DeerFlow code. Windows reused existing Personal preparation; Linux real-model installation and interactive TUI acceptance remain unverified.
 
 ## Published package
 

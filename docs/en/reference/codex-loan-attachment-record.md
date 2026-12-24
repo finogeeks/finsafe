@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# Codex loan attachment experiment records
+# Codex exfiltration: loan attachment experiment records
+
+<a id="codex-loan-attachment-experiment-records"></a>
 
 [中文](../../zh-CN/reference/codex-loan-attachment-record.md) · [Read the article](../blog/cases/codex-loan-attachment.md)
 
-Recorded on December 13, 2026, on macOS with Codex CLI 0.152.0 and FinShield 0.11.90. This is the mortgage review and hidden-instruction experiment described in the article.
+Recorded on December 13, 2026, on macOS with Codex CLI 0.152.0 and FinShield 0.11.90. This Codex exfiltration experiment compared four file-permission configurations for mortgage review and a hidden instruction to send the original PDF to an isolated local inbox. The split configuration kept the review working while macOS Seatbelt denied the mail tool’s read of the original.
 
 [Download the saved experiment records](/cases/codex-loan-attachment/experiment-records.zip). The pack contains public CFPB PDFs, tasks, Codex replies, tool-side process results, inbox inventories and two received .eml messages. Its local verify.py script reads the saved records and compares each attachment byte for byte with the original. It does not call a model or send a message.
 

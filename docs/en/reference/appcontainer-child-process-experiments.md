@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# AppContainer child-process experiment record
+# Agent subprocesses: AppContainer comparison records
+
+<a id="appcontainer-child-process-experiment-record"></a>
 
 [中文](../../zh-CN/reference/appcontainer-child-process-experiments.md) · [Return to the article](../blog/appcontainer-child-processes.md)
 
-This companion record preserves the environment, complete results, source references and collection scope for native AC, MXC and FinShield child-process experiments. Findings concern the versions and configurations below and support the [technical article](../blog/appcontainer-child-processes.md).
+These Windows tests of Agent subprocesses compare 29 Python/Node.js cases and six execution entries under native AppContainer (AC), MXC and FinShield, with the environment, complete results, source references and collection scope retained here. The checks invoke released execution code without a model call. Findings concern the versions and configurations below and support the [technical article](../blog/appcontainer-child-processes.md).
 
 ## Results at a glance
 

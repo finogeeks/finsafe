@@ -2,13 +2,15 @@
 pageType: record
 ---
 
-# Chocolatey 安装验证
+# AI 沙箱安装：Chocolatey 安装与卸载验证
+
+<a id="chocolatey-安装验证"></a>
 
 FinShield 0.12.3，Windows x64；记录日期：2026 年 12 月 17 日。
 
 [English](../../en/reference/chocolatey-verification-2026-12-17.md)
 
-已审批的 `finshield` 包在干净、一次性的 GitHub 托管 Windows runner 上，通过 Chocolatey 社区源安装并成功卸载。本次补齐 [#217](https://github.com/finogeeks/finsafe/issues/217) 要求的审批后验证。
+这次 AI 沙箱安装验证在干净、一次性的 GitHub 托管 Windows runner 上，从 Chocolatey 社区源安装已审批的 `finshield` 包并成功卸载。本次补齐 [#217](https://github.com/finogeeks/finsafe/issues/217) 要求的审批后验证。本次未测试保护激活、桌面准备或重启行为。
 
 ## 审批与先前证据
 

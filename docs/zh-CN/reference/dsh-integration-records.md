@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# DSH集成记录
+# DSH 测试：Windows 场景与接入记录
+
+<a id="dsh集成记录"></a>
 
 [English](../../en/reference/dsh-integration-records.md)
 
-Windows版DSH的38项公开场景测评记录了每个任务是否被拦住。安装、升级和启动流程有另外的检查记录。安装和日常操作见[DSH桌面版](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)，各进程怎样启动见[DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md)
+凡泰极客公布的38项 Windows 版 DeepSeek Harness（DSH）测试，记录 FinShield 与原生 DSH 对各场景目标效果的阻止结果。安装、升级和启动流程有另外的检查记录。安装和日常操作见[DSH桌面版](https://finshield.finogeeks.club/zh-CN/agents/dsh.html)，各进程怎样启动见[DSH Desktop](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md)
 
 ## 插件包发布状态 {#package-availability}
 

@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# GitBash与AppContainer实验记录
+# Agent Git Bash：Windows 沙箱对照实验记录
+
+<a id="gitbash与appcontainer实验记录"></a>
 
 [English](../../en/reference/msys-git-bash-experiments.md) · [返回文章](../blog/msys-git-bash-compatibility.md)
 
-本页记录2026-11-30普通进程、原生AC、MXC与FinShield的对照结果。主矩阵每个环境66次调用，共264次；Python通道诊断按四种通道展开后为69个检查项、276个结果位。当前汇总采用每项最新有效验证，FinShield的Bash版本项采用用户要求的单次复测。原始历史记录保留。
+Agent Git Bash 实验记录了2026-11-30普通进程、原生 AppContainer（AC）、MXC 与 FinShield 在 Windows 上的对照结果。主矩阵每个环境66次调用，共264次；Python通道诊断按四种通道展开后为69个检查项、276个结果位。当前汇总采用每项最新有效验证，FinShield的Bash版本项采用用户要求的单次复测。原始历史记录保留。
 
 ## 当前结果
 
