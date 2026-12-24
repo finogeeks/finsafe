@@ -1,153 +1,100 @@
 ---
-pageType: task
+pageType: capability
 ---
 
-# Connect OpenCode Desktop (Windows)
+<a id="connect-opencode-desktop-windows"></a>
+<a id="do-i-need-wsl-to-sandbox-opencode-desktop"></a>
+<a id="finshield-for-opencode-desktop"></a>
+<a id="opencode-desktop"></a>
 
-[中文](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md)
+# OpenCode Desktop sandbox protection on Windows with FinShield
 
-<span id="opencode-desktop"></span>
-<span id="finshield-for-opencode-desktop"></span>
-<span id="do-i-need-wsl-to-sandbox-opencode-desktop"></span>
+FinShield can run the OpenCode Desktop execution Host in a native Windows sandbox, restricting file and system access while the desktop Main window stays outside. Choose the security plugin or the Personal Edition desktop launch entry; this page covers local Desktop protection without requiring WSL.
 
-The plugin puts the OpenCode Desktop execution Host in the Windows sandbox. The desktop window (Main) stays outside. You do not need WSL, and you do not need the standalone FinShield widget first
+Windows x64 · OpenCode Desktop V2; check the [supported version and entry](https://github.com/finogeeks/finsafe/blob/main/docs/en/agents/compatibility.md).
 
-| Item | Scope |
-| --- | --- |
-| System | Windows x64 |
-| Agent | OpenCode Desktop V2. Target: Desktop/SDK 2.3.0. Other versions: [Compatibility](https://github.com/finogeeks/finsafe/blob/main/docs/en/agents/compatibility.md) |
-| FinShield | Plugin [`@finogeeks2026/finshield-opencode`](https://www.npmjs.com/package/@finogeeks2026/finshield-opencode). It downloads the matching native component |
+<div class="fs-actions">
 
-## Before you start
+[Install the plugin](#plugin) [Use Personal Edition](#personal-edition)
 
-- [OpenCode Desktop](https://opencode.ai/) is installed
-- You can download the plugin and its native component. Windows can ask for administrator consent during preparation
-- Save your work and exit OpenCode
+</div>
 
-## Steps
+[中文](README-zh.md)
 
-**1 Install the plugin with Desktop's CLI**
+## Choose plugin or Personal Edition
 
-For the default per-user installation, run this in PowerShell
+| Compare | Security plugin | Personal Edition |
+| --- | --- | --- |
+| Install and start | Install inside Desktop with its bundled CLI; native components are prepared by the plugin | Install and prepare FinShield separately, then select OpenCode in its console or widget |
+| File policy | The plugin installation's default or selected policy | The standalone installation's prepared policy and authorization |
+| Websites and model APIs | Host network by default; no website filter or PII redaction | Configure supported destination/content controls separately, with required authorization and inspection conditions |
+| Protection state | Check the current Host in **Settings → FinShield** after exit/reopen | Check the Host started through the selected secure launch entry |
 
-```powershell
-$openCodeCli = "$env:LOCALAPPDATA\Programs\ai.opencode.desktop\resources\opencode-cli.exe"
-& $openCodeCli plugin add '@finogeeks2026/finshield-opencode'
-```
+Plugin configuration and a standalone Personal Edition installation are different targets. Match your file, network and content rules to the entry you actually start. OpenCode's [native permission rules](https://opencode.ai/docs/permissions/) also govern tool actions; this page explains the FinShield OS-resource boundary, not cloud-hosted OpenCode CLI templates.
 
-For all users or a custom directory, replace `$openCodeCli`, then run `plugin add`
+<a id="before-you-start"></a>
+<a id="does-file-protection-also-block-network-uploads-or-redact-model-requests"></a>
+<a id="protecting-private-files-on-windows"></a>
+<a id="published-protection-examples"></a>
+<a id="scope-and-license"></a>
+<a id="what-the-defaults-block"></a>
+<a id="which-ssh-keys-and-browser-folders-are-protected-by-default"></a>
 
-| Desktop installation | Bundled CLI path |
-| --- | --- |
-| Default per-user installation | `$env:LOCALAPPDATA\Programs\ai.opencode.desktop\resources\opencode-cli.exe` |
-| All users | `$env:ProgramFiles\ai.opencode.desktop\resources\opencode-cli.exe` |
-| Custom directory | `<Desktop installation directory>\resources\opencode-cli.exe` |
+## Which files and processes are protected
 
-You do not need another CLI or a PATH change. If the matching OpenCode V2 CLI already runs in this terminal, you can use
+The plugin denies listed credential and browser folders, including SSH/AWS paths and Chrome/Edge profiles. Other paths can remain readable or writable: this is not workspace-only protection, and there is no general `.env` filename rule. See the [complete plugin defaults](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/defaults.md).
+
+The Host and tools started through its protected entry use the effective resource permissions. Desktop Main, existing external applications and independent services use their own authority. A writable task file can still be changed or deleted. File restrictions do not automatically block uploads or inspect model requests; check [network and PII requirements](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/network-pii.md).
+
+<a id="install-without-the-cli"></a>
+<a id="startup"></a>
+<a id="steps"></a>
+<a id="the-plugin-is-installed-but-protection-is-not-active"></a>
+<a id="what-happens-on-first-launch"></a>
+
+## Install and prepare the plugin {#plugin}
+
+Use the bundled Desktop CLI as described in the [installation guide](/en/agents/opencode-plugin.html). If the matching OpenCode V2 CLI is already available in your terminal, the existing install command is:
 
 ```sh
 opencode plugin add @finogeeks2026/finshield-opencode
 ```
 
-If you cannot find the CLI, use [configuration-file installation](#install-without-the-cli)
+No separate CLI installation or PATH change is required. Reopen Desktop, finish preparation and Windows authorization in **Settings → FinShield**, then exit and reopen again. Read the current Host's protection state. See the detailed [CLI paths](/en/agents/opencode-plugin.html#steps), [configuration-file alternative](/en/agents/opencode-plugin.html#install-without-the-cli), updates and error handling.
 
-<span id="what-happens-on-first-launch"></span>
-<span id="startup"></span>
+<a id="personal-edition"></a>
 
-**2 Reopen and let it prepare**
+## Launch through Personal Edition
 
-Reopen Desktop. In **Settings → FinShield**, watch native download, install and permission preparation, and finish the Windows authorization
+[Install the Windows Personal Edition client](https://github.com/finogeeks/finsafe/blob/main/docs/en/getting-started/install.md#windows) and finish preparation. Select the detected OpenCode Desktop in the console or widget, use the secure launch entry and check the Host state. The [desktop integration guide](https://github.com/finogeeks/finsafe/blob/main/docs/en/agents/README.md) describes this entry.
 
-OpenCode stays usable during preparation. This ordinary Host is not protected yet
+For read-only inputs and writable task outputs, use [standalone configuration](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/configuration-windows.md). After policy changes, prepare and authorize that installation again, then restart the execution Host. For destination or sensitive-text controls, follow the supported [network](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/network-rules.md) and [PII](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/pii.md) paths.
 
-**3 Exit and reopen**
+<a id="check-once"></a>
+<a id="verify"></a>
 
-Save your work. Choose **Exit OpenCode**, then open OpenCode yourself. **Later** keeps this session. You still exit and reopen afterward
+## Verify one allowed and one denied operation
 
-**4 Read the protection state**
+Use a read-write test workspace. Ask OpenCode to create `finshield-demo.txt`, write test text and read it back; open it yourself to check the content. Then use owned files in read-only and denied directories for the [protection self-check](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/verify.md). Keep process status, successful operations and actual denials separate.
 
-Open **Settings → FinShield** again and read the protection state. If preparation failed or protection is off, fix the listed errors first
+<a id="build-and-package"></a>
+<a id="development-and-maintenance-reference"></a>
+<a id="get-help"></a>
+<a id="maintainer-notes"></a>
+<a id="troubleshooting"></a>
+<a id="update"></a>
+<a id="update-and-removal"></a>
 
-"Prepared" means that the next start is ready. The state after you reopen is the state of the Host that runs now. Later starts use this protection
+## Updates, evidence and help
 
-Without the plugin, [install and prepare standalone FinShield](https://github.com/finogeeks/finsafe/blob/main/docs/en/getting-started/install.md#windows) first. Then select the detected OpenCode Desktop in the Console or Widget, use the secure launch entry, and check the Host state
+Save work before an update or restart. A running Host stays confined after the plugin is disabled or removed, until that process exits. Native removal is a separate action; see [plugin updates and removal](/en/agents/opencode-plugin.html#update-and-removal).
 
-<span id="verify"></span>
-
-## Check once
-
-1. Open a read-write workspace that contains only test files
-2. Ask the Agent to create `finshield-demo.txt`, write “test complete”, read it and show the tool result
-3. Open the file in a file manager or editor, check the content, then delete the test file
-
-A successful file operation shows that this workspace operation works. Read the protection state in Settings too. For read-only and deny rules, use your own files and the [protection self-check](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/verify.md). Do not test with real keys
-
-<span id="protecting-private-files-on-windows"></span>
-<span id="which-ssh-keys-and-browser-folders-are-protected-by-default"></span>
-<span id="does-file-protection-also-block-network-uploads-or-redact-model-requests"></span>
-
-## What the defaults block
-
-- Bundled rules deny listed credential and browser folders, including `%USERPROFILE%\.ssh`, `.aws`, and Chrome and Edge profiles
-- Other locations can stay readable or writable. This is not a workspace-only configuration, and it has no general `.env` file-name rule. For a key in a custom path, check that a rule covers it. Full list: [Plugin defaults](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/defaults.md)
-- The plugin uses the host network by default. File protection does not automatically stop uploads. No website filter, no HTTPS content inspection, no PII redaction. See [Network and PII](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/network-pii.md)
-
-<span id="update"></span>
-
-## Update and removal
-
-On the FinShield page, choose **Check for updates**. For an update, choose **Install update** and finish preparation. To reopen: save, exit OpenCode, open it again, and check protection
-
-If you disable or remove the plugin, the running Host stays isolated, and native FinShield is not uninstalled. The native program, configuration and authorization remain. To remove the native program, see the [removal steps](https://github.com/finogeeks/finsafe/blob/main/docs/en/protection/lifecycle.md#update-and-uninstall)
-
-## Common problems {#troubleshooting}
-
-| What you see | What to do |
-| --- | --- |
-| FinShield is missing in Settings | Use this Desktop's bundled CLI, or edit the global config this Desktop uses. V2 field: `plugins`. Package: `@finogeeks2026/finshield-opencode`. Fix JSON, download or load errors, then reopen |
-| <span id="the-plugin-is-installed-but-protection-is-not-active"></span>Plugin installed, protection off | Read progress or the error in **Settings → FinShield**. After preparation, exit and reopen. Closing Settings leaves the current Host. Still off: keep the error and [report it](#get-help) |
-| A workspace file operation fails | Check the tool path, workspace permissions and the raw error. A missing file, a bad path, or no tool call is not a sandbox denial. Do not grant whole-disk access. Report minimal steps and a redacted path |
-
-### Install without the CLI {#install-without-the-cli}
-
-Add FinShield to `plugins` in `%USERPROFILE%\.config\opencode\opencode.json`. Keep current settings and other plugins. The example shows only the field to add
-
-```json
-{
-  "plugins": ["@finogeeks2026/finshield-opencode"]
-}
-```
-
-Create a missing folder or file. For `opencode.jsonc` or a custom config directory, edit the file this Desktop uses. On restart, OpenCode downloads and loads the plugin. Then do the steps above. See [OpenCode plugins](https://opencode.ai/docs/plugins/)
-
-<span id="scope-and-license"></span>
-
-## Get help
-
-- [Report a problem](https://github.com/finogeeks/finsafe/issues/new/choose). Attach OpenCode, plugin and native FinShield versions, the Windows version, preparation or protection state, steps and redacted errors
-- [Latest release](https://github.com/finogeeks/finsafe/releases)
-- [Product license](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/LICENSE.rtf)
-
-<span id="published-protection-examples"></span>
-
-The published protection evaluations were made with DSH, not with OpenCode. [DSH evaluations](https://safety.finaios.ai/agents/dsh/) · [Evaluation source and methods](https://github.com/finogeeks/agent-safety-arena)
-
-<span id="maintainer-notes"></span>
-<span id="build-and-package"></span>
-
-## Development and maintenance reference
-
-<details>
-<summary>Paths and integration references</summary>
-
-The plugin loads from the OpenCode global configuration. Native program: `%ProgramFiles%\FinSAFE\opencode-plugin-versions\<version>`. Native config: `%ProgramData%\FinSAFE\opencode-plugin-versions\<version>\config`. Download and update staging: `%LOCALAPPDATA%\FinSAFE`. Paths follow the release version and Windows known folders
-
-Overrides for the native executable, YAML and version root are retired. The plugin does not read or write old `finsafe-windows/config.json`. Do not use that file for this instance
-
-To protect your own application, see the [integration guide](https://github.com/finogeeks/finsafe/blob/main/docs/en/development/integration-guide.md). Notices: [license notes](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/THIRD-PARTY-NOTICES.md)
-
-</details>
+The published [DSH evaluations](https://safety.finaios.ai/agents/dsh/) use a different Agent and are not OpenCode test results. Existing OpenCode acceptance gaps, native-version authorization, model/MCP/network scenarios and recovery limits remain in the [plugin guide](/en/agents/opencode-plugin.html#troubleshooting).
 
 > **Limits**
 >
-> - Acceptance is not finished for authorization reuse across native versions, model, MCP and network scenarios, full crash recovery, or multi-window recovery. Before you rely on these, try them in your own workflow
+> - These entries target Windows OpenCode Desktop; CLI, IDE and other-platform integrations need their own [compatibility check](https://github.com/finogeeks/finsafe/blob/main/docs/en/agents/compatibility.md).
+> - Writable paths remain writable. Use temporary files and keep backups before relying on a rule.
+> - Model, MCP, network and recovery acceptance is incomplete. Verify the actual path you need and report sanitized errors.
+
+[Plugin installation and verification](/en/agents/opencode-plugin.html) · [Download Personal Edition](https://github.com/finogeeks/finsafe/blob/main/docs/en/getting-started/download.md) · [Report a problem](https://github.com/finogeeks/finsafe/issues/new/choose)

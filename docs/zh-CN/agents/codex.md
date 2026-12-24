@@ -2,18 +2,26 @@
 pageType: task
 ---
 
-# 接入Codex CLI（Windows）
+<a id="接入codex-cliwindows"></a>
+
+# Codex 文件权限与沙箱防护：Windows CLI 接入 FinShield
 
 [English](../../en/agents/codex.md)
 
-不用装插件。先用FinShield启动Codex的`app-server`，再用平时的终端连上它
+FinShield 个人版通过 Windows 沙箱限制 Codex CLI `app-server` 的文件与系统访问，再让平时的终端连接到它。权限由这份安装准备好的策略决定，无需安装 Codex 插件。
 
 | 项 | 范围 |
 | --- | --- |
 | 系统 | Windows x64 |
 | Agent | Codex CLI，要支持`app-server --listen`和TUI `--remote`。这条接法记录时的版本是`0.166.0` |
-| FinShield | 这条接法记录时的版本是`0.10.9`。升级后重新检查一次。版本范围见[兼容范围](compatibility.md) |
+| FinShield | 个人版独立安装。这条接法记录时的版本是`0.10.9`。升级后重新检查一次。版本范围见[兼容范围](compatibility.md) |
 | 不含 | 桌面版、IDE扩展、macOS、Linux |
+
+## 先选 Codex 的执行入口
+
+Codex 自带[沙箱与权限配置](https://openai.com/zh-Hans-CN/index/inside-the-codex-sandbox/)。本页采用 Windows 个人版保护 app-server，并保留下文的 Codex 审批设置。macOS、Linux 的 CLI 入口见[兼容范围](compatibility.md)。
+
+需要资料只读、输出目录可写时，在[个人版配置](../protection/configuration-windows.md)中设置路径，完成准备后启动新服务。已经运行的桌面版、IDE 和独立服务仍使用各自的权限。
 
 ## 开始前
 

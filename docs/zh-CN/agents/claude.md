@@ -2,18 +2,26 @@
 pageType: task
 ---
 
-# 接入Claude Code CLI（Windows）
+<a id="接入claude-code-cliwindows"></a>
+
+# Claude Code 权限与沙箱防护：Windows CLI 接入 FinShield
 
 [English](../../en/agents/claude.md)
 
-不用装插件。FinShield用`self-confine`在普通终端里启动Claude Code CLI，之后继续在这个终端里使用。
+FinShield 个人版按准备好的 Windows 策略限制 Claude Code CLI 的文件与系统资源访问。它用 `self-confine` 启动原生 `claude.exe`，之后仍在这个终端交互使用，无需安装 Claude Code 插件。
 
 | 项 | 范围 |
 | --- | --- |
 | 系统 | Windows x64 |
 | Agent | Claude Code CLI `2.1.314`。用原生`claude.exe` |
-| FinShield | 独立安装的Windows版，用已经准备好的`effective.yaml`。升级后重新检查一次。版本范围见[兼容范围](compatibility.md) |
+| FinShield | 个人版独立安装的Windows版，用已经准备好的`effective.yaml`。升级后重新检查一次。版本范围见[兼容范围](compatibility.md) |
 | 不含 | 桌面版、macOS、Linux |
+
+## 先确定这次 Claude 会话的权限
+
+Claude Code 自带[权限与 Bash 沙箱](https://code.claude.com/docs/zh-CN/sandbox-reference)。本页介绍 FinShield 对 Windows 原生 CLI 的接入，Claude Desktop 和网页会话另有各自的入口。Claude 的权限提示仍按下文保留。
+
+在[个人版配置](../protection/configuration-windows.md)中选择可写工作目录、只读资料和禁止路径，改完后重新启动受保护进程。这个进程之外的应用与独立服务使用各自的权限。
 
 ## 开始前
 

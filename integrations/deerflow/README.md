@@ -3,11 +3,29 @@ pageType: task
 outline: false
 ---
 
-# FinShield for DeerFlow
+<a id="finshield-for-deerflow"></a>
+
+# DeerFlow local sandbox provider with FinShield
+
+Use the `finshield-deerflow` Python provider to run DeerFlow file and command operations through the FinShield Personal Edition runtime on your own computer. DeerFlow supplies the Agent workflow, the adapter connects its sandbox interface, and the selected FinShield policy controls access to local resources.
 
 FinShield ≥ 0.12.9 · Python ≥ 3.12 · DeerFlow ≥ 2.3.0-dev
 
 [简体中文](https://github.com/finogeeks/finsafe/blob/main/integrations/deerflow/README-zh.md)
+
+## Choose the local provider and platform
+
+The [DeerFlow sandbox configuration](https://deerflow.tech/en/docs/application/configuration) selects the execution provider. This guide uses `FinShieldSandboxProvider` with a local runtime; it is a different deployment from a Docker or hosted sandbox. Install the Python adapter as well as FinShield, then use the matching configuration below.
+
+| Platform | Local FinShield entry | Evidence and next step |
+| --- | --- | --- |
+| Windows x64 | Personal Edition installation and its prepared policy | Recorded real-model CLI file/artifact run; follow the Windows tab |
+| macOS, Apple or Intel | Personal CLI and a local wrapper policy | Real-model CLI result recorded on Apple Silicon; the tutorial includes both processor paths |
+| Linux x86_64 | Personal CLI plus required host sandbox support | Fixture/component checks exist; full real-model new-user CLI flow still needs verification |
+
+Keep DeerFlow source, Python and configuration read-only where the policy requires it, and put task outputs in the separate writable data root. Writable outputs can still be changed or deleted. `network: host` is not a destination allowlist or proof of PII inspection. Compare the [configuration and recorded scope](https://finshield.finogeeks.club/en/reference/deerflow-integration-records.html) before relying on a platform result.
+
+The existing platform steps end with a real file/artifact check: calculate 5050, save the report and CSV, and read them back. That file result does not verify every network, external-service or interactive-TUI path.
 
 <GuidePlatforms>
 

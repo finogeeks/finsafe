@@ -124,14 +124,22 @@
     },
     {
       "source": "docs/site/guides/opencode/README.md",
-      "destination": "en/agents/opencode.md",
+      "destination": "en/agents/opencode.md"
+    },
+    {
+      "source": "docs/site/guides/opencode/plugin-install.md",
+      "destination": "en/agents/opencode-plugin.md",
       "linkSource": "integrations/opencode/windows/README.md"
     },
     {
       "source": "docs/site/guides/opencode/README-zh.md",
-      "destination": "zh-CN/agents/opencode.md",
-      "translationOf": "integrations/opencode/windows/README.md",
-      "linkSource": "integrations/opencode/windows/README-zh.md"
+      "destination": "zh-CN/agents/opencode.md"
+    },
+    {
+      "source": "docs/site/guides/opencode/plugin-install-zh.md",
+      "destination": "zh-CN/agents/opencode-plugin.md",
+      "linkSource": "integrations/opencode/windows/README-zh.md",
+      "translationOf": "integrations/opencode/windows/README.md"
     },
     {
       "source": "docs/site/guides/opencode/architecture.md",

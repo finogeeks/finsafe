@@ -4,17 +4,29 @@ pageType: task
 
 <a id="kilo-cli"></a>
 
-# Connect Kilo CLI (Windows)
+<a id="connect-kilo-cli-windows"></a>
+
+# Kilo Code CLI sandbox on Windows: FinShield security plugin
 
 Applies to Windows x64 and Kilo CLI's local interactive TUI.
 
 [中文](../../zh-CN/agents/kilo.md)
 
-FinShield uses Windows AppContainer to restrict a protected Kilo session's access to files and system functions according to the selected configuration. Keep your Agent, account and project, and continue launching `kilo` as usual.
+The FinShield security plugin adds a Windows AppContainer boundary to Kilo Code CLI's local interactive TUI. The selected policy controls file and system access for the protected process; keep using your Kilo account and project.
 
 Install the plugin, complete Windows authorization, then confirm current-process protection. The plugin prepares its native components; you do not need the standalone FinShield client first.
 
 [FinShield website](../README.md) · [Download Personal Edition](../getting-started/download.md) · [npm plugin package](https://www.npmjs.com/package/@finogeeks2026/finshield-kilo)
+
+## Choose the Kilo workflow this plugin protects
+
+| Workflow | FinShield entry |
+| --- | --- |
+| Local interactive Kilo CLI on Windows x64 | Install the plugin below; it prepares native components without requiring the standalone Personal Edition client first |
+| Kilo Desktop, IDE, headless or remote sessions | Check [compatibility](compatibility.md); this TUI procedure does not cover those forms |
+| Other Agents or the standalone desktop client | Use [Personal Edition](../getting-started/download.md) and that Agent's documented entry |
+
+Kilo's [tool permission rules](https://kilo.ai/docs/code-with-ai/platforms/cli) decide whether an action is allowed, asks or is denied. FinShield applies the selected operating-system resource rules to the protected process. Configure read-only inputs and writable task data for that entry, then verify both allowed and denied operations. Check [network and PII scope](../protection/network-pii.md) separately before assuming model requests are inspected.
 
 ## Before you start
 

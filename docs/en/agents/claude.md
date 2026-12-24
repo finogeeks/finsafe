@@ -2,18 +2,26 @@
 pageType: task
 ---
 
-# Connect Claude Code CLI (Windows)
+<a id="connect-claude-code-cli-windows"></a>
+
+# Claude Code CLI sandbox on Windows with FinShield
 
 [中文](../../zh-CN/agents/claude.md)
 
-No plugin. FinShield starts Claude Code CLI with `self-confine` in an ordinary terminal. You keep working in that terminal
+Use FinShield Personal Edition to run Claude Code CLI with a prepared Windows file and system-resource policy. The protected `claude.exe` remains interactive in your terminal; no Claude Code plugin is required.
 
 | Item | Scope |
 | --- | --- |
 | System | Windows x64 |
 | Agent | Claude Code CLI `2.1.314`. Use the native `claude.exe` |
-| FinShield | The standalone Windows installation, with its prepared `effective.yaml`. After an upgrade, do the check again. Versions: [Compatibility](compatibility.md) |
+| FinShield | Personal Edition, the standalone Windows installation, with its prepared `effective.yaml`. After an upgrade, do the check again. Versions: [Compatibility](compatibility.md) |
 | Not covered | Desktop app, macOS, Linux |
+
+## Choose permissions for this Claude session
+
+Claude Code has its own [permissions and Bash sandbox](https://code.claude.com/docs/en/sandbox-reference). This procedure wraps the native Windows CLI with FinShield; it is a different entry from Claude Desktop or a hosted Code session. Keep Claude's permission prompts as documented below.
+
+Use [Personal Edition configuration](../protection/configuration-windows.md) to choose writable task folders, read-only inputs and denied paths. Restart the wrapped process after policy changes. External applications and services outside that process use their own authority.
 
 ## Before you start
 

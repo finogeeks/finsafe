@@ -2,18 +2,28 @@
 pageType: task
 ---
 
-# 接入WorkBuddy（Windows）
+<a id="接入workbuddywindows"></a>
+
+# WorkBuddy 文件权限与安全防护：FinShield 个人版接入
 
 [English](../../en/agents/workbuddy.md)
 
-从FinShield的桌面入口启动。WorkBuddy的账号、模型和任务界面都不变，FinShield按你选的授权范围管它的执行
+从 FinShield 个人版桌面入口启动腾讯 WorkBuddy，按所选 Windows 策略限制受保护执行中的文件与系统资源访问。WorkBuddy 的账号、模型和任务界面照常使用，本页无需安装 WorkBuddy 插件。
 
 | 项 | 范围 |
 | --- | --- |
 | 系统 | Windows x64 |
 | Agent | WorkBuddy桌面版。版本和形态见[兼容范围](compatibility.md) |
-| FinShield | Windows桌面入口。不用装WorkBuddy插件 |
+| FinShield | 个人版 Windows 桌面入口。不用装 WorkBuddy 插件 |
 | 不含 | 从WorkBuddy自己的快捷方式打开 |
+
+## 选对 WorkBuddy 的启动入口
+
+使用 Windows [个人版客户端](../getting-started/download.md)，再按下文准备与启动。WorkBuddy 自身的权限设置仍然适用；从它原来的快捷方式打开，是另一条启动路径，不会选中 FinShield 的保护入口。
+
+处理资料时，在[个人版配置](../protection/configuration-windows.md)中把源目录设为只读、输出目录设为可写。可写文件仍可修改或删除，先用测试资料核对路径，再处理原件。
+
+限制文件访问和检查模型请求是两类控制。需要网站或内容规则时，先核对[网络与 PII 条件](../protection/network-pii.md)。远程连接器和已经运行的外部服务，仍使用它们自己的权限。
 
 ## 开始前
 
