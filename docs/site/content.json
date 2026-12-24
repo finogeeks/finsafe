@@ -3,7 +3,12 @@
     {
       "source": "docs/site/guides/dsh/README.md",
       "destination": "en/agents/dsh.md",
-      "title": "DeepSeek Harness (DSH) sandbox: FinShield security plugin",
+      "title": "DeepSeek Harness (DSH) sandbox protection with FinShield"
+    },
+    {
+      "source": "docs/site/guides/dsh/plugin-reference.md",
+      "destination": "en/agents/dsh-plugin.md",
+      "title": "DeepSeek Harness (DSH) plugin: installation and default permissions",
       "linkSource": "integrations/dsh/windows/README.md"
     },
     {
@@ -34,7 +39,12 @@
     {
       "source": "docs/site/guides/dsh/README-zh.md",
       "destination": "zh-CN/agents/dsh.md",
-      "title": "DeepSeek Harness（DSH）沙箱防护：FinShield 安全插件",
+      "title": "DeepSeek Harness（DSH）沙箱防护：FinShield 插件与个人版"
+    },
+    {
+      "source": "docs/site/guides/dsh/plugin-reference-zh.md",
+      "destination": "zh-CN/agents/dsh-plugin.md",
+      "title": "DeepSeek Harness（DSH）插件安装与默认权限",
       "linkSource": "integrations/dsh/windows/README-zh.md"
     },
     {

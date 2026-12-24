@@ -32,7 +32,7 @@ DSH的插件要装在Desktop配置里，`web`配置是另一个安装目标。
 
 | Agent | 系统 | 接法 | 指南 |
 | --- | --- | --- | --- |
-| DSH Desktop | Windows、macOS | 插件；Windows也可用桌面入口 | [插件指南](https://finshield.finogeeks.club/zh-CN/agents/dsh.html#在dsh桌面版安装) |
+| DSH Desktop | Windows、macOS | 插件；Windows也可用桌面入口 | [防护总览](https://finshield.finogeeks.club/zh-CN/agents/dsh.html) |
 | OpenCode Desktop | Windows | 插件，也可桌面入口 | [用Desktop自带的CLI安装](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README-zh.md#opencode-desktop)、[不用CLI安装](https://finshield.finogeeks.club/zh-CN/agents/opencode.html#不使用-cli-安装) |
 | WorkBuddy | Windows | 桌面入口 | [接入指南](workbuddy.md) |
 | Hermes Desktop | Windows | [Git 插件](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows#readme)或桌面入口 | [接入指南](hermes.md#hermes-desktop) |

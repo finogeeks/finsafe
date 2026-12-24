@@ -48,6 +48,7 @@ function sections(language: 'en' | 'zh-CN') {
             item('Claude Code', 'Claude Code', 'agents/claude'),
             item('WorkBuddy', 'WorkBuddy', 'agents/workbuddy'),
             item('DSH Desktop', 'DSH桌面版', 'agents/dsh'),
+            item('DSH plugin reference', 'DSH插件安装与权限', 'agents/dsh-plugin'),
             item('DSH operations (Windows)', 'DSH运行说明（Windows）', 'agents/dsh-operations'),
             item('OpenCode Desktop', 'OpenCode Desktop', 'agents/opencode'),
             item('Hermes Desktop', 'Hermes Desktop', 'agents/hermes'),

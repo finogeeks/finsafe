@@ -368,7 +368,28 @@ for (const locale of locales) {
       && text.includes('application/ld+json') && text.includes('WebPage') && text.includes('description')),
     'Page descriptions, social metadata and JSON-LD must be in client page data')
   }
-  assert.match(await read(`${locale}/agents/dsh.html`), /href="(?:\.\/)?\.\.\/protection\/(?:index\.html)?"/)
+  const dshOverview = await read(`${locale}/agents/dsh.html`)
+  const dshPlugin = await read(`${locale}/agents/dsh-plugin.html`)
+  const dshReferenceAnchors = [...dshOverview.matchAll(/href="([^"]+)"/g)]
+    .map(([, href]) => new URL(href, 'https://finshield.finogeeks.club'))
+    .filter((url) => url.pathname === `/${locale}/agents/dsh-plugin.html`)
+    .map((url) => decodeURIComponent(url.hash.slice(1)))
+  assert.match(dshOverview, /href="(?:\.\/)?\.\.\/protection\/(?:index\.html)?"/)
+  for (const anchor of ['windows-files', 'macos-files', locale === 'en' ? 'default-controls' : '默认控制总表',
+    locale === 'en' ? 'install-in-dsh-desktop' : '在dsh桌面版安装']) {
+    assert.ok(dshOverview.includes(`id="${anchor}"`), `Keep existing DSH overview deep links: ${locale}/${anchor}`)
+    assert.ok(dshPlugin.includes(`id="${anchor}"`), `Keep the moved plugin reference sections: ${locale}/${anchor}`)
+    assert.ok(dshReferenceAnchors.includes(anchor),
+      `Link each moved section from the overview: ${locale}/${anchor}`)
+  }
+  assert.ok(dshOverview.includes('href="#personal-edition"') && dshOverview.includes('id="personal-edition"'),
+    'Offer Personal Edition as a first-page choice alongside the DSH plugin')
+  assert.ok(dshOverview.includes('getting-started/download.html') && dshOverview.includes('configuration-windows.html'),
+    'Personal Edition has its own download and configuration path')
+  assert.equal((dshPlugin.match(/<table\b/g) ?? []).length, 5, 'Preserve all detailed plugin tables and recordings')
+  for (const image of ['screen-capture.gif', 'window-flood.gif', 'process-terminate.gif', 'protected-directory-delete.gif']) {
+    assert.ok(dshOverview.includes(image) && dshPlugin.includes(image), 'Keep the original case recordings discoverable')
+  }
   assert.ok((await read(`${locale}/agents/hermes.html`)).includes('getting-started/install.html#windows'))
 }
 assert.ok((await read('zh-CN/agents/opencode.html')).includes('接入OpenCode Desktop'))

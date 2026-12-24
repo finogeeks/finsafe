@@ -32,7 +32,7 @@ The desktop version, the IDE extension and the command-line version of one Agent
 
 | Agent | System | Way | Guide |
 | --- | --- | --- | --- |
-| DSH Desktop | Windows, macOS | Plugin; Windows also has a desktop entry | [Plugin guide](https://finshield.finogeeks.club/en/agents/dsh.html#install-in-dsh-desktop) |
+| DSH Desktop | Windows, macOS | Plugin; Windows also has a desktop entry | [Protection overview](https://finshield.finogeeks.club/en/agents/dsh.html) |
 | OpenCode Desktop | Windows | Plugin, or desktop entry | [Install with the bundled CLI](https://github.com/finogeeks/finsafe/blob/main/integrations/opencode/windows/README.md#opencode-desktop), [install without the CLI](https://finshield.finogeeks.club/en/agents/opencode.html#install-without-the-cli) |
 | WorkBuddy | Windows | Desktop entry | [Guide](workbuddy.md) |
 | Hermes Desktop | Windows | [Git plugin](https://github.com/finogeeks/finsafe/tree/main/integrations/hermes/windows#readme) or desktop entry | [Guide](hermes.md#hermes-desktop) |
