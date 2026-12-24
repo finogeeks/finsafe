@@ -4,11 +4,13 @@ pageType: article
 
 <a id="agent-已有内置沙箱还可能需要哪些保护"></a>
 
-# 已有内置沙箱还需要什么保护
+<a id="已有内置沙箱还需要什么保护"></a>
+
+# Claude Code 内置沙箱保护范围：文件工具、MCP 与外部服务
 
 [English](../../en/blog/built-in-sandbox-boundaries.md)
 
-在本地Claude Code里，启用Shell沙箱可以约束生成报告的脚本。如果Agent用原生编辑器修改报告，还要检查编辑器能写哪些文件。如果由外部服务发布，就看它用哪个账号、能发往哪里，以及实际发送了什么
+Claude Code 的内置 Shell 沙箱限制命令及其子进程；原生文件工具、本地 MCP 服务和 hooks 使用这个 Shell 边界之外的权限。要判断是否还需要外层 FinShield 沙箱，先找到读取文件、发送请求的实际进程，再按平台和接入方式核对可用控制。
 
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
 
@@ -107,4 +109,4 @@ flowchart LR
 
 [Kudelski的文章](https://kudelskisecurity.com/research/sandboxing-coding-agents)给出了评估维度，作者明确排除逃逸测试和安全审计结论。它没有给FinShield排名，具体Agent的能力还要读对应的官方文档。[Sorami的研究](https://sorami.com.au/research/nvidia-openshell-agent-sandbox-test/)把正常对照和偏差归到OpenShell 0.1.2。[Cloudflare的设计](https://blog.cloudflare.com/sandbox-auth/)区分工作负载、凭据提供者与接收服务。这些资料可以帮助选检查项；FinShield的凭据接口和双沙箱组合仍需各自的交付和运行依据
 
-按[接入你的Agent](../agents/README.md)和[兼容范围](../agents/compatibility.md)找到任务的实际入口。先确认缺少的操作能由哪一层控制，再分别查它的有效默认值、兼容性和完整任务结果
+Windows 原生 CLI 的进程接入见[Claude Code 个人版指南](../agents/claude.md)，其他平台和形态先查[兼容范围](../agents/compatibility.md)。用自己的临时文件，按[防护自检](../protection/verify.md)分别核对允许写入、只读编辑和禁止读取；涉及发送时，另查实际工具进程和接收结果。现有记录没有这套 Claude Shell 配置与 FinShield 一起运行的组合试验。

@@ -4,11 +4,13 @@ pageType: article
 
 <a id="what-protection-may-still-be-needed-with-an-agent-built-in-sandbox"></a>
 
-# With a built-in sandbox
+<a id="with-a-built-in-sandbox"></a>
+
+# Claude Code sandbox limitations: file tools, MCP and external services
 
 [中文](../../zh-CN/blog/built-in-sandbox-boundaries.md)
 
-In the local Claude Code CLI, the shell sandbox can confine a script that generates a report. If the Agent changes the report with a native editor, check which files that editor can write. If an external service publishes it, check which account the service uses, where it can send the report, and what it actually sends.
+Claude Code's built-in shell sandbox confines shell commands and their children. Native file tools, local MCP servers and hooks use permissions outside that shell boundary. To assess whether an outer FinShield sandbox would help your task, identify the process that reads each file or sends each request, then check the controls supported by that entry.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
 
@@ -101,4 +103,4 @@ In the [macOS record](../reference/macos-verification-2026-12-03.md), Codex 0.15
 
 The [Kudelski article](https://kudelskisecurity.com/research/sandboxing-coding-agents) describes dimensions to evaluate. Its authors explicitly exclude escape testing and security-audit conclusions. It offers no FinShield ranking. Use the Agent's own documentation for its specific capabilities. The [Sorami study](https://sorami.com.au/research/nvidia-openshell-agent-sandbox-test/) traces controls and deviations to OpenShell 0.1.2. [Cloudflare's design](https://blog.cloudflare.com/sandbox-auth/) distinguishes the workload, credential supplier, and receiving service. These sources help identify checks. FinShield's credential interfaces and a two-sandbox combination still need their own delivery and runtime evidence.
 
-Find the actual task entry in [Connect your Agent](../agents/README.md) and [Compatibility](../agents/compatibility.md). Identify the layer that could control the missing operation, then check its effective defaults, compatibility, and complete-task results separately.
+For Windows native CLI, the [Claude Code Personal Edition guide](../agents/claude.md) explains the FinShield process entry. Use [Compatibility](../agents/compatibility.md) to select another platform or form. With your own temporary files, compare an allowed write, a read-only edit and a denied read using the [verification guide](../protection/verify.md). Check the actual tool process and receiver where relevant; the cited records contain no combined trial of this Claude shell configuration and FinShield.

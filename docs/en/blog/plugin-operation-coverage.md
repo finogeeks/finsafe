@@ -4,13 +4,17 @@ pageType: article
 
 <a id="which-operations-are-protected-after-installing-a-finshield-plugin"></a>
 
-# What a plugin protects
+<a id="what-a-plugin-protects"></a>
+
+# DSH and OpenCode plugin protection: files, child processes and MCP
 
 [中文](../../zh-CN/blog/plugin-operation-coverage.md)
 
-In DSH and OpenCode on Windows, FinShield protects the backend process that runs Agent tools, called the execution Host. When the plugin shows “protected,” identify who opened the file, started the program, or sent the request. If another service did the work, check that service's identity and permissions too.
+On Windows, the FinShield plugins for DeepSeek Harness (DSH) and OpenCode Desktop protect the execution Host, the backend process that runs Agent tools. File tools and children use the permissions of their actual executor; an existing browser or independent MCP service keeps its own permissions. Plugin defaults also leave host networking available, so checking file access and checking an upload require separate observations.
 
 <p class="blog-meta">Public-source analysis and existing records · 2026-12-07 · No new product trials</p>
+
+For current setup, compare the plugin and Personal Edition entries in the [DSH overview](/en/agents/dsh.html) or [OpenCode overview](/en/agents/opencode.html). Each entry selects its own installation and policy. Use the [file verification guide](../protection/verify.md) with your own temporary files, checking the actual tool result and the file from outside the Agent.
 
 <a id="the-execution-host-is-the-useful-starting-point"></a>
 
@@ -20,7 +24,7 @@ The two diagrams below show the design in the [public Windows plugin source and 
 
 ### DSH Desktop on Windows
 
-The [DSH plugin guide](../agents/dsh.html) requires Windows x64, DSH `>=0.2.1-rc.5 <0.3.0`, and Node `>=24.9.0`. The [desktop entry](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/src/desktop.js) loads the DSH runtime and reads the current process token. The [activation code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/updater/common/activation.js) distinguishes a process already inside AppContainer from one that still needs permission preparation and a handoff to the protected Host.
+The [DSH plugin reference](/en/agents/dsh-plugin.html) describes the entry. The cited Windows snapshot requires Windows x64, DSH `>=0.2.1-rc.5 <0.3.0`, and Node `>=24.9.0`. The [desktop entry](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/src/desktop.js) loads the DSH runtime and reads the current process token. The [activation code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/updater/common/activation.js) distinguishes a process already inside AppContainer from one that still needs permission preparation and a handoff to the protected Host.
 
 ```mermaid
 flowchart LR
@@ -38,7 +42,7 @@ The prepared FinShield policy applies to the Host and the children it covers. A 
 
 ### OpenCode Desktop on Windows
 
-The [OpenCode plugin guide](../agents/opencode.html) targets Desktop/SDK 2.3.0. A separate record for 2.3.2 covers exit after installation. The [Host code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/host.js) checks that the native Host PID matches the Host performing the work. A status query reads the native identity. If the query fails, the result omits the protection fields. The [desktop connection code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/desktop.js) can reuse a service, so a new window or chat may still connect to the original Host.
+The cited Windows snapshot targets OpenCode Desktop/SDK 2.3.0. Current setup is in the [OpenCode plugin guide](/en/agents/opencode-plugin.html). A separate record for 2.3.2 covers exit after installation. The [Host code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/host.js) checks that the native Host PID matches the Host performing the work. A status query reads the native identity. If the query fails, the result omits the protection fields. The [desktop connection code](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/desktop.js) can reuse a service, so a new window or chat may still connect to the original Host.
 
 ```mermaid
 flowchart LR
@@ -68,7 +72,7 @@ FinShield protects the connected execution Host. Desktop Main remains an ordinar
 | Browser tool | Distinguish a new, covered browser child from an existing browser controlled over a connection. | An existing browser stays in its original boundary. Check the permissions for its profile, downloads, and signed-in actions. |
 | Model, tool HTTP, or UI request | Identify the component opening the connection and trace the route to its destination. | To establish Inspector coverage, check requests from the UI and independent services separately. |
 
-For other integrations, see [Connect your Agent](../agents/README.md). The [tool coverage record](../reference/execution-boundaries-2026-12-07.md#tool-coverage) identifies both observations and gaps. The [Kilo plugin](../agents/kilo.html), Hermes Desktop launcher, and CLI wrappers each have their own version requirements. See [Compatibility](../agents/compatibility.md). Windows desktop records apply to the Windows entries they name.
+For other integrations, see [Connect your Agent](../agents/README.md). The [tool coverage record](../reference/execution-boundaries-2026-12-07.md#tool-coverage) identifies both observations and gaps. The [Kilo plugin](../agents/kilo.md), Hermes Desktop launcher, and CLI wrappers each have their own version requirements. See [Compatibility](../agents/compatibility.md). Windows desktop records apply to the Windows entries they name.
 
 <a id="a-file-boundary-and-a-request-boundary-can-differ"></a>
 

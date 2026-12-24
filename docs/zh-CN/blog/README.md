@@ -25,22 +25,22 @@ aside: false
   <div class="blog-feature-copy"><p class="blog-meta">设计观点 · 零信任</p><h3>应该如何设计 Agent 权限</h3><p>从零信任出发，讨论输入过滤、运行时权限检查与沙箱隔离，以及人工审批的局限和 finshield 的定位。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/script-approval.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>批准脚本时批准了什么</h3><p>从业务授权、准备授权、工具确认和内容审批看谁同意了哪项操作，再对照一次“允许一次”的记录</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 脚本审批权限：“允许一次”批准了什么</h3><p>Agent 脚本审批授予哪些权限？区分工具确认、Windows 准备与 Inspector“允许一次”，核对脚本、执行账号及文件影响，并查看发送结果和撤销的记录范围。基于公开源码分析与已有记录。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-credential-custody.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent的凭据放在哪里</h3><p>比较文件、环境变量、凭据存储、短期访问和代理注入，分清谁能看到密钥、谁能用账号访问服务</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent API Key 安全存放：文件、环境变量与凭据保管</h3><p>Agent 的 API Key 放在哪里更合适？比较文件、环境变量、凭据库、短期授权与可信代理，区分密钥可见性、服务权限、FinShield 文件防护和任务后的撤销责任。基于公开源码分析与已有记录。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a id="插件worktree-与内置沙箱边界"></a>
 <a id="插件、worktree与内置沙箱边界"></a>
 <a id="插件worktree与内置沙箱边界"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/plugin-operation-coverage.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>装了插件后哪些操作受保护</h3><p>沿DSH和OpenCode的执行Host找到运行文件工具、Shell、MCP和浏览器的进程，再追踪请求从哪里发出</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>DSH 与 OpenCode 安全插件保护范围：文件、子进程和 MCP</h3><p>DSH 和 OpenCode 安全插件保护哪些操作？沿 Windows 执行 Host 核对文件工具、子进程、MCP 和上传请求，了解默认权限，再选择插件或个人版接入。基于公开源码分析与已有记录。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/worktree-protection-boundaries.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>独立worktree能保护主仓库吗</h3><p>Git把检出目录分开，也会共享引用、对象、配置和钩子。现有记录里没有FinShield跨worktree隔离的实测结果</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/file-permissions-and-content-inspection.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>文件权限与内容检查怎么配合</h3><p>从用户输入、文件读取和工具结果一路跟到模型请求，找到各平台的控制点和已有记录</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 只读文件会泄露吗？文件权限与 PII 脱敏的分工</h3><p>Agent 只读文件仍会泄露吗？比较只读、禁止读取与 PII 脱敏，跟踪文件内容进入模型请求的路径，核对 FinShield 各平台记录、检查条件和实际接收结果。基于公开源码分析与已有记录。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/website-restrictions-and-disclosure.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>限制网站访问能防泄露吗</h3><p>允许访问网站以后，谁来检查请求内容、限制接收账号的权限？结合host网络默认值和HTTPS记录看这个问题</p><span class="blog-read">阅读全文</span></div>
@@ -80,7 +80,7 @@ aside: false
 
 <div class="blog-feature-wrap">
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/why-people-avoid-sandboxes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">安全前哨 · 社区讨论</p><h3>为什么大家不喜欢用沙箱？</h3><p>从一场 Reddit 讨论看备份、配置成本、维护负担和内置沙箱的局限，再谈 DSH、WorkBuddy 与 FinShield。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">安全前哨 · 社区讨论</p><h3>AI 编程助手需要沙箱吗？配置成本与权限边界</h3><p>AI 编程助手需要沙箱吗？从社区讨论看配置与维护成本、备份和内置沙箱的边界，再按 DSH、WorkBuddy 的实际任务选择 FinShield 插件或个人版并验证权限。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/ai-crypto-code-audit.html">
   <div class="blog-feature-copy"><p class="blog-meta">AI 辅助审计 · 密码学实现</p><h3>加了密，为什么还会泄密？</h3><p>从报价保密说起，介绍一次 AI 辅助的密码学代码审计：20 条检查规则、8 项问题分析，以及功能测试为什么容易遗漏这类错误。</p><span class="blog-read">阅读全文</span></div>
@@ -96,7 +96,7 @@ aside: false
   <div class="blog-feature-copy"><p class="blog-meta">实测案例 · DSH / Inspector</p><h3>当教程变成外传指令：DSH 数据外泄与 FinShield Inspector 拦截实测</h3><p>按公开案例逻辑复现教程夹带指令，记录 DSH 外泄和 Inspector 拦截的对照结果。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/built-in-sandbox-boundaries.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>已有内置沙箱还需要什么保护</h3><p>用Claude Code本地Shell的默认设置，检查任务涉及的平台、凭据和沙箱外的服务</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Claude Code 内置沙箱保护范围：文件工具、MCP 与外部服务</h3><p>Claude Code 内置沙箱能保护哪些操作？区分 Shell、文件工具、MCP、hooks 和外部服务，比较各平台边界，再核对 FinShield 接入方式及现有证据范围。基于公开源码分析与已有记录。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a id="证据、任务完成与企业决策"></a>
 <a id="证据任务完成与企业决策"></a>

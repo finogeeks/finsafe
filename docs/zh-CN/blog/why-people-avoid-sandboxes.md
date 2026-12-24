@@ -2,9 +2,13 @@
 pageType: article
 ---
 
-# 为什么大家不喜欢用沙箱？
+<a id="为什么大家不喜欢用沙箱"></a>
+
+# AI 编程助手需要沙箱吗？配置成本与权限边界
 
 [English](../../en/blog/why-people-avoid-sandboxes.md)
+
+下面的讨论里，开发者反复提到接工具、处理权限例外和维护另一套环境的成本。备份能帮助恢复文件，已经读走的数据和远端账号执行的操作却未必能收回。给 AI 编程助手选沙箱时，先确定任务要用哪些文件、工具和账号，再看哪种配置能把访问限制在这个范围内。
 
 ![开发者把项目文件放进独立工作区，私人资料留在外面](/blog/why-people-avoid-sandboxes-cover.png)
 
@@ -50,14 +54,19 @@ Armannss 抓住了楼主提到的共享目录。他提醒，虚拟机可以随�
 
 但另一类回复提醒，实际保护没有想象中那么完整。做过企业部署的 Hulto 指出，默认配置保护了一些常见密钥路径，项目里的敏感配置文件却仍可能被读取、发出去。[相关回复](https://www.reddit.com/r/ClaudeCode/comments/1xp5c6f/comment/19s7uylpq5zsx/) 还有用户核对了覆盖范围，发现内置文件工具、MCP 服务和钩子，并不受同一层 Bash 沙箱约束。[相关回复](https://www.reddit.com/r/ClaudeCode/comments/1xp5c6f/comment/19s9s2orls0hu/) 用户以为整个助手已经被关进沙箱，实际被限制的只是它的一部分操作。
 
-[Safety Arena 百炼场](https://safety.finaios.ai/agents/dsh/)里的测评给出了更直观的结果：DSH 的安全得分为零。“自带沙箱”带来的安心，并没有变成相应的防护成绩。对于准备把文件、账号和工作环境交给智能体的人，这个结果值得认真看。
+[Safety Arena 的 Windows 对比](https://safety.finaios.ai/agents/dsh/)使用 DeepSeek Harness（DSH）0.2.1-rc.2、DeepSeek Pro 和 high 推理档位，内置组在纳入评分的 38 个场景中均未阻止目标效果，按该研究方法得分为零。这些结果对应链接中的案例和设置。判断当前任务时，还要查[内置沙箱分析](built-in-sandbox-boundaries.md)和 Agent 自身的文档。
 
 ## 七、用 FinShield 管好智能体的活动范围
 
 讨论里还有一种用法：先在外层限定边界，再放开内部操作。一位用户说，这样做以后，任务很少再被权限确认打断。[相关回复](https://www.reddit.com/r/ClaudeCode/comments/1xp5c6f/comment/19s84g3iexls0/) 他用沙箱，也为了让 Agent 连续干活。这很接近楼主最初想要的东西：给助手一块可以充分发挥的工作空间，其余资料留在外面。
 
-我们做 FinShield（智安盾），也得照顾用户手头的工作：编程助手要调用本机工具，桌面助手要读业务文件，不能每次都让人重新搭环境。FinShield 用操作系统的原生隔离能力约束文件读写和网络访问。处理一个项目时，可以允许修改项目目录，把参考资料设为只读，无关的私人目录留在授权范围之外。用户交代任务时，也能把这次需要交出去的权限划清楚。
+使用 FinShield 时，接入入口决定这次任务使用哪份运行时与策略，先按自己运行的 Agent 选择：
 
-文件读进来了，还要管它会被发到哪里。FinShield 可以限制智能体访问的服务，对经过受控出口、检测到的敏感内容按策略处理；系统修改和资源使用也按平台能力加以限制。它还会把权限要求告诉智能体，帮助智能体调整做法。访问被挡住以后，我们希望它能明白原因，继续完成授权范围内的工作，少让用户来回排查。
+| Agent 与形态 | FinShield 入口 |
+| --- | --- |
+| DeepSeek Harness（DSH）桌面版 | [安全插件或个人版](/zh-CN/agents/dsh.html)。插件支持 Windows、macOS；个人版的 DSH 桌面入口面向 Windows x64。 |
+| Windows 上的腾讯 WorkBuddy | [个人版桌面接入](../agents/workbuddy.md)。从悬浮控件或辅助控制台的保护入口启动，再核对运行工具的进程。 |
 
-企业还得有人维护这些权限。FinShield 提供托管策略和审计能力，记录任务执行、网络访问和策略处理情况，供 IT 排查问题、调整策略。无论用户用的是 DSH、WorkBuddy，还是其他智能体，我们都希望他看得清授权范围，遇到拒绝查得到原因。IT 更新策略时，也有运行记录可查，知道哪些任务受了影响、哪些权限需要重新确认。
+把项目设为可写、参考资料设为只读，需要所选策略实际执行这些规则。Windows DSH 插件的默认文件范围超出工作区，默认宿主网络也不开目标过滤和 PII 检查。依赖更窄的权限前，先查[插件默认防护](../protection/defaults.md)和[对应入口的配置](../protection/configuration.md)；网络与敏感文本控制另有[支持路径和准备条件](../protection/network-pii.md)。
+
+企业部署还要分配策略修改、例外处理和验收的责任，按[企业指南](../enterprise/README.md)确认交付中的管理接口、记录与支持范围。个人任务可以先用临时文件做[防护自检](../protection/verify.md)，核对实际读取、写入和连接是否符合原先打算交付的权限。

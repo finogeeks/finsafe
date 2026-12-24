@@ -4,13 +4,17 @@ pageType: article
 
 <a id="安装-finshield-插件后哪些操作受到保护"></a>
 
-# 装了插件后哪些操作受保护
+<a id="装了插件后哪些操作受保护"></a>
+
+# DSH 与 OpenCode 安全插件保护范围：文件、子进程和 MCP
 
 [English](../../en/blog/plugin-operation-coverage.md)
 
-在Windows版DSH和OpenCode里，FinShield保护的是运行Agent工具的后端进程，叫作执行Host。看到插件显示“已保护”，先问这次是谁打开文件、启动程序或发出请求。如果工作交给了另一个服务，还要看那个服务的身份和权限
+Windows 上的 FinShield 插件保护 DeepSeek Harness（DSH）和 OpenCode Desktop 的执行 Host，也就是运行 Agent 工具的后端进程。文件工具与子进程使用实际执行者的权限，已有浏览器和独立 MCP 服务保留各自的权限。插件默认仍使用宿主网络，文件访问结果和上传结果要分别核对。
 
 <p class="blog-meta">公开源码分析与已有记录 · 2026-12-07 · 未新增产品试验</p>
+
+实际接入时，在[DSH 介绍页](/zh-CN/agents/dsh.html)或[OpenCode 介绍页](/zh-CN/agents/opencode.html)比较插件与个人版，核对这次入口选择的安装和策略。用自己的临时文件按[防护自检](../protection/verify.md)验证，从工具结果和 Agent 外的文件内容两边核对。
 
 <a id="从执行-host-开始理解保护范围"></a>
 
@@ -22,7 +26,7 @@ pageType: article
 
 ### Windows上的DSH Desktop
 
-[DSH插件指南](../agents/dsh.html)列出的条件是Windows x64、DSH `>=0.2.1-rc.5 <0.3.0`和Node `>=24.9.0`。[桌面入口](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/src/desktop.js)加载DSH运行时，读取当前进程的令牌。[激活代码](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/updater/common/activation.js)据此区分进程是否已在AppContainer里，还是需要先准备权限，再把启动交给受保护的Host
+[DSH 插件参考](/zh-CN/agents/dsh-plugin.html)说明接入方式。本文引用的 Windows 快照条件是Windows x64、DSH `>=0.2.1-rc.5 <0.3.0`和Node `>=24.9.0`。[桌面入口](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/src/desktop.js)加载DSH运行时，读取当前进程的令牌。[激活代码](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/dsh/windows/updater/common/activation.js)据此区分进程是否已在AppContainer里，还是需要先准备权限，再把启动交给受保护的Host
 
 ```mermaid
 flowchart LR
@@ -42,7 +46,7 @@ flowchart LR
 
 ### Windows上的OpenCode Desktop
 
-[OpenCode插件指南](../agents/opencode.html)的接入目标是Desktop/SDK 2.3.0。2.3.2另有一次安装后退出的记录，只涉及那次退出。[Host代码](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/host.js)核对原生连接的Host PID和实际业务Host PID。状态查询会读取原生身份；查询失败时，返回结果没有保护状态字段。[桌面连接代码](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/desktop.js)也允许复用服务，新窗口或新聊天仍可能连到原Host
+本文引用的 Windows 快照接入目标是 OpenCode Desktop/SDK 2.3.0，当前安装方式见[OpenCode 插件指南](/zh-CN/agents/opencode-plugin.html)。2.3.2另有一次安装后退出的记录，只涉及那次退出。[Host代码](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/host.js)核对原生连接的Host PID和实际业务Host PID。状态查询会读取原生身份；查询失败时，返回结果没有保护状态字段。[桌面连接代码](https://github.com/finogeeks/finsafe/blob/a8a9dc5aa66df8cbdf761d327339f9a6931480bc/integrations/opencode/windows/src/desktop.js)也允许复用服务，新窗口或新聊天仍可能连到原Host
 
 ```mermaid
 flowchart LR
@@ -72,7 +76,7 @@ flowchart LR
 | 浏览器工具 | 区分受保护的新浏览器子进程和通过连接控制的已有浏览器 | 已有浏览器仍在原来的边界里。资料、下载和已登录操作都要看浏览器的权限 |
 | 模型请求、工具HTTP请求或界面请求 | 找打开连接的组件，追踪到目标的路径 | 要确认是否经过Inspector，分别检查UI和独立服务发出的请求 |
 
-其他接入的操作方式见[接入你的Agent](../agents/README.md)。[工具覆盖记录](../reference/execution-boundaries-2026-12-07.md#tool-coverage)列出已有观察和缺口。[Kilo插件](../agents/kilo.html)、Hermes Desktop启动器和CLI包装入口都有自己的版本条件，见[兼容范围](../agents/compatibility.md)。Windows桌面记录只覆盖对应的Windows入口
+其他接入的操作方式见[接入你的Agent](../agents/README.md)。[工具覆盖记录](../reference/execution-boundaries-2026-12-07.md#tool-coverage)列出已有观察和缺口。[Kilo插件](../agents/kilo.md)、Hermes Desktop启动器和CLI包装入口都有自己的版本条件，见[兼容范围](../agents/compatibility.md)。Windows桌面记录只覆盖对应的Windows入口
 
 <a id="文件边界与请求边界可能不同"></a>
 
