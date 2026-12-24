@@ -4,13 +4,17 @@ pageType: article
 
 <a id="git-bash-in-appcontainer-msys-compatibility-tests"></a>
 
-# Git Bash in AppContainer
+<a id="git-bash-in-appcontainer"></a>
+
+# AI agent Git Bash errors inside AppContainer
 
 [中文](../../zh-CN/blog/msys-git-bash-compatibility.md)
 
 <p class="blog-meta">Recorded experiments · Windows 11 23H2 · 2026-11-30</p>
 
-Git Bash could not print its version under native AppContainer. FinShield 0.11.72 completed 18 basic Bash and interoperability cases with the same Git package version, a compatibility DLL and an existing configuration. CodeBuddy and Hermes also ran the same script through their own Shell entries
+When an AI agent calls Git Bash inside a Windows sandbox, it can fail before the command runs. In the native AppContainer experiment, MSYS initialization failed with `0xC0000022`; a Node.js entry could stop earlier at a drive-root check. The MXC main experiment recorded timeouts without locating the Bash failure.
+
+FinShield 0.11.72 completed 18 basic Bash and interoperability cases with the same Git package version, a compatibility DLL and an existing configuration. CodeBuddy's model called the Bash tool, while the Hermes test invoked its released Shell component directly. Both ran the same script under FinShield.
 
 <a id="how-finshield-makes-git-bash-work-in-a-windows-sandbox"></a>
 <a id="1-windows-has-cmd-and-powershell-why-do-agents-also-use-git-bash"></a>

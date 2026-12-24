@@ -4,7 +4,9 @@ pageType: article
 
 <a id="agent-tool-chains-in-appcontainer-compatibility-tests"></a>
 
-# Agent tool chains in AppContainer
+<a id="agent-tool-chains-in-appcontainer"></a>
+
+# AI agent sandbox compatibility: Windows tool-chain tests
 
 [中文](../../zh-CN/blog/appcontainer-child-processes.md)
 
@@ -12,9 +14,9 @@ pageType: article
 
 <a id="1-why-test-child-processes-and-communication"></a>
 
-An Agent making a presentation might use Python to draw a chart, launch a converter and read its output. Starting Python is the first step. The child process must receive input, return the result and exit before the tool has finished its work
+To check AI agent sandbox compatibility, follow a tool call through to its output and exit. An Agent making a presentation may use Python to draw a chart, launch a converter and read its output; the child process must receive input, return the result and exit. In these Windows AppContainer experiments, calls could stop at NUL access, named pipes, drive metadata checks or event-loop initialization.
 
-Four configurations ran the same child-process calls. FinShield 0.11.72 with an existing shared identity and host networking completed 29 basic Python and Node.js cases and six Agent execution paths. The experiment exercised the tools. It did not produce a complete presentation
+Four configurations ran the same child-process calls. FinShield 0.11.72 with an existing shared identity and host networking completed 29 basic Python and Node.js cases and six Agent execution paths. All six paths ran without a model; the experiment exercised the tools and did not produce a complete presentation.
 
 <a id="2-experiment-conditions-and-results"></a>
 

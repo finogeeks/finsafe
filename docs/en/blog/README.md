@@ -51,17 +51,17 @@ Explore compatibility and performance tests, task-stage configuration, and ways 
 <div class="blog-feature-wrap">
 <a id="performance-tests"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/linux-sandbox-performance.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Performance test · Linux</p><h3>Putting low latency to the test: FinSAFE on Linux</h3><p>Testing low latency with command duration, CPU and memory measurements from 100 to 1,000 concurrent calls.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Performance test · Linux</p><h3>AI agent sandbox overhead: a Linux command benchmark</h3><p>What does a fresh sandbox add to a command call? Linux measurements compare direct execution, FinSAFE and Docker, including slower calls, CPU and memory.</p><span class="blog-read">Read article</span></div>
 </a>
 <a id="compatibility-tests"></a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/appcontainer-child-processes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Execution isolation</p><h3>Agent tool chains in AppContainer</h3><p>Four Windows configurations ran the same Python, Node.js and Agent code. See where child processes stopped and which tools collected output and exited normally</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Execution isolation</p><h3>AI agent sandbox compatibility: Windows tool-chain tests</h3><p>Can a tool receive input, return output and exit inside a Windows sandbox? Compare Python, Node.js and six Agent execution paths run without a model.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/msys-git-bash-compatibility.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>Git Bash in AppContainer</h3><p>In CodeBuddy CLI, the model called the Bash tool. The Hermes test called the Shell component directly. Both ran the same script.</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Recorded experiments · Git Bash compatibility</p><h3>AI agent Git Bash errors inside AppContainer</h3><p>A command can fail before Bash runs it. Follow the MSYS startup error, the MXC timeouts and the CodeBuddy and Hermes script results under FinShield.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/task-stage-network-permissions.html">
-  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Network permissions by task stage</h3><p>Which services do dependency setup and task execution need? After changing settings, check existing Hosts, children, connections and remote jobs</p><span class="blog-read">Read article</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>AI agent network isolation by task stage</h3><p>Dependency setup, model calls and publication need different access. Check when each FinShield entry applies a narrower policy and what may retain old permissions.</p><span class="blog-read">Read article</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/en/blog/agent-task-completion.html">
   <div class="blog-feature-copy"><p class="blog-meta">Public-source analysis · Existing evidence</p><h3>Is the task really complete?</h3><p>Find the result of a file change, a service request or a queued job, and compare it with the tool output and the Agent’s report</p><span class="blog-read">Read article</span></div>

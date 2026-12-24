@@ -54,17 +54,17 @@ aside: false
 <div class="blog-feature-wrap">
 <a id="性能实测"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/linux-sandbox-performance.html">
-  <div class="blog-feature-copy"><p class="blog-meta">性能实测 · Linux</p><h3>Low latency，实测如何？FinSAFE 的 Linux 沙箱性能测试</h3><p>从 low latency 出发，看 100 到 1,000 并发下的命令延迟、CPU 和内存实测。</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">性能实测 · Linux</p><h3>Agent 沙箱性能开销有多大？Linux 命令实测</h3><p>每次命令调用都新建沙箱，要增加多少等待？Linux 实测对照直接执行、FinSAFE 与 Docker，同时观察较慢调用、CPU 和内存用量。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a id="兼容性实测"></a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/appcontainer-child-processes.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · 执行隔离</p><h3>AppContainer里的Agent工具链</h3><p>四组Windows进程运行同一批Python、Node.js和Agent代码。看子进程在哪一步停下，哪些程序能取回结果并正常退出</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · 执行隔离</p><h3>Agent 沙箱兼容性：AppContainer 里的工具能跑完吗？</h3><p>Windows 沙箱里的工具能收到输入、交回结果并退出吗？对照 Python、Node.js 和六个未调用模型的 Agent 执行入口。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/msys-git-bash-compatibility.html">
-  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>Git Bash与AppContainer</h3><p>CodeBuddy CLI里的模型调用Bash工具，Hermes测试直接调用Shell组件。两个入口运行的是同一份脚本。看原版MSYS在哪一步停止，以及兼容DLL组的复测结果</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">实测文章 · GitBash兼容</p><h3>Agent 调用 Git Bash 失败：问题出在沙箱哪里？</h3><p>命令还没执行，Bash 为什么已经失败？追踪 MSYS 初始化错误、MXC 超时，以及 FinShield 下 CodeBuddy 和 Hermes 的脚本结果。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/task-stage-network-permissions.html">
-  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>依赖准备和任务执行的网络权限</h3><p>安装依赖和执行任务时需要连哪些服务？切换设置后，还要检查旧Host、子进程、连接和远端任务</p><span class="blog-read">阅读全文</span></div>
+  <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>Agent 网络隔离：准备和执行需要哪些权限？</h3><p>下载依赖、调用模型和发布结果需要不同的网络权限。查清 FinShield 各入口何时应用新策略，以及哪些工作可能保留旧权限。</p><span class="blog-read">阅读全文</span></div>
 </a>
 <a class="blog-feature blog-feature-editorial" href="/zh-CN/blog/agent-task-completion.html">
   <div class="blog-feature-copy"><p class="blog-meta">公开源码分析 · 已有证据</p><h3>怎样核实“任务已完成”</h3><p>文件改好了、服务收到了请求、队列里的任务结束了，各自要去哪里看结果？</p><span class="blog-read">阅读全文</span></div>

@@ -4,13 +4,17 @@ pageType: article
 
 <a id="git-bash-与-appcontainermsys-兼容性实测"></a>
 
-# Git Bash与AppContainer
+<a id="git-bash与appcontainer"></a>
+
+# Agent 调用 Git Bash 失败：问题出在沙箱哪里？
 
 [English](../../en/blog/msys-git-bash-compatibility.md)
 
 <p class="blog-meta">实测文章 · Windows 11 23H2 · 2026-11-30</p>
 
-原生AppContainer里的Git Bash连版本号都没有打印出来。FinShield 0.11.72使用同版本Git软件包、兼容DLL和既有配置，完成了18项Bash基础与互调案例。CodeBuddy和Hermes还通过各自的Shell入口运行了同一份脚本
+Agent 调用 Git Bash 失败，可能发生在命令执行之前。这组 Windows 沙箱实验中，原生 AppContainer 的 MSYS 初始化返回 `0xC0000022`；Node.js 入口还可能更早停在盘符根目录检查。MXC 主实验记录到了超时，但没有定位 Bash 内部的失败位置。
+
+FinShield 0.11.72 使用同版本 Git 软件包、兼容 DLL 和既有配置，完成了 18 项 Bash 基础与互调案例。CodeBuddy 由模型调用 Bash 工具，Hermes 测试直接调用发布的 Shell 组件，两个入口都在 FinShield 下运行了同一份脚本。
 
 <a id="finshield如何让gitbash在windows沙箱中正常工作"></a>
 <a id="1-windows有cmd和powershellagent为什么还要用gitbash"></a>
