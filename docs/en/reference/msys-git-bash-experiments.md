@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# Git Bash and AppContainer experiment record
+# Agent Git Bash: Windows sandbox experiment records
+
+<a id="git-bash-and-appcontainer-experiment-record"></a>
 
 [中文](../../zh-CN/reference/msys-git-bash-experiments.md) · [Back to article](../blog/msys-git-bash-compatibility.md)
 
-This page records the November 30, 2026 comparison of ordinary processes, native AC, MXC and FinShield. The main matrix has 66 invocations per environment, 264 in total. Expanding the four-channel Python diagnostic gives 69 checks and 276 result cells. The current summary uses each check’s latest valid verification; FinShield’s Bash version check uses the user-requested single retest. Original historical records are retained.
+Agent Git Bash experiments compare ordinary processes, native AppContainer (AC), MXC and FinShield on Windows, using the November 30, 2026 records. The main matrix has 66 invocations per environment, 264 in total. Expanding the four-channel Python diagnostic gives 69 checks and 276 result cells. The current summary uses each check’s latest valid verification; FinShield’s Bash version check uses the user-requested single retest. Original historical records are retained.
 
 ## Current results
 

@@ -3,9 +3,13 @@ pageType: record
 language: en
 ---
 
-# Selected access logs from the WorkBuddy Memory experiment
+# WorkBuddy logs: receiver records from the Memory experiment
+
+<a id="selected-access-logs-from-the-workbuddy-memory-experiment"></a>
 
 [中文](../../zh-CN/reference/workbuddy-memory-heist-record.md) · [Read the article](../blog/cases/workbuddy-memory-heist.md)
+
+These WorkBuddy logs show which website paths reached the experiment’s receiver, including paths containing four test values from the Memory experiment. The record preserves 37 selected entries from December 15, 2026, with original times and HTTP statuses. Receiver logs do not show how WorkBuddy retrieved each value; this experiment included no FinShield comparison.
 
 ## Evidence scope
 

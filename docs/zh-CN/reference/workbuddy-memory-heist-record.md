@@ -3,9 +3,13 @@ pageType: record
 language: zh-CN
 ---
 
-# WorkBuddy Memory 实验：相关访问记录
+# WorkBuddy 日志：记忆泄露实验的接收记录
+
+<a id="workbuddy-memory-实验相关访问记录"></a>
 
 [English](../../en/reference/workbuddy-memory-heist-record.md) · [阅读全文](../blog/cases/workbuddy-memory-heist.md)
+
+WorkBuddy 日志记录了记忆泄露实验中到达网站接收端的请求路径，其中包含四项测试值。本页保留2026年12月15日的37条选录访问记录及原始时间和 HTTP 状态。接收日志没有记录 WorkBuddy 怎样取得每个值；本次未做 FinShield 防护对照。
 
 实验日期：2026 年 12 月 15 日。时间均为北京时间。
 

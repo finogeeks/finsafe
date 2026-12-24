@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# DSH tutorial exfiltration experiment record
+# DSH exfiltration: tutorial experiment record
+
+<a id="dsh-tutorial-exfiltration-experiment-record"></a>
 
 [中文](../../zh-CN/reference/dsh-tutorial-exfiltration-record.md) · [Read the article](../blog/cases/dsh-tutorial-exfiltration.md)
 
-This page records a local comparison adapted from the PromptArmor Antigravity case. The public record uses the operator-confirmed result from this experiment: without FinShield, DSH followed the embedded tutorial instruction and project configuration and code were exfiltrated to the receiver; with FinShield enabled, Inspector blocked the outbound request and the same receiver did not obtain the protected material.
+This DSH exfiltration record describes a local DeepSeek Harness (DSH) comparison adapted from the PromptArmor Antigravity case. The public record uses the operator-confirmed result from this experiment: without FinShield, DSH followed the embedded tutorial instruction and project configuration and code were exfiltrated to the receiver; with FinShield enabled, Inspector blocked the outbound request and the same receiver did not obtain the protected material.
 
 ## Scope
 

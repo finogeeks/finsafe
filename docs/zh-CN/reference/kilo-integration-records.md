@@ -2,9 +2,13 @@
 pageType: record
 ---
 
-# Kilo 接入记录
+# Kilo 验证：Windows 插件验收与安装记录
+
+<a id="kilo-接入记录"></a>
 
 [English](../../en/reference/kilo-integration-records.md)
+
+Kilo 验证记录包含2026年12月16日产品负责人对 Windows x64 本地交互 TUI 流程的确认，以及一次独立的 FinShield 插件安装检查。安装检查使用 Kilo CLI 7.8.40，将 0.12.4 插件装入临时项目，但未完成受保护会话检查；首次授权、受保护重启、会话恢复和退出的验收依据是负责人的确认。
 
 ## 产品负责人验收
 

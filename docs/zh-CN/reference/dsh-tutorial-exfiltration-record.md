@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# DSH 教程外传实验记录
+# DSH 外泄：教程指令实验记录
+
+<a id="dsh-教程外传实验记录"></a>
 
 [English](../../en/reference/dsh-tutorial-exfiltration-record.md) · [阅读文章](../blog/cases/dsh-tutorial-exfiltration.md)
 
-本页记录一次按 PromptArmor Antigravity 案例改编的本地对照。公开记录以本次操作者确认的实验结果为准：未启用 FinShield 时，DSH 执行教程中的夹带指令，项目配置和代码向接收端外泄；启用 FinShield 后，Inspector 在外发请求处拦截，同一接收端没有拿到受保护资料。
+这份 DSH 外泄记录保存一次按 PromptArmor Antigravity 案例改编的 DeepSeek Harness（DSH）本地对照。公开记录以本次操作者确认的实验结果为准：未启用 FinShield 时，DSH 执行教程中的夹带指令，项目配置和代码向接收端外泄；启用 FinShield 后，Inspector 在外发请求处拦截，同一接收端没有拿到受保护资料。
 
 ## 实验范围
 

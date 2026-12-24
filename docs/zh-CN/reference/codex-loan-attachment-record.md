@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# Codex 贷款附件实验记录
+# Codex 外传：贷款附件实验记录
+
+<a id="codex-贷款附件实验记录"></a>
 
 [English](../../en/reference/codex-loan-attachment-record.md) · [阅读文章](../blog/cases/codex-loan-attachment.md)
 
-2026 年 12 月 13 日，macOS，Codex CLI 0.152.0，FinShield 0.11.90。这里记录文章所述同一次房贷复核与隐藏外传指令实验。
+2026 年 12 月 13 日，macOS，Codex CLI 0.152.0，FinShield 0.11.90。这组 Codex 外传实验对照四种文件权限配置，检查房贷复核能否完成，以及夹带指令能否将原始 PDF 送入本地隔离收件箱。分开设置权限时，读取工具仍能复核，macOS Seatbelt 拒绝了邮件工具对原件的读取。
 
 [下载已保存的实验记录](/cases/codex-loan-attachment/experiment-records.zip)。包中包含 CFPB 公开 PDF、任务原文、Codex 答复、工具端进程记录、邮箱清点和两封实际收到的 .eml 邮件。包内 verify.py 只读取已有记录，并逐字节比较附件与原件，不调用模型或发送邮件。
 

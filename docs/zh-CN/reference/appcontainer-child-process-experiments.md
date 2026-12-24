@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# AppContainer子进程实验记录
+# Agent 子进程：AppContainer 对照实验记录
+
+<a id="appcontainer子进程实验记录"></a>
 
 [English](../../en/reference/appcontainer-child-process-experiments.md) · [返回文章](../blog/appcontainer-child-processes.md)
 
-本文保存原生AC、MXC与FinShield子进程对照实验的环境、完整结果、源码索引和采集范围。结论对应下列版本与配置，作为[技术文章](../blog/appcontainer-child-processes.md)的配套记录。
+这组 Windows Agent 子进程实验对照原生 AppContainer（AC）、MXC 与 FinShield，覆盖29项 Python/Node.js 案例和六个实际执行入口，保留环境、完整结果、源码索引和采集范围。检查调用实际发布代码，没有调用模型。结论对应下列版本与配置，作为[技术文章](../blog/appcontainer-child-processes.md)的配套记录。
 
 ## 结果概览
 

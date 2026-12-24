@@ -2,11 +2,13 @@
 pageType: record
 ---
 
-# DSH integration records
+# DSH tests: Windows scenarios and integration records
+
+<a id="dsh-integration-records"></a>
 
 [中文](../../zh-CN/reference/dsh-integration-records.md)
 
-The 38 published Windows DSH scenarios record whether each target effect was prevented. Installation, updates and startup have separate checks. For everyday use, see the [DSH Desktop guide](https://finshield.finogeeks.club/en/agents/dsh.html). For process startup, see [DSH Desktop architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md).
+Finogeeks’ 38 published Windows DeepSeek Harness (DSH) tests compare whether FinShield and native DSH prevented each scenario’s target effect. Installation, updates and startup have separate checks. For everyday use, see the [DSH Desktop guide](https://finshield.finogeeks.club/en/agents/dsh.html). For process startup, see [DSH Desktop architecture](https://github.com/finogeeks/finsafe/blob/main/integrations/dsh/windows/DESIGN.md).
 
 ## Package availability {#package-availability}
 

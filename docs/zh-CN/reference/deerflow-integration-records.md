@@ -2,9 +2,13 @@
 pageType: record
 ---
 
-# DeerFlow 接入记录
+# DeerFlow 测试：Windows 与 macOS 接入记录
+
+<a id="deerflow-接入记录"></a>
 
 [English](../../en/reference/deerflow-integration-records.md)
+
+在 FinShield 0.12.9 下，DeerFlow 已在 Windows 和 macOS 完成真实模型本地 CLI 任务，取回产物与保存文件的字节一致。2026年12月20日的运行使用已发布的 PyPI 适配器和官方 DeerFlow 代码。Windows 复用已有个人版准备；Linux 真实模型安装与交互 TUI 仍待验收。
 
 ## 已发布的包
 

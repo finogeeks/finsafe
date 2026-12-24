@@ -2,9 +2,13 @@
 pageType: record
 ---
 
-# Kilo integration record
+# Kilo verification: Windows plugin acceptance and installation records
+
+<a id="kilo-integration-record"></a>
 
 [中文](../../zh-CN/reference/kilo-integration-records.md)
+
+Kilo verification covers a December 16, 2026 product-owner confirmation of the Windows x64 local interactive TUI workflow and a separate installation check of FinShield’s plugin. The installation check used Kilo CLI 7.8.40 and plugin 0.12.4 in a temporary project. It did not complete protected-session inspection; first authorization, protected restart, session restoration and exit rely on the owner’s confirmation.
 
 ## Product-owner acceptance
 
