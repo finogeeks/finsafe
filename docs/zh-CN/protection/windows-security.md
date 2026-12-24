@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Windows系统与桌面防护
+<a id="windows系统与桌面防护"></a>
+
+# Agent 桌面权限：Windows 系统与界面限制
 
 [English](../../en/protection/windows-security.md)
 
-Agent不只会在终端里敲命令，还能用Python、Node.js、本地EXE或原生扩展直接调Windows API。这页讲Windows在哪里检查这些调用、Job/UI限制管什么、CLI怎么设，以及管不到的地方
+FinShield 用 Windows 权限检查和 Job/UI 规则约束受支持的 Agent 进程，包括 Python、Node.js、EXE 直接调用系统 API。文件、剪贴板和窗口权限分别控制；同桌面的部分读屏方式仍可能成功。
 
 适用于Windows AppContainer执行路径。效果取决于FinSAFE版本、Windows版本、接入方式和实际启动配置。这里的选项和默认值是CLI的，不是DSH、OpenCode插件页面上的设置，也不是每个插件的实际值。桌面Main、普通更新器和别的宿主进程在不在保护里，见[插件默认防护](defaults.md#保护哪些进程)
 

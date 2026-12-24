@@ -2,13 +2,15 @@
 pageType: capability
 ---
 
-# Network, outbound data and PII
+<a id="network-outbound-data-and-pii"></a>
+
+# Agent DLP: FinShield network and content controls
 
 [中文](../../zh-CN/protection/network-pii.md)
 
-Whether the Agent can send data to another website depends on the network mode and the request rules you turned on
+Agent DLP (data loss prevention) in FinShield depends on the network mode, enabled request rules and a supported content-inspection path. The DSH and OpenCode Windows plugins default to host networking, with destination filtering and PII checks off.
 
-With those controls enabled, ordinary messages go out. A message with a resident ID number is stopped when the action is block. Other websites are read-only; uploads are stopped. See [Website and request rules](network-rules.md) and [Sensitive text (PII)](pii.md). File permissions only decide which files can be read. Text you type into a request needs the content check
+File access, outbound request rules and PII actions govern different parts of a task. Use the [Website and request rules](network-rules.md) and [Sensitive text (PII)](pii.md) guides for your supported entry, then verify what your receiver actually got.
 
 ## Choose the platform and entry {#choose-the-platform-and-entry}
 
@@ -88,5 +90,5 @@ Read the body your own receiver got, not only the input box. Steps: [Sensitive t
 > **Limits**
 >
 > - Public plugins use the host network. They have no website limit and no HTTPS content check
-> - Other websites are read-only, and uploads are stopped. Open paths are the model you name, and reading other web pages. You turn this on yourself
+> - Method and body rules constrain matching supported requests. Allowed URLs, queries, headers or bodies can still carry data; check what the receiver got.
 > - Permission to connect does not decide the account, repository, or recipient on that service

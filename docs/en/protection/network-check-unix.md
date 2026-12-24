@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Check the network switch on macOS or Linux
+<a id="check-the-network-switch-on-macos-or-linux"></a>
+
+# Agent network test on macOS and Linux
 
 [中文](../../zh-CN/protection/network-check-unix.md)
 
-Compare two requests to a receiver that you own on this computer: with `network: host` the request arrives, and with `network: none` it does not
+Run this Agent network test with FinShield’s macOS or Linux personal CLI and a receiver you own. Compare `network: host`, where the request arrives, with `network: none`, where it must not arrive. This checks the CLI network mode; Agent request paths need separate checks.
 
 This check shows only whether the network is reachable. It does not check HTTPS or PII, and it does not filter by destination. It needs no model, credentials, or sensitive data. Website limits and request rules are in [Website and request rules](network-rules.md)
 

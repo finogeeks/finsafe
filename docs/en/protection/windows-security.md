@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# Windows system and desktop protection
+<a id="windows-system-and-desktop-protection"></a>
+
+# Agent desktop permissions on Windows
 
 [中文](../../zh-CN/protection/windows-security.md)
 
-An Agent can also call Windows APIs directly from Python, Node.js, a local EXE or a native extension. This page shows where Windows checks those calls, what Job/UI limits cover, and which CLI options set them
+FinShield uses Windows permission checks and Job/UI rules to constrain supported Agent processes, including direct API calls from Python, Node.js or an EXE. File, clipboard and window permissions are separate controls; some same-desktop screen reads remain possible.
 
 It applies to the Windows AppContainer execution path. The effect depends on FinSAFE, Windows, the integration and the real launch configuration. The options and defaults here are CLI values. They are not settings in the DSH or OpenCode plugin pages, or the values of every plugin. For desktop Main, ordinary updaters and other host processes, see [Protected processes](defaults.md#which-processes-are-protected)
 

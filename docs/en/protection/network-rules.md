@@ -2,11 +2,13 @@
 pageType: task
 ---
 
-# Website and request rules
+<a id="website-and-request-rules"></a>
+
+# Agent request filtering: websites and uploads
 
 [中文](../../zh-CN/protection/network-rules.md)
 
-Turn on website limits and HTTP request rules yourself. After that, other websites are read-only and uploads are stopped. Sending to the model you name and reading other pages stay open
+FinShield Agent request filtering limits HTTP methods and body size on a supported route. Set destination permissions separately, then check permitted requests and a denied submission at your receiver. An allowed request can still carry data.
 
 The destinations that each entry can limit now are in [Choose the platform and entry](network-pii.md#choose-the-platform-and-entry)
 
@@ -76,6 +78,6 @@ Request rules do not turn on PII or DLP detection, or retention of original text
 
 > **Limits**
 >
-> - Other websites are read-only and uploads are stopped. You can still send to the model you name and read other pages
+> - A method limit does not make every remote service read-only. An allowed URL, query, header or body can still carry data.
 > - If you omit `request_rules`, nothing limits requests to GET and HEAD, and TLS is not decrypted
 > - The public Linux and macOS v0.11.87 archives still contain 0.11.48, without these rules

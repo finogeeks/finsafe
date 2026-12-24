@@ -2,11 +2,13 @@
 pageType: capability
 ---
 
-# 运行时限与资源限制
+<a id="运行时限与资源限制"></a>
+
+# Agent 资源限制：时限、内存与 CPU
 
 [English](../../en/protection/resource-limits.md)
 
-给受保护的任务设运行时限、内存、进程数和CPU配额。每个系统实际执行哪几项，先看第一张表
+给 FinShield 受保护的本机任务设置平台支持的时限、内存、进程数和 CPU 配额。使用 Agent 资源限制前，先核对当前平台与入口实际执行哪些控制。
 
 这些限制管受保护的本地执行，不管模型Token、外部API次数和费用。哪些进程进入这个边界，由Agent接入决定
 
