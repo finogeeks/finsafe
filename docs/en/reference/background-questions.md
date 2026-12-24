@@ -168,7 +168,7 @@ Tightening a permission usually reduces the associated risk. Shared interfaces, 
 
 Establish that the program ran, its dependencies were ready, the target path was correct and the tool attempted the operation. Use an ordinary control, then check the permitted protected task and the restricted attempt. Inspect the file, device, process or receiver. Record the initial denial, what happened after approval and the final effect separately. Preserve the version, policy, entry point, approvals and tool return. If there is no observation of a specific API, report only the observed effect and the scope still open.
 
-[evaluation methods and evidence requirements](whitepaper.md)
+[evaluation methods and evidence requirements](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/en/reference/whitepaper.md)
 
 > **Limits**
 >

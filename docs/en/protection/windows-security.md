@@ -75,7 +75,7 @@ The API names show which resource a call uses. FinShield has no switch for each 
 | Named pipes, shared memory, events and COM | ACLs, namespace, AppContainer identity, capabilities and service authorization | The USER-handle limit leaves other IPC available. Allowed communication can still succeed |
 | Sockets, HTTP and model requests | Network mode, system network policy, and a separate content check of the real request | Default `network.mode: host` has no destination allow list and does not block PII |
 
-See the Microsoft [AppContainer isolation overview](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation). Public cases for process termination, memory changes, handle duplication and the registry, with version scope, are in the [mechanisms and evaluation archive](../reference/whitepaper.md)
+See the Microsoft [AppContainer isolation overview](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation). Public cases for process termination, memory changes, handle duplication and the registry, with version scope, are in the [mechanisms and evaluation archive](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/en/reference/whitepaper.md)
 
 ## Check it yourself
 

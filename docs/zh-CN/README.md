@@ -209,4 +209,4 @@ DSH Desktop 可用[插件](https://finshield.finogeeks.club/zh-CN/agents/dsh.htm
 | 增加敏感信息检测规则 | [PII开发包](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/README-zh.md) |
 | 遇到问题 | [常见问题](reference/faq.md)、[安装排错](getting-started/troubleshoot.md#troubleshoot)、[获取帮助](getting-started/troubleshoot.md#获取帮助) |
 
-[版本记录](https://github.com/finogeeks/finsafe/blob/main/CHANGELOG.md) · [问题反馈](https://github.com/finogeeks/finsafe/issues/new/choose) · [企业联系](mailto:contact@finogeeks.com)
+[版本记录](https://github.com/finogeeks/finsafe/releases) · [问题反馈](https://github.com/finogeeks/finsafe/issues/new/choose) · [企业联系](mailto:contact@finogeeks.com)

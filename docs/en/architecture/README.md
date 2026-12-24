@@ -140,6 +140,6 @@ For these entries, FinShield can restrict reads of a [credential file](../protec
 | Platform diagrams | Windows | [Windows overview](../overview/windows.html) |
 | Platform diagrams | macOS and Linux | [Linux and macOS overview](../overview/linux-macos.html) |
 | Product diagrams | All | [FinShield overview](../overview/finshield.html) |
-| Historical evaluations | Windows | [Mechanisms and evaluation archive](../reference/whitepaper.md) |
+| Historical evaluations | Windows | [Mechanisms and evaluation archive](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/en/reference/whitepaper.md) |
 | PII extension protocol | Windows | [Plugin protocol](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/protocol.md) |
 | PII extension testing | Windows | [Plugin integration](https://github.com/finogeeks/finsafe/blob/main/pii-plugins/docs/integration.md) |

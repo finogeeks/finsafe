@@ -16,14 +16,14 @@ FinShield的Agent安全资料把安装与配置参考、白皮书和带日期验
 | --- | --- |
 | 不熟悉AI、Agent或沙箱 | [背景问答](background-questions.md)解释基本概念，[常见问题](faq.md)回答FinShield使用问题 |
 | 已有公开材料怎样回答某个问题 | [合集与公开来源](collection.md)按50个问题给出负责维护答案的页面和原始资料；[博客阅读路径](../blog/README.md#reading-paths)把文章连到操作步骤和记录 |
-| 下载或核对版本 | 从[发布页](https://github.com/finogeeks/finsafe/releases/latest)取安装包，用[兼容矩阵](../agents/compatibility.md)核对Agent和入口，查旧版变更看[版本记录](changelog.md) |
+| 下载或核对版本 | 从[发布页](https://github.com/finogeeks/finsafe/releases/latest)取安装包，用[兼容矩阵](../agents/compatibility.md)核对Agent和入口，查旧版变更看[版本记录](https://github.com/finogeeks/finsafe/releases) |
 | 排障或报告问题 | 看[安装排错](../getting-started/troubleshoot.md#获取帮助)、[Codex](../agents/codex.md#常见问题)或[Claude](../agents/claude.md#常见问题)。向[公开反馈入口](https://github.com/finogeeks/finsafe/issues/new/choose)提交脱敏的现象和版本；敏感报告走支持渠道 |
 
 <a id="企业治理白皮书"></a>
 
 ## 企业治理与技术白皮书
 
-[企业信息安全治理白皮书](../resources/agent-security-governance.md)面向规划试点和评估的团队。2026年11月版提供中英文PDF预览、下载和HTML全文。要找早期产品机制、评测方法及案例，请读[历史技术资料](whitepaper.md)
+[企业信息安全治理白皮书](../resources/agent-security-governance.md)面向规划试点和评估的团队。2026年11月版提供中英文PDF预览、下载和HTML全文。要找早期产品机制、评测方法及案例，请读[历史技术资料](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/zh-CN/reference/whitepaper.md)
 
 <a id="高级配置与命令行"></a>
 
@@ -49,4 +49,4 @@ FinShield的Agent安全资料把安装与配置参考、白皮书和带日期验
 
 从[语言入口](https://finshield.finogeeks.club/llms.txt)选择语言，再用[中文主题索引](https://finshield.finogeeks.club/zh-CN/llms.txt)找Markdown。工具也能在[机器目录](https://finshield.finogeeks.club/docs.json)按路由选页。要让AI协助接入，参考[集成任务示例](../development/ai-integration.md)和[开发主题索引](https://finshield.finogeeks.club/zh-CN/development/llms.txt)
 
-[全文包](https://finshield.finogeeks.club/zh-CN/llms-full.txt)汇集当前文档，历史快照只给链接。网页和这些导出使用同一套来源。搜索引擎是否收录、模型回答时是否引用，由相应服务决定
+[全文包](https://finshield.finogeeks.club/zh-CN/llms-full.txt)汇集当前文档及原始来源链接。网页和这些导出使用同一套来源。搜索引擎是否收录、模型回答时是否引用，由相应服务决定

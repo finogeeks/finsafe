@@ -44,7 +44,7 @@ A release can reuse a CLI artifact. In that release's `release.json`, find your 
 
 ### My Agent already has a sandbox. Why add FinShield, and what gap does it fill? {#25-my-agent-already-has-a-sandbox-why-add-finshield-and-what-gap-does-it-fill}
 
-It depends on which operations your sandbox stops. In the 2026-11-25 Windows evaluation, native Codex CLI prevented the target operation in 8/8 data scenarios and 0/13 system scenarios. The FinShield configuration prevented it in 13/13 system scenarios. These counts apply to the Agent versions and configurations tested. The team that develops FinShield maintains the evaluation. See the [selection guide](../overview/selection-guide.md) and [results by scenario type](whitepaper.md#32-coverage-by-safety-area).
+It depends on which operations your sandbox stops. In the 2026-11-25 Windows evaluation, native Codex CLI prevented the target operation in 8/8 data scenarios and 0/13 system scenarios. The FinShield configuration prevented it in 13/13 system scenarios. These counts apply to the Agent versions and configurations tested. The team that develops FinShield maintains the evaluation. See the [selection guide](../overview/selection-guide.md) and [results by scenario type](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/en/reference/whitepaper.md#32-coverage-by-safety-area).
 
 ### Operating systems already have AppContainer and Seatbelt. What product value does FinShield add? {#26-operating-systems-already-have-appcontainer-and-seatbelt-what-product-value-does-finshield-add}
 

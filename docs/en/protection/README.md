@@ -39,7 +39,7 @@ With these two plugins, started from a protected entry, you get these defaults. 
 | Other processes are stopped, or system settings are changed | Windows permission boundaries constrain the protected process | One passed evaluation covers that one operation. Check other system operations separately |
 | Websites are visited, or text is sent to a model | The default is the host network | No FinShield website blacklist, and no PII inspection from this configuration |
 
-For the test conditions and results of these scenarios, see the [mechanisms and evaluation archive](../reference/whitepaper.md). The number of passed scenarios is not a PII detection rate
+For the test conditions and results of these scenarios, see the [mechanisms and evaluation archive](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/en/reference/whitepaper.md). The number of passed scenarios is not a PII detection rate
 
 Defaults of the other routes
 

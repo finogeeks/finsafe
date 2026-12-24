@@ -75,7 +75,7 @@ GUI接入为了显示窗口、复制粘贴或兼容应用，可以用不同的�
 | 命名管道、共享内存、事件和COM | 对象ACL、命名空间、AppContainer身份、能力、服务自己的授权 | Job的USER句柄限制不会禁掉全部进程间通信。合法的通信仍然可以进行 |
 | Socket、HTTP和模型请求 | 实际网络模式和适用的系统网络策略。内容检查要另外覆盖真实请求 | 默认`network.mode: host`没有目标白名单，也不自动拦PII |
 
-系统机制见Microsoft的[AppContainer隔离说明](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)。进程终止、改内存、复制句柄、注册表的公开测评和版本范围，见[产品机制与测评资料（历史）](../reference/whitepaper.md)
+系统机制见Microsoft的[AppContainer隔离说明](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)。进程终止、改内存、复制句柄、注册表的公开测评和版本范围，见[产品机制与测评资料（历史）](https://github.com/finogeeks/finsafe/blob/f7f9c4194cf0188d8b9e9990551a04f124a62ee1/docs/zh-CN/reference/whitepaper.md)
 
 ## 自己检查
 

@@ -170,7 +170,6 @@ function sections(language: 'en' | 'zh-CN') {
           item('Verification evidence', '验证与性能证据', 'reference/verification'),
           item('Records by platform', '各平台的记录', 'reference/platform-records'),
           item('Claim-to-record map', '声明到记录索引', 'reference/verification#claim-record-map'),
-          item('Earlier whitepapers and experiments', '历史白皮书与实验记录', 'reference/history'),
           group('All records', '全部记录', [
             item('Chocolatey installation verification', 'Chocolatey 安装验证', 'reference/chocolatey-verification-2026-12-17'),
             item('Windows verification (2026-12-03)', 'Windows验证（2026-12-03）', 'reference/windows-verification-2026-12-03'),
@@ -180,18 +179,16 @@ function sections(language: 'en' | 'zh-CN') {
             item('Tool boundaries and activation review', '工具边界与生效审阅', 'reference/execution-boundaries-2026-12-07'),
             item('AppContainer child-process experiments', 'AppContainer子进程实验记录', 'reference/appcontainer-child-process-experiments'),
             item('Git Bash and AppContainer experiments', 'Git Bash与AppContainer实验记录', 'reference/msys-git-bash-experiments'),
-            item('Technical archive', '产品机制与测评资料（历史）', 'reference/whitepaper'),
           ], true),
         ]),
         group('Releases and project', '版本与项目', [
-          item('Release history', '版本记录', 'reference/changelog'),
+          { text: 'GitHub Releases', link: `${repo}/releases` },
           item('Reference', '参考资料', 'reference/'),
           item('Collection & public sources', '合集与公开来源', 'reference/collection'),
-          item('Contributing', '参与贡献', 'reference/contributing'),
+          { text: zh ? '参与贡献（GitHub）' : 'Contributing (GitHub)', link: `${repo}/blob/main/CONTRIBUTING${zh ? '-zh' : ''}.md` },
           { text: zh ? '问题反馈' : 'Report a problem', link: `${repo}/issues/new/choose` },
           group('Third-party notices', '第三方声明', [
             item('DSH plugin notices', 'DSH插件第三方声明', 'reference/dsh-notices'),
-            item('DSH native components', 'DSH原生组件更新兼容性', 'reference/dsh-native-components'),
             item('OpenCode plugin notices', 'OpenCode插件第三方声明', 'reference/opencode-notices'),
           ], true),
         ]),
