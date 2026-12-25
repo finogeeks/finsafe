@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { siteOrigin, siteUrl, pageHead, contentHead, renderHead, publicLink, analyticsHead } from './.vitepress/site.mjs'
 import { applyPageType } from './readability.mjs'
 import { buildSearchIndex } from './search-freshness.mjs'
+import { writeLegacyRedirects } from './redirects.mjs'
 
 const siteRoot = dirname(fileURLToPath(import.meta.url))
 const locales = ['en', 'zh-CN']
@@ -295,6 +296,8 @@ async function main() {
   })
   await cp(join(siteRoot, '.vitepress'), join(output, '.vitepress'), { recursive: true })
   await cp(join(siteRoot, 'public'), join(output, 'public'), { recursive: true })
+  const routes = JSON.parse(await readFile(join(output, 'routes.json'), 'utf8'))
+  await writeLegacyRedirects(output, routes)
   // The site root opens the home page in the browser language. The page content
   // below is what a browser without JavaScript shows.
   const openLanguageHome = "(function(){var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();"

@@ -67,6 +67,8 @@ DSH包README是限定例外：PR #227提供一次公有初稿，之后`integrati
 
 ## 域名与搜索平台
 
+`redirects.mjs`将中英文旧产品介绍页转到产品概览，将开始使用目录入口转到安装指南，将资源目录入口转到白皮书介绍页。准备步骤生成独立HTML，包含零秒meta refresh、指向目标页的canonical和可点击的备用链接。GitHub Pages发布这些静态页面，不返回HTTP 301或308；Google将即时meta refresh视为永久跳转。跳转地址不进入sitemap或机器目录，站内链接直接使用当前页面。检查会拒绝目标缺失、多次跳转和仍指向旧地址的链接。没有等价替代内容的退役参考页继续返回404。见[Google跳转说明](https://developers.google.com/search/docs/crawling-indexing/301-redirects#metarefresh)。
+
 ### 访问统计入口
 
 “访问统计设置”位于页尾，随页面正常排版，不悬浮遮挡文章。访问者可以重新打开设置，允许或拒绝统计。
