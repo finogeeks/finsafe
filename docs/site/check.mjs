@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { siteBase as base, siteOrigin, siteUrl, pageHead, publicLink } from './.vitepress/site.mjs'
 import { validateIndex } from './indexnow.mjs'
+import { legacyRedirects, legacyRoute } from './redirects.mjs'
 
 const siteRoot = dirname(fileURLToPath(import.meta.url))
 const dist = resolve(siteRoot, '.generated/.vitepress/dist')
@@ -121,6 +122,7 @@ async function checkPublicUrl(value, label) {
   if (url.origin !== siteOrigin || !['http:', 'https:'].includes(url.protocol)) {
     errors.push(`${label}: expected documentation origin: ${value}`); return
   }
+  if (legacyRoute(url.pathname)) errors.push(`${label}: link must use the current page instead of a legacy redirect: ${value}`)
   if (!await targetFile(join(dist, decodeURIComponent(url.pathname)))) errors.push(`${label}: missing target: ${value}`)
 }
 
@@ -317,6 +319,15 @@ for (const path of pages) {
   const links = headTags(html, 'link')
   if (route === '404.html') {
     if (!/<meta name="robots" content="noindex"/.test(html)) errors.push('404.html: missing noindex')
+  } else if (Object.hasOwn(legacyRedirects, route)) {
+    const target = siteUrl(legacyRedirects[route])
+    const refresh = headTags(html, 'meta').filter((meta) => meta['http-equiv']?.toLowerCase() === 'refresh')
+    const canonical = links.filter((link) => link.rel === 'canonical')
+    if (refresh.length !== 1 || refresh[0].content !== `0; url=${target}`) errors.push(`${route}: incorrect immediate redirect`)
+    if (canonical.length !== 1 || canonical[0].href !== target) errors.push(`${route}: incorrect redirect canonical`)
+    if (routes.includes(route) || metadata[route] || !routes.includes(legacyRedirects[route])) errors.push(`${route}: redirect must resolve to a current page outside the canonical inventory`)
+    if (!html.includes(`<a href="${target}" target="_self">`)) errors.push(`${route}: missing redirect fallback link`)
+    if (/<script\b|noindex/i.test(html)) errors.push(`${route}: redirect must work without scripts and remain crawlable`)
   } else {
     checkPageMetadata(route, html)
     const canonical = links.filter((link) => link.rel === 'canonical')
@@ -332,6 +343,7 @@ for (const path of pages) {
     if (publicLink(href) !== href) errors.push(`${route}: inaccessible public reference: ${href}`)
     const url = new URL(href, localUrl)
     if (url.origin !== localUrl.origin || !['http:', 'https:'].includes(url.protocol)) continue
+    if (legacyRoute(url.pathname)) errors.push(`${route}: link must use the current page instead of a legacy redirect: ${href}`)
     if (!route.endsWith('-diagram.html') && match[0].startsWith('<a') && url.pathname.endsWith('-diagram.html')) {
       const tag = html.slice(match.index, html.indexOf('>', match.index) + 1)
       if (!/\btarget="[^"]+"/.test(tag) && !/\bdownload(?:[\s=>])/.test(tag)) {
@@ -349,6 +361,9 @@ for (const path of pages) {
       }
     }
   }
+}
+for (const route of Object.keys(legacyRedirects)) {
+  if (!pages.includes(join(dist, route))) errors.push(`${route}: missing legacy redirect page`)
 }
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])

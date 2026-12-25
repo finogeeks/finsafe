@@ -435,6 +435,8 @@ const caseRoute = 'zh-CN/blog/cases/codex-loan-attachment.html'
 const caseHtml = await read(caseRoute)
 const windows = 'zh-CN/overview/windows.html'
 const windowsHtml = await read(windows)
+const legacy = 'en/overview/product-introduction.html'
+const legacyHtml = await read(legacy)
 assert.deepEqual(catalog.pages.map((page) => page.route).sort(), Object.keys(metadata).sort())
 assert.equal(catalog.pages.find((page) => page.route === 'index.html').markdownUrl, null)
 assert.equal(catalog.pages.find((page) => page.route.endsWith('-diagram.html')).markdownUrl, null)
@@ -464,6 +466,10 @@ assert.deepEqual(figurePages[0], figurePages[1], 'English figures must correspon
 for (const [name, damaged, message] of [
   ['googlea9662cdfe1496029.html', 'Invalid verification token', 'Google verification: incorrect file content'],
   [article, html.replace('rel="canonical"', 'rel="broken-canonical"'), 'incorrect canonical'],
+  [legacy, legacyHtml.replace('content="0; url=', 'content="5; url='), 'incorrect immediate redirect'],
+  [legacy, legacyHtml.replace('rel="canonical"', 'rel="broken-canonical"'), 'incorrect redirect canonical'],
+  [article, html.replace('</body>', '<a href="/zh-CN/overview/product-introduction">Old product page</a></body>'),
+    'link must use the current page instead of a legacy redirect'],
   [article, html.replace('hreflang="zh-CN"', 'hreflang="xx"'), 'incorrect reciprocal hreflang'],
   ['sitemap.xml', sitemap.replaceAll('https://finshield.finogeeks.club/', 'https://wrong.example/'), 'sitemap:'],
   ['sitemap.xml', sitemap.replace(/<lastmod>[^<]+<\/lastmod>/, '<lastmod>2000-01-01</lastmod>'), 'sitemap: lastmod differs'],
